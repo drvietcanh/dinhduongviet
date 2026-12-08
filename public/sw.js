@@ -1,5 +1,5 @@
-// Dinh dưỡng Việt - Service Worker v2
-const CACHE = "ddv-v2";
+// Dinh dưỡng Việt - Service Worker v3
+const CACHE = "ddv-v3";
 const FALLBACK = "/404.html";
 
 // Core pages cached on install; other pages are cached after a successful visit.
@@ -66,13 +66,38 @@ self.addEventListener("fetch", function(event) {
 
   if (!sameOrigin) return;
 
+  var isStaticAsset =
+    url.pathname.startsWith("/icons/") ||
+    url.pathname.startsWith("/fonts/") ||
+    url.pathname.startsWith("/og/") ||
+    url.pathname.startsWith("/_astro/") ||
+    /\.(?:json|svg|png|jpe?g|webp|woff2?|css|js|ico|xml|txt)$/i.test(url.pathname);
+
+  // Offline-capable search index: network-first with cache fallback
+  if (url.pathname === "/api/search-index.json") {
+    event.respondWith(
+      fetch(event.request).then(function(response) {
+        if (response.status === 200) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function(cache) { cache.put(event.request, copy); });
+        }
+        return response;
+      }).catch(function() {
+        return caches.match(event.request).then(function(cached) {
+          return cached || new Response("[]", { status: 503, headers: { "Content-Type": "application/json" } });
+        });
+      })
+    );
+    return;
+  }
+
   // API/search/internal routes - network only
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/api-foods") || url.pathname.startsWith("/api-recipes")) {
     return;
   }
 
   // HTML pages - network first, fallback to cache, fallback to 404
-  if (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname.match(/^\/[a-z]/i)) {
+  if (!isStaticAsset && (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname.match(/^\/[a-z]/i))) {
     event.respondWith(
       fetch(event.request).then(function(response) {
         // Cache successful responses

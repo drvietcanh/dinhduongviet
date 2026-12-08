@@ -226,8 +226,12 @@ const recipeSchema = {
         {recipe.commonPortions.map((portion) => (
           <div class="stat">
             <span class="muted">{portion.label}</span>
-            <strong>{portion.beefAmountG ? `${portion.beefAmountG}g` : "—"}</strong>
-            <span class="muted">thịt bò chín</span>
+            {portion.beefAmountG != null && (
+              <>
+                <strong>{portion.beefAmountG}g</strong>
+                <span class="muted">thịt bò chín</span>
+              </>
+            )}
             <p class="muted portion-description">{portion.description}</p>
           </div>
         ))}
@@ -307,33 +311,6 @@ const recipeSchema = {
     border-radius: 24px;
     background: var(--card);
     box-shadow: var(--shadow-sm);
-  }
-
-  .detail-hero::before {
-    position: absolute;
-    z-index: -1;
-    top: -110px;
-    right: -70px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--brand) 13%, transparent);
-    content: "";
-    filter: blur(2px);
-    pointer-events: none;
-  }
-
-  .detail-hero::after {
-    position: absolute;
-    z-index: -1;
-    bottom: -150px;
-    left: 22%;
-    width: 320px;
-    height: 220px;
-    border-radius: 50%;
-    border: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
-    content: "";
-    pointer-events: none;
   }
 
   .detail-topline {

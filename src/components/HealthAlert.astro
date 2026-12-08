@@ -125,10 +125,13 @@ if (fat != null && sugar != null && fat > 20 && sugar > 5) {
     severity: "high",
   });
 } else if ((fat != null && fat > 15) || (saturatedFat != null && saturatedFat > 5)) {
+  const fatDetail = fat != null
+    ? `Chất béo ở mức cần chú ý (${fat.toFixed(0)}g/100g)`
+    : `Chất béo bão hòa ở mức cần chú ý (${saturatedFat!.toFixed(1)}g/100g)`;
   warnings.push({
     icon: "🫁",
     title: "Lưu ý Gan nhiễm mỡ",
-    advice: `Chất béo ở mức cần chú ý (${fat.toFixed(0)}g/100g). Người gan nhiễm mỡ nên hạn chế.`,
+    advice: `${fatDetail}. Người gan nhiễm mỡ nên hạn chế.`,
     severity: "medium",
   });
 }

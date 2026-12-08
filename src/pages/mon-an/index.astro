@@ -336,19 +336,8 @@ const recipeCards = recipes.map((recipe) => {
     padding: clamp(20px, 3vw, 34px);
     border: 1px solid var(--card-border);
     border-radius: 24px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 8%, var(--card)), var(--card) 55%, color-mix(in srgb, #f59e0b 6%, var(--card)));
-    box-shadow: 0 16px 38px color-mix(in srgb, var(--ink) 7%, transparent);
-  }
-  .list-hero::after {
-    position: absolute;
-    top: -90px;
-    right: -65px;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--brand) 12%, transparent);
-    content: "";
-    pointer-events: none;
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
   }
   .quick-start-copy strong { display: block; margin-bottom: 4px; font-size: 0.9rem; }
   .quick-start-copy p { margin: 0; color: var(--ink-secondary); font-size: 0.84rem; line-height: 1.55; }
@@ -367,7 +356,7 @@ const recipeCards = recipes.map((recipe) => {
     font-weight: 600;
     transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
   }
-  .quick-start-links a:hover { border-color: var(--brand-light2); color: var(--brand-dark); background: var(--brand-light); transform: translateY(-1px); }
+  .quick-start-links a:hover { border-color: var(--brand-light2); color: var(--brand-dark); background: var(--brand-light); }
   .filter-panel {
     margin-top: 14px;
     padding: 14px;
@@ -499,8 +488,7 @@ const recipeCards = recipes.map((recipe) => {
   }
   .recipe-card:hover {
     border-color: color-mix(in srgb, var(--brand) 38%, var(--card-border));
-    box-shadow: 0 12px 26px color-mix(in srgb, var(--brand) 12%, transparent);
-    transform: translateY(-3px);
+    box-shadow: var(--shadow);
   }
   .recipe-card:focus-visible,
   .quick-start-links a:focus-visible,
@@ -635,7 +623,6 @@ const recipeCards = recipes.map((recipe) => {
     border-color: var(--brand-light2);
     background: var(--brand-light);
     color: var(--brand-dark);
-    transform: translateY(-1px);
   }
 
   @media (prefers-reduced-motion: reduce) {

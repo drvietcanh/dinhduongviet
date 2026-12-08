@@ -652,45 +652,47 @@ var foodSchema = {
   .detail-card-title {
     margin-bottom: 16px;
   }
-  .vn-ref-card {
+  #vn-crossref :global(.vn-ref-card) {
     padding:14px 16px;
   }
-  .vn-ref-head {
+  #vn-crossref :global(.vn-ref-head) {
     display:flex;
     align-items:center;
     gap:10px;
     flex-wrap:wrap;
   }
-  .vn-ref-source {
+  #vn-crossref :global(.vn-ref-source) {
     color:var(--ink-secondary);
     font-size:0.84rem;
   }
-  .vn-ref-link {
+  #vn-crossref :global(.vn-ref-link) {
     margin-left:auto;
     color:var(--brand-dark);
     font-weight:600;
     white-space:nowrap;
     transition:color var(--transition);
   }
-  .vn-ref-meta {
+  #vn-crossref :global(.vn-ref-meta) {
     margin-top:10px;
     display:flex;
     gap:16px;
     flex-wrap:wrap;
   }
-  .vn-ref-meta-label {
-    color:#888;
+  #vn-crossref :global(.vn-ref-meta-label) {
+    color:var(--ink-secondary);
   }
-  .vn-ref-diff {
-    color:#e65100;
+  #vn-crossref :global(.vn-ref-diff) {
+    color:#d97706;
     font-weight:600;
   }
-  .vn-ref-match {
-    color:#2e7d32;
+  #vn-crossref :global(.vn-ref-match) {
+    color:var(--brand);
   }
-  .vn-ref-warning {
+  #vn-crossref :global(.vn-ref-warning) {
     margin-top:8px;
-    background:#fff3e0;
+    background:var(--bg-warning);
+    color:var(--text-danger);
+    border:1px solid var(--border-danger);
     padding:8px 12px;
     border-radius:6px;
     font-size:0.85rem;
@@ -1113,13 +1115,21 @@ var foodSchema = {
       if (appPlain === refPlain && normalizeWithMarks(appName) !== normalizeWithMarks(refName)) return false;
       return tokenOverlapRatio(appName, refName) >= 0.5;
     }
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
     var container = document.getElementById('vn-crossref');
     if (!container) return;
     var slug = container.getAttribute('data-slug');
     var appName = container.getAttribute('data-name') || slug;
     if (!slug) return;
     try {
-      var crResponse = await fetch('/vn-crossref.json');
+      var crResponse = await fetch('/api/vn-crossref.json');
       var cr = await crResponse.json();
       var ref = cr[slug];
       if (!ref) return;
@@ -1132,12 +1142,15 @@ var foodSchema = {
       var exKcal = exKcalStr ? parseFloat(exKcalStr) : null;
       var diff = exKcal !== null ? Math.abs(exKcal - vnFood.energy_kcal) : 0;
       var pct = exKcal !== null && vnFood.energy_kcal > 0 ? Math.round(diff / vnFood.energy_kcal * 100) : null;
+      var safeName = escapeHtml(ref.name);
+      var safeCode = escapeHtml(vnFood.code);
+      var safeKcal = escapeHtml(vnFood.energy_kcal);
       var html = '<div class="card vn-ref-card">';
       html += '<div class="section-head"><h2>Nguồn dữ liệu Việt</h2><p>Đối chiếu nhanh với mã tương ứng trong Bảng thành phần thực phẩm Việt Nam 2007.</p></div>';
       html += '<div class="vn-ref-head"><div><strong>Bảng TP thực phẩm Việt 2007</strong><span class="vn-ref-source"> · Viện Dinh Dưỡng</span></div><a href="/cong-cu/tra-cuu-thuc-pham-viet" class="vn-ref-link">Mở bảng Việt →</a></div>';
-      html += '<div class="vn-ref-meta"><div><span class="vn-ref-meta-label">Tương ứng:</span> <strong>' + ref.name + '</strong></div><div><span class="vn-ref-meta-label">Năng lượng VN 2007:</span> <strong>' + vnFood.energy_kcal + ' kcal</strong>' + (pct !== null && pct > 15 ? ' <span class="vn-ref-diff">(lệch ' + pct + '%)</span>' : ' <span class="vn-ref-match">Phù hợp</span>') + '</div><div><span class="vn-ref-meta-label">Mã số:</span> <strong>#' + vnFood.code + '</strong></div></div>';
+      html += '<div class="vn-ref-meta"><div><span class="vn-ref-meta-label">Tương ứng:</span> <strong>' + safeName + '</strong></div><div><span class="vn-ref-meta-label">Năng lượng VN 2007:</span> <strong>' + safeKcal + ' kcal</strong>' + (pct !== null && pct > 15 ? ' <span class="vn-ref-diff">(lệch ' + escapeHtml(pct) + '%)</span>' : ' <span class="vn-ref-match">Phù hợp</span>') + '</div><div><span class="vn-ref-meta-label">Mã số:</span> <strong>#' + safeCode + '</strong></div></div>';
       if (pct !== null && pct > 30) {
-        html += '<div class="vn-ref-warning">Số liệu hiện tại vẫn nên xem là ước tính. Khi cần dùng chính thức, ưu tiên đối chiếu lại theo mã #' + vnFood.code + ' của Viện Dinh Dưỡng.</div>';
+        html += '<div class="vn-ref-warning">Số liệu hiện tại vẫn nên xem là ước tính. Khi cần dùng chính thức, ưu tiên đối chiếu lại theo mã #' + safeCode + ' của Viện Dinh Dưỡng.</div>';
       }
       html += '</div>';
       container.innerHTML = html;

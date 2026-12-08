@@ -16,11 +16,9 @@ export interface Props {
 }
 
 const { title, slug, emoji, description, readTime, date, audience, tags, series, specialty, prefix = "/kien-thuc-dinh-duong" } = Astro.props;
-const articlePrefix = series === "dung-tin-ngay" && slug.startsWith("canh-bao-hieu-lam-")
-  ? "/kien-thuc-dinh-duong"
-  : series
-    ? `/${series}`
-    : prefix;
+const articlePrefix = series === "dung-tin-ngay" && slug.startsWith("dung-tin-ngay-")
+  ? "/dung-tin-ngay"
+  : "/kien-thuc-dinh-duong";
 const href = `${articlePrefix}/${slug}`;
 const normalizedAudience = canonicalAudienceList(audience);
 

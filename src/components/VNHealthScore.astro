@@ -235,15 +235,17 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     overflow: hidden;
-    background: #fff;
+    background: var(--card);
+    color: var(--ink);
   }
   .vn-score-header {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 10px 14px;
-    background: #f0fdf4;
-    border-bottom: 1px solid #dcfce7;
+    background: var(--brand-subtle);
+    border-bottom: 1px solid var(--brand-light2);
+    color: var(--ink);
     font-weight: 600;
     font-size: 0.95em;
   }
@@ -254,7 +256,9 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
     padding: 2px 10px;
     border-radius: 10px;
     font-weight: 600;
-    background: #e5e7eb;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border: 1px solid var(--line);
   }
   .vn-score-body { padding: 14px; }
   .vn-score-main {
@@ -272,7 +276,7 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: conic-gradient(var(--score-color) 0% var(--score-pct), #e5e7eb var(--score-pct) 100%);
+    background: conic-gradient(var(--score-color) 0% var(--score-pct), var(--line) var(--score-pct) 100%);
     position: relative;
   }
   .vn-score-circle::before {
@@ -281,17 +285,18 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--card);
   }
   .vn-score-value {
     font-weight: 700;
     font-size: 1.1em;
+    color: var(--ink);
     z-index: 1;
     line-height: 1;
   }
   .vn-score-max {
     font-size: 0.7em;
-    color: #9ca3af;
+    color: var(--ink-tertiary);
     z-index: 1;
   }
   .vn-score-text { flex: 1; }
@@ -302,7 +307,7 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
   }
   .vn-score-label {
     font-size: 0.85em;
-    color: #6b7280;
+    color: var(--ink-secondary);
     margin-top: 2px;
   }
   .vn-score-details {
@@ -317,47 +322,47 @@ const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
     align-items: center;
     font-size: 0.83em;
   }
-  .vn-score-row-label { color: #374151; font-weight: 500; }
+  .vn-score-row-label { color: var(--ink); font-weight: 500; }
   .vn-score-bar-wrapper { min-width: 0; }
   .vn-score-bar-bg {
     height: 6px;
-    background: #e5e7eb;
+    background: var(--line);
     border-radius: 3px;
     overflow: hidden;
   }
   .vn-score-bar-fill {
     height: 100%;
-    background: #22c55e;
+    background: var(--brand);
     border-radius: 3px;
     transition: width 0.3s;
   }
   .vn-score-row-pts {
     text-align: right;
-    color: #374151;
+    color: var(--ink);
     font-weight: 500;
   }
   .vn-score-row-reason {
     grid-column: 1 / -1;
     font-size: 0.8em;
-    color: #6b7280;
+    color: var(--ink-secondary);
     margin-top: -4px;
   }
   .vn-score-warning {
     margin-top: 12px;
     padding: 8px 10px;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
+    background: var(--surface-danger);
+    border: 1px solid var(--border-danger);
     border-radius: 8px;
     font-size: 0.85em;
-    color: #991b1b;
+    color: var(--text-danger);
   }
   .vn-score-tip {
     margin-top: 12px;
     padding: 8px 10px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    background: var(--surface-info);
+    border: 1px solid var(--border-info);
     border-radius: 8px;
     font-size: 0.85em;
-    color: #166534;
+    color: var(--text-info);
   }
 </style>

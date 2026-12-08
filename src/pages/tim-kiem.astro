@@ -376,7 +376,7 @@ const searchIntents = [
           }).slice(0, 24);
           if (fuzzy.length > 0) {
             $results.innerHTML = '<div class="fuzzy-hint">😕 Không tìm thấy chính xác. Hiển thị kết quả gần đúng:</div>' +
-              renderItems(fuzzy) + '</div>';
+              renderItems(fuzzy);
             return;
           }
         }
@@ -641,16 +641,13 @@ const searchIntents = [
 .search-page { max-width: 960px; margin: 0 auto; }
 .search-hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   text-align: center;
   margin-bottom: 24px;
   padding: clamp(22px, 4vw, 34px);
-  border: 1px solid rgba(148, 163, 184, .24);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 16% 8%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 15rem),
-    radial-gradient(circle at 86% 20%, rgba(14, 165, 233, .10), transparent 16rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--card) 90%, var(--brand-light)), var(--card));
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--card);
   box-shadow: var(--shadow-sm);
 }
 .search-hero h1 {
@@ -714,23 +711,15 @@ const searchIntents = [
   row-gap: 2px;
   min-height: 86px;
   padding: 13px;
-  border: 1px solid rgba(148, 163, 184, .28);
+  border: 1px solid var(--card-border);
   border-radius: 18px;
-  background:
-    linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)),
-    var(--card);
+  background: var(--card);
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
-}
-[data-theme="dark"] .intent-card {
-  background:
-    linear-gradient(135deg, rgba(15,23,42,.46), rgba(15,23,42,.18)),
-    var(--card);
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
 .intent-card:hover {
-  transform: translateY(-2px);
   border-color: var(--brand-light2);
   background: color-mix(in srgb, var(--brand) 5%, var(--card));
   box-shadow: var(--shadow);
@@ -776,7 +765,7 @@ const searchIntents = [
   background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg);
   margin-bottom: 8px; transition: all var(--transition); text-decoration: none; color: inherit; box-shadow: var(--shadow-sm);
 }
-.result-item:hover { border-color: var(--brand-light2); box-shadow: var(--shadow); transform: translateY(-1px); }
+.result-item:hover { border-color: var(--brand-light2); box-shadow: var(--shadow); }
 .result-emoji { font-size: 1.5rem; flex-shrink: 0; width: 40px; text-align: center; }
 .result-info { flex: 1; min-width: 0; }
 .result-name { font-weight: 600; color: var(--ink); }

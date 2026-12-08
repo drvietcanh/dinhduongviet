@@ -15,7 +15,7 @@ const toolPageModules = import.meta.glob("./cong-cu/*.astro");
 const toolCount = Object.keys(toolPageModules).filter((path) => !path.endsWith("/index.astro")).length;
 const popularSlugs = ["com-trang", "thit-bo-nac", "trung-ga", "rau-muong", "ca-thu", "chuoi"];
 const popularFoods = popularSlugs.map((slug) => foodBySlug(slug)).filter(Boolean) as typeof foods;
-const categories = [...new Set(foods.map((food) => food.category))].slice(0, 8);
+const categories = [...new Set(publicFoods.map((food) => food.category))].slice(0, 8);
 const phoRecipe = recipes.find((recipe) => recipe.slug === "pho-bo")!;
 const phoNutrients = calculateRecipe(phoRecipe);
 
@@ -120,7 +120,7 @@ const featuredArticles = articles.filter((article) => article.featured && articl
       ))}
     </div>
     <div class="category-row" aria-label="Nhóm thực phẩm phổ biến">
-      {categories.map((category) => { const count = foods.filter((food) => food.category === category).length; return <a href={`/thuc-pham?category=${encodeURIComponent(category)}#food-results`}>{category}<span>{count}</span></a>; })}
+      {categories.map((category) => { const count = publicFoods.filter((food) => food.category === category).length; return <a href={`/thuc-pham?category=${encodeURIComponent(category)}#food-results`}>{category}<span>{count}</span></a>; })}
     </div>
   </section>
 

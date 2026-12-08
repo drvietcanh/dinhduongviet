@@ -45,12 +45,16 @@ if (glycemicIndex != null) {
           <span class={`glycemic-value gi-${giClass}`}>{glycemicIndex.toFixed(0)}</span>
           <span class={`glycemic-badge gi-${giClass}`}>{giLabel}</span>
         </div>
-        <div class="glycemic-divider"></div>
-        <div class="glycemic-row">
-          <span class="glycemic-label">Tải lượng GL / khẩu phần</span>
-          <span class={`glycemic-value gl-${glClass}`}>{gl!.toFixed(1)}</span>
-          <span class={`glycemic-badge gl-${glClass}`}>{glLabel}</span>
-        </div>
+        {gl != null && (
+          <>
+            <div class="glycemic-divider"></div>
+            <div class="glycemic-row">
+              <span class="glycemic-label">Tải lượng GL / khẩu phần</span>
+              <span class={`glycemic-value gl-${glClass}`}>{gl.toFixed(1)}</span>
+              <span class={`glycemic-badge gl-${glClass}`}>{glLabel}</span>
+            </div>
+          </>
+        )}
         <div class="glycemic-legend">
           <p><strong>GL thấp (≤10):</strong> Ảnh hưởng nhẹ đến đường huyết</p>
           <p><strong>GL trung bình (11–19):</strong> Ảnh hưởng vừa phải</p>

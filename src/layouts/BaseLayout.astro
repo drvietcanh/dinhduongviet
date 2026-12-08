@@ -11,8 +11,9 @@ export interface Props {
   image?: string;
   canonical?: string;
   robots?: string;
+  suppressArticleSchema?: boolean;
 }
-const { title, description, image, canonical, robots } = Astro.props;
+const { title, description, image, canonical, robots, suppressArticleSchema = false } = Astro.props;
 const defaultImage = "https://dinh-duong-viet.pages.dev/og-default.png";
 const imageUrl = image || defaultImage;
 const canonicalPath = canonical ?? Astro.url.pathname;
@@ -38,6 +39,9 @@ var breadcrumbNames = {
   "thuc-pham": "Thực phẩm",
   "mon-an": "Món ăn",
   "kien-thuc-dinh-duong": "Kiến thức dinh dưỡng",
+  "dung-tin-ngay": "Kiểm chứng tin đồn",
+  "thuc-don": "Thực đơn tham khảo",
+  "chinh-sach-bien-tap": "Chính sách biên tập",
   "theo-benh": "Theo bệnh",
   "ban-do-benh": "Bản đồ bệnh đầy đủ",
   "cong-cu": "Công cụ",
@@ -119,7 +123,7 @@ var orgSchema = {
 
 // Article JSON-LD for pages /kien-thuc-dinh-duong/*
 var articleSchema = null;
-if (isArticle) {
+if (isArticle && !suppressArticleSchema) {
   const articleTitle = title.replace(" - Dinh dưỡng Việt", "");
   articleSchema = {
     "@context": "https://schema.org",
@@ -145,7 +149,7 @@ if (isArticle) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description || "Tra cứu dinh dưỡng thực phẩm và món ăn Việt Nam. Dữ liệu từ Bảng thành phần thực phẩm Việt Nam 2007 và USDA."} />
     {robots && <meta name="robots" content={robots} />}
-    <meta name="theme-color" content="#1b5e20" />
+    <meta name="theme-color" content="#059669" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -176,6 +180,7 @@ if (isArticle) {
     <!-- Organization + WebSite JSON-LD (once per page) -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)}></script>
     {articleSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>}
+    <slot name="head" />
 
     <!-- Self-hosted fonts (replaces Google Fonts CDN) -->
     <Fonts />
@@ -625,18 +630,9 @@ if (isArticle) {
       .nav-links .nav-primary {
         color: var(--ink);
       }
-      .nav-links a::after {
-        background-color: var(--brand);
-        transform-origin: bottom right;
-        transition: transform 0.25s ease-out;
-      }
       .nav-links a:hover {
         color: var(--brand);
         text-decoration: none;
-      }
-      .nav-links a:hover::after {
-        transform: scaleX(1);
-        transform-origin: bottom left;
       }
       .nav-links a[aria-current="page"] {
         color: var(--brand);
@@ -1204,6 +1200,64 @@ if (isArticle) {
       #scroll-top-btn:hover { transform: translateY(-2px); background: var(--brand-light); border-color: var(--brand-light2); }
       #scroll-top-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 3px; }
 
+      /* ===================== SAFE UTILITY FALLBACKS ===================== */
+      :where(.section) { margin-top: 24px; }
+      :where(.grid) { display: grid; gap: 16px; }
+      :where(.grid.two) { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      :where(.grid.three) { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      :where(.muted) { color: var(--ink-secondary); }
+      :where(.button) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--brand);
+        background: var(--brand);
+        color: #ffffff;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      }
+      :where(.button:hover) { background: var(--brand-dark); border-color: var(--brand-dark); text-decoration: none; }
+      :where(.button.secondary) {
+        background: var(--bg-soft);
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      :where(.button.secondary:hover) {
+        background: var(--brand-light);
+        border-color: var(--brand-light2);
+        color: var(--brand-dark);
+      }
+      :where(.table) {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.94rem;
+      }
+      :where(.table th), :where(.table td) {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      :where(.table th) {
+        background: var(--bg-soft);
+        color: var(--ink);
+        font-weight: 700;
+      }
+      :where(.stat) {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 16px;
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        background: var(--card);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after {
@@ -1413,6 +1467,9 @@ if (isArticle) {
             <a href="/cong-cu/nhat-ky">📓 Nhật ký ăn uống</a>
             <a href="/cong-cu/danh-gia-bua-an">🍱 Đánh giá bữa ăn</a>
           <a href="/cong-cu/tinh-carb">Tính carb</a>
+          <a href="/cong-cu/tinh-duong-tu-do">Tính đường tự do</a>
+          <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>
+          <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>
           <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a>
           <a href="/cong-cu/ke-hoach-bua-an">Kế hoạch bữa ăn</a>
           <a href="/cong-cu/theo-doi-suc-khoe">Theo dõi sức khỏe</a>
@@ -1495,7 +1552,7 @@ if (isArticle) {
             document.body.classList.toggle('menu-is-open', isOpen);
           });
           document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
+            if (e.key === 'Escape' && wrapper.classList.contains('nav-open')) {
               wrapper.classList.remove('nav-open');
               document.body.classList.remove('menu-is-open');
               ham.setAttribute('aria-expanded', 'false');
@@ -1585,7 +1642,7 @@ if (isArticle) {
           var isDark = theme === 'dark';
           toggle?.setAttribute('aria-pressed', String(isDark));
           toggle?.setAttribute('aria-label', isDark ? 'Bật giao diện sáng' : 'Bật giao diện tối');
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0f172a' : '#1b5e20');
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0f172a' : '#059669');
         }
 
         apply(stored === 'dark' ? 'dark' : 'light');

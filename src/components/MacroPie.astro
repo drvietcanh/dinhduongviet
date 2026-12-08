@@ -29,22 +29,25 @@ const r = size / 2 - 4;
 const cx = size / 2;
 const cy = size / 2;
 const slices: { pct: number; color: string; label: string; value: string }[] = [];
-if (proteinPct > 0) slices.push({ pct: proteinPct, color: '#e0875a', label: 'Protein', value: `${Math.round(proteinG)}g` });
-if (fatPct > 0) slices.push({ pct: fatPct, color: '#f0c050', label: 'Fat', value: `${Math.round(fatG)}g` });
-if (carbPct > 0) slices.push({ pct: carbPct, color: '#41b87a', label: 'Carbs', value: `${Math.round(carbG)}g` });
+if (proteinPct > 0) slices.push({ pct: proteinPct, color: '#e0875a', label: 'Đạm', value: `${Math.round(proteinG)}g` });
+if (fatPct > 0) slices.push({ pct: fatPct, color: '#f0c050', label: 'Chất béo', value: `${Math.round(fatG)}g` });
+if (carbPct > 0) slices.push({ pct: carbPct, color: '#41b87a', label: 'Tinh bột', value: `${Math.round(carbG)}g` });
 let accum = 0;
 const arcs = slices.map((s) => {
+  const deg = s.pct * 3.6;
   const start = accum;
-  const end = accum + s.pct;
+  const end = accum + deg;
   accum = end;
-  return { ...s, d: describeArc(cx, cy, r, start, end) };
+  return { ...s, deg, d: describeArc(cx, cy, r, start, end) };
 });
 ---
 
 <div class="macro-pie" style={`width: ${size}px; height: ${size}px;`}>
   <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
     {arcs.map((arc) => (
-      <path d={arc.d} fill={arc.color} />
+      arc.deg >= 359.9
+        ? <circle cx={cx} cy={cy} r={r} fill={arc.color} />
+        : <path d={arc.d} fill={arc.color} />
     ))}
     <circle cx={cx} cy={cy} r={r * 0.45} fill="var(--card)" />
   </svg>
