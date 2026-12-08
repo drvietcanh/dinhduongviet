@@ -99,8 +99,91 @@ function safeParseJson(raw: string | null): unknown {
   }
 }
 
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const ID_REGEX = /^[a-zA-Z0-9_-]{1,64}$/;
+const ISO_TS_REGEX = /^\d{4}-\d{2}-\d{2}T[\d:.+-Z]+$/;
+const POISON_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+const CLINICAL_RED_FLAG_SET = new Set([
+  "pregnancyLactation",
+  "rapidUnintentionalWeightLoss",
+  "eatingDisorder",
+  "chronicKidneyDisease",
+  "dialysis",
+  "heartFailureOrFluidRestriction",
+  "cirrhosisAscites",
+  "diabetesInsulinOrSulfonylurea",
+  "cancerMalnutrition",
+  "acuteIllness",
+  "complexMedication",
+  "diabetes",
+  "ckd",
+  "heart_failure",
+  "cirrhosis",
+  "pregnancy",
+  "lactation",
+]);
+
 function finiteNumber(value: unknown): number | undefined {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+function sanitizeText(value: unknown, maxLen = 500): string | undefined {
+  if (typeof value !== "string") return undefined;
+  return value
+    .replace(/[<>]/g, "")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function sanitizeDateStr(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return DATE_REGEX.test(trimmed) ? trimmed : undefined;
+}
+
+function sanitizeIdStr(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return ID_REGEX.test(trimmed) ? trimmed : undefined;
+}
+
+function sanitizeIsoTimestamp(value: unknown): string {
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (ISO_TS_REGEX.test(trimmed) && !/[<>]/.test(trimmed)) {
+      return trimmed.slice(0, 64);
+    }
+  }
+  return new Date().toISOString();
+}
+
+function sanitizeJsonValue(value: unknown, depth = 0): unknown {
+  if (depth > 8) return undefined;
+  if (value === null || typeof value === "boolean") return value;
+  if (typeof value === "number") return Number.isFinite(value) ? value : undefined;
+  if (typeof value === "string") return sanitizeText(value, 500);
+  if (Array.isArray(value)) {
+    const out: unknown[] = [];
+    for (const item of value) {
+      const cleaned = sanitizeJsonValue(item, depth + 1);
+      if (cleaned !== undefined) out.push(cleaned);
+    }
+    return out;
+  }
+  if (isPlainObject(value)) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (POISON_KEYS.has(k)) continue;
+      const safeKey = sanitizeText(k, 100);
+      if (!safeKey || POISON_KEYS.has(safeKey)) continue;
+      const cleaned = sanitizeJsonValue(v, depth + 1);
+      if (cleaned !== undefined) out[safeKey] = cleaned;
+    }
+    return out;
+  }
+  return undefined;
 }
 
 function sanitizeProfile(raw: unknown): UserProfile | null {
@@ -121,13 +204,15 @@ function sanitizeProfile(raw: unknown): UserProfile | null {
       : undefined;
 
   const flags = Array.isArray(raw.flags)
-    ? raw.flags.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    ? raw.flags
+        .map((item) => sanitizeIdStr(item))
+        .filter((item): item is string => item !== undefined)
     : [];
 
   const profile: UserProfile = {
     v: 1,
     flags,
-    updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : new Date().toISOString(),
+    updatedAt: sanitizeIsoTimestamp(raw.updatedAt),
   };
 
   const birthYear = finiteNumber(raw.birthYear);
@@ -149,14 +234,31 @@ function sanitizeProfile(raw: unknown): UserProfile | null {
   return profile;
 }
 
+export function hasClinicalRedFlags(profile: UserProfile | null | undefined): boolean {
+  if (!profile) return false;
+  if (profile.flags.some((f) => CLINICAL_RED_FLAG_SET.has(f))) return true;
+  if (profile.pregnancy !== undefined && profile.pregnancy !== "none") return true;
+  if (profile.age !== undefined && profile.age < 18) return true;
+  if (
+    profile.weightKg !== undefined &&
+    profile.heightCm !== undefined &&
+    profile.heightCm > 0
+  ) {
+    const heightM = profile.heightCm / 100;
+    const bmi = profile.weightKg / (heightM * heightM);
+    if (Number.isFinite(bmi) && bmi < 18.5) return true;
+  }
+  return false;
+}
+
 function sanitizeTargets(raw: unknown): UserTargets | null {
   if (!isPlainObject(raw) || raw.v !== 1) return null;
 
   const targets: UserTargets = {
     v: 1,
-    source: typeof raw.source === "string" && raw.source ? raw.source : "user",
-    basis: typeof raw.basis === "string" && raw.basis ? raw.basis : "Mục tiêu cá nhân",
-    updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : new Date().toISOString(),
+    source: sanitizeText(raw.source, 100) || "user",
+    basis: sanitizeText(raw.basis, 200) || "Mục tiêu cá nhân",
+    updatedAt: sanitizeIsoTimestamp(raw.updatedAt),
   };
 
   const kcal = finiteNumber(raw.kcal);
@@ -199,9 +301,9 @@ function migrateLegacyTarget(raw: unknown): UserTargets | null {
 
   const migrated: UserTargets = {
     v: 1,
-    source: typeof raw.source === "string" && raw.source ? raw.source : LEGACY_TARGET_KEY,
-    basis: typeof raw.basis === "string" && raw.basis ? raw.basis : "Chuyển đổi từ mục tiêu cũ",
-    updatedAt: typeof raw.updatedAt === "string" && raw.updatedAt ? raw.updatedAt : new Date().toISOString(),
+    source: sanitizeText(raw.source, 100) || LEGACY_TARGET_KEY,
+    basis: sanitizeText(raw.basis, 200) || "Chuyển đổi từ mục tiêu cũ",
+    updatedAt: sanitizeIsoTimestamp(raw.updatedAt),
   };
 
   if (kcal !== undefined) migrated.kcal = kcal;
@@ -245,6 +347,9 @@ export function writeProfile(patch: Partial<Omit<UserProfile, "v" | "updatedAt">
     } catch {
       // Ignore storage quota or private-mode errors
     }
+  }
+  if (hasClinicalRedFlags(next)) {
+    clearTargets();
   }
   return next;
 }
@@ -383,6 +488,133 @@ export function exportAllUserData(): UserDataBundle {
   };
 }
 
+function sanitizeHealthTrack(raw: unknown): unknown[] | null {
+  if (!Array.isArray(raw)) return null;
+  const cleaned: Record<string, unknown>[] = [];
+  for (const item of raw) {
+    if (!isPlainObject(item)) continue;
+    const date = sanitizeDateStr(item.date);
+    if (!date) continue;
+    const id = item.id !== undefined ? sanitizeIdStr(item.id) : String(cleaned.length + 1);
+    if (!id) continue;
+    const entry: Record<string, unknown> = {
+      id,
+      date,
+      note: sanitizeText(item.note, 500) ?? "",
+    };
+    for (const [k, v] of Object.entries(item)) {
+      if (POISON_KEYS.has(k) || k === "id" || k === "date" || k === "note") continue;
+      if (!ID_REGEX.test(k)) continue;
+      if (v === null || (typeof v === "number" && Number.isFinite(v))) {
+        entry[k] = v;
+      }
+    }
+    cleaned.push(entry);
+  }
+  return cleaned;
+}
+
+function sanitizeDiary(raw: unknown): Record<string, unknown> | null {
+  if (!isPlainObject(raw)) return null;
+  const out: Record<string, unknown> = {};
+  for (const [dateKey, dayVal] of Object.entries(raw)) {
+    if (POISON_KEYS.has(dateKey) || !DATE_REGEX.test(dateKey) || !isPlainObject(dayVal)) continue;
+    const cleanDay: Record<string, unknown[]> = {};
+    for (const [slotKey, slotVal] of Object.entries(dayVal)) {
+      if (POISON_KEYS.has(slotKey) || !ID_REGEX.test(slotKey) || !Array.isArray(slotVal)) continue;
+      const cleanItems: Record<string, unknown>[] = [];
+      for (const item of slotVal) {
+        if (!isPlainObject(item)) continue;
+        const id = sanitizeIdStr(item.id);
+        if (!id) continue;
+        const cleanItem: Record<string, unknown> = { id };
+        if (item.type !== undefined) {
+          const typeStr = sanitizeIdStr(item.type);
+          if (!typeStr) continue;
+          cleanItem.type = typeStr;
+        }
+        for (const [k, v] of Object.entries(item)) {
+          if (POISON_KEYS.has(k) || k === "id" || k === "type") continue;
+          if (!ID_REGEX.test(k)) continue;
+          if (typeof v === "number" && Number.isFinite(v)) {
+            cleanItem[k] = v;
+          } else if (typeof v === "string") {
+            const safeStr = sanitizeText(v, 200);
+            if (safeStr !== undefined) cleanItem[k] = safeStr;
+          } else if (typeof v === "boolean") {
+            cleanItem[k] = v;
+          }
+        }
+        cleanItems.push(cleanItem);
+      }
+      cleanDay[slotKey] = cleanItems;
+    }
+    out[dateKey] = cleanDay;
+  }
+  return out;
+}
+
+function sanitizePackagedFoods(raw: unknown): unknown[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: Record<string, unknown>[] = [];
+  for (const item of raw) {
+    if (!isPlainObject(item)) continue;
+    if (item.id !== undefined && !sanitizeIdStr(item.id)) continue;
+    const cleaned = sanitizeJsonValue(item);
+    if (isPlainObject(cleaned)) {
+      if (item.id !== undefined) cleaned.id = sanitizeIdStr(item.id);
+      out.push(cleaned);
+    }
+  }
+  return out;
+}
+
+function sanitizeFavorites(raw: unknown): unknown[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out: unknown[] = [];
+  for (const item of raw) {
+    if (typeof item === "string") {
+      const id = sanitizeIdStr(item);
+      if (id) out.push(id);
+    } else if (isPlainObject(item)) {
+      const id = sanitizeIdStr(item.id);
+      if (!id) continue;
+      const cleaned = sanitizeJsonValue(item);
+      if (isPlainObject(cleaned)) {
+        cleaned.id = id;
+        out.push(cleaned);
+      }
+    }
+  }
+  return out;
+}
+
+function sanitizeImportedEntry(key: string, value: unknown): unknown | null {
+  switch (key) {
+    case PROFILE_KEY:
+      return sanitizeProfile(value);
+    case TARGETS_KEY:
+      return sanitizeTargets(value);
+    case LEGACY_TARGET_KEY:
+      return migrateLegacyTarget(value);
+    case HEALTH_TRACK_KEY:
+      return sanitizeHealthTrack(value);
+    case DIARY_KEY:
+      return sanitizeDiary(value);
+    case PACKAGED_FOODS_KEY:
+      return sanitizePackagedFoods(value);
+    case FAVORITES_KEY:
+      return sanitizeFavorites(value);
+    case WEEK_PLAN_KEY:
+    case SHOPPING_CHECKS_KEY: {
+      if (!isPlainObject(value) && !Array.isArray(value)) return null;
+      return sanitizeJsonValue(value) ?? null;
+    }
+    default:
+      return null;
+  }
+}
+
 export function importAllUserData(raw: unknown): ImportResult {
   const parsed = typeof raw === "string" ? safeParseJson(raw) : raw;
   if (
@@ -400,9 +632,7 @@ export function importAllUserData(raw: unknown): ImportResult {
 
   for (const [key, value] of Object.entries(parsed.data)) {
     if (
-      key === "__proto__" ||
-      key === "constructor" ||
-      key === "prototype" ||
+      POISON_KEYS.has(key) ||
       !ALLOWED_KEY_SET.has(key) ||
       value === undefined
     ) {
@@ -410,18 +640,14 @@ export function importAllUserData(raw: unknown): ImportResult {
       continue;
     }
 
-    if (key === PROFILE_KEY && !sanitizeProfile(value)) {
-      skippedKeys.push(key);
-      continue;
-    }
-
-    if (key === TARGETS_KEY && !sanitizeTargets(value)) {
+    const sanitized = sanitizeImportedEntry(key, value);
+    if (sanitized === null) {
       skippedKeys.push(key);
       continue;
     }
 
     try {
-      const serialized = JSON.stringify(value);
+      const serialized = JSON.stringify(sanitized);
       if (serialized === undefined) {
         skippedKeys.push(key);
         continue;

@@ -95,6 +95,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
           <div id="mode-badge" class="mode-badge">Ước tính</div>
           <div id="result-main" class="result-main"></div>
           <div id="result-note" class="result-note"></div>
+          <div id="water-safety-card" class="safety-3part" hidden></div>
         </div>
 
         <div id="detail-card" class="info-card">
@@ -203,6 +204,15 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
     .source-list div { display: grid; gap: 3px; }
     .source-list dt { color: var(--ink-secondary); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
     .source-list dd { margin: 0; color: var(--ink); font-size: 0.9rem; line-height: 1.55; }
+    .safety-3part { margin-top: 14px; text-align: left; display: grid; gap: 12px; padding: 14px; border-radius: 10px; border: 1.5px solid #dc2626; background: var(--bg-soft); color: var(--ink); font-size: 0.92rem; line-height: 1.55; }
+    .safety-3part-sec { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--card-border); }
+    .safety-3part-sec:first-child { padding-top: 0; border-top: 0; }
+    .safety-3part-sec p { margin: 0; color: var(--ink); }
+    .safety-3part-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .safety-3part-btn, .safety-3part-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .safety-3part-btn { background: var(--brand); color: var(--on-brand, #ffffff); border: 0; }
+    .safety-3part-link { background: var(--card); color: var(--ink); border: 1.5px solid var(--card-border); }
+    .safety-3part-q { margin: 0; padding-left: 18px; color: var(--ink); display: grid; gap: 4px; }
     @media (max-width: 720px) {
       .water-page { padding: 22px 14px; }
       .page-header h1 { font-size: 1.45rem; }
@@ -251,6 +261,35 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       "acuteIllness",
     ];
 
+    if (savedProfile) {
+      const pFlags = Array.isArray(savedProfile.flags) ? savedProfile.flags : [];
+      const checkById = (id: string, cond: boolean) => {
+        if (!cond) return;
+        const el = document.getElementById(id) as HTMLInputElement | null;
+        if (el) el.checked = true;
+      };
+      checkById("heartFailure", pFlags.includes("heartFailureOrFluidRestriction") || pFlags.includes("heart_failure"));
+      checkById("fluidRestriction", pFlags.includes("heartFailureOrFluidRestriction"));
+      checkById("chronicKidneyDisease", pFlags.includes("chronicKidneyDisease") || pFlags.includes("ckd"));
+      checkById("dialysis", pFlags.includes("dialysis"));
+      checkById("cirrhosisAscites", pFlags.includes("cirrhosisAscites") || pFlags.includes("cirrhosis"));
+      checkById("acuteIllness", pFlags.includes("acuteIllness"));
+      checkById("child", savedProfile.age !== undefined && savedProfile.age < 18);
+
+      const pSelect = document.getElementById("pregnancy-lactation") as HTMLSelectElement | null;
+      if (pSelect) {
+        if (savedProfile.pregnancy === "lactation" || pFlags.includes("lactation")) {
+          pSelect.value = "lactation";
+        } else if (
+          (savedProfile.pregnancy && savedProfile.pregnancy !== "none") ||
+          pFlags.includes("pregnancyLactation") ||
+          pFlags.includes("pregnancy")
+        ) {
+          pSelect.value = "pregnancy";
+        }
+      }
+    }
+
     const weightEl = document.getElementById("weight");
     const activityEl = document.getElementById("activity");
     const heatSweatEl = document.getElementById("heat-sweat");
@@ -261,6 +300,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
     const modeBadge = document.getElementById("mode-badge");
     const resultMain = document.getElementById("result-main");
     const resultNote = document.getElementById("result-note");
+    const waterSafetyCard = document.getElementById("water-safety-card");
     const detailCard = document.getElementById("detail-card");
     const drinkingWater = document.getElementById("drinking-water");
     const cups = document.getElementById("cups");
@@ -352,11 +392,119 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       foodWaterNote.textContent = result.foodWaterNote;
       renderWarnings(result.warnings);
 
+      function renderWaterSafetyCard(flagsObj) {
+        if (!waterSafetyCard) return;
+        waterSafetyCard.replaceChildren();
+
+        let reason = "Tình trạng hiện tại cần cá thể hóa lượng dịch theo bác sĩ điều trị; công cụ không hiển thị mức nước tự động.";
+        let diseaseHref = "/theo-benh/";
+        let diseaseLabel = "Xem hướng dẫn theo bệnh lý";
+        let monAnHref = "/mon-an/";
+        let monAnLabel = "Tra cứu món ăn theo thành phần";
+        let questions = [
+          "Tổng lượng dịch an toàn mỗi ngày (tính cả nước uống, canh, súp, sữa) của tôi là bao nhiêu?",
+          "Những dấu hiệu giữ nước hoặc mất nước nào tôi cần theo dõi hằng ngày?",
+          "Tôi có cần hạn chế muối hoặc điều chỉnh thuốc lợi tiểu theo lượng nước uống không?",
+        ];
+
+        if (flagsObj.heartFailure || flagsObj.fluidRestriction) {
+          reason = "Suy tim hoặc hạn chế dịch cần kiểm soát chặt tổng dịch vào để tránh quá tải tuần hoàn và phù phổi.";
+          diseaseHref = "/theo-benh/mo-mau-tim-mach";
+          diseaseLabel = "Hướng dẫn dinh dưỡng Tim mạch";
+          monAnHref = "/mon-an/?profile=hypertension";
+          monAnLabel = "Món ăn giảm muối cho tim mạch";
+          questions = [
+            "Giới hạn tổng dịch mỗi ngày (bao gồm nước, canh, súp, trái cây nhiều nước) của tôi là bao nhiêu ml?",
+            "Nếu cân nặng tăng nhanh trong 2–3 ngày, ngưỡng nào cần báo bác sĩ ngay?",
+            "Mức natri/muối hằng ngày an toàn khi đang dùng thuốc lợi tiểu là bao nhiêu?",
+          ];
+        } else if (flagsObj.chronicKidneyDisease || flagsObj.dialysis) {
+          reason = "Bệnh thận mạn hoặc lọc máu cần tính lượng nước dựa trên lượng nước tiểu 24 giờ và phác đồ điều trị.";
+          diseaseHref = "/theo-benh/benh-than";
+          diseaseLabel = "Hướng dẫn dinh dưỡng Bệnh thận";
+          questions = [
+            "Với lượng nước tiểu hiện tại, tôi nên uống tối đa bao nhiêu ml dịch mỗi ngày?",
+            "Giữa các buổi lọc máu, mức tăng cân an toàn là bao nhiêu kg?",
+            "Tôi cần theo dõi natri và kali thế nào để giảm khát và tránh phù?",
+          ];
+        } else if (flagsObj.cirrhosisAscites) {
+          reason = "Xơ gan cổ trướng cần điều chỉnh dịch và muối chặt chẽ để tránh tăng dịch ổ bụng và hạ natri máu.";
+          diseaseHref = "/theo-benh/xo-gan";
+          diseaseLabel = "Hướng dẫn dinh dưỡng Xơ gan";
+        } else if (pregnancyLactationEl.value !== "none") {
+          reason = "Thai kỳ hoặc cho con bú có nhu cầu nước thay đổi theo giai đoạn và tình trạng sức khỏe.";
+          diseaseHref = "/theo-benh/mang-thai";
+          diseaseLabel = "Hướng dẫn dinh dưỡng Thai kỳ";
+        }
+
+        const s1 = document.createElement("div");
+        s1.className = "safety-3part-sec";
+        const t1 = document.createElement("strong");
+        t1.textContent = "1. Tạm khóa ước tính nước tự động";
+        const p1 = document.createElement("p");
+        p1.textContent = reason;
+        const editLink = document.createElement("a");
+        editLink.href = "/cong-cu/muc-tieu-dinh-duong";
+        editLink.className = "safety-3part-btn";
+        editLink.textContent = "Chỉnh lại hồ sơ";
+        s1.append(t1, p1, editLink);
+
+        const s2 = document.createElement("div");
+        s2.className = "safety-3part-sec";
+        const t2 = document.createElement("strong");
+        t2.textContent = "2. Hành động an toàn ngay lập tức";
+        const links2 = document.createElement("div");
+        links2.className = "safety-3part-links";
+        const aDiary = document.createElement("a");
+        aDiary.href = "/cong-cu/nhat-ky/";
+        aDiary.className = "safety-3part-link";
+        aDiary.textContent = "Ghi nhật ký ăn thô";
+        const aTrack = document.createElement("a");
+        aTrack.href = "/cong-cu/theo-doi-suc-khoe/";
+        aTrack.className = "safety-3part-link";
+        aTrack.textContent = "Theo dõi chỉ số";
+        links2.append(aDiary, aTrack);
+        const qTitle = document.createElement("strong");
+        qTitle.textContent = "Câu hỏi mang đi khám bác sĩ:";
+        const ul = document.createElement("ul");
+        ul.className = "safety-3part-q";
+        questions.forEach((q) => {
+          const li = document.createElement("li");
+          li.textContent = q;
+          ul.appendChild(li);
+        });
+        s2.append(t2, links2, qTitle, ul);
+
+        const s3 = document.createElement("div");
+        s3.className = "safety-3part-sec";
+        const t3 = document.createElement("strong");
+        t3.textContent = "3. Tài liệu & món ăn phù hợp";
+        const links3 = document.createElement("div");
+        links3.className = "safety-3part-links";
+        const aDis = document.createElement("a");
+        aDis.href = diseaseHref;
+        aDis.className = "safety-3part-link";
+        aDis.textContent = diseaseLabel;
+        const aMon = document.createElement("a");
+        aMon.href = monAnHref;
+        aMon.className = "safety-3part-link";
+        aMon.textContent = monAnLabel;
+        links3.append(aDis, aMon);
+        s3.append(t3, links3);
+
+        waterSafetyCard.append(s1, s2, s3);
+      }
+
       if (!result.isPersonalTarget) {
         detailCard.hidden = true;
         resultMain.innerHTML = '<span class="clinical-title">Không tự động tính mức nước cá nhân</span><span class="subline">Hãy theo chỉ định bác sĩ hoặc đơn vị điều trị.</span>';
         resultNote.textContent = result.safetyMessage;
+        if (waterSafetyCard) {
+          waterSafetyCard.hidden = false;
+          renderWaterSafetyCard(collectRedFlags());
+        }
       } else {
+        if (waterSafetyCard) waterSafetyCard.hidden = true;
         detailCard.hidden = false;
         resultMain.innerHTML = `<span class="amount">${rangeText(result.totalWaterMinLiters, result.totalWaterMaxLiters, "L/ngày")}</span><span class="subline">Tổng nước ước tính theo ${Number(weightEl.value)} kg</span>`;
         resultNote.textContent = result.safetyMessage;

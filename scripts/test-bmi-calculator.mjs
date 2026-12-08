@@ -59,6 +59,8 @@ try {
   // Bounds validation
   assert.equal(calculateBmi(Number.NaN, 170).ok, false);
   assert.equal(calculateBmi(0, 170).ok, false);
+  assert.equal(calculateBmi(19.9, 150).ok, false);
+  assert.equal(calculateBmi(20, 150).ok, true);
   assert.equal(calculateBmi(60, 0).ok, false);
   assert.equal(calculateBmi(501, 170).ok, false);
   assert.equal(calculateBmi(60, 301).ok, false);

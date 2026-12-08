@@ -53,6 +53,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
           <div id="mode-badge" class="mode-badge">Ước tính</div>
           <div id="result-main" class="result-main"></div>
           <div id="result-note" class="result-note"></div>
+          <div id="protein-safety-card" class="safety-3part" hidden></div>
         </div>
 
         <div id="meal-card" class="info-card">
@@ -152,6 +153,15 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
 
     .safety-note { display: grid; gap: 6px; margin-top: 20px; padding: 20px; background: var(--bg-soft); border: 1px solid var(--card-border); border-radius: var(--radius); color: var(--ink-secondary); font-size: 0.86rem; line-height: 1.6; }
     .safety-note strong { color: var(--ink); }
+    .safety-3part { margin-top: 14px; text-align: left; display: grid; gap: 12px; padding: 14px; border-radius: 10px; border: 1.5px solid #dc2626; background: var(--bg-soft); color: var(--ink); font-size: 0.92rem; line-height: 1.55; }
+    .safety-3part-sec { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--card-border); }
+    .safety-3part-sec:first-child { padding-top: 0; border-top: 0; }
+    .safety-3part-sec p { margin: 0; color: var(--ink); }
+    .safety-3part-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .safety-3part-btn, .safety-3part-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .safety-3part-btn { background: var(--brand); color: var(--on-brand, #ffffff); border: 0; }
+    .safety-3part-link { background: var(--card); color: var(--ink); border: 1.5px solid var(--card-border); }
+    .safety-3part-q { margin: 0; padding-left: 18px; color: var(--ink); display: grid; gap: 4px; }
 
     @media (max-width: 720px) {
       .protein-page { padding: 22px 14px; }
@@ -170,7 +180,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       PROTEIN_FOOD_EXAMPLES,
       PROTEIN_GLOBAL_SAFETY_NOTE,
     } from "../../lib/protein-requirement";
-    import { readProfile } from "../../lib/user-store";
+    import { readProfile, hasClinicalRedFlags } from "../../lib/user-store";
 
     const weightEl = document.getElementById("weight") as HTMLInputElement | null;
     const profileEl = document.getElementById("profile") as HTMLSelectElement | null;
@@ -178,11 +188,39 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
     if (savedProfile?.weightKg && weightEl) {
       weightEl.value = String(savedProfile.weightKg);
     }
+    if (savedProfile && profileEl) {
+      const pFlags = Array.isArray(savedProfile.flags) ? savedProfile.flags : [];
+      const hasCkd = pFlags.includes("chronicKidneyDisease") || pFlags.includes("ckd");
+      const hasDiabetes = pFlags.includes("diabetesInsulinOrSulfonylurea") || pFlags.includes("diabetes");
+      if (hasCkd && hasDiabetes) {
+        profileEl.value = "ckd_diabetes";
+      } else if (pFlags.includes("dialysis")) {
+        profileEl.value = "dialysis";
+      } else if (hasCkd) {
+        profileEl.value = "ckd_nondialysis";
+      } else if (pFlags.includes("cancerMalnutrition")) {
+        profileEl.value = "cancer_malnutrition";
+      } else if (
+        pFlags.includes("pregnancyLactation") ||
+        pFlags.includes("pregnancy") ||
+        pFlags.includes("lactation") ||
+        (savedProfile.pregnancy && savedProfile.pregnancy !== "none")
+      ) {
+        profileEl.value = "pregnancy_lactation";
+      } else if (hasDiabetes) {
+        profileEl.value = "diabetes_no_ckd";
+      } else if (savedProfile.vegetarian) {
+        profileEl.value = "vegan";
+      } else if (savedProfile.age !== undefined && savedProfile.age >= 65) {
+        profileEl.value = "elderly";
+      }
+    }
     const resultEl = document.getElementById("result");
     const resultCard = document.getElementById("result-card");
     const modeBadge = document.getElementById("mode-badge");
     const resultMain = document.getElementById("result-main");
     const resultNote = document.getElementById("result-note");
+    const proteinSafetyCard = document.getElementById("protein-safety-card");
     const mealCard = document.getElementById("meal-card");
     const mealBreakdown = document.getElementById("meal-breakdown");
     const foodCard = document.getElementById("food-card");
@@ -248,15 +286,114 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }).join("");
     }
 
-    function renderClinical(profile) {
+    function renderProteinSafetyCard(profileId, reasonText) {
+      if (!proteinSafetyCard) return;
+      proteinSafetyCard.replaceChildren();
+
+      let diseaseHref = "/theo-benh/";
+      let diseaseLabel = "Xem hướng dẫn theo bệnh lý";
+      let monAnHref = "/mon-an/";
+      let monAnLabel = "Tra cứu món ăn theo thành phần";
+      let questions = [
+        "Với tình trạng sức khỏe hiện tại, mức đạm an toàn mỗi ngày (g/kg/ngày) của tôi là bao nhiêu?",
+        "Tôi nên ưu tiên nguồn đạm nào (cá, trứng, sữa, đậu) và hạn chế nguồn nào?",
+        "Tôi có cần xét nghiệm chức năng thận, albumin hoặc điện giải định kỳ không?",
+      ];
+
+      if (profileId === "ckd_nondialysis" || profileId === "ckd_diabetes" || profileId === "dialysis") {
+        diseaseHref = "/theo-benh/benh-than";
+        diseaseLabel = "Hướng dẫn dinh dưỡng Bệnh thận";
+        questions = [
+          "Theo mức lọc cầu thận (eGFR) hoặc phác đồ lọc máu, mức đạm phù hợp của tôi là bao nhiêu g/kg/ngày?",
+          "Tôi cần phân bổ đạm động vật và thực vật thế nào để giảm gánh nặng nitơ và phospho?",
+          "Các dấu hiệu suy dinh dưỡng hoặc thiếu đạm nào tôi cần theo dõi?",
+        ];
+      } else if (profileId === "cancer_malnutrition") {
+        diseaseHref = "/theo-benh/ung-thu";
+        diseaseLabel = "Hướng dẫn dinh dưỡng Ung thư";
+      } else if (profileId === "pregnancy_lactation") {
+        diseaseHref = "/theo-benh/mang-thai";
+        diseaseLabel = "Hướng dẫn dinh dưỡng Thai kỳ";
+      } else if (profileId === "diabetes_no_ckd") {
+        diseaseHref = "/theo-benh/tieu-duong";
+        diseaseLabel = "Hướng dẫn dinh dưỡng Đái tháo đường";
+        monAnHref = "/mon-an/?profile=diabetes";
+        monAnLabel = "Món ăn gợi ý cho Đái tháo đường";
+      }
+
+      const s1 = document.createElement("div");
+      s1.className = "safety-3part-sec";
+      const t1 = document.createElement("strong");
+      t1.textContent = "1. Tạm khóa tính toán đạm tự động";
+      const p1 = document.createElement("p");
+      p1.textContent = reasonText;
+      const editLink = document.createElement("a");
+      editLink.href = "/cong-cu/muc-tieu-dinh-duong";
+      editLink.className = "safety-3part-btn";
+      editLink.textContent = "Chỉnh lại hồ sơ";
+      s1.append(t1, p1, editLink);
+
+      const s2 = document.createElement("div");
+      s2.className = "safety-3part-sec";
+      const t2 = document.createElement("strong");
+      t2.textContent = "2. Hành động an toàn ngay lập tức";
+      const links2 = document.createElement("div");
+      links2.className = "safety-3part-links";
+      const aDiary = document.createElement("a");
+      aDiary.href = "/cong-cu/nhat-ky/";
+      aDiary.className = "safety-3part-link";
+      aDiary.textContent = "Ghi nhật ký ăn thô";
+      const aTrack = document.createElement("a");
+      aTrack.href = "/cong-cu/theo-doi-suc-khoe/";
+      aTrack.className = "safety-3part-link";
+      aTrack.textContent = "Theo dõi chỉ số";
+      links2.append(aDiary, aTrack);
+      const qTitle = document.createElement("strong");
+      qTitle.textContent = "Câu hỏi mang đi khám bác sĩ:";
+      const ul = document.createElement("ul");
+      ul.className = "safety-3part-q";
+      questions.forEach((q) => {
+        const li = document.createElement("li");
+        li.textContent = q;
+        ul.appendChild(li);
+      });
+      s2.append(t2, links2, qTitle, ul);
+
+      const s3 = document.createElement("div");
+      s3.className = "safety-3part-sec";
+      const t3 = document.createElement("strong");
+      t3.textContent = "3. Tài liệu & món ăn phù hợp";
+      const links3 = document.createElement("div");
+      links3.className = "safety-3part-links";
+      const aDis = document.createElement("a");
+      aDis.href = diseaseHref;
+      aDis.className = "safety-3part-link";
+      aDis.textContent = diseaseLabel;
+      const aMon = document.createElement("a");
+      aMon.href = monAnHref;
+      aMon.className = "safety-3part-link";
+      aMon.textContent = monAnLabel;
+      links3.append(aDis, aMon);
+      s3.append(t3, links3);
+
+      proteinSafetyCard.append(s1, s2, s3);
+    }
+
+    function renderClinical(profile, overrideReason?: string) {
       mealCard.hidden = true;
       foodCard.hidden = true;
       resultMain.innerHTML = '<span class="clinical-title">Không tự động tính mục tiêu cá nhân</span>' +
-        '<span class="per-kg">' + (profile.minGPerKg && profile.maxGPerKg ? "Khoảng nguồn tham khảo: " + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày" : "Chưa khóa khoảng g/kg cho engine tự phục vụ") + '</span>';
-      resultNote.textContent = profile.safetyMessage + " " + profile.resultNote;
+        '<span class="per-kg">' + (profile.minGPerKg && profile.maxGPerKg && !overrideReason ? "Khoảng nguồn tham khảo: " + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày" : "Cần cá thể hóa theo bác sĩ hoặc chuyên gia dinh dưỡng") + '</span>';
+      const msg = overrideReason || (profile.safetyMessage + " " + profile.resultNote);
+      resultNote.textContent = msg;
+      if (proteinSafetyCard) {
+        proteinSafetyCard.hidden = false;
+        renderProteinSafetyCard(profile.profileId, msg);
+      }
     }
 
     function renderCalculated(calc, weight) {
+      if (proteinSafetyCard) proteinSafetyCard.hidden = true;
       const { profile, minGPerDay: low, maxGPerDay: high } = calc;
       const mid = round((low + high) / 2);
       resultMain.innerHTML = '<span class="amount">' + rangeText(low, high) + '</span>' +
@@ -286,14 +423,24 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }
 
       const profile = calc.profile;
-      setModeClass(profile.mode);
-      modeBadge.textContent = getModeLabel(profile.mode);
+      const profileBlockedByStore = hasClinicalRedFlags(savedProfile);
+      const effectiveMode = profileBlockedByStore && calc.isPersonalTarget ? "clinical_no_auto" : profile.mode;
+      setModeClass(effectiveMode);
+      modeBadge.textContent = getModeLabel(effectiveMode);
       sourceLabel.textContent = profile.sourceLabel;
       appliesTo.textContent = profile.appliesTo;
       notFor.textContent = profile.notFor + " " + PROTEIN_GLOBAL_SAFETY_NOTE;
 
-      if (!calc.isPersonalTarget) renderClinical(profile);
-      else renderCalculated(calc, weight);
+      if (!calc.isPersonalTarget) {
+        renderClinical(profile);
+      } else if (profileBlockedByStore) {
+        renderClinical(
+          profile,
+          "Hồ sơ của bạn đang có cờ lâm sàng cần cá thể hóa; công cụ ẩn mức g/kg/ngày của người khỏe để đảm bảo an toàn."
+        );
+      } else {
+        renderCalculated(calc, weight);
+      }
 
       resultEl.style.display = "grid";
     }

@@ -174,4 +174,71 @@ store.writeTargets({ kcal: 1600, source: "test", basis: "test" });
 store.clearUserDataKey(store.TARGETS_KEY);
 assert.equal(store.readTargets(), null);
 
+// 6. P0-01: writeProfile auto-clears targets when red flags, age < 18, bmi < 18.5, or pregnancy
+store.writeProfile({ age: 30, weightKg: 60, heightCm: 165, pregnancy: "none", flags: [] });
+store.writeTargets({ kcal: 1900, source: "test", basis: "test" });
+assert.equal(store.readTargets()?.kcal, 1900);
+
+store.writeProfile({ flags: ["chronicKidneyDisease"] });
+assert.equal(store.readTargets(), null, "red flag should clear targets");
+assert.equal(mockStorage.getItem(store.LEGACY_TARGET_KEY), null, "red flag should clear mt-target-v2");
+
+store.writeProfile({ flags: [] });
+store.writeTargets({ kcal: 1900, source: "test", basis: "test" });
+store.writeProfile({ age: 16 });
+assert.equal(store.readTargets(), null, "age < 18 should clear targets");
+
+store.writeProfile({ age: 25, weightKg: 42, heightCm: 165, flags: [] }); // BMI ~15.4
+store.writeTargets({ kcal: 1900, source: "test", basis: "test" });
+// Trigger writeProfile with low BMI
+store.writeProfile({ weightKg: 42 });
+assert.equal(store.readTargets(), null, "BMI < 18.5 should clear targets");
+
+store.writeProfile({ weightKg: 60, heightCm: 165, flags: [] });
+store.writeTargets({ kcal: 1900, source: "test", basis: "test" });
+store.writeProfile({ pregnancy: "t2" });
+assert.equal(store.readTargets(), null, "pregnancy should clear targets");
+
+// 7. P1-01: Stored DOM-XSS & prototype pollution sanitization in importAllUserData
+mockStorage.clear();
+const xssPayload = '"><img src=x onerror=alert(1)>';
+const poisonedBundleJson = `{"exportedAt":"${new Date().toISOString()}","app":"dinh-duong-viet","version":1,"data":{"__proto__":{"polluted":true},"constructor":{"polluted":true},"prototype":{"polluted":true},${JSON.stringify(store.PROFILE_KEY)}:${JSON.stringify({
+  v: 1,
+  age: 30,
+  flags: ["diabetes", xssPayload],
+  updatedAt: xssPayload,
+})},${JSON.stringify(store.HEALTH_TRACK_KEY)}:${JSON.stringify([
+  { id: xssPayload, date: "2026-12-08", weight: 60, note: "ok" },
+  { id: "12345", date: xssPayload, weight: 60, note: "ok" },
+  { id: "valid-1", date: "2026-12-08", weight: 60, note: `note ${xssPayload}` },
+])},${JSON.stringify(store.DIARY_KEY)}:${JSON.stringify({
+  [xssPayload]: { sang: [{ type: "food", id: "1", amount: 100 }] },
+  "2026-12-08": {
+    sang: [
+      { type: "food", id: xssPayload, amount: 100 },
+      { type: "food", id: "food_1", name: `Cơm ${xssPayload}`, amount: 150 },
+    ],
+  },
+})}}}`;
+
+const xssImportRes = store.importAllUserData(poisonedBundleJson);
+assert.ok(xssImportRes.skippedKeys.includes("__proto__"));
+assert.ok(xssImportRes.skippedKeys.includes("constructor"));
+assert.ok(xssImportRes.skippedKeys.includes("prototype"));
+assert.equal(({}).polluted, undefined, "prototype must not be polluted");
+
+const importedProfile = store.readProfile();
+assert.deepEqual(importedProfile?.flags, ["diabetes"], "XSS flag must be dropped");
+assert.ok(!importedProfile?.updatedAt.includes("<"), "XSS updatedAt must be sanitized");
+
+const importedHealth = JSON.parse(mockStorage.getItem(store.HEALTH_TRACK_KEY));
+assert.equal(importedHealth.length, 1, "entries with XSS id or date must be dropped");
+assert.equal(importedHealth[0].id, "valid-1");
+assert.ok(!importedHealth[0].note.includes("<") && !importedHealth[0].note.includes(">"), "note must strip < and >");
+
+const importedDiary = JSON.parse(mockStorage.getItem(store.DIARY_KEY));
+assert.equal(importedDiary[xssPayload], undefined, "XSS date key in diary must be dropped");
+assert.equal(importedDiary["2026-12-08"].sang.length, 1, "XSS item id in diary must be dropped");
+assert.ok(!importedDiary["2026-12-08"].sang[0].name.includes("<"));
+
 console.log("User store tests passed.");

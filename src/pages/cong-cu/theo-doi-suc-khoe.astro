@@ -271,8 +271,22 @@ const prepItems = [
         }
 
         var latest = entries.slice().reverse();
-        var html =
-          '<div class="table-scroll"><table class="ht-table"><thead><tr><th>Ngày</th><th>Chỉ số đã ghi</th><th>Ghi chú</th><th></th></tr></thead><tbody>';
+        var scrollWrap = document.createElement("div");
+        scrollWrap.className = "table-scroll";
+        var tableEl = document.createElement("table");
+        tableEl.className = "ht-table";
+
+        var thead = document.createElement("thead");
+        var headRow = document.createElement("tr");
+        ["Ngày", "Chỉ số đã ghi", "Ghi chú", ""].forEach(function (label) {
+          var th = document.createElement("th");
+          th.textContent = label;
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        tableEl.appendChild(thead);
+
+        var tbody = document.createElement("tbody");
         latest.forEach(function (entry) {
           var metrics = fields
             .map(function (field) {
@@ -281,24 +295,31 @@ const prepItems = [
             })
             .filter(Boolean)
             .join("; ");
-          html +=
-            "<tr><td>" +
-            entry.date +
-            "</td><td>" +
-            escapeHtml(metrics || "Chỉ có ghi chú") +
-            "</td><td>" +
-            escapeHtml(entry.note || "") +
-            '</td><td><button type="button" class="small-button" data-delete="' +
-            entry.id +
-            '">Xóa</button></td></tr>';
-        });
-        html += "</tbody></table></div>";
-        table.innerHTML = html;
-        Array.prototype.forEach.call(table.querySelectorAll("[data-delete]"), function (button) {
-          button.addEventListener("click", function () {
-            deleteEntry(button.getAttribute("data-delete"));
+
+          var tr = document.createElement("tr");
+          var tdDate = document.createElement("td");
+          tdDate.textContent = String(entry.date || "");
+          var tdMetrics = document.createElement("td");
+          tdMetrics.textContent = metrics || "Chỉ có ghi chú";
+          var tdNote = document.createElement("td");
+          tdNote.textContent = String(entry.note || "");
+          var tdAction = document.createElement("td");
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "small-button";
+          delBtn.textContent = "Xóa";
+          delBtn.dataset.delete = String(entry.id || "");
+          delBtn.addEventListener("click", function () {
+            deleteEntry(delBtn.dataset.delete);
           });
+          tdAction.appendChild(delBtn);
+
+          tr.append(tdDate, tdMetrics, tdNote, tdAction);
+          tbody.appendChild(tr);
         });
+        tableEl.appendChild(tbody);
+        scrollWrap.appendChild(tableEl);
+        table.replaceChildren(scrollWrap);
         setMessage(entries.length + " dòng nhật ký. Trang chỉ lưu dữ liệu bạn nhập.", "ok");
       }
 

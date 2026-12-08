@@ -446,6 +446,7 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
 
   <script>
     import { calculateGlycemicLoadMeal, matchQualityLabel } from "../../lib/glycemic-load-calculator";
+    import { calculateCarbMeal } from "../../lib/carb-calculator";
 
     const rawFoods = document.getElementById("gl-food-data")?.textContent || "[]";
     const rawQuickRefs = document.getElementById("gl-quick-ref-data")?.textContent || "[]";
@@ -457,6 +458,7 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
     let currentFilter = "all";
     let currentGiFilter = "all";
     let currentSearch = "";
+    let currentTab = "gl";
 
     function normalize(value) {
       return String(value || "")
@@ -614,34 +616,76 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
       if (emptyEl) emptyEl.style.display = "none";
 
       const result = calculateGlycemicLoadMeal(selected);
-      glEl.textContent = result.totalGL == null ? "—" : formatNumber(result.totalGL);
-      carbEl.textContent = result.totalAvailableCarbGrams == null ? "Chưa đủ dữ liệu" : `${formatNumber(result.totalAvailableCarbGrams)} g`;
+      const carbResult = currentTab === "carb" ? calculateCarbMeal(selected) : null;
       const carbUnitsBadge = document.getElementById("carb-units-badge");
-      if (carbUnitsBadge) {
-        const units = result.totalAvailableCarbGrams == null ? 0 : Math.round((result.totalAvailableCarbGrams / 15) * 10) / 10;
-        carbUnitsBadge.textContent = `${formatNumber(units)} phần`;
-      }
-      if (mobileTotalGl) mobileTotalGl.textContent = result.totalGL == null ? "GL —" : `GL ${formatNumber(result.totalGL)}`;
-      if (mobileItemCount) mobileItemCount.textContent = `${selected.length} món`;
-      if (mobileBar) mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
 
-      itemsEl.innerHTML = result.items.map((item, index) => {
-        const row = selected[index];
-        const sourceLink = item.sourceUrl?.startsWith("https://")
-          ? `<a class="gi-source-link" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Nguồn GI cho ${escapeHtml(item.name)}" title="${escapeHtml(item.sourceLabel || "Nguồn dữ liệu GI")}">Nguồn</a>`
-          : "";
-        return `
-          <div class="total-item">
-            <button class="ti-del" type="button" data-id="${row.rowId}" aria-label="Xóa ${escapeHtml(item.name)}">×</button>
-            <span class="ti-name">
-              ${escapeHtml(row.icon || "")} ${escapeHtml(item.name)}
-              <span class="ti-sub">${formatNumber(item.grams)} g · carb khả dụng ${item.availableCarbGrams == null ? "—" : `${formatNumber(item.availableCarbGrams)} g`} · GI ${item.gi == null ? "-" : formatNumber(item.gi)} · ${escapeHtml(matchQualityLabel(item.matchQuality))} ${sourceLink ? `· ${sourceLink}` : ""} · ${glCategoryText(item.glCategory)}</span>
-            </span>
-            <span class="ti-share">${item.contributionPercent == null ? "" : `${formatNumber(item.contributionPercent)}%`}</span>
-            <span class="ti-gl">${item.gl == null ? "-" : `GL ${formatNumber(item.gl)}`}</span>
-          </div>
-        `;
-      }).join("");
+      if (carbResult) {
+        glEl.textContent = result.totalGL == null ? "—" : formatNumber(result.totalGL);
+        const hasAnyCarb = carbResult.items.some((item) => item.carbGrams != null);
+        carbEl.textContent = hasAnyCarb ? `${formatNumber(carbResult.totalCarbGrams)} g` : "Chưa đủ dữ liệu";
+        if (carbUnitsBadge) {
+          carbUnitsBadge.textContent =
+            carbResult.carbServings != null
+              ? `${formatNumber(carbResult.carbServings)} phần`
+              : "— / Chưa đủ dữ liệu";
+        }
+        if (mobileTotalGl) {
+          mobileTotalGl.textContent = hasAnyCarb ? `Carb ${formatNumber(carbResult.totalCarbGrams)} g` : "Carb —";
+        }
+        if (mobileItemCount) mobileItemCount.textContent = `${selected.length} món`;
+        if (mobileBar) mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+
+        itemsEl.innerHTML = carbResult.items.map((carbItem, index) => {
+          const row = selected[index];
+          const glItem = result.items[index];
+          const sourceLink = glItem?.sourceUrl?.startsWith("https://")
+            ? `<a class="gi-source-link" href="${escapeHtml(glItem.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Nguồn GI cho ${escapeHtml(carbItem.name)}" title="${escapeHtml(glItem.sourceLabel || "Nguồn dữ liệu GI")}">Nguồn</a>`
+            : "";
+          return `
+            <div class="total-item">
+              <button class="ti-del" type="button" data-id="${row.rowId}" aria-label="Xóa ${escapeHtml(carbItem.name)}">×</button>
+              <span class="ti-name">
+                ${escapeHtml(row.icon || "")} ${escapeHtml(carbItem.name)}
+                <span class="ti-sub">${formatNumber(carbItem.grams)} g · tổng carb ${carbItem.carbGrams == null ? "—" : `${formatNumber(carbItem.carbGrams)} g`}${glItem?.gi != null ? ` · GI ${formatNumber(glItem.gi)}` : ""}${sourceLink ? ` · ${sourceLink}` : ""}</span>
+              </span>
+              <span class="ti-share">${carbItem.contributionPercent == null ? "" : `${formatNumber(carbItem.contributionPercent)}%`}</span>
+              <span class="ti-gl">${carbItem.carbGrams == null ? "-" : `${formatNumber(carbItem.carbGrams)} g`}</span>
+            </div>
+          `;
+        }).join("");
+      } else {
+        glEl.textContent = result.totalGL == null ? "—" : formatNumber(result.totalGL);
+        carbEl.textContent = result.totalAvailableCarbGrams == null ? "Chưa đủ dữ liệu" : `${formatNumber(result.totalAvailableCarbGrams)} g`;
+        if (carbUnitsBadge) {
+          if (result.totalAvailableCarbGrams == null) {
+            carbUnitsBadge.textContent = "— / Chưa đủ dữ liệu";
+          } else {
+            const units = Math.round((result.totalAvailableCarbGrams / 15) * 10) / 10;
+            carbUnitsBadge.textContent = `${formatNumber(units)} phần`;
+          }
+        }
+        if (mobileTotalGl) mobileTotalGl.textContent = result.totalGL == null ? "GL —" : `GL ${formatNumber(result.totalGL)}`;
+        if (mobileItemCount) mobileItemCount.textContent = `${selected.length} món`;
+        if (mobileBar) mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+
+        itemsEl.innerHTML = result.items.map((item, index) => {
+          const row = selected[index];
+          const sourceLink = item.sourceUrl?.startsWith("https://")
+            ? `<a class="gi-source-link" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Nguồn GI cho ${escapeHtml(item.name)}" title="${escapeHtml(item.sourceLabel || "Nguồn dữ liệu GI")}">Nguồn</a>`
+            : "";
+          return `
+            <div class="total-item">
+              <button class="ti-del" type="button" data-id="${row.rowId}" aria-label="Xóa ${escapeHtml(item.name)}">×</button>
+              <span class="ti-name">
+                ${escapeHtml(row.icon || "")} ${escapeHtml(item.name)}
+                <span class="ti-sub">${formatNumber(item.grams)} g · carb khả dụng ${item.availableCarbGrams == null ? "—" : `${formatNumber(item.availableCarbGrams)} g`} · GI ${item.gi == null ? "-" : formatNumber(item.gi)} · ${escapeHtml(matchQualityLabel(item.matchQuality))} ${sourceLink ? `· ${sourceLink}` : ""} · ${glCategoryText(item.glCategory)}</span>
+              </span>
+              <span class="ti-share">${item.contributionPercent == null ? "" : `${formatNumber(item.contributionPercent)}%`}</span>
+              <span class="ti-gl">${item.gl == null ? "-" : `GL ${formatNumber(item.gl)}`}</span>
+            </div>
+          `;
+        }).join("");
+      }
 
       itemsEl.querySelectorAll(".ti-del").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -652,6 +696,23 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
       });
 
       fillEl.style.width = `${result.totalGL == null ? 0 : Math.min(Math.round((result.totalGL / 30) * 100), 100)}%`;
+      if (carbResult) {
+        if (!carbResult.totalCarbComplete) {
+          noteEl.textContent = "Đang ở chế độ Đếm Carb (tổng carbohydrate). Một số món chưa có dữ liệu carb nên chưa được cộng vào tổng.";
+        } else {
+          noteEl.textContent = "Đang ở chế độ Đếm Carb (tổng carbohydrate theo khẩu phần, gồm cả món từ bảng VDD). 1 phần tham khảo = 15 g carb.";
+        }
+        const uniqueWarnings = Array.from(new Set(carbResult.warnings)).slice(0, 12);
+        if (uniqueWarnings.length) {
+          warningEl.style.display = "block";
+          warningEl.innerHTML = uniqueWarnings.map((warning) => `<div>${escapeHtml(warning)}</div>`).join("");
+        } else {
+          warningEl.style.display = "none";
+          warningEl.innerHTML = "";
+        }
+        return;
+      }
+
       if (!result.totalGLComplete) {
         noteEl.textContent = "Chưa thể tính tổng GL vì có thành phần thiếu GI, carbohydrate khả dụng hoặc dữ liệu khẩu phần.";
       } else if (result.totalGLCategory === "low") {
@@ -745,6 +806,7 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
     const modeTabs = Array.from(document.querySelectorAll(".gl-mode-tab"));
     function setGlTab(tab, syncUrl = true) {
       const target = tab === "carb" ? "carb" : "gl";
+      currentTab = target;
       modeTabs.forEach((btn) => {
         const active = btn.getAttribute("data-tab") === target;
         btn.classList.toggle("active", active);
@@ -758,6 +820,7 @@ const quickRefJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
         else url.searchParams.set("tab", target);
         window.history.replaceState({}, "", url.toString());
       }
+      renderTotal();
     }
     modeTabs.forEach((btn) => {
       btn.addEventListener("click", () => setGlTab(btn.getAttribute("data-tab") || "gl"));

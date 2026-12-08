@@ -19,7 +19,7 @@ export type BmiResult =
       whoGlobalNote: string;
     };
 
-export const BMI_WEIGHT_MIN_KG = 0;
+export const BMI_WEIGHT_MIN_KG = 20;
 export const BMI_WEIGHT_MAX_KG = 500;
 export const BMI_HEIGHT_MIN_CM = 50;
 export const BMI_HEIGHT_MAX_CM = 300;
@@ -96,10 +96,17 @@ export function calculateBmi(weightKg: number, heightCm: number): BmiResult {
     };
   }
 
-  if (weightKg <= BMI_WEIGHT_MIN_KG || heightCm <= 0) {
+  if (weightKg <= 0 || heightCm <= 0) {
     return {
       ok: false,
       error: "Chiều cao và cân nặng cần lớn hơn 0.",
+    };
+  }
+
+  if (weightKg < BMI_WEIGHT_MIN_KG) {
+    return {
+      ok: false,
+      error: `Cân nặng cần từ ${BMI_WEIGHT_MIN_KG} kg trở lên để tính BMI tham khảo cho người lớn.`,
     };
   }
 

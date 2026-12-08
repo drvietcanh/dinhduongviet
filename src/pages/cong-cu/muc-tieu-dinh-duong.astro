@@ -245,21 +245,24 @@ const breadcrumbs = [
           <h2>Kết quả BMR &amp; TDEE</h2>
         </div>
         <div id="energy-error" class="ngp-alert is-error" hidden></div>
-        <div class="ngp-result-grid">
-          <div class="ngp-mini">
-            <span>Năng lượng nghỉ (BMR / REE)</span>
-            <strong id="energy-bmr-val">-</strong>
+        <div id="energy-safety-card" class="ngp-safety-card" hidden></div>
+        <div id="energy-numeric-wrap">
+          <div class="ngp-result-grid">
+            <div class="ngp-mini">
+              <span>Năng lượng nghỉ (BMR / REE)</span>
+              <strong id="energy-bmr-val">-</strong>
+            </div>
+            <div class="ngp-mini">
+              <span>Tổng tiêu hao (TDEE)</span>
+              <strong id="energy-tdee-val" style="color: var(--brand);">-</strong>
+            </div>
           </div>
-          <div class="ngp-mini">
-            <span>Tổng tiêu hao (TDEE)</span>
-            <strong id="energy-tdee-val" style="color: var(--brand);">-</strong>
+          <p class="ngp-muted" style="margin-top: 12px;">
+            BMR là năng lượng tối thiểu khi nghỉ hoàn toàn; TDEE là ước tính tổng năng lượng duy trì cân nặng hiện tại theo mức vận động đã chọn.
+          </p>
+          <div class="ngp-block">
+            <button type="button" id="energy-to-macro-btn" class="ngp-link-btn">Chuyển số TDEE này sang tab Phân bổ Macro →</button>
           </div>
-        </div>
-        <p class="ngp-muted" style="margin-top: 12px;">
-          BMR là năng lượng tối thiểu khi nghỉ hoàn toàn; TDEE là ước tính tổng năng lượng duy trì cân nặng hiện tại theo mức vận động đã chọn.
-        </p>
-        <div class="ngp-block">
-          <button type="button" id="energy-to-macro-btn" class="ngp-link-btn">Chuyển số TDEE này sang tab Phân bổ Macro →</button>
         </div>
       </aside>
     </div>
@@ -307,26 +310,29 @@ const breadcrumbs = [
           <h2>Gram dinh dưỡng / ngày</h2>
         </div>
         <div id="macro-error" class="ngp-alert is-error" hidden></div>
-        <div class="ngp-macro-cards">
-          <div class="ngp-mini">
-            <span>Tinh bột (Carb)</span>
-            <strong id="macro-carb-val">-</strong>
+        <div id="macro-safety-card" class="ngp-safety-card" hidden></div>
+        <div id="macro-numeric-wrap">
+          <div class="ngp-macro-cards">
+            <div class="ngp-mini">
+              <span>Tinh bột (Carb)</span>
+              <strong id="macro-carb-val">-</strong>
+            </div>
+            <div class="ngp-mini">
+              <span>Chất đạm (Protein)</span>
+              <strong id="macro-protein-val">-</strong>
+            </div>
+            <div class="ngp-mini">
+              <span>Chất béo (Fat)</span>
+              <strong id="macro-fat-val">-</strong>
+            </div>
           </div>
-          <div class="ngp-mini">
-            <span>Chất đạm (Protein)</span>
-            <strong id="macro-protein-val">-</strong>
+          <div class="ngp-block">
+            <h3>Hiểu đúng về số lượng gram</h3>
+            <ul class="ngp-list">
+              <li>100g protein không phải là 100g thịt: 100g ức gà sống chứa khoảng 23g protein.</li>
+              <li>100g cơm trắng chứa khoảng 28g tinh bột (carb) nguyên chất.</li>
+            </ul>
           </div>
-          <div class="ngp-mini">
-            <span>Chất béo (Fat)</span>
-            <strong id="macro-fat-val">-</strong>
-          </div>
-        </div>
-        <div class="ngp-block">
-          <h3>Hiểu đúng về số lượng gram</h3>
-          <ul class="ngp-list">
-            <li>100g protein không phải là 100g thịt: 100g ức gà sống chứa khoảng 23g protein.</li>
-            <li>100g cơm trắng chứa khoảng 28g tinh bột (carb) nguyên chất.</li>
-          </ul>
         </div>
       </aside>
     </div>
@@ -356,7 +362,7 @@ const breadcrumbs = [
 
   <script>
     import { planNutritionGoal, calculateMifflinStJeorBmr } from "../../lib/nutrition-goal-planner";
-    import { readProfile, writeProfile, readTargets, writeTargets } from "../../lib/user-store";
+    import { readProfile, writeProfile, readTargets, writeTargets, clearTargets, hasClinicalRedFlags } from "../../lib/user-store";
 
     // Tab management
     const tabBtns = Array.from(document.querySelectorAll<HTMLButtonElement>(".ngp-tab"));
@@ -486,6 +492,8 @@ const breadcrumbs = [
     const energySaveBtn = document.getElementById("energy-save-btn") as HTMLButtonElement | null;
     const energySaveStatus = document.getElementById("energy-save-status")!;
     const energyToMacroBtn = document.getElementById("energy-to-macro-btn") as HTMLButtonElement | null;
+    const energySafetyCard = document.getElementById("energy-safety-card") as HTMLElement | null;
+    const energyNumericWrap = document.getElementById("energy-numeric-wrap") as HTMLElement | null;
 
     // Macro tab elements
     const macroForm = document.getElementById("macro-form") as HTMLFormElement | null;
@@ -497,6 +505,8 @@ const breadcrumbs = [
     const macroError = document.getElementById("macro-error")!;
     const macroSaveBtn = document.getElementById("macro-save-btn") as HTMLButtonElement | null;
     const macroSaveStatus = document.getElementById("macro-save-status")!;
+    const macroSafetyCard = document.getElementById("macro-safety-card") as HTMLElement | null;
+    const macroNumericWrap = document.getElementById("macro-numeric-wrap") as HTMLElement | null;
 
     function getRedFlagsMap() {
       const flags: Record<string, boolean> = {};
@@ -635,9 +645,15 @@ const breadcrumbs = [
 
       // Safety gate: ONLY write numeric targets when NO clinical red flags are active and mode === "auto"
       if (activeFlags.length > 0 || result.mode !== "auto" || !result.energyReference) {
+        clearTargets();
+        try {
+          localStorage.removeItem("mt-target-v2");
+        } catch {
+          // Ignore
+        }
         showStatus(
           saveStatus,
-          "Đã lưu thông tin hồ sơ. Vì có yếu tố cần thận trọng hoặc cờ lâm sàng, hệ thống không tự ghi mục tiêu kcal/macro số.",
+          "Đã lưu thông tin hồ sơ và xóa mục tiêu số cũ. Vì có yếu tố cần thận trọng hoặc cờ lâm sàng, hệ thống không tự ghi mục tiêu kcal/macro số.",
           true
         );
         return;
@@ -665,9 +681,294 @@ const breadcrumbs = [
       showStatus(saveStatus, `Đã lưu hồ sơ và mục tiêu ${kcal} kcal/ngày vào bộ nhớ trình duyệt.`);
     });
 
+    type SafetyState = {
+      blocked: boolean;
+      primaryReason: string;
+      activeFlags: string[];
+      diseaseHref: string;
+      diseaseLabel: string;
+      monAnHref: string;
+      monAnLabel: string;
+      questions: string[];
+    };
+
+    const FLAG_SAFETY_META: Record<string, {
+      reason: string;
+      diseaseHref: string;
+      diseaseLabel: string;
+      monAnHref: string;
+      monAnLabel: string;
+      questions: string[];
+    }> = {
+      chronicKidneyDisease: {
+        reason: "Bệnh thận mạn cần điều chỉnh năng lượng, đạm, natri và kali theo giai đoạn bệnh.",
+        diseaseHref: "/theo-benh/benh-than",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Bệnh thận",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn theo thành phần",
+        questions: [
+          "Mức lọc cầu thận (eGFR) hiện tại của tôi nên giới hạn đạm và natri ở mức nào?",
+          "Tôi có cần hạn chế kali hoặc phospho từ rau củ, đậu hạt hay sữa không?",
+          "Lượng nước uống hằng ngày phù hợp với tình trạng thận của tôi là bao nhiêu?",
+        ],
+      },
+      dialysis: {
+        reason: "Người đang lọc máu có nhu cầu đạm, dịch và điện giải riêng theo phác đồ lọc.",
+        diseaseHref: "/theo-benh/benh-than",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Bệnh thận",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn theo thành phần",
+        questions: [
+          "Giữa các buổi lọc máu, lượng dịch tối đa tôi nên uống mỗi ngày là bao nhiêu?",
+          "Tôi cần bổ sung bao nhiêu đạm để tránh suy dinh dưỡng khi đang lọc máu?",
+          "Những thực phẩm giàu kali/phospho nào tôi cần tránh tuyệt đối?",
+        ],
+      },
+      diabetesInsulinOrSulfonylurea: {
+        reason: "Đái tháo đường đang dùng insulin hoặc sulfonylurea cần đồng bộ bữa ăn với liều thuốc để tránh hạ đường huyết.",
+        diseaseHref: "/theo-benh/tieu-duong",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Đái tháo đường",
+        monAnHref: "/mon-an/?profile=diabetes",
+        monAnLabel: "Món ăn gợi ý cho Đái tháo đường",
+        questions: [
+          "Tôi nên phân bổ lượng tinh bột giữa các bữa thế nào để khớp với giờ tiêm insulin/uống thuốc?",
+          "Nếu đường huyết trước bữa ăn thấp hoặc vận động nhiều, tôi cần ăn thêm gì để tránh hạ đường huyết?",
+          "Mục tiêu HbA1c và đường huyết sau ăn 2 giờ an toàn cho tôi là bao nhiêu?",
+        ],
+      },
+      heartFailureOrFluidRestriction: {
+        reason: "Suy tim hoặc hạn chế dịch cần kiểm soát chặt tổng dịch, muối và năng lượng theo chỉ định tim mạch.",
+        diseaseHref: "/theo-benh/mo-mau-tim-mach",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Tim mạch",
+        monAnHref: "/mon-an/?profile=hypertension",
+        monAnLabel: "Món ăn giảm muối & tốt cho tim mạch",
+        questions: [
+          "Tổng lượng dịch (nước uống, canh, súp, sữa) tối đa mỗi ngày của tôi là bao nhiêu?",
+          "Tôi cần giữ lượng muối ăn dưới mức bao nhiêu mg natri/ngày?",
+          "Cân nặng tăng nhanh bao nhiêu kg trong vài ngày thì tôi cần tái khám ngay?",
+        ],
+      },
+      cirrhosisAscites: {
+        reason: "Xơ gan hoặc cổ trướng cần cá thể hóa đạm, muối và dịch để tránh phù và biến chứng.",
+        diseaseHref: "/theo-benh/xo-gan",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Xơ gan",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn theo thành phần",
+        questions: [
+          "Tôi có cần ăn bữa phụ tối giàu tinh bột để tránh hạ đường huyết và dị hóa cơ không?",
+          "Mức muối và lượng dịch hằng ngày an toàn cho tình trạng cổ trướng của tôi là bao nhiêu?",
+          "Tôi nên ưu tiên nguồn đạm nào (cá, đậu, sữa chuyên biệt) để đủ đạm mà an toàn cho gan?",
+        ],
+      },
+      pregnancyLactation: {
+        reason: "Thai kỳ hoặc cho con bú có nhu cầu năng lượng và vi chất thay đổi theo từng giai đoạn.",
+        diseaseHref: "/theo-benh/mang-thai",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Thai kỳ",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn giàu vi chất",
+        questions: [
+          "Mức tăng cân phù hợp ở tam cá nguyệt hiện tại của tôi là bao nhiêu?",
+          "Tôi cần bổ sung thêm sắt, acid folic, canxi hay DHA với liều lượng thế nào?",
+          "Tôi có nguy cơ đái tháo đường thai kỳ hoặc cần tầm soát đường huyết không?",
+        ],
+      },
+      cancerMalnutrition: {
+        reason: "Ung thư hoặc suy dinh dưỡng cần kế hoạch nâng đỡ dinh dưỡng chuyên biệt theo phác đồ điều trị.",
+        diseaseHref: "/theo-benh/ung-thu",
+        diseaseLabel: "Hướng dẫn dinh dưỡng Ung thư",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn dễ tiêu hóa",
+        questions: [
+          "Tôi nên chia nhỏ bữa ăn và chọn món giàu năng lượng – đạm thế nào khi chán ăn hoặc buồn nôn?",
+          "Trong giai đoạn điều trị hiện tại, tôi có cần dùng thêm sữa dinh dưỡng y học không?",
+          "Những thực phẩm sống hoặc lên men nào tôi cần kiêng khi bạch cầu giảm?",
+        ],
+      },
+    };
+
+    function getClinicalSafetyState(): SafetyState {
+      const uiFlags = getActiveFlagKeys();
+      const savedProfile = readProfile();
+      const mergedFlags = Array.from(new Set([...(savedProfile?.flags ?? []), ...uiFlags]));
+
+      const goalAge = Number.parseFloat(ageInput.value);
+      const energyAgeVal = Number.parseFloat(energyAge.value);
+      const goalWeight = Number.parseFloat(weightInput.value);
+      const goalHeight = Number.parseFloat(heightInput.value);
+      const eWeight = Number.parseFloat(energyWeight.value);
+      const eHeight = Number.parseFloat(energyHeight.value);
+
+      const goalBmi = Number.isFinite(goalWeight) && Number.isFinite(goalHeight) && goalHeight > 0
+        ? goalWeight / Math.pow(goalHeight / 100, 2)
+        : undefined;
+      const energyBmi = Number.isFinite(eWeight) && Number.isFinite(eHeight) && eHeight > 0
+        ? eWeight / Math.pow(eHeight / 100, 2)
+        : undefined;
+
+      const under18 =
+        (Number.isFinite(goalAge) && goalAge < 18) ||
+        (Number.isFinite(energyAgeVal) && energyAgeVal < 18) ||
+        (savedProfile?.age !== undefined && savedProfile.age < 18);
+
+      const lowBmi =
+        (goalBmi !== undefined && goalBmi < 18.5) ||
+        (energyBmi !== undefined && energyBmi < 18.5);
+
+      const profileBlocked = hasClinicalRedFlags(savedProfile);
+      const blocked = mergedFlags.length > 0 || under18 || lowBmi || profileBlocked;
+
+      const firstMatchedFlag = mergedFlags.find((f) => f in FLAG_SAFETY_META);
+      if (firstMatchedFlag) {
+        const meta = FLAG_SAFETY_META[firstMatchedFlag];
+        return {
+          blocked,
+          primaryReason: meta.reason,
+          activeFlags: mergedFlags,
+          ...meta,
+        };
+      }
+
+      if (under18) {
+        return {
+          blocked,
+          primaryReason: "Dưới 18 tuổi: không dùng công thức BMR/TDEE và mục tiêu macro của người trưởng thành.",
+          activeFlags: mergedFlags,
+          diseaseHref: "/theo-benh/",
+          diseaseLabel: "Xem hướng dẫn dinh dưỡng theo nhóm tuổi & bệnh lý",
+          monAnHref: "/mon-an/",
+          monAnLabel: "Tra cứu món ăn phổ thông",
+          questions: [
+            "Cân nặng và chiều cao hiện tại của trẻ/thanh thiếu niên có nằm trong kênh tăng trưởng bình thường không?",
+            "Nhu cầu năng lượng và đạm hằng ngày phù hợp với độ tuổi và mức vận động học đường là bao nhiêu?",
+            "Có cần kiểm tra thiếu vi chất (sắt, kẽm, vitamin D, canxi) không?",
+          ],
+        };
+      }
+
+      if (lowBmi) {
+        return {
+          blocked,
+          primaryReason: "BMI dưới 18,5 (thiếu cân): cần đánh giá nguyên nhân và tăng cân an toàn dưới hướng dẫn chuyên môn.",
+          activeFlags: mergedFlags,
+          diseaseHref: "/theo-benh/",
+          diseaseLabel: "Xem hướng dẫn dinh dưỡng theo tình trạng",
+          monAnHref: "/mon-an/?profile=weight",
+          monAnLabel: "Món ăn hỗ trợ cân nặng lành mạnh",
+          questions: [
+            "Tình trạng thiếu cân của tôi có liên quan đến kém hấp thu, tuyến giáp hay bệnh lý tiềm ẩn không?",
+            "Mức năng lượng tăng thêm mỗi ngày bao nhiêu là an toàn để tránh hội chứng nuôi ăn lại?",
+            "Tôi nên ưu tiên nguồn đạm và chất béo lành mạnh nào để tăng khối cơ thay vì chỉ tăng mỡ?",
+          ],
+        };
+      }
+
+      return {
+        blocked,
+        primaryReason: "Hồ sơ có yếu tố lâm sàng cần cá thể hóa; công cụ ẩn BMR/TDEE và macro số để đảm bảo an toàn.",
+        activeFlags: mergedFlags,
+        diseaseHref: "/theo-benh/",
+        diseaseLabel: "Xem hướng dẫn dinh dưỡng theo bệnh lý",
+        monAnHref: "/mon-an/",
+        monAnLabel: "Tra cứu món ăn theo thành phần",
+        questions: [
+          "Với tình trạng sức khỏe hiện tại, mức năng lượng và đạm an toàn mỗi ngày của tôi là bao nhiêu?",
+          "Tôi có cần hạn chế nhóm chất nào (muối, đường, kali, phospho hoặc tổng dịch) không?",
+          "Những dấu hiệu nào cho thấy chế độ ăn hiện tại cần điều chỉnh ngay?",
+        ],
+      };
+    }
+
+    function renderSafetyCard(container: HTMLElement | null, state: SafetyState) {
+      if (!container) return;
+      container.replaceChildren();
+
+      const p1 = document.createElement("div");
+      p1.className = "ngp-safety-part";
+      const h1 = document.createElement("strong");
+      h1.textContent = "1. Tạm khóa tính toán số tự động";
+      const reasonP = document.createElement("p");
+      reasonP.textContent = state.primaryReason;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "ngp-safety-btn";
+      editBtn.textContent = "Chỉnh lại hồ sơ";
+      editBtn.addEventListener("click", () => {
+        activateTab("goal");
+        form?.scrollIntoView({ behavior: "smooth", block: "start" });
+        ageInput?.focus();
+      });
+      p1.append(h1, reasonP, editBtn);
+
+      const p2 = document.createElement("div");
+      p2.className = "ngp-safety-part";
+      const h2 = document.createElement("strong");
+      h2.textContent = "2. Hành động an toàn ngay lập tức";
+      const actionRow = document.createElement("div");
+      actionRow.className = "ngp-safety-links";
+      const diaryLink = document.createElement("a");
+      diaryLink.href = "/cong-cu/nhat-ky/";
+      diaryLink.className = "ngp-safety-link";
+      diaryLink.textContent = "Ghi nhật ký ăn thô";
+      const trackLink = document.createElement("a");
+      trackLink.href = "/cong-cu/theo-doi-suc-khoe/";
+      trackLink.className = "ngp-safety-link";
+      trackLink.textContent = "Theo dõi chỉ số";
+      actionRow.append(diaryLink, trackLink);
+
+      const qTitle = document.createElement("p");
+      qTitle.className = "ngp-safety-qtitle";
+      qTitle.textContent = "Câu hỏi mang đi khám bác sĩ:";
+      const qList = document.createElement("ul");
+      qList.className = "ngp-safety-qlist";
+      state.questions.slice(0, 3).forEach((q) => {
+        const li = document.createElement("li");
+        li.textContent = q;
+        qList.appendChild(li);
+      });
+      p2.append(h2, actionRow, qTitle, qList);
+
+      const p3 = document.createElement("div");
+      p3.className = "ngp-safety-part";
+      const h3 = document.createElement("strong");
+      h3.textContent = "3. Tài liệu & món ăn phù hợp";
+      const refRow = document.createElement("div");
+      refRow.className = "ngp-safety-links";
+      const dLink = document.createElement("a");
+      dLink.href = state.diseaseHref;
+      dLink.className = "ngp-safety-link";
+      dLink.textContent = state.diseaseLabel;
+      const mLink = document.createElement("a");
+      mLink.href = state.monAnHref;
+      mLink.className = "ngp-safety-link";
+      mLink.textContent = state.monAnLabel;
+      refRow.append(dLink, mLink);
+      p3.append(h3, refRow);
+
+      container.append(p1, p2, p3);
+    }
+
     // Energy Tab Logic
     let lastTdee = 0;
     function renderEnergy() {
+      const safety = getClinicalSafetyState();
+      if (safety.blocked) {
+        energyError.hidden = true;
+        if (energyNumericWrap) energyNumericWrap.hidden = true;
+        if (energySafetyCard) {
+          energySafetyCard.hidden = false;
+          renderSafetyCard(energySafetyCard, safety);
+        }
+        if (energySaveBtn) energySaveBtn.disabled = true;
+        energyBmrVal.textContent = "-";
+        energyTdeeVal.textContent = "-";
+        lastTdee = 0;
+        return;
+      }
+
+      if (energySafetyCard) energySafetyCard.hidden = true;
+      if (energyNumericWrap) energyNumericWrap.hidden = false;
+      if (energySaveBtn) energySaveBtn.disabled = false;
+
       const age = Number.parseFloat(energyAge.value);
       const weight = Number.parseFloat(energyWeight.value);
       const height = Number.parseFloat(energyHeight.value);
@@ -698,13 +999,15 @@ const breadcrumbs = [
 
     energySaveBtn?.addEventListener("click", () => {
       renderEnergy();
-      if (!lastTdee) {
-        showStatus(energySaveStatus, "Chưa có giá trị TDEE hợp lệ để lưu.", true);
-        return;
-      }
-      const existingProfile = readProfile();
-      if (existingProfile?.flags && existingProfile.flags.length > 0) {
-        showStatus(energySaveStatus, "Hồ sơ đang có cờ cần cá thể hóa; công cụ không tự lưu mục tiêu kcal số.", true);
+      const safety = getClinicalSafetyState();
+      if (safety.blocked || !lastTdee) {
+        showStatus(
+          energySaveStatus,
+          safety.blocked
+            ? "Hồ sơ đang có cờ cần cá thể hóa; công cụ không tự lưu mục tiêu kcal số."
+            : "Chưa có giá trị TDEE hợp lệ để lưu.",
+          true
+        );
         return;
       }
       writeTargets({
@@ -736,6 +1039,26 @@ const breadcrumbs = [
     let lastMacros = { kcal: 0, carbG: 0, proteinG: 0, fatG: 0 };
 
     function renderMacro() {
+      const safety = getClinicalSafetyState();
+      if (safety.blocked) {
+        macroError.hidden = true;
+        if (macroNumericWrap) macroNumericWrap.hidden = true;
+        if (macroSafetyCard) {
+          macroSafetyCard.hidden = false;
+          renderSafetyCard(macroSafetyCard, safety);
+        }
+        if (macroSaveBtn) macroSaveBtn.disabled = true;
+        macroCarbVal.textContent = "-";
+        macroProteinVal.textContent = "-";
+        macroFatVal.textContent = "-";
+        lastMacros = { kcal: 0, carbG: 0, proteinG: 0, fatG: 0 };
+        return;
+      }
+
+      if (macroSafetyCard) macroSafetyCard.hidden = true;
+      if (macroNumericWrap) macroNumericWrap.hidden = false;
+      if (macroSaveBtn) macroSaveBtn.disabled = false;
+
       const kcal = Number.parseFloat(macroCalories.value);
       const ratio = presets[macroPreset.value] || presets.balanced;
       if (!Number.isFinite(kcal) || kcal < 800 || kcal > 6000) {
@@ -765,13 +1088,15 @@ const breadcrumbs = [
 
     macroSaveBtn?.addEventListener("click", () => {
       renderMacro();
-      if (!lastMacros.kcal) {
-        showStatus(macroSaveStatus, "Chưa có giá trị macro hợp lệ để lưu.", true);
-        return;
-      }
-      const existingProfile = readProfile();
-      if (existingProfile?.flags && existingProfile.flags.length > 0) {
-        showStatus(macroSaveStatus, "Hồ sơ đang có cờ cần cá thể hóa; công cụ không tự lưu mục tiêu macro số.", true);
+      const safety = getClinicalSafetyState();
+      if (safety.blocked || !lastMacros.kcal) {
+        showStatus(
+          macroSaveStatus,
+          safety.blocked
+            ? "Hồ sơ đang có cờ cần cá thể hóa; công cụ không tự lưu mục tiêu macro số."
+            : "Chưa có giá trị macro hợp lệ để lưu.",
+          true
+        );
         return;
       }
       writeTargets({
@@ -824,8 +1149,16 @@ const breadcrumbs = [
       macroCalories.value = String(savedTargets.kcal);
     }
 
-    form?.addEventListener("input", renderGoal);
-    form?.addEventListener("change", renderGoal);
+    form?.addEventListener("input", () => {
+      renderGoal();
+      renderEnergy();
+      renderMacro();
+    });
+    form?.addEventListener("change", () => {
+      renderGoal();
+      renderEnergy();
+      renderMacro();
+    });
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
       renderGoal();
@@ -926,8 +1259,79 @@ const breadcrumbs = [
     background: var(--bg-soft);
     color: var(--ink);
   }
+  .ngp-save-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .ngp-safety-card {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--red, #b42318);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .ngp-safety-part {
+    display: grid;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .ngp-safety-part:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ngp-safety-part p {
+    margin: 0;
+    color: var(--ink);
+  }
+  .ngp-safety-btn,
+  .ngp-safety-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    width: fit-content;
+  }
+  .ngp-safety-btn {
+    border: 0;
+    background: var(--brand);
+    color: var(--on-brand, #ffffff);
+  }
+  .ngp-safety-link {
+    border: 1.5px solid var(--line-strong, var(--line));
+    background: var(--card);
+    color: var(--ink);
+  }
+  .ngp-safety-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ngp-safety-qtitle {
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .ngp-safety-qlist {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    display: grid;
+    gap: 4px;
+  }
   .ngp-submit:focus-visible,
-  .ngp-save-btn:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 2px; }
+  .ngp-save-btn:focus-visible,
+  .ngp-safety-btn:focus-visible,
+  .ngp-safety-link:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 2px; }
   .ngp-save-status {
     margin: 12px 0 0;
     padding: 10px 12px;
