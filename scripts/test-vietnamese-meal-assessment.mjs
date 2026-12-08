@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import fs from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const rootDir = process.cwd();
-const tmpDir = join(rootDir, "test-results", "tmp-meal-assessment");
-
-await rm(tmpDir, { recursive: true, force: true });
-await mkdir(tmpDir, { recursive: true });
+const tmpDir = fs.mkdtempSync(join(os.tmpdir(), "ddv-meal-assessment-"));
 
 function transpile(source) {
   return ts.transpileModule(source, {
@@ -19,6 +18,7 @@ function transpile(source) {
   }).outputText;
 }
 
+try {
 const files = [
   ["src/lib/carb-calculator.ts", "carb-calculator.mjs"],
   ["src/lib/protein-requirement.ts", "protein-requirement.mjs"],
@@ -222,3 +222,6 @@ for (const phrase of forbiddenText) {
 }
 
 console.log("Vietnamese meal assessment engine tests passed.");
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}

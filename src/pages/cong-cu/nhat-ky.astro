@@ -23,7 +23,7 @@ const recipeData = recipes.map(r => {
   };
 });
 ---
-<BaseLayout title="Nhật ký ăn uống | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày và tổng hợp dữ liệu dinh dưỡng ở mức tham khảo." robots="noindex,follow">
+<BaseLayout title="Nhật ký ăn uống | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày và tổng hợp dữ liệu dinh dưỡng ở mức tham khảo." canonical="/cong-cu/nhat-ky" robots="noindex,follow">
   <div id="mt-root">
     <div style="margin-bottom:20px">
       <h1>📓 Nhật ký ăn uống</h1>
@@ -380,8 +380,13 @@ const recipeData = recipes.map(r => {
       var targetLink = document.createElement("a");
       targetLink.href = "/cong-cu/tinh-nang-luong";
       targetLink.textContent = "Ước tính năng lượng tham khảo →";
+      var macroLink = document.createElement("a");
+      macroLink.href = "/cong-cu/tinh-macro";
+      macroLink.textContent = "Tính macro tham khảo →";
+      macroLink.style.marginLeft = "14px";
       targetBox.appendChild(targetEmpty);
       targetBox.appendChild(targetLink);
+      targetBox.appendChild(macroLink);
     }
     el.appendChild(targetBox);
     el.appendChild(note);

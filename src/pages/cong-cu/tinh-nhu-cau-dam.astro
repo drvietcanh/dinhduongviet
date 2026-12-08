@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
-  PROTEIN_FOOD_EXAMPLES,
   PROTEIN_GLOBAL_SAFETY_NOTE,
   PROTEIN_PROFILES,
   PROTEIN_WEIGHT_MAX_KG,
@@ -13,11 +12,6 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
 ---
 
 <BaseLayout title={title} description={desc} canonical="/cong-cu/tinh-nhu-cau-dam">
-  <script is:inline id="protein-profiles" type="application/json" set:html={JSON.stringify(PROTEIN_PROFILES)}></script>
-  <script is:inline id="protein-foods" type="application/json" set:html={JSON.stringify(PROTEIN_FOOD_EXAMPLES)}></script>
-  <script is:inline id="protein-safety" type="application/json" set:html={JSON.stringify(PROTEIN_GLOBAL_SAFETY_NOTE)}></script>
-  <script is:inline id="protein-weight-limits" type="application/json" set:html={JSON.stringify({ min: PROTEIN_WEIGHT_MIN_KG, max: PROTEIN_WEIGHT_MAX_KG })}></script>
-
   <main class="protein-page">
     <header class="page-header">
       <p class="eyebrow">Công cụ dinh dưỡng</p>
@@ -171,151 +165,139 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
   </style>
 
   <script>
-    (function() {
-      var profiles = JSON.parse(document.getElementById("protein-profiles").textContent || "[]");
-      var foods = JSON.parse(document.getElementById("protein-foods").textContent || "[]");
-      var safety = JSON.parse(document.getElementById("protein-safety").textContent || "\"\"");
-      var weightLimits = JSON.parse(document.getElementById("protein-weight-limits").textContent || "{\"min\":20,\"max\":200}");
-      var profileById = profiles.reduce(function(acc, profile) {
-        acc[profile.profileId] = profile;
-        return acc;
-      }, {});
+    import {
+      calculateProteinRequirement,
+      PROTEIN_FOOD_EXAMPLES,
+      PROTEIN_GLOBAL_SAFETY_NOTE,
+    } from "../../lib/protein-requirement";
 
-      var weightEl = document.getElementById("weight");
-      var profileEl = document.getElementById("profile");
-      var resultEl = document.getElementById("result");
-      var resultCard = document.getElementById("result-card");
-      var modeBadge = document.getElementById("mode-badge");
-      var resultMain = document.getElementById("result-main");
-      var resultNote = document.getElementById("result-note");
-      var mealCard = document.getElementById("meal-card");
-      var mealBreakdown = document.getElementById("meal-breakdown");
-      var foodCard = document.getElementById("food-card");
-      var foodEquiv = document.getElementById("food-equiv");
-      var sourceLabel = document.getElementById("source-label");
-      var appliesTo = document.getElementById("applies-to");
-      var notFor = document.getElementById("not-for");
-      var inputError = document.getElementById("input-error");
+    const weightEl = document.getElementById("weight");
+    const profileEl = document.getElementById("profile");
+    const resultEl = document.getElementById("result");
+    const resultCard = document.getElementById("result-card");
+    const modeBadge = document.getElementById("mode-badge");
+    const resultMain = document.getElementById("result-main");
+    const resultNote = document.getElementById("result-note");
+    const mealCard = document.getElementById("meal-card");
+    const mealBreakdown = document.getElementById("meal-breakdown");
+    const foodCard = document.getElementById("food-card");
+    const foodEquiv = document.getElementById("food-equiv");
+    const sourceLabel = document.getElementById("source-label");
+    const appliesTo = document.getElementById("applies-to");
+    const notFor = document.getElementById("not-for");
+    const inputError = document.getElementById("input-error");
 
-      function round(value) {
-        return Math.round(value);
+    function round(value) {
+      return Math.round(value);
+    }
+
+    function rangeText(min, max) {
+      if (min === max) return String(min) + " g";
+      return String(min) + "–" + String(max) + " g";
+    }
+
+    function getModeLabel(mode) {
+      if (mode === "auto") return "Tự động tính";
+      if (mode === "caution") return "Tham khảo có cảnh báo";
+      return "Cần cá thể hóa lâm sàng";
+    }
+
+    function setModeClass(mode) {
+      resultCard.className = "result-card";
+      modeBadge.className = "mode-badge";
+      if (mode === "caution") {
+        resultCard.classList.add("caution");
+        modeBadge.classList.add("caution");
+      }
+      if (mode === "clinical_no_auto") {
+        resultCard.classList.add("clinical");
+        modeBadge.classList.add("clinical");
+      }
+    }
+
+    function renderMeals(low, high) {
+      const meals = [
+        { label: "Sáng", pct: 0.25 },
+        { label: "Trưa", pct: 0.30 },
+        { label: "Tối", pct: 0.25 },
+        { label: "Bữa phụ", pct: 0.20 },
+      ];
+      mealBreakdown.innerHTML = meals.map((meal) => {
+        const mealLow = round(low * meal.pct);
+        const mealHigh = round(high * meal.pct);
+        return '<div class="meal-card">' +
+          '<span class="meal-label">' + meal.label + '</span>' +
+          '<span class="meal-amount">' + rangeText(mealLow, mealHigh) + '</span>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderFoods(target) {
+      foodEquiv.innerHTML = PROTEIN_FOOD_EXAMPLES.map((food) => {
+        const amount = Math.max(0.25, Math.round((target / food.proteinG) * 100) / 100);
+        const percent = Math.round((food.proteinG / target) * 100);
+        return '<div class="food-row">' +
+          '<span><strong>' + food.name + '</strong> (' + food.serving + ') cung cấp khoảng ' + food.proteinG + 'g protein</span>' +
+          '<span>' + percent + '% nhu cầu; cần khoảng ' + amount + ' phần nếu chỉ dùng món này</span>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderClinical(profile) {
+      mealCard.hidden = true;
+      foodCard.hidden = true;
+      resultMain.innerHTML = '<span class="clinical-title">Không tự động tính mục tiêu cá nhân</span>' +
+        '<span class="per-kg">' + (profile.minGPerKg && profile.maxGPerKg ? "Khoảng nguồn tham khảo: " + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày" : "Chưa khóa khoảng g/kg cho engine tự phục vụ") + '</span>';
+      resultNote.textContent = profile.safetyMessage + " " + profile.resultNote;
+    }
+
+    function renderCalculated(calc, weight) {
+      const { profile, minGPerDay: low, maxGPerDay: high } = calc;
+      const mid = round((low + high) / 2);
+      resultMain.innerHTML = '<span class="amount">' + rangeText(low, high) + '</span>' +
+        '<span class="per-kg">' + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày · tính theo " + weight + "kg" + '</span>';
+      resultNote.textContent = profile.safetyMessage + " " + profile.resultNote;
+      mealCard.hidden = false;
+      foodCard.hidden = false;
+      renderMeals(low, high);
+      renderFoods(mid);
+    }
+
+    function calculate() {
+      const weight = Number(weightEl.value);
+      const calc = calculateProteinRequirement(profileEl.value, weight);
+
+      inputError.hidden = true;
+      inputError.textContent = "";
+
+      if (!calc.ok || !calc.profile) {
+        inputError.textContent = calc.error || "Giá trị cân nặng không hợp lệ.";
+        inputError.hidden = false;
+        modeBadge.textContent = "Ước tính";
+        resultMain.textContent = "";
+        resultNote.textContent = "";
+        resultEl.style.display = "none";
+        return;
       }
 
-      function rangeText(min, max) {
-        if (min === max) return String(min) + " g";
-        return String(min) + "–" + String(max) + " g";
-      }
+      const profile = calc.profile;
+      setModeClass(profile.mode);
+      modeBadge.textContent = getModeLabel(profile.mode);
+      sourceLabel.textContent = profile.sourceLabel;
+      appliesTo.textContent = profile.appliesTo;
+      notFor.textContent = profile.notFor + " " + PROTEIN_GLOBAL_SAFETY_NOTE;
 
-      function getModeLabel(mode) {
-        if (mode === "auto") return "Tự động tính";
-        if (mode === "caution") return "Tham khảo có cảnh báo";
-        return "Cần cá thể hóa lâm sàng";
-      }
+      if (!calc.isPersonalTarget) renderClinical(profile);
+      else renderCalculated(calc, weight);
 
-      function setModeClass(mode) {
-        resultCard.className = "result-card";
-        modeBadge.className = "mode-badge";
-        if (mode === "caution") {
-          resultCard.classList.add("caution");
-          modeBadge.classList.add("caution");
-        }
-        if (mode === "clinical_no_auto") {
-          resultCard.classList.add("clinical");
-          modeBadge.classList.add("clinical");
-        }
-      }
+      resultEl.style.display = "grid";
+    }
 
-      function validateWeight(raw) {
-        var weight = Number(raw);
-        if (!Number.isFinite(weight)) return null;
-        if (weight < weightLimits.min || weight > weightLimits.max) return null;
-        return weight;
-      }
-
-      function renderMeals(low, high) {
-        var meals = [
-          { label: "Sáng", pct: 0.25 },
-          { label: "Trưa", pct: 0.30 },
-          { label: "Tối", pct: 0.25 },
-          { label: "Bữa phụ", pct: 0.20 },
-        ];
-        mealBreakdown.innerHTML = meals.map(function(meal) {
-          var mealLow = round(low * meal.pct);
-          var mealHigh = round(high * meal.pct);
-          return '<div class="meal-card">' +
-            '<span class="meal-label">' + meal.label + '</span>' +
-            '<span class="meal-amount">' + rangeText(mealLow, mealHigh) + '</span>' +
-          '</div>';
-        }).join("");
-      }
-
-      function renderFoods(target) {
-        foodEquiv.innerHTML = foods.map(function(food) {
-          var amount = Math.max(0.25, Math.round((target / food.proteinG) * 100) / 100);
-          var percent = Math.round((food.proteinG / target) * 100);
-          return '<div class="food-row">' +
-            '<span><strong>' + food.name + '</strong> (' + food.serving + ') cung cấp khoảng ' + food.proteinG + 'g protein</span>' +
-            '<span>' + percent + '% nhu cầu; cần khoảng ' + amount + ' phần nếu chỉ dùng món này</span>' +
-          '</div>';
-        }).join("");
-      }
-
-      function renderClinical(profile) {
-        mealCard.hidden = true;
-        foodCard.hidden = true;
-        resultMain.innerHTML = '<span class="clinical-title">Không tự động tính mục tiêu cá nhân</span>' +
-          '<span class="per-kg">' + (profile.minGPerKg && profile.maxGPerKg ? "Khoảng nguồn tham khảo: " + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày" : "Chưa khóa khoảng g/kg cho engine tự phục vụ") + '</span>';
-        resultNote.textContent = profile.safetyMessage + " " + profile.resultNote;
-      }
-
-      function renderCalculated(profile, weight) {
-        var low = round(weight * profile.minGPerKg);
-        var high = round(weight * profile.maxGPerKg);
-        var mid = round((low + high) / 2);
-        resultMain.innerHTML = '<span class="amount">' + rangeText(low, high) + '</span>' +
-          '<span class="per-kg">' + profile.minGPerKg + "–" + profile.maxGPerKg + " g/kg/ngày · tính theo " + weight + "kg" + '</span>';
-        resultNote.textContent = profile.safetyMessage + " " + profile.resultNote;
-        mealCard.hidden = false;
-        foodCard.hidden = false;
-        renderMeals(low, high);
-        renderFoods(mid);
-      }
-
-      function calculate() {
-        var profile = profileById[profileEl.value] || profiles[0];
-        var weight = validateWeight(weightEl.value);
-
-        inputError.hidden = true;
-        inputError.textContent = "";
-
-        if (!weight) {
-          inputError.textContent = "Vui lòng nhập cân nặng từ " + weightLimits.min + " đến " + weightLimits.max + " kg.";
-          inputError.hidden = false;
-          modeBadge.textContent = "Ước tính";
-          resultMain.textContent = "";
-          resultNote.textContent = "";
-          resultEl.style.display = "none";
-          return;
-        }
-
-        setModeClass(profile.mode);
-        modeBadge.textContent = getModeLabel(profile.mode);
-        sourceLabel.textContent = profile.sourceLabel;
-        appliesTo.textContent = profile.appliesTo;
-        notFor.textContent = profile.notFor + " " + safety;
-
-        if (profile.mode === "clinical_no_auto") renderClinical(profile);
-        else renderCalculated(profile, weight);
-
-        resultEl.style.display = "grid";
-      }
-
-      document.getElementById("calculate-btn").addEventListener("click", calculate);
-      profileEl.addEventListener("change", calculate);
-      weightEl.addEventListener("input", function() {
-        if (!inputError.hidden) calculate();
-      });
-      calculate();
-    })();
+    document.getElementById("calculate-btn").addEventListener("click", calculate);
+    profileEl.addEventListener("change", calculate);
+    weightEl.addEventListener("input", () => {
+      if (!inputError.hidden) calculate();
+    });
+    calculate();
   </script>
 </BaseLayout>

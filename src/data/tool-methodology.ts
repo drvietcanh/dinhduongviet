@@ -28,8 +28,12 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
         value: "BMI = cân nặng (kg) / [chiều cao (m)]²",
       },
       {
-        label: "Ngưỡng đang dùng",
-        value: "<18.5 gầy, 18.5-24.9 bình thường, 25-29.9 thừa cân, >=30 béo phì",
+        label: "Ngưỡng đang dùng (IDI/WPRO châu Á)",
+        value: "<18.5 gầy, 18.5–22.9 bình thường, 23–24.9 thừa cân, 25–29.9 béo phì độ I, >=30 béo phì độ II",
+      },
+      {
+        label: "Đối chiếu WHO toàn cầu",
+        value: "Ngưỡng quốc tế phổ biến dùng >=25 thừa cân và >=30 béo phì",
       },
     ],
     guidance: [
@@ -40,6 +44,7 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       "Không tự dùng để đặt mục tiêu điều trị cho thai kỳ, trẻ em, vận động viên, người phù hoặc mất cơ.",
     ],
     sources: [
+      { label: "WHO/WPRO (2000) - The Asia-Pacific Perspective: Redefining Obesity", url: "https://iris.who.int/handle/10665/206936" },
       { label: "CDC - Adult BMI Categories", url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" },
       { label: "NHLBI - Calculate Your BMI", url: "https://www.nhlbi.nih.gov/calculate-your-bmi" },
     ],
@@ -179,7 +184,7 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     formulas: [
       {
         label: "Logic đang dùng",
-        value: "Nhu cầu cơ bản theo cân nặng, sau đó cộng/trừ theo vận động, thời tiết, mồ hôi và bối cảnh sinh lý",
+        value: "Tổng nước ước tính = 30–35 ml/kg/ngày; phần nước uống ước tính = 80% tổng nước (khoảng 20% còn lại từ thực phẩm); vận động, thời tiết nóng, thai kỳ/cho con bú và thuốc lợi tiểu hiển thị cảnh báo định tính để cá thể hóa, không cộng/trừ hệ số số học tự động",
       },
     ],
     guidance: [
@@ -564,8 +569,8 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       "Trang này dùng dữ liệu khẩu phần hiển thị để giúp đọc nhãn và so sánh gram đường trong đồ uống phổ biến. Không phải mọi gram đường ở đây đều là added sugar chính xác theo từng hãng.",
     formulas: [
       {
-        label: "Quy đổi đường",
-        value: "Đường theo khẩu phần = đường/100 ml × thể tích đồ uống (ml) / 100; nếu thiếu thể tích hoặc đường thì không tính tổng.",
+        label: "Logic tra cứu",
+        value: "Tra cứu trực tiếp số gram đường theo khẩu phần tham khảo cố định của 26 đồ uống phổ biến; không tự nhân chia theo ml người dùng nhập.",
       },
     ],
     guidance: [
@@ -889,6 +894,88 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     notFor: ["Không dùng kết quả tìm kiếm thay cho khuyến nghị điều trị hoặc nhãn của một sản phẩm thương mại cụ thể."],
     sources: [
       { label: "Viện Dinh dưỡng - Giá trị dinh dưỡng thực phẩm", url: "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham" },
+    ],
+  },
+  "tinh-chat-xo": {
+    slug: "tinh-chat-xo",
+    status: "Ước tính chất xơ · có nguồn",
+    summary:
+      "Công cụ cộng lượng chất xơ từ dữ liệu thực phẩm Việt Nam theo khẩu phần nhập vào và đối chiếu với mốc giáo dục mặc định (25 g/ngày), không thay thế chỉ định điều trị.",
+    formulas: [
+      {
+        label: "Quy đổi khẩu phần",
+        value: "Chất xơ món = chất xơ/100 g × khối lượng ăn vào (g) / 100; tổng ngày = tổng các món đã chọn",
+      },
+      {
+        label: "Mốc đối chiếu mặc định",
+        value: "25 g chất xơ tự nhiên/ngày (có thể tùy chỉnh 1–100 g/ngày để tham khảo)",
+      },
+    ],
+    guidance: [
+      "Nên tăng chất xơ từ từ qua rau, đậu, trái cây nguyên quả và ngũ cốc nguyên hạt kèm uống đủ nước.",
+      "Nhu cầu cá nhân có thể thay đổi theo tuổi, mức năng lượng và khả năng dung nạp tiêu hóa.",
+    ],
+    notFor: [
+      "Không tự áp dụng cho người đang tắc ruột, hẹp ruột, tiêu chảy cấp, đợt cấp bệnh viêm ruột hoặc đang được bác sĩ dặn chế độ ăn ít chất xơ.",
+    ],
+    sources: [
+      { label: "WHO - Carbohydrate intake for adults and children", url: "https://www.who.int/publications/i/item/9789240073593" },
+      { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+    ],
+  },
+  "tinh-duong-tu-do": {
+    slug: "tinh-duong-tu-do",
+    status: "Ước tính đường tự do · có nguồn",
+    summary:
+      "Công cụ quy đổi lượng đường tự do nhập vào thành tỷ lệ phần trăm trên tổng năng lượng mỗi ngày và đối chiếu với ngưỡng khuyến nghị của WHO, không phải mục tiêu điều trị cá nhân.",
+    formulas: [
+      {
+        label: "Quy đổi năng lượng từ đường",
+        value: "Năng lượng từ đường (kcal) = đường tự do (g) × 4; tỷ lệ (%) = (năng lượng từ đường / tổng năng lượng ngày) × 100",
+      },
+      {
+        label: "Ngưỡng tham khảo WHO",
+        value: "Dưới 10% tổng năng lượng/ngày; giảm xuống dưới 5% có thể đem lại thêm lợi ích sức khỏe",
+      },
+    ],
+    guidance: [
+      "Đường tự do gồm đường thêm vào thực phẩm/đồ uống và đường tự nhiên trong mật ong, si-rô, nước ép trái cây và nước ép cô đặc.",
+      "Không cộng toàn bộ đường nội tại trong trái cây nguyên quả tươi hoặc sữa chưa thêm đường.",
+    ],
+    notFor: [
+      "Không dùng thay thế kế hoạch ăn uống cá nhân cho người bệnh đái tháo đường, trẻ nhỏ, người suy dinh dưỡng hoặc đang điều trị bệnh lý chuyển hóa.",
+    ],
+    sources: [
+      { label: "WHO - Sugars intake for adults and children", url: "https://www.who.int/publications/i/item/9789241549028" },
+      { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+    ],
+  },
+  "sang-loc-suy-dinh-duong": {
+    slug: "sang-loc-suy-dinh-duong",
+    status: "Sàng lọc giáo dục · khung GLIM/ESPEN",
+    summary:
+      "Công cụ sàng lọc giáo dục cho người lớn dựa trên các dấu hiệu hình thái (BMI thấp, sụt cân) và yếu tố nguyên nhân (giảm ăn/hấp thu, viêm) theo khung GLIM, giúp nhận diện khi nào nên đi đánh giá dinh dưỡng chuyên môn.",
+    formulas: [
+      {
+        label: "Dấu hiệu hình thái đang kiểm tra",
+        value: "BMI thấp (<18.5 nếu <70 tuổi hoặc <20 nếu >=70 tuổi) hoặc sụt cân >5% so với cân nặng 6 tháng trước",
+      },
+      {
+        label: "Ngưỡng gợi ý trao đổi chuyên môn",
+        value: "Có đồng thời ít nhất 1 dấu hiệu hình thái và 1 yếu tố nguyên nhân (ăn giảm/kém hấp thu hoặc bệnh cấp/viêm) -> nên đánh giá sớm",
+      },
+    ],
+    guidance: [
+      "Kết quả chỉ hỗ trợ chuẩn bị thông tin khi đi khám; kết quả âm tính cũng không loại trừ suy dinh dưỡng nếu vẫn sụt cân hoặc ăn kém.",
+      "Chẩn đoán suy dinh dưỡng lâm sàng cần đánh giá đầy đủ thêm khối cơ, xét nghiệm và bệnh sử bởi bác sĩ hoặc chuyên gia dinh dưỡng.",
+    ],
+    notFor: [
+      "Không dùng để tự chẩn đoán suy dinh dưỡng, không áp dụng cho trẻ em, thai kỳ hoặc người phù/cổ trướng làm sai lệch cân nặng.",
+      "Không tự ý dùng sản phẩm bổ sung dinh dưỡng đường uống hoặc nuôi ăn y học thay cho thăm khám khi có sụt cân nhanh, khó nuốt hoặc nôn kéo dài.",
+    ],
+    sources: [
+      { label: "GLIM Criteria for the Diagnosis of Malnutrition (Cederholm et al., 2019)", url: "https://www.clinicalnutritionjournal.com/article/S0261-5614(18)31344-X/fulltext" },
+      { label: "ESPEN Guidelines on Clinical Nutrition", url: "https://www.espen.org/guidelines-home/espen-guidelines" },
     ],
   },
 };

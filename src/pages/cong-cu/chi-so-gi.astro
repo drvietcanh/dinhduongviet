@@ -1,9 +1,45 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { glycemicIndexMappings } from "../../data/glycemic-index";
 
 const title = "Chỉ số GI thực phẩm Việt";
 const desc =
-  "Tìm hiểu ý nghĩa chỉ số GI ở mức tham khảo và các tình huống cần hỏi bác sĩ hoặc chuyên gia.";
+  "Tra cứu chỉ số GI tham khảo của thực phẩm Việt có nguồn đối chiếu, hiểu ý nghĩa GI và các tình huống cần hỏi bác sĩ hoặc chuyên gia.";
+
+const CATEGORY_LABELS: Record<string, string> = {
+  low: "GI thấp (≤ 55)",
+  medium: "GI trung bình (56–69)",
+  high: "GI cao (≥ 70)",
+  no_gi: "Chưa có GI đo trực tiếp",
+};
+
+const MATCH_LABELS: Record<string, string> = {
+  exact: "Khớp chính xác",
+  close: "Khớp gần đúng",
+  generic: "Theo nhóm chung",
+  estimated: "Ước tính",
+  no_gi: "Chưa có dữ liệu GI",
+};
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d");
+}
+
+const giRows = glycemicIndexMappings.map((item) => {
+  const categoryKey = item.matchQuality === "no_gi" || item.gi === null || !item.giCategory ? "no_gi" : item.giCategory;
+  const searchIndex = normalizeText([item.foodName, ...item.aliases, item.note, item.sourceLabel].join(" "));
+  return {
+    ...item,
+    categoryKey,
+    categoryLabel: CATEGORY_LABELS[categoryKey] ?? "Chưa có GI đo trực tiếp",
+    matchLabel: MATCH_LABELS[item.matchQuality] ?? item.matchQuality,
+    searchIndex,
+  };
+});
 
 const safetySituations = [
   "Đang có đái tháo đường, tiền đái tháo đường, rối loạn đường huyết hoặc từng hạ đường huyết",
@@ -74,6 +110,87 @@ const relatedLinks = [
       </ul>
     </section>
 
+    <section class="gi-lookup-panel" aria-labelledby="gi-lookup-title">
+      <div class="gi-lookup-head">
+        <div>
+          <h2 id="gi-lookup-title">Tra cứu chỉ số GI tham khảo</h2>
+          <p class="gi-lookup-sub">
+            Dữ liệu đối chiếu từ hệ thống GI nội bộ ({giRows.length} mục). Các món chưa có phép đo đáng tin cậy được giữ trung thực là “Chưa có GI đo trực tiếp”.
+          </p>
+        </div>
+      </div>
+
+      <div class="gi-controls">
+        <div class="gi-search-wrap">
+          <label class="gi-search-label" for="gi-search">Tìm thực phẩm</label>
+          <input
+            id="gi-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Ví dụ: cơm trắng, gạo lứt, khoai lang, bún tươi..."
+          />
+        </div>
+        <div class="gi-filters" role="group" aria-label="Lọc theo phân loại GI">
+          <button type="button" class="gi-filter-btn is-active" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="gi-filter-btn" data-filter="low" aria-pressed="false">GI thấp (≤ 55)</button>
+          <button type="button" class="gi-filter-btn" data-filter="medium" aria-pressed="false">GI trung bình (56–69)</button>
+          <button type="button" class="gi-filter-btn" data-filter="high" aria-pressed="false">GI cao (≥ 70)</button>
+          <button type="button" class="gi-filter-btn" data-filter="no_gi" aria-pressed="false">Chưa có GI</button>
+        </div>
+      </div>
+
+      <p id="gi-count" class="gi-count" role="status" aria-live="polite">
+        Đang hiển thị {giRows.length} / {giRows.length} thực phẩm.
+      </p>
+
+      <div class="gi-table-wrap">
+        <table class="gi-table">
+          <thead>
+            <tr>
+              <th scope="col">Thực phẩm</th>
+              <th scope="col">Giá trị GI</th>
+              <th scope="col">Phân loại</th>
+              <th scope="col">Độ khớp</th>
+              <th scope="col">Nguồn tham khảo</th>
+            </tr>
+          </thead>
+          <tbody id="gi-tbody">
+            {giRows.map((row) => (
+              <tr data-search={row.searchIndex} data-category={row.categoryKey}>
+                <td>
+                  <strong class="gi-food-name">{row.foodName}</strong>
+                  <p class="gi-food-note">{row.note}</p>
+                </td>
+                <td class="gi-val-cell">
+                  {row.gi !== null ? (
+                    <span class="gi-num">{row.gi}</span>
+                  ) : (
+                    <span class="gi-no-data">Chưa có GI đo trực tiếp</span>
+                  )}
+                </td>
+                <td>
+                  <span class:list={["gi-badge", `is-${row.categoryKey}`]}>
+                    {row.categoryLabel}
+                  </span>
+                </td>
+                <td>
+                  <span class="gi-match">{row.matchLabel}</span>
+                </td>
+                <td class="gi-source-cell">
+                  {row.sourceUrl ? (
+                    <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer">{row.sourceLabel}</a>
+                  ) : (
+                    <span>{row.sourceLabel}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p id="gi-empty" class="gi-empty" hidden>Không tìm thấy thực phẩm phù hợp với từ khóa hoặc bộ lọc hiện tại.</p>
+    </section>
+
     <section class="info-grid" aria-label="Giới hạn của GI">
       <article class="info-panel">
         <h2>GI cho biết điều gì?</h2>
@@ -113,6 +230,55 @@ const relatedLinks = [
       </article>
     </section>
   </main>
+
+  <script>
+    const searchInput = document.getElementById("gi-search");
+    const filterButtons = Array.from(document.querySelectorAll(".gi-filter-btn"));
+    const rows = Array.from(document.querySelectorAll("#gi-tbody tr"));
+    const countEl = document.getElementById("gi-count");
+    const emptyEl = document.getElementById("gi-empty");
+    let activeCategory = "all";
+
+    function normalizeQuery(value) {
+      return String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
+
+    function applyGiFilter() {
+      const q = normalizeQuery(searchInput?.value || "");
+      let visible = 0;
+      for (const row of rows) {
+        const matchCat = activeCategory === "all" || row.dataset.category === activeCategory;
+        const matchSearch = !q || (row.dataset.search || "").includes(q);
+        const show = matchCat && matchSearch;
+        row.hidden = !show;
+        if (show) visible += 1;
+      }
+      if (countEl) {
+        countEl.textContent = `Đang hiển thị ${visible} / ${rows.length} thực phẩm.`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    }
+
+    searchInput?.addEventListener("input", applyGiFilter);
+    for (const btn of filterButtons) {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.filter || "all";
+        for (const item of filterButtons) {
+          const isCurrent = item === btn;
+          item.classList.toggle("is-active", isCurrent);
+          item.setAttribute("aria-pressed", String(isCurrent));
+        }
+        applyGiFilter();
+      });
+    }
+  </script>
 </BaseLayout>
 
 <style>
@@ -165,6 +331,208 @@ const relatedLinks = [
   .safety-card {
     margin-bottom: 16px;
     background: var(--brand-light);
+  }
+
+  .gi-lookup-panel {
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+
+  .gi-lookup-sub {
+    margin: 0 0 14px;
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .gi-controls {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .gi-search-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  #gi-search {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    box-sizing: border-box;
+  }
+
+  #gi-search:focus-visible,
+  .gi-filter-btn:focus-visible,
+  .tool-link:focus-visible,
+  .gi-source-cell a:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+    outline-offset: 2px;
+  }
+
+  .gi-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .gi-filter-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+  }
+
+  .gi-filter-btn:hover {
+    border-color: var(--brand-light2);
+    color: var(--ink);
+  }
+
+  .gi-filter-btn.is-active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+
+  .gi-count {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    color: var(--ink-tertiary);
+  }
+
+  .gi-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+  }
+
+  .gi-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  .gi-table th {
+    padding: 11px 12px;
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--card-border);
+    white-space: nowrap;
+  }
+
+  .gi-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink-secondary);
+  }
+
+  .gi-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .gi-food-name {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .gi-food-note {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .gi-val-cell {
+    white-space: nowrap;
+  }
+
+  .gi-num {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .gi-no-data {
+    display: inline-block;
+    white-space: normal;
+    min-width: 110px;
+    font-size: 0.82rem;
+    color: var(--ink-tertiary);
+    font-style: italic;
+  }
+
+  .gi-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+  }
+
+  .gi-badge.is-low {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+
+  .gi-badge.is-medium {
+    background: var(--bg-warning, #fef3c7);
+    color: var(--ink);
+  }
+
+  .gi-badge.is-high {
+    background: var(--surface-danger, #fee2e2);
+    color: var(--ink);
+  }
+
+  .gi-match {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .gi-source-cell {
+    font-size: 0.82rem;
+    min-width: 180px;
+    line-height: 1.45;
+  }
+
+  .gi-source-cell a {
+    color: var(--brand-dark);
+    text-decoration: underline;
+  }
+
+  .gi-empty {
+    margin: 14px 0 4px;
+    text-align: center;
+    color: var(--ink-tertiary);
+    font-size: 0.9rem;
   }
 
   .info-grid {
@@ -226,8 +594,19 @@ const relatedLinks = [
       font-size: 1.55rem;
     }
 
+    #gi-search {
+      font-size: 16px;
+    }
+
     .info-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gi-filter-btn,
+    .tool-link {
+      transition: none;
     }
   }
 </style>

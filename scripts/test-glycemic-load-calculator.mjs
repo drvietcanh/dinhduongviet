@@ -1,18 +1,17 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import fs from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 import ts from "typescript";
 
 const rootDir = process.cwd();
-const tmpDir = join(rootDir, "test-results", "tmp-gl-engine");
+const tmpDir = fs.mkdtempSync(join(os.tmpdir(), "ddv-gl-engine-"));
 const carbSourcePath = join(rootDir, "src", "lib", "carb-calculator.ts");
 const glSourcePath = join(rootDir, "src", "lib", "glycemic-load-calculator.ts");
 const availableCarbSourcePath = join(rootDir, "src", "lib", "available-carbohydrate.ts");
 const giDataSourcePath = join(rootDir, "src", "data", "glycemic-index.ts");
-
-await rm(tmpDir, { recursive: true, force: true });
-await mkdir(tmpDir, { recursive: true });
 
 function transpile(source) {
   return ts.transpileModule(source, {
@@ -23,6 +22,7 @@ function transpile(source) {
   }).outputText;
 }
 
+try {
 const carbSource = await readFile(carbSourcePath, "utf8");
 const glSource = await readFile(glSourcePath, "utf8");
 const availableCarbSource = await readFile(availableCarbSourcePath, "utf8");
@@ -186,3 +186,6 @@ assert.match(GL_METHOD_NOTE, /carbohydrate khả dụng/);
 assert.doesNotMatch(GL_METHOD_NOTE, /V1|thử nghiệm/i);
 
 console.log("Glycemic load calculator engine tests passed.");
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}

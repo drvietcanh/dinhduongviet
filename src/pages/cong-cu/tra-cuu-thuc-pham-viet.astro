@@ -249,15 +249,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     let loading = false;
     let loadPromise = null;
+    let nutrientsLoaded = false;
+    let nutrientsPromise = null;
 
     async function load() {
       if (loadPromise) return loadPromise;
       loading = true;
       loadPromise = new Promise(async (resolve) => {
-        const [f, n] = await Promise.all([
-          fetch("/api/vietnam-foods.json").then(r => r.json()),
-          fetch("/api/vietnam-nutrients.json").then(r => r.json()),
-        ]);
+        const f = await fetch("/api/vietnam-foods.json").then(r => r.json());
         const seenCodes = new Set();
         foods = (Array.isArray(f) ? f : []).map((item) => {
           const code = String(item?.code || "").trim();
@@ -293,14 +292,32 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             ? `${notes.join("; ")}. API gốc vẫn giữ nguyên để đối chiếu nguồn.`
             : "Tên hiển thị được giữ theo bản ghi nguồn; API gốc vẫn là nguồn đối chiếu.";
         }
-        for (const rec of n) {
-          if (!nutrientsMap[rec.code]) nutrientsMap[rec.code] = [];
-          nutrientsMap[rec.code].push(rec);
-        }
         loading = false;
         resolve();
       });
       return loadPromise;
+    }
+
+    async function loadNutrients() {
+      if (nutrientsLoaded) return;
+      if (nutrientsPromise) return nutrientsPromise;
+      nutrientsPromise = fetch("/api/vietnam-nutrients.json")
+        .then((r) => {
+          if (!r.ok) throw new Error("Failed to load nutrients");
+          return r.json();
+        })
+        .then((n) => {
+          for (const rec of n) {
+            if (!nutrientsMap[rec.code]) nutrientsMap[rec.code] = [];
+            nutrientsMap[rec.code].push(rec);
+          }
+          nutrientsLoaded = true;
+        })
+        .catch((err) => {
+          nutrientsPromise = null;
+          throw err;
+        });
+      return nutrientsPromise;
     }
 
     // Lazy load: trigger on first interaction
@@ -509,8 +526,38 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     // ── Full nutrients ──
     function renderFullNutrients(code) {
       const tbody = document.getElementById("detail-tbody");
-      const nuts = nutrientsMap[code] || [];
       clearNode(tbody);
+
+      if (!nutrientsLoaded) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.style.textAlign = "center";
+        cell.style.color = "var(--ink-tertiary, #777)";
+        cell.textContent = "Đang tải dữ liệu vi chất chi tiết...";
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        loadNutrients()
+          .then(() => {
+            if (selectedCode === code) renderFullNutrients(code);
+          })
+          .catch(() => {
+            if (selectedCode === code) {
+              clearNode(tbody);
+              const errRow = document.createElement("tr");
+              const errCell = document.createElement("td");
+              errCell.colSpan = 4;
+              errCell.style.textAlign = "center";
+              errCell.style.color = "var(--ink-tertiary, #777)";
+              errCell.textContent = "Không thể tải dữ liệu vi chất chi tiết lúc này.";
+              errRow.appendChild(errCell);
+              tbody.appendChild(errRow);
+            }
+          });
+        return;
+      }
+
+      const nuts = nutrientsMap[code] || [];
 
       if (!nuts.length) {
         const row = document.createElement("tr");

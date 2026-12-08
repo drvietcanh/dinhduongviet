@@ -16,7 +16,7 @@ function splitToolCopy(desc) {
 function displayToolStatus(tool) {
   const methodology = getToolMethodology(tool.href);
   if (methodology?.formulas?.length) return "Có công thức & nguồn";
-  return methodology?.status || "Tra cứu";
+  return methodology?.status || tool.status || "Tra cứu";
 }
 
 const toolGroups = [
@@ -209,8 +209,14 @@ const holdBackTools = [
       font-size: 0.8rem;
       font-weight: 700;
     }
+    .cc-card:focus-visible,
+    .cc-note-links a:focus-visible,
+    .cc-quick-links a:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+      outline-offset: 2px;
+    }
     .cc-status { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; border-radius: 999px; background: var(--brand-light); color: var(--brand); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-    .cc-status.is-stable { background: #e8f5ee; color: #217245; }
+    .cc-status.is-stable { background: var(--brand-light); color: var(--brand-dark); }
     .cc-note { margin-top: 24px; padding: 16px; background: var(--brand-light); border-radius: var(--radius-lg); font-size: 0.85rem; color: var(--ink-secondary); }
     .cc-note strong { color: var(--ink); }
     .cc-note-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -235,7 +241,12 @@ const holdBackTools = [
       .cc-group-head { align-items: flex-start; flex-direction: column; gap: 2px; }
       .cc-quick-links { grid-template-columns: 1fr; }
       .cc-search-row { align-items: stretch; flex-direction: column; }
+      .cc-search-row input { font-size: 16px; }
       .cc-search-clear { width: 100%; }
+      .cc-note-links a { min-height: 44px; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cc-card, .cc-search-clear, .cc-note-links a, .cc-quick-links a { transition: none; }
     }
     @media (max-width: 600px) {
       .cc-card h3 { font-size: 0.95rem; }
