@@ -61,11 +61,15 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
 
   <script is:inline id="fiber-data" type="application/json" set:html={data}></script>
   <script>
+    import {
+      calculateFiberGoalProgress,
+      formatFiberNumber,
+    } from "../../lib/fiber-sugar-calculators";
     import { readTargets } from "../../lib/user-store";
     const foods = JSON.parse(document.getElementById("fiber-data")?.textContent || "[]");
-    const selected = [];
+    const selected: Array<{ food: { id: string; fiberPer100g: number }; grams: number }> = [];
     const list = document.getElementById("food-list");
-    const search = document.getElementById("food-search");
+    const search = document.getElementById("food-search") as HTMLInputElement | null;
     const target = document.getElementById("target-input") as HTMLInputElement | null;
     const savedTargets = readTargets();
     if (savedTargets?.fiberG && target) {
@@ -75,40 +79,62 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
     const fill = document.getElementById("progress-fill");
     const note = document.getElementById("progress-note");
 
-    const normalize = (value) => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-    const format = (value) => Number(value).toFixed(1).replace(/\.0$/, "");
+    const normalize = (value: string) =>
+      String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
 
     function renderFoods() {
       const query = normalize(search?.value || "");
-      const matches = foods.filter((food) => normalize([food.name, food.category, ...(food.aliases || [])].join(" ")).includes(query)).slice(0, 60);
+      const matches = foods
+        .filter((food: any) =>
+          normalize([food.name, food.category, ...(food.aliases || [])].join(" ")).includes(query)
+        )
+        .slice(0, 60);
       if (!list) return;
-      list.innerHTML = matches.map((food) => `
+      list.innerHTML =
+        matches
+          .map(
+            (food: any) => `
         <div class="food-row" data-id="${food.id}">
-          <div><strong>${food.name}</strong><small>${food.category} · ${format(food.fiberPer100g)} g chất xơ/100 g</small></div>
+          <div><strong>${food.name}</strong><small>${food.category} · ${formatFiberNumber(food.fiberPer100g)} g chất xơ/100 g</small></div>
           <label><input class="grams" type="number" min="1" max="2000" step="1" value="100" aria-label="Khối lượng ${food.name}"> g</label>
           <button class="add-btn" type="button">Thêm</button>
-        </div>`).join("") || '<p class="empty">Không tìm thấy thực phẩm có dữ liệu chất xơ.</p>';
-      list.querySelectorAll(".add-btn").forEach((button) => button.addEventListener("click", () => {
-        const row = button.closest(".food-row");
-        const food = foods.find((item) => item.id === row?.dataset.id);
-        const grams = Number(row?.querySelector(".grams")?.value || 0);
-        if (food && grams > 0) selected.push({ food, grams });
-        renderTotal();
-      }));
+        </div>`
+          )
+          .join("") || '<p class="empty">Không tìm thấy thực phẩm có dữ liệu chất xơ.</p>';
+      list.querySelectorAll(".add-btn").forEach((button) =>
+        button.addEventListener("click", () => {
+          const row = button.closest(".food-row") as HTMLElement | null;
+          const food = foods.find((item: any) => item.id === row?.dataset.id);
+          const grams = Number((row?.querySelector(".grams") as HTMLInputElement | null)?.value || 0);
+          if (food && grams > 0) selected.push({ food, grams });
+          renderTotal();
+        })
+      );
     }
 
     function renderTotal() {
-      const sum = selected.reduce((value, item) => value + (item.food.fiberPer100g * item.grams) / 100, 0);
-      const goal = Math.max(1, Number(target?.value || 25));
-      const percent = Math.min(100, (sum / goal) * 100);
-      if (total) total.textContent = `${format(sum)} g`;
-      if (fill) fill.style.width = `${percent}%`;
-      if (note) note.textContent = selected.length === 0 ? "Thêm thực phẩm để xem tiến độ." : `${format(percent)}% mục tiêu tham khảo · ${selected.length} mục đã chọn.`;
+      const progress = calculateFiberGoalProgress(
+        selected.map((item) => ({
+          fiberPer100g: item.food.fiberPer100g,
+          grams: item.grams,
+        })),
+        Number(target?.value || 25)
+      );
+      if (total) total.textContent = `${progress.totalFormatted} g`;
+      if (fill) fill.style.width = `${progress.progressPercent}%`;
+      if (note) note.textContent = progress.note;
     }
 
     search?.addEventListener("input", renderFoods);
     target?.addEventListener("input", renderTotal);
-    document.getElementById("reset-btn")?.addEventListener("click", () => { selected.splice(0); renderTotal(); });
+    document.getElementById("reset-btn")?.addEventListener("click", () => {
+      selected.splice(0);
+      renderTotal();
+    });
     renderFoods();
     renderTotal();
   </script>

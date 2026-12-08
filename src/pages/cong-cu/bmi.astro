@@ -299,6 +299,7 @@ const breadcrumbs = [
 </style>
 
 <script>
+  import { calculateBmi, normalizeBmiNumber } from "../../lib/bmi-calculator";
   import { calculateWaistToHeightRatio } from "../../lib/waist-to-height";
   import { readProfile, writeProfile } from "../../lib/user-store";
 
@@ -322,13 +323,6 @@ const breadcrumbs = [
   const whtrNote = document.getElementById("whtr-note");
   const saveWaistBtn = document.getElementById("save-waist-profile");
   const waistSaveStatus = document.getElementById("waist-save-status");
-
-  function normalizeNumber(rawValue: string) {
-    if (typeof rawValue !== "string") return Number.NaN;
-    const normalized = rawValue.trim().replace(",", ".");
-    if (!normalized) return Number.NaN;
-    return Number.parseFloat(normalized);
-  }
 
   function setMessage(message: string) {
     if (!formMessage) return;
@@ -358,67 +352,22 @@ const breadcrumbs = [
       return;
     }
 
-    const weight = normalizeNumber(rawWeight);
-    const heightCm = normalizeNumber(rawHeight);
+    const weight = normalizeBmiNumber(rawWeight);
+    const heightCm = normalizeBmiNumber(rawHeight);
+    const result = calculateBmi(weight, heightCm);
 
-    if (!Number.isFinite(weight) || !Number.isFinite(heightCm)) {
-      setMessage("Vui lòng nhập chiều cao và cân nặng bằng số hợp lệ.");
+    if (!result.ok) {
+      setMessage(result.error);
       return;
     }
 
-    if (weight <= 0 || heightCm <= 0) {
-      setMessage("Chiều cao và cân nặng cần lớn hơn 0.");
-      return;
-    }
-
-    if (weight > 500 || heightCm > 300) {
-      setMessage("Số liệu đang vượt ngoài phạm vi tham khảo của công cụ.");
-      return;
-    }
-
-    if (heightCm < 50) {
-      setMessage("Chiều cao cần nhập theo cm, ví dụ 170 hoặc 170,5.");
-      return;
-    }
-
-    const heightM = heightCm / 100;
-    const bmi = weight / (heightM * heightM);
-
-    if (!Number.isFinite(bmi) || bmi <= 0) {
-      setMessage("Không thể tính BMI từ số liệu này. Vui lòng kiểm tra lại.");
-      return;
-    }
-
-    let classification = "";
-    let alertClass = "";
-    let description = "";
-
-    if (bmi < 18.5) {
-      classification = "Cân nặng thấp (Gầy)";
-      alertClass = "status-blue";
-      description = "Bạn đang ở mức cân nặng thấp hơn khuyến nghị. Bạn nên tham khảo ý kiến bác sĩ hoặc chuyên gia dinh dưỡng để kiểm tra nguy cơ thiếu chất và thiết lập một chế độ ăn uống giúp tăng cân lành mạnh.";
-    } else if (bmi < 23.0) {
-      classification = "Bình thường (Đạt)";
-      alertClass = "status-green";
-      description = "Chúc mừng! Cân nặng của bạn nằm trong ngưỡng bình thường và lành mạnh cho người Việt Nam. Hãy tiếp tục duy trì chế độ ăn uống cân đối, giàu rau xanh và duy trì vận động thể chất thường xuyên.";
-    } else if (bmi < 25.0) {
-      classification = "Thừa cân";
-      alertClass = "status-orange";
-      description = "Cân nặng của bạn đang ở ngưỡng thừa cân. Bạn nên điều chỉnh chế độ ăn giảm bớt năng lượng dư thừa, hạn chế đường ngọt, tinh bột tinh chế và tích cực tập thể thao.";
-    } else {
-      const type = bmi < 30.0 ? "Béo phì độ I" : "Béo phì độ II";
-      classification = `Béo phì (${type})`;
-      alertClass = "status-red";
-      description = "Cân nặng của bạn nằm trong phạm vi béo phì, có thể tăng nguy cơ mắc các bệnh mạn tính như tim mạch, đái tháo đường và mỡ máu. Hãy tham khảo ý kiến bác sĩ hoặc chuyên khoa dinh dưỡng để nhận hướng dẫn giảm cân khoa học.";
-    }
-
-    if (bmiValue) bmiValue.textContent = `${bmi.toFixed(1)}`;
+    if (bmiValue) bmiValue.textContent = result.bmiFormatted;
     if (bmiMeaning) {
-      bmiMeaning.textContent = classification;
-      bmiMeaning.className = `status-badge ${alertClass}`;
+      bmiMeaning.textContent = result.classification;
+      bmiMeaning.className = `status-badge ${result.alertClass}`;
     }
     if (bmiNote) {
-      bmiNote.innerHTML = `<strong>Lời khuyên y khoa:</strong> ${description}<br><br><span class="muted bmi-footnote">*Tiêu chuẩn phân loại theo Hiệp hội Đái tháo đường Tây Thái Bình Dương (IDI/WPRO) dành cho người trưởng thành châu Á.</span>`;
+      bmiNote.innerHTML = `<strong>Lời khuyên y khoa:</strong> ${result.description}<br><br><span class="muted bmi-footnote">${result.asianStandardNote} ${result.whoGlobalNote}</span>`;
     }
     if (resultSection) {
       resultSection.style.display = "block";
@@ -436,8 +385,8 @@ const breadcrumbs = [
   calcButton?.addEventListener("click", () => runBmi(true));
 
   saveBmiBtn?.addEventListener("click", () => {
-    const weight = normalizeNumber(weightInput?.value ?? "");
-    const height = normalizeNumber(heightInput?.value ?? "");
+    const weight = normalizeBmiNumber(weightInput?.value ?? "");
+    const height = normalizeBmiNumber(heightInput?.value ?? "");
     if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(height) || height < 50) {
       if (profileSaveStatus) {
         profileSaveStatus.hidden = false;

@@ -275,6 +275,7 @@ const breadcrumbs = [
   </style>
 
   <script>
+    import { calculateFreeSugarPercentage } from "../../lib/fiber-sugar-calculators";
     import { readTargets } from "../../lib/user-store";
 
     // Free sugar % calculator (#duong-tu-do)
@@ -294,24 +295,16 @@ const breadcrumbs = [
       if (!fsEnergy || !fsSugar || !fsStatus || !fsMetrics || !fsNote) return;
       const energy = Number(fsEnergy.value);
       const sugar = Number(fsSugar.value);
-      if (!Number.isFinite(energy) || energy < 800 || !Number.isFinite(sugar) || sugar < 0) {
-        fsStatus.textContent = "Vui lòng nhập năng lượng (>= 800 kcal) và lượng đường hợp lệ.";
+      const result = calculateFreeSugarPercentage(energy, sugar);
+      if (!result.ok) {
+        fsStatus.textContent = result.error;
         fsMetrics.textContent = "";
         fsNote.textContent = "";
         return;
       }
-      const calories = sugar * 4;
-      const percent = (calories / energy) * 100;
-      const limit10 = (energy * 0.1) / 4;
-      const limit5 = (energy * 0.05) / 4;
-      fsStatus.textContent =
-        percent < 5
-          ? "Thấp hơn mốc 5% năng lượng/ngày"
-          : percent < 10
-          ? "Dưới ngưỡng 10% năng lượng/ngày"
-          : "Đã đạt hoặc vượt ngưỡng 10% năng lượng/ngày";
-      fsMetrics.innerHTML = `<span>Đường: <strong>${sugar.toFixed(1)} g</strong></span> · <span>Năng lượng từ đường: <strong>${calories.toFixed(0)} kcal</strong></span> · <span>Tỷ lệ: <strong>${percent.toFixed(1)}%</strong></span>`;
-      fsNote.textContent = `Với mức ${energy} kcal/ngày, mốc 10% tương đương ~${limit10.toFixed(0)} g/ngày; mốc 5% tương đương ~${limit5.toFixed(0)} g/ngày.`;
+      fsStatus.textContent = result.status;
+      fsMetrics.innerHTML = `<span>Đường: <strong>${result.sugarG.toFixed(1)} g</strong></span> · <span>Năng lượng từ đường: <strong>${result.sugarCalories.toFixed(0)} kcal</strong></span> · <span>Tỷ lệ: <strong>${result.percentOfEnergy.toFixed(1)}%</strong></span>`;
+      fsNote.textContent = result.note;
     }
 
     fsForm?.addEventListener("input", renderFreeSugar);
