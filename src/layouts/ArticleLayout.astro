@@ -4,6 +4,7 @@ import path from "node:path";
 import { marked } from 'marked';
 import BaseLayout from "./BaseLayout.astro";
 import SocialShare from "../components/SocialShare.astro";
+import Breadcrumbs, { type BreadcrumbItem } from "../components/ui/Breadcrumbs.astro";
 import type { ArticleMeta } from "../data/articles";
 import { getRelatedArticles, articleBySlug, SERIES, SPECIALTIES, DEFAULT_MEDICAL_REVIEWER, EVIDENCE_LABELS, getEffectiveSources } from "../data/articles";
 import practicalQA from "../data/practical-qa";
@@ -21,7 +22,7 @@ const article = { ...articleInput, ...fullData };
 const qa = practicalQA[article.slug] || null;
 const related = getRelatedArticles(article.slug, 4);
 const getArticlePath = (item: ArticleMeta) =>
-  item.series === "dung-tin-ngay" && item.slug.startsWith("dung-tin-ngay-")
+  item.series === "dung-tin-ngay"
     ? "/dung-tin-ngay/" + item.slug
     : "/kien-thuc-dinh-duong/" + item.slug;
 const ogImagePath = path.join(process.cwd(), "public", "og", `${article.slug}.svg`);
@@ -44,48 +45,48 @@ const showSafety = article.category === "disease" || article.category === "speci
 
 // Tool links per specialty
 const toolMap = {
-  'noi-tiet': [{ h: '/cong-cu/chi-so-gi', l: 'Tra chỉ số GI' }, { h: '/cong-cu/tinh-gl-bua-an', l: 'Tính GL bữa ăn' }, { h: '/cong-cu/tinh-carb', l: 'Tính carb' }],
-  'tim-mach': [{ h: '/cong-cu/chi-so-gi', l: 'Tra chỉ số GI' }, { h: '/cong-cu/tinh-calo-tieu-thu', l: 'Tính calo' }, { h: '/cong-cu/tinh-carb', l: 'Tính carb' }],
-  'tieu-hoa': [{ h: '/cong-cu/tinh-carb', l: 'Tính carb' }, { h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }],
-  'than-tiet-nieu': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }],
-  'co-xuong-khop': [{ h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }, { h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }],
+  'noi-tiet': [{ h: '/cong-cu/chi-so-gi', l: 'Tra chỉ số GI' }, { h: '/cong-cu/tinh-gl-bua-an', l: 'Tính GL bữa ăn' }, { h: '/cong-cu/tinh-gl-bua-an?tab=carb', l: 'Tính carb' }],
+  'tim-mach': [{ h: '/cong-cu/chi-so-gi', l: 'Tra chỉ số GI' }, { h: '/cong-cu/tinh-calo-tieu-thu', l: 'Tính calo' }, { h: '/cong-cu/tinh-gl-bua-an?tab=carb', l: 'Tính carb' }],
+  'tieu-hoa': [{ h: '/cong-cu/tinh-gl-bua-an?tab=carb', l: 'Tính carb' }, { h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }],
+  'than-tiet-nieu': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }],
+  'co-xuong-khop': [{ h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }, { h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }],
   'ho-hap': [{ h: '/cong-cu/nuoc-uong', l: 'Nhu cầu nước' }, { h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }],
-  'than-kinh': [{ h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }],
-  'da-lieu': [{ h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }],
-  'phu-nu-nhi': [{ h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }],
-  'huyet-hoc': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }],
-  'ung-thu': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }],
+  'than-kinh': [{ h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }],
+  'da-lieu': [{ h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }],
+  'phu-nu-nhi': [{ h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }, { h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }],
+  'huyet-hoc': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }],
+  'ung-thu': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }],
   'nhi-khoa': [{ h: '/cong-cu/nhu-cau-dinh-duong-tre-em', l: 'Nhu cầu trẻ em' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }],
-  'lao-khoa': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }],
+  'lao-khoa': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }, { h: '/cong-cu/tuong-tac-thuoc-thuc-pham', l: 'Tương tác thuốc & thực phẩm' }],
   'san-khoa': [{ h: '/cong-cu/dinh-duong-thai-ky', l: 'Dinh dưỡng thai kỳ' }, { h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }],
   'di-ung': [{ h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }, { h: '/cong-cu/loc-thuc-pham', l: 'Lọc thực phẩm' }],
   'tai-mui-hong': [{ h: '/cong-cu/nuoc-uong', l: 'Tính nhu cầu nước' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }],
-  'ngoai-khoa': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/khau-phan-viet-clinical', l: 'Khẩu phần Việt Clinical' }],
+  'ngoai-khoa': [{ h: '/cong-cu/tinh-nhu-cau-dam', l: 'Nhu cầu đạm' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }],
   'truyen-nhiem': [{ h: '/cong-cu/nuoc-uong', l: 'Tính nhu cầu nước' }, { h: '/cong-cu/danh-gia-bua-an', l: 'Đánh giá bữa ăn' }],
-  'dinh-duong-the-thao': [{ h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }, { h: '/cong-cu/tinh-nang-luong', l: 'Tính BMR & TDEE' }],
+  'dinh-duong-the-thao': [{ h: '/cong-cu/tinh-calo-tieu-thu', l: 'Calo tiêu thụ' }, { h: '/cong-cu/muc-tieu-dinh-duong?tab=energy', l: 'Tính BMR & TDEE' }],
 };
 
 // CTA per specialty — shown after article body, before Q&A
 const specialtyCTA = {
   'noi-tiet': '📊 Muốn biết chỉ số đường huyết của bữa ăn bạn? Dùng ngay <a href="/cong-cu/tinh-gl-bua-an">công cụ tính GL bữa ăn</a> hoặc <a href="/cong-cu/chi-so-gi">tra chỉ số GI thực phẩm</a>.',
-  'tim-mach': '❤️ Kiểm tra sức khỏe tim mạch của bạn với <a href="/cong-cu/bmi">máy tính BMI & vòng eo</a> hoặc tính <a href="/cong-cu/tinh-calo-tieu-thu">calo tiêu thụ khi tập</a>.',
-  'tieu-hoa': '🥗 Theo dõi chế độ ăn cho hệ tiêu hóa. Bạn có thể tính <a href="/cong-cu/tinh-carb">lượng carb</a> hoặc <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> để sắp bữa dễ chịu hơn.',
-  'than-tiet-nieu': '🫘 Bệnh thận cần kiểm soát đạm chặt chẽ. Dùng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và <a href="/cong-cu/bmi">BMI</a>.',
-  'co-xuong-khop': '🦴 Duy trì cân nặng hợp lý giảm áp lực lên khớp. Tính thử <a href="/cong-cu/bmi">BMI</a> hoặc <a href="/cong-cu/tinh-calo-tieu-thu">calo tiêu thụ</a> khi vận động.',
+  'tim-mach': '❤️ Kiểm tra sức khỏe tim mạch của bạn với <a href="/cong-cu/bmi#vong-eo">máy tính BMI & vòng eo</a> hoặc tính <a href="/cong-cu/tinh-calo-tieu-thu">calo tiêu thụ khi tập</a>.',
+  'tieu-hoa': '🥗 Theo dõi chế độ ăn cho hệ tiêu hóa. Bạn có thể tính <a href="/cong-cu/tinh-gl-bua-an?tab=carb">lượng carb</a> hoặc <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> để sắp bữa dễ chịu hơn.',
+  'than-tiet-nieu': '🫘 Bệnh thận cần kiểm soát đạm chặt chẽ. Dùng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và <a href="/cong-cu/bmi#vong-eo">BMI</a>.',
+  'co-xuong-khop': '🦴 Duy trì cân nặng hợp lý giảm áp lực lên khớp. Tính thử <a href="/cong-cu/bmi#vong-eo">BMI</a> hoặc <a href="/cong-cu/tinh-calo-tieu-thu">calo tiêu thụ</a> khi vận động.',
   'ho-hap': '🫁 Khi đang mệt vì bệnh hô hấp, ưu tiên đủ nước và năng lượng nền. Có thể xem <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a> hoặc <a href="/cong-cu/tinh-calo-tieu-thu">calo tiêu thụ</a> để định hướng nhanh.',
-  'than-kinh': '🧠 Dinh dưỡng tốt cho thần kinh. Dùng <a href="/cong-cu/bmi">BMI & vòng eo</a> để kiểm tra cân nặng hoặc <a href="/cong-cu/tinh-calo-tieu-thu">tính calo</a> vận động.',
-  'da-lieu': '🌟 Chăm sóc da từ bên trong. Kiểm tra <a href="/cong-cu/bmi">BMI</a> và cân nặng hợp lý.',
-  'phu-nu-nhi': '👶 Mẹ và bé khoẻ mạnh. Tính thử <a href="/cong-cu/bmi">BMI</a> hoặc <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> cho cả gia đình.',
-  'huyet-hoc': '🩸 Duy trì dinh dưỡng tốt với <a href="/cong-cu/bmi">BMI</a> và <a href="/cong-cu/tinh-nhu-cau-dam">công cụ nhu cầu đạm</a> để định hướng bữa ăn cơ bản.',
-  'ung-thu': '🎗️ Dinh dưỡng hỗ trợ điều trị ung thư. Tính <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> và <a href="/cong-cu/bmi">BMI</a>.',
+  'than-kinh': '🧠 Dinh dưỡng tốt cho thần kinh. Dùng <a href="/cong-cu/bmi#vong-eo">BMI & vòng eo</a> để kiểm tra cân nặng hoặc <a href="/cong-cu/tinh-calo-tieu-thu">tính calo</a> vận động.',
+  'da-lieu': '🌟 Chăm sóc da từ bên trong. Kiểm tra <a href="/cong-cu/bmi#vong-eo">BMI</a> và cân nặng hợp lý.',
+  'phu-nu-nhi': '👶 Mẹ và bé khoẻ mạnh. Tính thử <a href="/cong-cu/bmi#vong-eo">BMI</a> hoặc <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> cho cả gia đình.',
+  'huyet-hoc': '🩸 Duy trì dinh dưỡng tốt với <a href="/cong-cu/bmi#vong-eo">BMI</a> và <a href="/cong-cu/tinh-nhu-cau-dam">công cụ nhu cầu đạm</a> để định hướng bữa ăn cơ bản.',
+  'ung-thu': '🎗️ Dinh dưỡng hỗ trợ điều trị ung thư. Tính <a href="/cong-cu/tinh-nhu-cau-dam">nhu cầu đạm</a> và <a href="/cong-cu/bmi#vong-eo">BMI</a>.',
   'nhi-khoa': '👶 Với trẻ em, nhu cầu dinh dưỡng thay đổi theo tuổi và tình trạng ăn uống. Bạn có thể xem <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">công cụ nhu cầu trẻ em</a> hoặc <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> để rà nhanh thói quen trong ngày.',
   'lao-khoa': '👴 Người cao tuổi dễ thiếu đạm và mất cơ. Dùng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> hoặc <a href="/cong-cu/danh-gia-bua-an">đánh giá bữa ăn</a> để ước lượng bữa ăn hằng ngày.',
   'san-khoa': '🤰 Trong thai kỳ và sau sinh, dinh dưỡng cần cá thể hóa theo tuần thai và triệu chứng. Bạn có thể xem <a href="/cong-cu/dinh-duong-thai-ky">công cụ dinh dưỡng thai kỳ</a> để định hướng ban đầu.',
   'di-ung': '🌿 Với dị ứng thực phẩm, điều quan trọng là nhận diện tình huống nguy cơ và tránh lây nhiễm chéo. Bạn có thể dùng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> để tự rà nhanh trong ngày.',
   'tai-mui-hong': '👂 Khi khó chịu vùng tai mũi họng, ưu tiên đủ nước và bữa ăn dễ nuốt. Bạn có thể xem <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a> để ước lượng lượng uống hằng ngày.',
-  'ngoai-khoa': '🩹 Trong giai đoạn hồi phục ngoại khoa, đạm và khẩu phần đầy đủ giúp bảo tồn khối cơ tốt hơn. Bạn có thể xem <a href="/cong-cu/khau-phan-viet-clinical">khẩu phần Việt Clinical</a>.',
+  'ngoai-khoa': '🩹 Trong giai đoạn hồi phục ngoại khoa, đạm và khẩu phần đầy đủ giúp bảo tồn khối cơ tốt hơn. Bạn có thể xem <a href="/cong-cu/danh-gia-bua-an">đánh giá bữa ăn</a>.',
   'truyen-nhiem': '🦠 Khi đang hồi phục sau sốt hoặc nhiễm trùng, ưu tiên đủ nước và bữa ăn dễ dung nạp. Có thể xem <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a> để định hướng nhanh.',
-  'dinh-duong-the-thao': '🏃 Với vận động và sức bền, tổng năng lượng và thời điểm nạp carb quan trọng hơn việc kiêng khem cực đoan. Xem <a href="/cong-cu/tinh-calo-tieu-thu">công cụ calo tiêu thụ</a> hoặc <a href="/cong-cu/tinh-nang-luong">ước tính BMR & TDEE</a>.',
+  'dinh-duong-the-thao': '🏃 Với vận động và sức bền, tổng năng lượng và thời điểm nạp carb quan trọng hơn việc kiêng khem cực đoan. Xem <a href="/cong-cu/tinh-calo-tieu-thu">công cụ calo tiêu thụ</a> hoặc <a href="/cong-cu/muc-tieu-dinh-duong?tab=energy">ước tính BMR & TDEE</a>.',
 };
 const cta = article.specialty && article.specialty in specialtyCTA
   ? specialtyCTA[article.specialty as keyof typeof specialtyCTA]
@@ -94,7 +95,7 @@ const renderedCta = cta ? cta.replace(/^[^A-Za-zÀ-ỹ]+/u, "") : null;
 
 const toolLinks = article.specialty && article.specialty in toolMap
   ? toolMap[article.specialty as keyof typeof toolMap]
-  : [{ h: '/cong-cu/bmi', l: 'BMI & Vòng eo' }, { h: '/cong-cu/muc-tieu-can-nang', l: 'Mục tiêu cân nặng' }];
+  : [{ h: '/cong-cu/bmi#vong-eo', l: 'BMI & Vòng eo' }, { h: '/cong-cu/muc-tieu-dinh-duong', l: 'Mục tiêu dinh dưỡng' }];
 
 const audienceLabelMap: Record<string, string> = {
   diabetes: "Đái tháo đường",
@@ -103,6 +104,10 @@ const audienceLabelMap: Record<string, string> = {
   kidney: "Bệnh thận",
   "fatty-liver": "Gan nhiễm mỡ",
   stomach: "Dạ dày, tá tràng",
+  cardio: "Tim mạch & Mỡ máu",
+  respiratory: "Hô hấp mạn tính",
+  cancer: "Ung thư",
+  liver: "Xơ gan",
   elderly: "Người cao tuổi",
   pregnancy: "Mang thai",
   children: "Trẻ em",
@@ -118,8 +123,13 @@ const pathwayMap: Record<string, { label: string; href: string }> = {
   kidney: { label: "Lộ trình bệnh thận", href: "/theo-benh/benh-than" },
   "fatty-liver": { label: "Lộ trình gan nhiễm mỡ", href: "/theo-benh/gan-nhiem-mo" },
   stomach: { label: "Lộ trình dạ dày, tá tràng", href: "/theo-benh/da-day-trao-nguoc" },
-  elderly: { label: "Lộ trình người cao tuổi", href: "/ban-do-benh#nguoi-gia" },
-  pregnancy: { label: "Lộ trình mang thai", href: "/ban-do-benh#ba-bau" },
+  "weight-loss": { label: "Lộ trình béo phì & chuyển hóa", href: "/theo-benh/beo-phi-chuyen-hoa" },
+  cardio: { label: "Lộ trình mỡ máu & tim mạch", href: "/theo-benh/mo-mau-tim-mach" },
+  respiratory: { label: "Lộ trình hô hấp mạn", href: "/theo-benh/ho-hap-man" },
+  cancer: { label: "Lộ trình ung thư", href: "/theo-benh/ung-thu" },
+  liver: { label: "Lộ trình xơ gan", href: "/theo-benh/xo-gan" },
+  elderly: { label: "Lộ trình người cao tuổi", href: "/theo-benh/nguoi-cao-tuoi" },
+  pregnancy: { label: "Lộ trình thai kỳ & sau sinh", href: "/theo-benh/mang-thai" },
 };
 
 const decisionMap: Record<string, { good: string[]; limit: string[]; when: string }> = {
@@ -161,7 +171,7 @@ const focusPathway = focusAudience ? pathwayMap[focusAudience] : null;
 const quickDecision = focusAudience ? decisionMap[focusAudience] : null;
 const nextStepMap: Record<string, { href: string; label: string }[]> = {
   diabetes: [
-    { href: "/cong-cu/tinh-carb", label: "Tính carb" },
+    { href: "/cong-cu/tinh-gl-bua-an?tab=carb", label: "Tính carb" },
     { href: "/cong-cu/tinh-gl-bua-an", label: "Tính GL bữa ăn" },
     { href: "/theo-benh/tieu-duong", label: "Xem lộ trình theo bệnh" },
   ],
@@ -172,7 +182,7 @@ const nextStepMap: Record<string, { href: string; label: string }[]> = {
   ],
   gout: [
     { href: "/cong-cu/so-sanh-thuc-pham", label: "So sánh thực phẩm" },
-    { href: "/cong-cu/ke-hoach-bua-an", label: "Kế hoạch bữa ăn" },
+    { href: "/cong-cu/lap-thuc-don-tuan?mode=day", label: "Kế hoạch bữa ăn" },
     { href: "/theo-benh/gout-axit-uric", label: "Xem lộ trình theo bệnh" },
   ],
   kidney: [
@@ -181,7 +191,7 @@ const nextStepMap: Record<string, { href: string; label: string }[]> = {
     { href: "/theo-benh/benh-than", label: "Xem lộ trình theo bệnh" },
   ],
   "fatty-liver": [
-    { href: "/cong-cu/muc-tieu-can-nang", label: "Mục tiêu cân nặng" },
+    { href: "/cong-cu/muc-tieu-dinh-duong", label: "Mục tiêu dinh dưỡng" },
     { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn" },
     { href: "/theo-benh/gan-nhiem-mo", label: "Xem lộ trình theo bệnh" },
   ],
@@ -189,6 +199,11 @@ const nextStepMap: Record<string, { href: string; label: string }[]> = {
     { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn" },
     { href: "/cong-cu/tim-mon-tu-nguyen-lieu", label: "Tìm món từ nguyên liệu" },
     { href: "/theo-benh/da-day-trao-nguoc", label: "Xem lộ trình theo bệnh" },
+  ],
+  elderly: [
+    { href: "/cong-cu/tinh-nhu-cau-dam", label: "Tính nhu cầu đạm" },
+    { href: "/cong-cu/tuong-tac-thuoc-thuc-pham", label: "Tương tác thuốc & thực phẩm" },
+    { href: "/theo-benh/nguoi-cao-tuoi", label: "Xem lộ trình theo bệnh" },
   ],
 };
 const nextSteps = focusAudience ? nextStepMap[focusAudience] : null;
@@ -317,31 +332,34 @@ const jsonLd = {
     name: reviewer,
   } : undefined,
 };
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: "Trang chủ", href: "/" },
+  seriesInfo
+    ? { label: seriesInfo.name, href: "/" + article.series }
+    : { label: "Kiến thức", href: "/kien-thuc-dinh-duong" },
+  ...(article.specialty && SPECIALTIES[article.specialty]
+    ? [{ label: SPECIALTIES[article.specialty].name, href: `/kien-thuc-dinh-duong#sec-${article.specialty}` }]
+    : []),
+  { label: article.title },
+];
+
+const priorityTagLabelMap: Record<string, string> = {
+  "new-diagnosis": "Mới chẩn đoán — nên đọc",
+  "before-shopping": "Đọc trước khi đi chợ",
+  "before-supplement": "Đọc trước khi mua",
+  caregiver: "Dành cho người nhà chăm sóc",
+  "ask-doctor": "Cần hỏi bác sĩ trước khi áp dụng",
+};
+const mappedPriorityTags = (article.tags || [])
+  .filter((t): t is string => t in priorityTagLabelMap)
+  .map((t) => ({ tag: t, label: priorityTagLabelMap[t] }));
 ---
 
-<BaseLayout title={`${article.title} | Dinh dưỡng Việt`} description={article.description} image={articleImage} suppressArticleSchema={true}>
+<BaseLayout title={`${article.title} | Dinh dưỡng Việt`} description={article.description} image={articleImage} suppressArticleSchema={true} suppressBreadcrumbSchema={true}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <div class="article-shell">
     <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Trang chủ</a>
-      <span class="bc-sep">/</span>
-      {seriesInfo ? (
-        <a href={"/" + article.series}>{seriesInfo.name}</a>
-      ) : (
-        <a href="/kien-thuc-dinh-duong">Kiến thức</a>
-      )}
-      {article.specialty && SPECIALTIES[article.specialty] && (
-        <div style="display:inline">
-          <span class="bc-sep">/</span>
-          <a href="/kien-thuc-dinh-duong">
-            {SPECIALTIES[article.specialty].name}
-          </a>
-        </div>
-      )}
-      <span class="bc-sep">/</span>
-      <span class="bc-current">{article.title}</span>
-    </nav>
+    <Breadcrumbs items={breadcrumbs} emitSchema={true} />
 
     <!-- Header -->
     <div class="article-header">
@@ -368,18 +386,11 @@ const jsonLd = {
         <a href="/phuong-phap">Phương pháp dữ liệu →</a>
       </div>
       <!-- Priority tags -->
-      {article.tags && article.tags.length > 0 && (
+      {mappedPriorityTags.length > 0 && (
         <div class="article-priority-tags">
-          {article.tags.map(t => {
-            const label = {
-              'new-diagnosis': 'Mới chẩn đoán — nên đọc',
-              'before-shopping': 'Đọc trước khi đi chợ',
-              'before-supplement': 'Đọc trước khi mua',
-              'caregiver': 'Dành cho người nhà chăm sóc',
-              'ask-doctor': 'Cần hỏi bác sĩ trước khi áp dụng',
-            }[t] || t;
-            return <span class="article-priority-tag" data-tag={t}>{label}</span>;
-          })}
+          {mappedPriorityTags.map(({ tag, label }) => (
+            <span class="article-priority-tag" data-tag={tag}>{label}</span>
+          ))}
         </div>
       )}
       <!-- Series badge -->
@@ -776,6 +787,7 @@ const jsonLd = {
   .editorial-meta a {
     display: inline-flex;
     align-items: center;
+    gap: 4px;
     min-height: 28px;
   }
   .article-priority-tags {

@@ -1,227 +1,606 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { diseaseHubs } from "../../data/disease-hubs";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import NavCard from "../../components/ui/NavCard.astro";
+import Icon from "../../components/ui/Icon.astro";
+import Badge from "../../components/ui/Badge.astro";
+import Button from "../../components/ui/Button.astro";
+import { diseaseHubs, diseaseHubBySlug } from "../../data/disease-hubs";
+import { diseaseIndex } from "../../data/disease-index";
+import { SPECIALTIES, articleBySlug } from "../../data/articles";
 
 const title = "Theo bệnh | Dinh dưỡng Việt";
-const desc = "Chọn đúng nhóm bệnh để xem bài nền tảng, thực đơn mẫu, hiểu lầm thường gặp và công cụ áp dụng ngay.";
-const quickRoutes = [
-  { href: "/theo-benh/tieu-duong", label: "Mới biết đái tháo đường", note: "Đi từ bài nền, hiểu carb và thực đơn ngày thường." },
-  { href: "/theo-benh/cao-huyet-ap", label: "Huyết áp cao, ăn mặn", note: "Ưu tiên natri ẩn, nước chấm và thực đơn dễ áp dụng." },
-  { href: "/theo-benh/beo-phi-chuyen-hoa", label: "Béo phì, bụng to, kháng insulin", note: "Đi từ vòng eo, năng lượng và giảm cân bền vững thay vì ăn kiêng cực đoan." },
-  { href: "/theo-benh/gan-nhiem-mo", label: "Gan nhiễm mỡ, men gan", note: "Tập trung vào đường lỏng, năng lượng và giảm cân bền." },
-  { href: "/theo-benh/da-day-trao-nguoc", label: "Dạ dày, tá tràng", note: "Chọn bữa nhỏ, mềm, ít kích thích và dễ chịu hơn." },
-  { href: "/theo-benh/ho-hap-man", label: "COPD, hen suyễn, khó thở khi ăn", note: "Ưu tiên dung nạp bữa ăn, cân nặng và các bệnh đi kèm." },
+const desc = "Chọn đúng nhóm bệnh hoặc tra cứu toàn bộ 40 nhóm bệnh lý theo chuyên khoa: bài nền tảng, thực đơn mẫu, hiểu lầm thường gặp và công cụ áp dụng ngay.";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Theo bệnh" },
 ];
+
+const hubClusters = [
+  {
+    id: "chuyen-hoa",
+    title: "Chuyển hóa & Nội tiết",
+    hubIds: ["tieu-duong", "beo-phi-chuyen-hoa", "gout-axit-uric"],
+  },
+  {
+    id: "tim-than",
+    title: "Tim mạch & Thận",
+    hubIds: ["cao-huyet-ap", "mo-mau-tim-mach", "benh-than"],
+  },
+  {
+    id: "tieu-hoa-khac",
+    title: "Tiêu hóa, Hô hấp & Ung thư",
+    hubIds: ["gan-nhiem-mo", "xo-gan", "da-day-trao-nguoc", "ho-hap-man", "ung-thu"],
+  },
+  {
+    id: "giai-doan-song",
+    title: "Theo giai đoạn sống",
+    hubIds: ["mang-thai", "nguoi-cao-tuoi"],
+  },
+].map((cluster) => ({
+  ...cluster,
+  hubs: cluster.hubIds
+    .map((id) => diseaseHubBySlug[id])
+    .filter((h): h is NonNullable<typeof h> => Boolean(h)),
+}));
+
+const specialtyOrder = Array.from(new Set(diseaseIndex.map((d) => d.specialty)));
+const specialtyTabs = specialtyOrder.map((key) => ({
+  key,
+  label: SPECIALTIES[key]?.name ?? key,
+  count: diseaseIndex.filter((d) => d.specialty === key).length,
+}));
+
+const getArticlePath = (slug: string) => {
+  const art = articleBySlug[slug];
+  if (!art) return `/kien-thuc-dinh-duong/${slug}`;
+  return art.series === "dung-tin-ngay"
+    ? `/dung-tin-ngay/${slug}`
+    : `/kien-thuc-dinh-duong/${slug}`;
+};
 ---
 
-<BaseLayout title={title} description={desc} canonical="/theo-benh">
-  <div class="hub-page">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Trang chủ</a> <span class="breadcrumb-sep">/</span>
-      <span class="breadcrumb-current">Theo bệnh</span>
-    </nav>
+<BaseLayout title={title} description={desc} canonical="/theo-benh" suppressBreadcrumbSchema={true}>
+  <div class="hub-index-page">
+    <PageHeader
+      variant="landing"
+      eyebrow="Lộ trình dinh dưỡng theo bệnh lý"
+      title="Theo bệnh"
+      description="Chọn một trong 13 lộ trình trọng điểm đã sắp sẵn theo thứ tự đọc – món ăn – thực đơn – công cụ, hoặc tra cứu nhanh toàn bộ 40 nhóm bệnh theo chuyên khoa bên dưới."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    >
+      <div slot="actions" class="header-actions">
+        <Button href="#tat-ca" variant="primary">
+          <Icon name="filter" size={18} />
+          <span>Xem tất cả {diseaseIndex.length} nhóm bệnh</span>
+        </Button>
+        <Button href="/tim-kiem" variant="secondary">
+          <Icon name="search" size={18} />
+          <span>Tìm kiếm toàn site</span>
+        </Button>
+      </div>
+      <aside slot="aside" class="header-aside-card">
+        <h2 class="aside-title">Cách dùng hiệu quả</h2>
+        <ol class="aside-list">
+          <li>Chọn đúng nhóm bệnh hoặc giai đoạn sống ở phần lộ trình trọng điểm.</li>
+          <li>Đọc tóm tắt TL;DR và bài nền tảng trước khi đổi thực đơn.</li>
+          <li>Nếu chưa thấy tên bệnh ở trên, lọc nhanh trong {diseaseIndex.length} nhóm bệnh bên dưới.</li>
+        </ol>
+      </aside>
+    </PageHeader>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Lối vào nhanh theo bệnh lý</p>
-        <h1>Theo bệnh</h1>
-        <p class="desc">Đây là lối vào nhanh cho những nhóm bệnh đã được gom sẵn theo hành động: đọc bài nền trước, xem thực đơn phù hợp, rồi mới dùng công cụ áp dụng mỗi ngày.</p>
-        <div class="hero-actions">
-          <a href="/tim-kiem" class="cta-btn">🔍 Tìm kiếm toàn site</a>
-          <a href="/ban-do-benh" class="cta-alt-btn">🗺️ Mở bản đồ bệnh đầy đủ</a>
+    <section class="hubs-section" aria-labelledby="featured-hubs-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="featured-hubs-heading">{diseaseHubs.length} lộ trình trọng điểm</h2>
+          <p>Mỗi lộ trình gồm tóm tắt nhanh, bài nền tảng, món ăn, thực đơn mẫu, công cụ và giải đáp hiểu lầm.</p>
+        </div>
+        <Badge variant="brand">{diseaseHubs.length} lộ trình</Badge>
+      </div>
+
+      <div class="clusters-stack">
+        {hubClusters.map((cluster) => (
+          <div class="cluster-block">
+            <h3 class="cluster-title">{cluster.title}</h3>
+            <div class="hub-cards-grid">
+              {cluster.hubs.map((hub) => {
+                const count = hub.foundationSlugs.length + hub.menuSlugs.length + hub.mythSlugs.length;
+                return (
+                  <NavCard
+                    href={`/theo-benh/${hub.id}`}
+                    icon={hub.icon ?? "activity"}
+                    title={hub.name}
+                    description={hub.description}
+                    meta={`${count} bài & thực đơn · ${hub.toolLinks.length} công cụ`}
+                    badge={SPECIALTIES[hub.specialty]?.name}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="tat-ca" class="all-diseases-section" aria-labelledby="all-diseases-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="all-diseases-heading">Tất cả nhóm bệnh ({diseaseIndex.length} nhóm)</h2>
+          <p>Tìm theo tên bệnh hoặc lọc theo chuyên khoa. Các nhóm có lộ trình đầy đủ được gắn liên kết mở trực tiếp.</p>
         </div>
       </div>
-      <div class="hero-panel">
-        <h2>Khi nào dùng trang này?</h2>
-        <ul>
-          <li>Khi bạn đã biết khá rõ vấn đề chính mình đang cần xử lý.</li>
-          <li>Khi muốn đi nhanh vào một lộ trình đọc đã được gom sẵn.</li>
-          <li>Nếu chưa chắc bệnh thuộc nhóm nào, hãy mở Bản đồ bệnh để xem toàn cảnh trước.</li>
-        </ul>
-      </div>
-    </section>
 
-    <section class="quick-route-section">
-      <div class="section-head">
-        <h2>Đi nhanh theo tình huống</h2>
-        <p>Nếu chưa muốn nhìn hết các nhóm bệnh, bạn có thể bắt đầu từ những tình huống vào web phổ biến nhất.</p>
-      </div>
-      <div class="quick-route-grid">
-        {quickRoutes.map((item) => (
-          <a class="quick-route-card" href={item.href}>
-            <strong>{item.label}</strong>
-            <p>{item.note}</p>
-            <span>Vào lộ trình →</span>
-          </a>
-        ))}
-      </div>
-    </section>
+      <div class="directory-controls">
+        <div class="search-wrap">
+          <label for="disease-search" class="sr-only">Tìm nhóm bệnh</label>
+          <Icon name="search" size={18} class="search-icon" />
+          <input
+            id="disease-search"
+            type="search"
+            class="search-input"
+            placeholder="Tìm tên bệnh (vd: tiểu đường, tuyến giáp, suy thận, thiếu máu...)"
+            autocomplete="off"
+          />
+        </div>
 
-    <section class="grid-section">
-      <div class="section-head">
-        <h2>Nhóm bệnh trọng điểm</h2>
-        <p>Các hub dưới đây ưu tiên cho nhu cầu phổ biến nhất và đã được sắp sẵn theo thứ tự đọc - thực đơn - công cụ.</p>
+        <div class="specialty-pills" role="group" aria-label="Lọc theo chuyên khoa">
+          <button type="button" class="sp-pill is-active" data-specialty="all" aria-pressed="true">
+            Tất cả ({diseaseIndex.length})
+          </button>
+          {specialtyTabs.map((sp) => (
+            <button type="button" class="sp-pill" data-specialty={sp.key} aria-pressed="false">
+              {sp.label} ({sp.count})
+            </button>
+          ))}
+        </div>
       </div>
-      <div class="hub-grid">
-        {diseaseHubs.map((hub) => (
-          <a class="hub-card" href={`/theo-benh/${hub.id}`}>
-            <div class="hub-top">
-              <span class="hub-emoji">{hub.emoji}</span>
-              <div>
-                <h3>{hub.name}</h3>
-                <p>{hub.description}</p>
+
+      <p id="disease-result-count" class="result-count" aria-live="polite">
+        Đang hiển thị {diseaseIndex.length} nhóm bệnh
+      </p>
+
+      <div id="disease-index-grid" class="disease-index-grid">
+        {diseaseIndex.map((entry) => {
+          const spLabel = SPECIALTIES[entry.specialty]?.name ?? entry.specialty;
+          const hub = entry.hubSlug ? diseaseHubBySlug[entry.hubSlug] : null;
+          const firstArticles = entry.foundationSlugs
+            .slice(0, 3)
+            .map((slug) => ({ slug, title: articleBySlug[slug]?.title ?? slug }));
+          const searchText = [
+            entry.title,
+            spLabel,
+            ...firstArticles.map((a) => a.title),
+          ].join(" ").toLowerCase();
+
+          return (
+            <article
+              id={entry.slug}
+              class="di-card"
+              data-specialty={entry.specialty}
+              data-search={searchText}
+            >
+              <div class="di-card-top">
+                <Badge variant="neutral" shape="tag">{spLabel}</Badge>
+                {hub && (
+                  <a href={`/theo-benh/${hub.id}`} class="di-hub-link">
+                    <span>Mở lộ trình đầy đủ</span>
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                )}
               </div>
-            </div>
-            <div class="hub-tags">
-              {hub.heroPoints.slice(0, 2).map((point) => <span>{point}</span>)}
-            </div>
-          </a>
-        ))}
+
+              <h3 class="di-title">{entry.title}</h3>
+
+              {firstArticles.length > 0 && (
+                <ul class="di-article-list">
+                  {firstArticles.map((a) => (
+                    <li>
+                      <a href={getArticlePath(a.slug)}>{a.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div class="di-card-footer">
+                {entry.toolLinks.slice(0, 2).map((tool) => (
+                  <a href={tool.href} class="di-chip">{tool.label}</a>
+                ))}
+                {entry.faqAnchor && (
+                  <a href={`/hoi-dap#${entry.faqAnchor}`} class="di-chip">Hỏi đáp</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="disease-empty" class="empty-state" hidden>
+        <p>Không tìm thấy nhóm bệnh phù hợp với từ khóa vừa nhập.</p>
+        <button type="button" id="disease-reset-btn" class="reset-btn">Đặt lại bộ lọc</button>
       </div>
     </section>
   </div>
-
-  <style>
-    .hub-page { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.95fr);
-      gap: 18px;
-      align-items: stretch;
-      margin-bottom: 26px;
-    }
-    .hero-copy, .hero-panel, .hub-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-copy { padding: 22px; }
-    .hero-panel { padding: 20px; background: var(--bg-soft); }
-    .eyebrow {
-      margin: 0 0 8px;
-      font-size: 0.78rem;
-      color: var(--brand);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    h1 { margin: 0 0 10px; font-size: 2rem; }
-    .desc { margin: 0 0 16px; color: var(--ink-secondary); line-height: 1.65; max-width: 700px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .cta-btn, .cta-alt-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .cta-btn { background: var(--brand); color: #fff; }
-    .cta-alt-btn { border: 1px solid var(--card-border); color: var(--ink); }
-    .hero-panel h2 { margin: 0 0 10px; font-size: 1rem; }
-    .hero-panel ul { margin: 0; padding-left: 18px; color: var(--ink-secondary); line-height: 1.7; }
-    .section-head { margin-bottom: 12px; }
-    .section-head h2 { margin: 0 0 4px; font-size: 1.2rem; }
-    .section-head p { margin: 0; color: var(--ink-secondary); }
-    .quick-route-section { margin-bottom: 24px; }
-    .quick-route-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .quick-route-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 16px;
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      background: var(--bg-soft);
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .quick-route-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--brand-light2);
-      box-shadow: var(--shadow-sm);
-      text-decoration: none;
-    }
-    .quick-route-card strong { font-size: 0.95rem; }
-    .quick-route-card p {
-      margin: 0;
-      color: var(--ink-secondary);
-      font-size: 0.86rem;
-      line-height: 1.55;
-    }
-    .quick-route-card span {
-      color: var(--brand-dark);
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .hub-card {
-      padding: 16px;
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .hub-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--brand-light2); }
-    .hub-top { display: flex; gap: 12px; align-items: flex-start; }
-    .hub-emoji { font-size: 1.7rem; line-height: 1; }
-    .hub-card h3 { margin: 0 0 6px; font-size: 1rem; }
-    .hub-card p { margin: 0; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.55; }
-    .hub-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .hub-tags span {
-      display: inline-flex;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      color: var(--ink-secondary);
-      font-size: 0.75rem;
-    }
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .hub-page { padding-inline: 1rem; }
-      h1 { font-size: 1.7rem; }
-      .hero-copy, .hero-panel, .hub-card, .quick-route-card {
-        border-radius: 14px;
-      }
-      .hero-copy, .hero-panel {
-        padding: 18px;
-      }
-      .hero-actions {
-        flex-direction: column;
-      }
-      .hero-actions a,
-      .quick-route-card,
-      .hub-card {
-        width: 100%;
-      }
-      .quick-route-grid,
-      .hub-grid {
-        grid-template-columns: 1fr;
-      }
-      .hub-tags {
-        gap: 8px;
-      }
-      .hub-tags span {
-        font-size: 0.78rem;
-        line-height: 1.4;
-      }
-    }
-  </style>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    const searchInput = document.getElementById("disease-search");
+    const pills = Array.from(document.querySelectorAll(".sp-pill"));
+    const cards = Array.from(document.querySelectorAll("#disease-index-grid .di-card"));
+    const countEl = document.getElementById("disease-result-count");
+    const emptyEl = document.getElementById("disease-empty");
+    const resetBtn = document.getElementById("disease-reset-btn");
+    if (!searchInput || !cards.length) return;
+
+    let activeSpecialty = "all";
+
+    function normalizeVi(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function applyFilter() {
+      const q = normalizeVi(searchInput.value.trim());
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const sp = card.getAttribute("data-specialty") || "";
+        const hay = normalizeVi(card.getAttribute("data-search") || "");
+        const matchSp = activeSpecialty === "all" || sp === activeSpecialty;
+        const matchQ = !q || hay.includes(q);
+        const show = matchSp && matchQ;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        countEl.textContent = "Đang hiển thị " + visible + " / " + cards.length + " nhóm bệnh";
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeSpecialty = pill.getAttribute("data-specialty") || "all";
+        pills.forEach((p) => {
+          const isCurrent = p === pill;
+          p.classList.toggle("is-active", isCurrent);
+          p.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilter);
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        activeSpecialty = "all";
+        pills.forEach((p) => {
+          const isAll = p.getAttribute("data-specialty") === "all";
+          p.classList.toggle("is-active", isAll);
+          p.setAttribute("aria-pressed", isAll ? "true" : "false");
+        });
+        applyFilter();
+      });
+    }
+  })();
+</script>
+
+<style>
+  .hub-index-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3.5rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-aside-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+    padding: 18px;
+  }
+
+  .aside-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .aside-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    display: grid;
+    gap: 6px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+  }
+
+  .hubs-section {
+    margin-bottom: 40px;
+  }
+
+  .clusters-stack {
+    display: grid;
+    gap: 28px;
+  }
+
+  .cluster-title {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hub-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+
+  .all-diseases-section {
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .directory-controls {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+  }
+
+  .search-wrap :global(.search-icon) {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-tertiary);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+
+  .search-input:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .specialty-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sp-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .sp-pill:hover {
+    border-color: var(--brand);
+    color: var(--ink);
+  }
+
+  .sp-pill.is-active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand, #ffffff);
+  }
+
+  .result-count {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+    color: var(--ink-tertiary);
+  }
+
+  .disease-index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+
+  .di-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .di-card[hidden] {
+    display: none;
+  }
+
+  .di-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .di-hub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .di-hub-link:hover {
+    text-decoration: underline;
+  }
+
+  .di-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .di-article-list {
+    margin: 0;
+    padding-left: 16px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .di-article-list a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+
+  .di-article-list a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .di-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .di-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .di-chip:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--ink-secondary);
+  }
+
+  .reset-btn {
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: var(--on-brand, #ffffff);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hub-index-page {
+      padding-inline: 1rem;
+    }
+    .hub-cards-grid,
+    .disease-index-grid {
+      grid-template-columns: 1fr;
+    }
+    .di-chip {
+      min-height: 44px;
+    }
+  }
+</style>
