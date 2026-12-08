@@ -1,5 +1,5 @@
-// Dinh dưỡng Việt - Service Worker v3
-const CACHE = "ddv-v3";
+// Dinh dưỡng Việt - Service Worker v4
+const CACHE = "ddv-v4";
 const FALLBACK = "/404.html";
 
 // Core pages cached on install; other pages are cached after a successful visit.
@@ -11,7 +11,7 @@ const PRECACHE_PAGES = [
   "/cong-cu",
   "/cong-cu/nhat-ky",
   "/cong-cu/theo-doi-suc-khoe",
-  "/cong-cu/tuong-tac-thuoc",
+  "/cong-cu/tuong-tac-thuoc-thuc-pham",
 ];
 
 // Small shared assets and offline search/fallback data.
@@ -19,6 +19,10 @@ const PRECACHE = [
   ...PRECACHE_PAGES,
   "/manifest.json",
   "/404.html",
+  "/api-foods.json",
+  "/api-recipes.json",
+  "/ingredient-map.json",
+  "/api/foods-full.json",
   "/api/search-index.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
@@ -73,8 +77,13 @@ self.addEventListener("fetch", function(event) {
     url.pathname.startsWith("/_astro/") ||
     /\.(?:json|svg|png|jpe?g|webp|woff2?|css|js|ico|xml|txt)$/i.test(url.pathname);
 
-  // Offline-capable search index: network-first with cache fallback
-  if (url.pathname === "/api/search-index.json") {
+  // Offline-capable JSON APIs & data: network-first with cache fallback
+  if (
+    url.pathname.startsWith("/api/") ||
+    url.pathname === "/api-foods.json" ||
+    url.pathname === "/api-recipes.json" ||
+    url.pathname === "/ingredient-map.json"
+  ) {
     event.respondWith(
       fetch(event.request).then(function(response) {
         if (response.status === 200) {
@@ -91,8 +100,8 @@ self.addEventListener("fetch", function(event) {
     return;
   }
 
-  // API/search/internal routes - network only
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/api-foods") || url.pathname.startsWith("/api-recipes")) {
+  // Other /api-foods* or /api-recipes* routes - network only
+  if (url.pathname.startsWith("/api-foods") || url.pathname.startsWith("/api-recipes")) {
     return;
   }
 

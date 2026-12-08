@@ -60,14 +60,23 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     .li-amt { color: var(--ink-tertiary); font-size: 0.85rem; white-space: nowrap; }
     .li-checked { text-decoration: line-through; color: var(--ink-tertiary); }
 
-    .empty-msg { display: none; text-align: center; padding: 20px; color: #999; }
-    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .empty-msg { display: none; text-align: center; padding: 20px; color: var(--ink-tertiary); }
+    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .clear-btn {
       padding: 6px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
       cursor: pointer; font-size: 0.8rem; color: var(--ink-secondary); font-weight: 600; transition: all var(--transition);
     }
     .clear-btn:hover { background: var(--bg-soft); transform: translateY(-1px); }
     .clear-btn:active { transform: translateY(0); }
+    .status-banner {
+      margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius);
+      background: var(--brand-light); border: 1px solid var(--brand); color: var(--brand-dark);
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .status-banner.is-warn {
+      background: var(--bg-soft); border-color: var(--card-border); color: var(--ink-secondary);
+    }
     .bridge-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
     .bridge-actions a,
     .bridge-actions button {
@@ -106,11 +115,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           <button type="button" id="load-week-plan">Nạp từ thực đơn tuần</button>
           <a href="/cong-cu/lap-thuc-don-tuan">Lập thực đơn</a>
         </div>
+        <div id="shop-status" class="status-banner" role="status" aria-live="polite" hidden></div>
         <div class="search-box">
           <input type="text" id="recipe-search" placeholder="🔍 Tìm món ăn...">
         </div>
         <div id="recipe-list">
-          <div style="text-align:center;padding:40px;color:#999">⏳ Đang tải...</div>
+          <div style="text-align:center;padding:40px;color:var(--ink-tertiary)">⏳ Đang tải...</div>
         </div>
       </div>
 
@@ -118,7 +128,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <div class="list-panel">
         <div class="header-row">
           <h2>🛍️ Danh sách mua</h2>
-          <button class="clear-btn" id="clear-btn" style="display:none">🗑️ Xoá hết</button>
+          <div class="header-actions">
+            <button type="button" class="clear-btn" id="uncheck-btn" style="display:none">☑️ Bỏ chọn tất cả</button>
+            <button type="button" class="clear-btn" id="clear-btn" style="display:none">🗑️ Xoá hết</button>
+          </div>
         </div>
         <div id="list-content">
           <div class="empty-list">
@@ -135,8 +148,33 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     // Data
     let recipes = [];
     let foods = [];
-    let selected = new Set();
+    let selectedCounts = {};
     const WEEK_PLAN_KEY = "ddv_week_plan_v1";
+    const SHOPPING_CHECKS_KEY = "ddv_shopping_checks_v1";
+    let shoppingChecks = loadShoppingChecks();
+
+    function loadShoppingChecks() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SHOPPING_CHECKS_KEY) || "{}");
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveShoppingChecks() {
+      try {
+        localStorage.setItem(SHOPPING_CHECKS_KEY, JSON.stringify(shoppingChecks));
+      } catch (e) {}
+    }
+
+    function showStatus(message, isWarn = false) {
+      const el = document.getElementById("shop-status");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle("is-warn", Boolean(isWarn));
+      el.hidden = false;
+    }
 
     const CAT_ORDER = [
       "Rau xanh", "Củ quả", "Nấm", "Trái cây", "Rau gia vị",
@@ -170,7 +208,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const line = document.createElement("p");
       line.style.marginTop = "16px";
       line.style.fontSize = "0.85rem";
-      line.style.color = "#888";
+      line.style.color = "var(--ink-tertiary)";
       if (center) line.style.textAlign = "center";
       line.textContent = text;
       return line;
@@ -181,7 +219,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const box = document.createElement("div");
       box.style.textAlign = "center";
       box.style.padding = "40px";
-      box.style.color = "#999";
+      box.style.color = "var(--ink-tertiary)";
       box.textContent = query
         ? `Không tìm thấy món "${query}"`
         : "Chưa có món phù hợp";
@@ -267,7 +305,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         group.appendChild(label);
 
         groups[letter].forEach(r => {
-          const checked = selected.has(r.id);
+          const dishCount = selectedCounts[r.id] || 0;
+          const checked = dishCount > 0;
 
           const item = document.createElement("label");
           item.className = `recipe-item${checked ? " ri-checked" : ""}`;
@@ -279,7 +318,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
           const name = document.createElement("span");
           name.className = "ri-name";
-          name.textContent = r.name;
+          name.textContent = dishCount > 1 ? `${r.name} (×${dishCount})` : r.name;
 
           const calo = document.createElement("span");
           calo.className = "ri-calo";
@@ -289,9 +328,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           checkbox.addEventListener("change", function() {
             const id = this.dataset.id;
             if (this.checked) {
-              selected.add(id);
+              selectedCounts[id] = selectedCounts[id] || 1;
             } else {
-              selected.delete(id);
+              delete selectedCounts[id];
             }
             updateList();
             renderRecipes(document.getElementById("recipe-search").value);
@@ -328,35 +367,62 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       let plan = null;
       try { plan = JSON.parse(localStorage.getItem(WEEK_PLAN_KEY) || "null"); } catch(e) {}
       if (!plan || !Array.isArray(plan.days)) {
-        if (showMessage) alert("Chưa có thực đơn tuần đã lưu. Hãy tạo thực đơn trước.");
+        if (showMessage) showStatus("Chưa có thực đơn tuần đã lưu. Hãy tạo thực đơn trước.", true);
         return false;
       }
 
-      const slugs = new Set();
+      const slugCounts = {};
+      let totalSlots = 0;
       plan.days.forEach(function(day) {
-        (day.recipeSlugs || []).forEach(function(slug) { slugs.add(slug); });
+        (day.recipeSlugs || []).forEach(function(slug) {
+          slugCounts[slug] = (slugCounts[slug] || 0) + 1;
+          totalSlots++;
+        });
       });
-      if (!slugs.size) {
-        if (showMessage) alert("Thực đơn tuần chưa có món để tạo danh sách.");
+      if (!totalSlots) {
+        if (showMessage) showStatus("Thực đơn tuần chưa có món để tạo danh sách.", true);
         return false;
       }
 
-      selected.clear();
+      selectedCounts = {};
+      let uniqueCount = 0;
+      let totalSelectedSlots = 0;
       recipes.forEach(function(recipe) {
-        if (slugs.has(recipe.slug) || slugs.has(recipe.id)) selected.add(recipe.id);
+        const count = (slugCounts[recipe.slug] || 0) + (recipe.id !== recipe.slug ? (slugCounts[recipe.id] || 0) : 0);
+        if (count > 0) {
+          selectedCounts[recipe.id] = count;
+          uniqueCount++;
+          totalSelectedSlots += count;
+        }
       });
-      if (showMessage) alert("Đã nạp " + selected.size + " món từ thực đơn tuần.");
-      return selected.size > 0;
+      if (showMessage) {
+        showStatus(
+          totalSelectedSlots > uniqueCount
+            ? `Đã nạp ${uniqueCount} món (${totalSelectedSlots} lượt nấu) từ thực đơn tuần.`
+            : `Đã nạp ${uniqueCount} món từ thực đơn tuần.`
+        );
+      }
+      return uniqueCount > 0;
+    }
+
+    function updateUncheckBtn() {
+      const uncheckBtn = document.getElementById("uncheck-btn");
+      if (!uncheckBtn) return;
+      const hasAnySelected = Object.keys(selectedCounts).length > 0;
+      const hasChecked = Object.keys(shoppingChecks).some(k => Boolean(shoppingChecks[k]));
+      uncheckBtn.style.display = hasAnySelected && hasChecked ? "" : "none";
     }
 
     // Build shopping list
     function updateList() {
       const content = document.getElementById("list-content");
       const clearBtn = document.getElementById("clear-btn");
+      const selectedIds = Object.keys(selectedCounts).filter(id => selectedCounts[id] > 0);
 
-      if (selected.size === 0) {
+      if (selectedIds.length === 0) {
         renderListEmpty(content);
         clearBtn.style.display = "none";
+        updateUncheckBtn();
         return;
       }
 
@@ -366,23 +432,28 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const foodMap = {};
       foods.forEach(f => foodMap[f.id] = f);
 
-      const agg = {}; // foodId -> { name, category, totalG, recipes: [] }
-      selected.forEach(rid => {
+      const agg = {}; // foodId -> { id, name, category, totalG, recipes: [] }
+      let totalServings = 0;
+      selectedIds.forEach(rid => {
         const rec = recipes.find(r => r.id === rid);
         if (!rec || !rec.ingredients) return;
+        const mult = selectedCounts[rid] || 1;
+        totalServings += mult;
         rec.ingredients.forEach(ing => {
           if (!agg[ing.foodId]) {
             const food = foodMap[ing.foodId];
             agg[ing.foodId] = {
+              id: ing.foodId,
               name: ing.note || (food ? food.name : ing.foodId),
               category: food ? food.category : "Khác",
               totalG: 0,
               recipes: []
             };
           }
-          agg[ing.foodId].totalG += ing.amountG || 0;
-          if (!agg[ing.foodId].recipes.includes(rec.name)) {
-            agg[ing.foodId].recipes.push(rec.name);
+          agg[ing.foodId].totalG += (ing.amountG || 0) * mult;
+          const recipeLabel = mult > 1 ? `${rec.name} (×${mult})` : rec.name;
+          if (!agg[ing.foodId].recipes.includes(recipeLabel)) {
+            agg[ing.foodId].recipes.push(recipeLabel);
           }
         });
       });
@@ -400,15 +471,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const summary = document.createElement("p");
       summary.style.margin = "0 0 12px";
       summary.style.fontSize = "0.9rem";
-      summary.style.color = "#555";
+      summary.style.color = "var(--ink-secondary)";
 
       const totalItems = Object.keys(agg).length;
       summary.append(
         document.createTextNode("📋 "),
         Object.assign(document.createElement("strong"), { textContent: String(totalItems) }),
         document.createTextNode(" nguyên liệu tham khảo cho "),
-        Object.assign(document.createElement("strong"), { textContent: String(selected.size) }),
-        document.createTextNode(" món")
+        Object.assign(document.createElement("strong"), { textContent: String(selectedIds.length) }),
+        document.createTextNode(totalServings > selectedIds.length ? ` món (${totalServings} lượt)` : " món")
       );
 
       const shopList = document.createElement("div");
@@ -429,15 +500,24 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         items.forEach(item => {
           const amt = formatWeight(item.totalG);
           const tooltip = item.recipes.join(", ");
+          const isChecked = Boolean(shoppingChecks[item.id]);
 
           const listItem = document.createElement("label");
-          listItem.className = "list-item";
+          listItem.className = `list-item${isChecked ? " li-checked" : ""}`;
           listItem.title = tooltip;
 
           const checkbox = document.createElement("input");
           checkbox.type = "checkbox";
+          checkbox.checked = isChecked;
           checkbox.addEventListener("change", function() {
+            if (this.checked) {
+              shoppingChecks[item.id] = true;
+            } else {
+              delete shoppingChecks[item.id];
+            }
+            saveShoppingChecks();
             listItem.classList.toggle("li-checked", this.checked);
+            updateUncheckBtn();
           });
 
           const name = document.createElement("span");
@@ -456,12 +536,20 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       });
 
       content.append(summary, shopList);
-      content.appendChild(buildHintLine("☑️ Tick vào ô để đánh dấu đã mua", true));
+      content.appendChild(buildHintLine("☑️ Tick vào ô để đánh dấu đã mua (tự động lưu)", true));
+      updateUncheckBtn();
     }
+
+    document.getElementById("uncheck-btn").addEventListener("click", function() {
+      shoppingChecks = {};
+      saveShoppingChecks();
+      updateList();
+      showStatus("Đã bỏ chọn tất cả nguyên liệu.");
+    });
 
     // Clear all
     document.getElementById("clear-btn").addEventListener("click", function() {
-      selected.clear();
+      selectedCounts = {};
       renderRecipes(document.getElementById("recipe-search").value);
       updateList();
     });

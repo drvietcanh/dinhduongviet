@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const pageTitle = "Thống kê dinh dưỡng | Dinh dưỡng Việt";
-const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đường, chất béo và lượng nước trong 7 ngày gần nhất từ nhật ký trên thiết bị.";
+const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đường và chất béo trong 7 ngày gần nhất từ nhật ký trên thiết bị.";
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonical="/thong-ke">
@@ -18,7 +18,8 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
     </header>
 
     <div id="empty-banner" class="empty-banner" hidden>
-      <p>Chưa có dữ liệu nhật ký trong 7 ngày gần nhất. Hãy ghi bữa ăn đầu tiên tại <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> để xem biểu đồ.</p>
+      <p>Chưa có dữ liệu nhật ký trong 7 ngày gần nhất.</p>
+      <p style="margin-top:8px;"><a href="/cong-cu/nhat-ky" class="btn-secondary">Ghi bữa ăn đầu tiên tại Nhật ký ăn uống</a></p>
     </div>
 
     <!-- Summary Cards -->
@@ -36,41 +37,31 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
         <div class="sc-macro" id="avg-macros">0g P · 0g C · 0g F</div>
       </div>
       <div class="summary-card">
-        <div class="sc-title">Nước uống trung bình (7 ngày)</div>
-        <div class="sc-value" id="avg-water">0 <span class="sc-unit">ml</span></div>
+        <div class="sc-title">Số ngày có ghi (7 ngày qua)</div>
+        <div class="sc-value" id="logged-days">0 <span class="sc-unit">/ 7 ngày</span></div>
       </div>
     </div>
 
     <!-- Charts Area (100% offline inline SVG) -->
-    <section class="chart-section card" aria-labelledby="calo-chart-title">
+    <section id="calo-section" class="chart-section card" aria-labelledby="calo-chart-title">
       <div class="chart-header">
         <div>
           <h2 id="calo-chart-title">Năng lượng 7 ngày qua (kcal)</h2>
-          <p class="muted">So sánh năng lượng nạp vào mỗi ngày với mốc mục tiêu tham khảo (<span id="target-kcal-label">2000</span> kcal).</p>
+          <p class="muted" id="target-status-text"></p>
         </div>
         <div class="chart-legend" aria-hidden="true">
           <span class="legend-item"><span class="legend-swatch is-brand"></span>Nạp vào</span>
-          <span class="legend-item"><span class="legend-line"></span>Mục tiêu</span>
+          <span class="legend-item" id="target-legend-item" hidden><span class="legend-line"></span>Mục tiêu</span>
         </div>
       </div>
       <div id="caloChart" class="svg-chart-wrap" role="img" aria-label="Biểu đồ năng lượng 7 ngày qua"></div>
     </section>
 
-    <section class="chart-section card" aria-labelledby="water-chart-title">
-      <div class="chart-header">
-        <div>
-          <h2 id="water-chart-title">Nước uống 7 ngày qua (ml)</h2>
-          <p class="muted">Tổng hợp từ dữ liệu theo dõi nước lưu trên trình duyệt.</p>
-        </div>
-      </div>
-      <div id="waterChart" class="svg-chart-wrap" role="img" aria-label="Biểu đồ nước uống 7 ngày qua"></div>
-    </section>
-
-    <section class="chart-section card" aria-labelledby="macro-table-title">
+    <section id="table-section" class="chart-section card" aria-labelledby="macro-table-title">
       <div class="chart-header">
         <div>
           <h2 id="macro-table-title">Chi tiết 7 ngày gần nhất</h2>
-          <p class="muted">Tổng hợp năng lượng, đạm, bột đường, chất béo và nước theo từng ngày.</p>
+          <p class="muted">Tổng hợp năng lượng, đạm, bột đường và chất béo theo từng ngày.</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -82,7 +73,6 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
               <th scope="col">Đạm (P)</th>
               <th scope="col">Bột đường (C)</th>
               <th scope="col">Chất béo (F)</th>
-              <th scope="col">Nước</th>
             </tr>
           </thead>
           <tbody id="daily-tbody"></tbody>
@@ -393,7 +383,7 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
       dates.push(d);
     }
 
-    let globalTarget = 2000;
+    let globalTarget = null;
     try {
       const rawTarget = localStorage.getItem("mt-target-v2");
       if (rawTarget) {
@@ -402,8 +392,18 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
         if (Number.isFinite(kcal) && kcal > 0) globalTarget = Math.round(kcal);
       }
     } catch {}
-    const targetLabelEl = document.getElementById("target-kcal-label");
-    if (targetLabelEl) targetLabelEl.textContent = String(globalTarget);
+
+    const targetStatusEl = document.getElementById("target-status-text");
+    const targetLegendEl = document.getElementById("target-legend-item");
+    if (targetStatusEl) {
+      if (globalTarget !== null) {
+        targetStatusEl.textContent = `So sánh năng lượng nạp vào mỗi ngày với mục tiêu đã đặt (${globalTarget} kcal).`;
+        if (targetLegendEl) targetLegendEl.hidden = false;
+      } else {
+        targetStatusEl.innerHTML = 'Chưa thiết lập mục tiêu năng lượng. <a href="/cong-cu/tinh-nang-luong">Đặt mục tiêu tại đây</a> để hiển thị đường tham chiếu.';
+        if (targetLegendEl) targetLegendEl.hidden = true;
+      }
+    }
 
     let diaryV2 = {};
     try {
@@ -500,29 +500,6 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
         }
       }
 
-      if (!hasEntry) {
-        const legacyKey = `ddv_diary_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
-        try {
-          const legacyStr = localStorage.getItem(legacyKey);
-          if (legacyStr) {
-            const meals = JSON.parse(legacyStr);
-            Object.values(meals || {}).forEach((meal) => {
-              if (!Array.isArray(meal)) return;
-              meal.forEach((food) => {
-                hasEntry = true;
-                kcal += Number(food?.calo) || 0;
-                protein += Number(food?.protein) || 0;
-                carb += Number(food?.carb) || 0;
-                fat += Number(food?.fat) || 0;
-              });
-            });
-          }
-        } catch {}
-      }
-
-      const waterKey = `ddv_water_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
-      const water = Math.max(0, parseInt(localStorage.getItem(waterKey) || "0", 10) || 0);
-
       return {
         iso,
         label,
@@ -530,7 +507,6 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
         protein: Math.round(protein),
         carb: Math.round(carb),
         fat: Math.round(fat),
-        water,
         hasEntry,
       };
     });
@@ -538,28 +514,29 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
     const daysWithData = dailyStats.filter((s) => s.hasEntry);
     const totalCalo = dailyStats.reduce((sum, s) => sum + s.kcal, 0);
     const maxCalo = dailyStats.reduce((max, s) => Math.max(max, s.kcal), 0);
-    const totalWater = dailyStats.reduce((sum, s) => sum + s.water, 0);
 
     const divisor = daysWithData.length || 1;
     const avgCalo = daysWithData.length > 0 ? Math.round(totalCalo / divisor) : 0;
     const avgP = daysWithData.length > 0 ? Math.round(dailyStats.reduce((s, d) => s + d.protein, 0) / divisor) : 0;
     const avgC = daysWithData.length > 0 ? Math.round(dailyStats.reduce((s, d) => s + d.carb, 0) / divisor) : 0;
     const avgF = daysWithData.length > 0 ? Math.round(dailyStats.reduce((s, d) => s + d.fat, 0) / divisor) : 0;
-    const avgWater = Math.round(totalWater / 7);
 
     const avgCaloEl = document.getElementById("avg-calo");
     const maxCaloEl = document.getElementById("max-calo");
     const avgMacrosEl = document.getElementById("avg-macros");
-    const avgWaterEl = document.getElementById("avg-water");
+    const loggedDaysEl = document.getElementById("logged-days");
     if (avgCaloEl) avgCaloEl.innerHTML = `${avgCalo} <span class="sc-unit">kcal</span>`;
     if (maxCaloEl) maxCaloEl.innerHTML = `${maxCalo} <span class="sc-unit">kcal</span>`;
     if (avgMacrosEl) avgMacrosEl.textContent = `${avgP}g P · ${avgC}g C · ${avgF}g F`;
-    if (avgWaterEl) avgWaterEl.innerHTML = `${avgWater} <span class="sc-unit">ml</span>`;
+    if (loggedDaysEl) loggedDaysEl.innerHTML = `${daysWithData.length} <span class="sc-unit">/ 7 ngày</span>`;
 
     const emptyBanner = document.getElementById("empty-banner");
-    if (emptyBanner) {
-      emptyBanner.hidden = daysWithData.length > 0 || totalWater > 0;
-    }
+    const caloSection = document.getElementById("calo-section");
+    const tableSection = document.getElementById("table-section");
+    const hasAnyData = daysWithData.length > 0;
+    if (emptyBanner) emptyBanner.hidden = hasAnyData;
+    if (caloSection) caloSection.hidden = !hasAnyData;
+    if (tableSection) tableSection.hidden = !hasAnyData;
 
     function renderBarSvg(containerId, items, valueKey, unit, targetValue) {
       const container = document.getElementById(containerId);
@@ -628,25 +605,25 @@ const pageDescription = "Biểu đồ theo dõi năng lượng, đạm, bột đ
       `;
     }
 
-    renderBarSvg("caloChart", dailyStats, "kcal", "kcal", globalTarget);
-    renderBarSvg("waterChart", dailyStats, "water", "ml", 0);
+    if (hasAnyData) {
+      renderBarSvg("caloChart", dailyStats, "kcal", "kcal", globalTarget || 0);
 
-    const tbody = document.getElementById("daily-tbody");
-    if (tbody) {
-      tbody.innerHTML = dailyStats
-        .map(
-          (s) => `
-          <tr>
-            <td><strong>${s.label}</strong></td>
-            <td>${s.kcal} kcal</td>
-            <td>${s.protein} g</td>
-            <td>${s.carb} g</td>
-            <td>${s.fat} g</td>
-            <td>${s.water} ml</td>
-          </tr>
-        `
-        )
-        .join("");
+      const tbody = document.getElementById("daily-tbody");
+      if (tbody) {
+        tbody.innerHTML = dailyStats
+          .map(
+            (s) => `
+            <tr>
+              <td><strong>${s.label}</strong></td>
+              <td>${s.kcal} kcal</td>
+              <td>${s.protein} g</td>
+              <td>${s.carb} g</td>
+              <td>${s.fat} g</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
     }
   });
 </script>
