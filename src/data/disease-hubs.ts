@@ -1,6 +1,6 @@
 import { articleBySlug, articles, type ArticleMeta } from "./articles";
 import { canonicalAudienceList } from "../utils/audience";
-import type { IconName } from "../components/ui/Icon.astro";
+import type { IconName } from "../components/ui/icon-names";
 
 export interface DiseaseHubFaqItem {
   q: string;

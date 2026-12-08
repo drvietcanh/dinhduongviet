@@ -10,9 +10,18 @@ const header = [
   "",
 ];
 
-const lines = REDIRECT_RULES.map(
-  (rule) => `${rule.from} ${rule.to} ${rule.status}`
-);
+const seen = new Set();
+const lines = [];
+
+for (const rule of REDIRECT_RULES) {
+  const cleanFrom = rule.from.replace(/\/+$/, "") || "/";
+  const sources = cleanFrom === "/" ? ["/"] : [cleanFrom, `${cleanFrom}/`];
+  for (const src of sources) {
+    if (src === rule.to || seen.has(src)) continue;
+    seen.add(src);
+    lines.push(`${src} ${rule.to} ${rule.status}`);
+  }
+}
 
 writeFileSync(outPath, [...header, ...lines, ""].join("\n"), "utf8");
-console.log(`[build-redirects] Wrote ${REDIRECT_RULES.length} rules to public/_redirects`);
+console.log(`[build-redirects] Wrote ${lines.length} rules to public/_redirects`);

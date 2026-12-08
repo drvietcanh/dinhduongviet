@@ -133,7 +133,7 @@ const ARTICLE_MERGES = [
   { from: "/kien-thuc-dinh-duong/doc-nhan-dinh-duong", to: "/kien-thuc-dinh-duong/doc-nhan-thuc-pham" },
 ];
 
-export const REDIRECT_RULES = [
+const RAW_REDIRECT_RULES = [
   // IA (1)
   { from: "/ban-do-benh", to: "/theo-benh#tat-ca", status: 301, group: "ia" },
 
@@ -178,6 +178,27 @@ export const REDIRECT_RULES = [
   })),
 ];
 
+function withTrailingSlash(target) {
+  const match = target.match(/^([^?#]+)(.*)$/);
+  if (!match) return target;
+  const [, path, rest] = match;
+  if (path === "/" || path.endsWith("/") || /\.[a-z0-9]{1,5}$/i.test(path)) {
+    return target;
+  }
+  return `${path}/${rest}`;
+}
+
+export const REDIRECT_RULES = RAW_REDIRECT_RULES.map((rule) => ({
+  ...rule,
+  to: withTrailingSlash(rule.to),
+}));
+
+const EXTRA_SITEMAP_EXCLUDED_PATHS = [
+  "/cong-cu/nhat-ky",
+  "/cong-cu/them-thuc-pham-dong-goi",
+  "/du-lieu-cua-toi",
+];
+
 const MERGED_ARTICLE_STUBS = [
   "/kien-thuc-dinh-duong/chon-dau-an-lanh-manh",
   "/kien-thuc-dinh-duong/dau-da-day-nen-an-gi",
@@ -215,5 +236,8 @@ for (const path of MERGED_ARTICLE_STUBS) {
   addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
 }
 for (const path of FOOD_SLUG_ALIASES) {
+  addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
+}
+for (const path of EXTRA_SITEMAP_EXCLUDED_PATHS) {
   addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
 }

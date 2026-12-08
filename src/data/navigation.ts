@@ -1,5 +1,5 @@
 import { diseaseHubs, type DiseaseHubConfig } from "./disease-hubs";
-import type { IconName } from "../components/ui/Icon.astro";
+import type { IconName } from "../components/ui/icon-names";
 
 export const TOOL_COUNT = 27;
 
