@@ -12,6 +12,7 @@ import RedFlags from "../components/article/RedFlags.astro";
 import RelatedLinks from "../components/article/RelatedLinks.astro";
 import type { ArticleMeta } from "../data/articles";
 import { getRelatedArticles, articleBySlug, SERIES, SPECIALTIES, DEFAULT_MEDICAL_REVIEWER, EVIDENCE_LABELS, getEffectiveSources } from "../data/articles";
+import { getArticleOgImage } from "../data/og-images";
 import practicalQA from "../data/practical-qa";
 
 export interface Props {
@@ -30,8 +31,7 @@ const getArticlePath = (item: ArticleMeta) =>
   item.series === "dung-tin-ngay"
     ? "/dung-tin-ngay/" + item.slug
     : "/kien-thuc-dinh-duong/" + item.slug;
-const ogImagePath = path.join(process.cwd(), "public", "og", `${article.slug}.svg`);
-const articleImage = fs.existsSync(ogImagePath) ? `/og/${article.slug}.svg` : undefined;
+const articleImage = getArticleOgImage(article);
 const dateStr = new Date(article.date).toLocaleDateString("vi-VN", {
   year: "numeric",
   month: "long",
@@ -371,7 +371,7 @@ const mappedPriorityTags = (article.tags || [])
   .map((t) => ({ tag: t, label: priorityTagLabelMap[t] }));
 ---
 
-<BaseLayout title={`${article.title} | Dinh dưỡng Việt`} description={article.description} image={articleImage} suppressArticleSchema={true} suppressBreadcrumbSchema={true}>
+<BaseLayout title={`${article.title} | Dinh dưỡng Việt`} description={article.description} image={articleImage} robots={article.robots} suppressArticleSchema={true} suppressBreadcrumbSchema={true}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
   <div class="article-shell">
     <!-- Breadcrumb -->

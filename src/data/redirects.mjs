@@ -199,6 +199,39 @@ const EXTRA_SITEMAP_EXCLUDED_PATHS = [
   "/du-lieu-cua-toi",
 ];
 
+const THIN_ARTICLE_PATHS = [
+  "/kien-thuc-dinh-duong/copd-kho-mieng-oxy-an-uong-de-de-chiu",
+  "/kien-thuc-dinh-duong/benh-than-do-thuoc-giam-dau-nsaid",
+  "/kien-thuc-dinh-duong/cham-soc-giong-noi-khi-khan-tieng-keo-dai",
+  "/kien-thuc-dinh-duong/rung-nhi-chong-dong-va-thuc-pham",
+  "/kien-thuc-dinh-duong/thuc-pham-bo-sung-o-nguoi-co-di-ung",
+  "/kien-thuc-dinh-duong/nhiem-trung-tieu-tai-dien-phong-ngua",
+  "/kien-thuc-dinh-duong/phuc-hoi-dinh-duong-sau-viem-phoi",
+  "/kien-thuc-dinh-duong/thieu-sat-tre-nho-thuc-pham-va-bo-sung",
+  "/kien-thuc-dinh-duong/bua-an-hoc-duong-va-tang-truong-tre",
+  "/kien-thuc-dinh-duong/hen-suyen-thuc-pham-kich-hoat-va-nhat-ky",
+  "/kien-thuc-dinh-duong/an-chay-va-tap-suc-manh-du-dam",
+  "/kien-thuc-dinh-duong/may-day-man-va-nhat-ky-thuc-an",
+  "/kien-thuc-dinh-duong/tieu-chay-man-kem-hap-thu-can-danh-gia-gi",
+  "/kien-thuc-dinh-duong/caffeine-thuc-pham-bo-sung-the-thao-an-toan",
+  "/kien-thuc-dinh-duong/dong-kinh-thuoc-va-thuc-pham-tuong-tac",
+  "/kien-thuc-dinh-duong/vay-nen-an-uong-va-kiem-soat-can-nang",
+  "/kien-thuc-dinh-duong/dinh-duong-ho-tro-lanh-vet-thuong-da",
+  "/kien-thuc-dinh-duong/dinh-duong-sau-ghep-than-tacrolimus-an-toan",
+  "/kien-thuc-dinh-duong/phan-ve-do-an-ket-hop-van-dong",
+  "/kien-thuc-dinh-duong/hiv-an-toan-thuc-pham-va-tuong-tac-thuoc",
+  "/kien-thuc-dinh-duong/benh-meniere-giam-muoi-va-theo-doi-chong-mat",
+  "/kien-thuc-dinh-duong/bua-an-truoc-tap-cho-nguoi-moi-bat-dau",
+  "/kien-thuc-dinh-duong/tre-an-chon-loc-va-cach-mo-rong-thuc-pham",
+  "/kien-thuc-dinh-duong/mun-trung-ca-va-che-do-an-chi-so-duong-huyet-thap",
+  "/kien-thuc-dinh-duong/da-thuoc-nguoi-cao-tuoi-ra-soat-thuoc-va-bua-an",
+  "/kien-thuc-dinh-duong/kho-tho-khi-an-chia-bua-va-tu-the",
+  "/kien-thuc-dinh-duong/tap-luyen-khi-co-benh-man-tinh",
+  "/kien-thuc-dinh-duong/dai-thao-duong-bien-chung-mat-than-kinh-an-uong",
+  "/kien-thuc-dinh-duong/tao-bon-sau-phau-thuat",
+  "/kien-thuc-dinh-duong/viem-hong-an-uong-khi-dau",
+];
+
 const MERGED_ARTICLE_STUBS = [
   "/kien-thuc-dinh-duong/chon-dau-an-lanh-manh",
   "/kien-thuc-dinh-duong/dau-da-day-nen-an-gi",
@@ -239,5 +272,8 @@ for (const path of FOOD_SLUG_ALIASES) {
   addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
 }
 for (const path of EXTRA_SITEMAP_EXCLUDED_PATHS) {
+  addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
+}
+for (const path of THIN_ARTICLE_PATHS) {
   addWithAndWithoutSlash(SITEMAP_EXCLUDED_PATHS, path);
 }
