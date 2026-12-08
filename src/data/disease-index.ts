@@ -21,16 +21,12 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
       "tien-dai-thao-duong-di-lam-ban-ron",
       "khang-insulin-resistance",
       "com-trang-tieu-duong",
-      "sai-lam-tieu-duong-bo-com",
+      "tieu-duong-an-com-duoc-khong",
       "bun-pho-mi-duong-huyet",
-      "canh-bao-hieu-lam-com-tieu-duong",
-      "di-cho-tieu-duong"
+      "di-cho-tieu-duong",
     ],
     "menuSlugs": [
       "thuc-don-tieu-duong",
-      "thuc-don-tieu-duong-ban-ron",
-      "thuc-don-tieu-duong-binh-dan",
-      "thuc-don-tieu-duong-nguoi-gia"
     ],
     "faqAnchor": "tieu-duong",
     "toolLinks": [
@@ -51,17 +47,10 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "hubSlug": "gout-axit-uric",
     "foundationSlugs": [
       "gout",
-      "dinh-duong-benh-gout-axit-uric",
       "tang-acid-uric",
-      "tang-acid-uric-chua-gout",
-      "sai-lam-gout-chi-do-thit",
-      "canh-bao-hieu-lam-gout-dam"
     ],
     "menuSlugs": [
       "thuc-don-gout",
-      "thuc-don-gout-ban-ron",
-      "thuc-don-gout-binh-dan",
-      "thuc-don-gout-nguoi-gia"
     ],
     "faqAnchor": "gout",
     "toolLinks": [
@@ -109,12 +98,9 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "title": "Tuyến giáp • PCOS",
     "specialty": "noi-tiet",
     "foundationSlugs": [
-      "dinh-duong-basedow-cuong-giap",
-      "dinh-duong-suy-giap",
-      "suy-giap-hypothyroidism",
       "cuong-giap-basedow",
+      "suy-giap-hypothyroidism",
       "buong-trung-da-nang-pcos",
-      "dinh-duong-pcos-buong-trung-da-nang"
     ],
     "menuSlugs": [],
     "faqAnchor": "tuyen-giap",
@@ -159,18 +145,13 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
       "tang-huyet-ap",
       "tang-huyet-ap-natri-an-trong-mon-viet",
       "cao-huyet-ap-dash-diet",
-      "che-do-dash-tang-huyet-ap",
       "sai-lam-an-nhat",
-      "canh-bao-hieu-lam-an-nhat-muoi",
       "giam-muoi-mon-ngon",
       "muoi-duong-trong-thuc-pham",
-      "phu-chan-giam-muoi"
+      "phu-chan-giam-muoi",
     ],
     "menuSlugs": [
       "thuc-don-tang-huyet-ap",
-      "thuc-don-huyet-ap-ban-ron",
-      "thuc-don-huyet-ap-binh-dan",
-      "thuc-don-huyet-ap-nguoi-gia"
     ],
     "faqAnchor": "huyet-ap",
     "toolLinks": [
@@ -224,7 +205,7 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
       "gan-nhiem-mo-nafld-fructose",
       "masld-mash-gan-nhiem-mo-chuyen-hoa",
       "men-gan-cao",
-      "viem-gan-b-man-tinh",
+      "dinh-duong-viem-gan-b-man-tinh",
       "gan-do-ruou-an-uong",
       "dinh-duong-viem-gan",
       "dinh-duong-xo-gan",
@@ -236,9 +217,6 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     ],
     "menuSlugs": [
       "thuc-don-gan-nhiem-mo",
-      "thuc-don-gan-nhiem-mo-ban-ron",
-      "thuc-don-gan-nhiem-mo-binh-dan",
-      "thuc-don-gan-nhiem-mo-nguoi-gia"
     ],
     "faqAnchor": "gan",
     "toolLinks": [
@@ -260,20 +238,13 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "foundationSlugs": [
       "dau-da-day",
       "dau-da-day-hp-ca-phe-thuoc-giam-dau",
-      "dau-da-day-di-lam-dung-thuoc",
       "vi-khuan-hp-da-day",
-      "dinh-duong-da-day-trao-nguoc",
-      "dinh-duong-benh-da-day-nen-an-gi",
       "trao-nguoc-da-day",
       "trao-nguoc-ban-dem",
       "day-bung-sau-an",
-      "o-nong-nong-rat-nguc"
     ],
     "menuSlugs": [
       "thuc-don-da-day",
-      "thuc-don-da-day-ban-ron",
-      "thuc-don-da-day-binh-dan",
-      "thuc-don-da-day-nguoi-gia"
     ],
     "faqAnchor": "da-day",
     "toolLinks": [
@@ -295,14 +266,13 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
       "viem-dai-trang-tieu-hoa",
       "viem-ruot-crohn-uc",
       "dinh-duong-hoi-chung-tieu-hoa-ibs",
-      "tao-bon-ibs",
-      "ibs-an-ngoai-low-fodmap-kieu-viet",
+      "low-fodmap-kieu-viet-cho-ibs",
       "dinh-duong-benh-tri",
       "probiotic-va-duong-ruot",
       "tieu-chay-o-nguoi-lon",
       "tieu-chay-mat-nuoc",
       "tieu-chay-cap-tre-em-bu-nuoc",
-      "ngo-doc-thuc-pham-gia-dinh"
+      "ngo-doc-thuc-pham-gia-dinh",
     ],
     "menuSlugs": [],
     "faqAnchor": "tieu-hoa",
@@ -433,7 +403,6 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
       "loang-xuong",
       "thieu-vitamin-d",
       "canxi-xuong-chac-khoe",
-      "sai-lam-loang-xuong-chi-canxi"
     ],
     "menuSlugs": [],
     "faqAnchor": "xuong-khop",
@@ -477,8 +446,7 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "foundationSlugs": [
       "thieu-mau",
       "dinh-duong-thieu-vitamin-b12",
-      "sai-lam-thieu-mau-uong-sat",
-      "dinh-duong-thieu-ke-kem"
+      "dinh-duong-thieu-ke-kem",
     ],
     "menuSlugs": [],
     "toolLinks": [
@@ -704,9 +672,8 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "foundationSlugs": [
       "dinh-duong-vay-nen-psoriasis",
       "dinh-duong-eczema-viem-da-co-dia",
-      "viem-da-co-dia-eczema",
       "eczema-loai-tru-thuc-pham-dung-cach",
-      "eczema-nhat-ky-kich-hoat-bung-phat"
+      "eczema-nhat-ky-kich-hoat-bung-phat",
     ],
     "menuSlugs": [],
     "toolLinks": [
@@ -806,7 +773,7 @@ export const diseaseIndex: DiseaseIndexEntry[] = [
     "specialty": "ung-thu",
     "hubSlug": "ung-thu",
     "foundationSlugs": [
-      "ung-thu-vu-va-dau-nanh",
+      "dung-tin-ngay-sua-dau-nanh-ung-thu",
       "dinh-duong-ung-thu-vu"
     ],
     "menuSlugs": [],

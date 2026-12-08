@@ -1,14 +1,12 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-const article = { slug: "com-tam-goc-nhin-dinh-duong", title: "Cơm tấm sườn bì chả — Ngon nhưng cần chú ý đường, mỡ, muối", description: "Phân tích dinh dưỡng món cơm tấm phổ biến, cách ăn lành mạnh, gọi món thông minh.", emoji: "🍚", category: "education", categoryName: "Bài viết giáo dục", date: "2026-06-02", readTime: 6, featured: false };
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["com-tam-goc-nhin-dinh-duong"];
 ---
 
 <ArticleLayout article={article as any}>
-
-Cơm tấm sườn bì chả là món ăn sáng/trưa yêu thích của hàng triệu người Việt. Ngon, no, rẻ — nhưng ẩn chứa khá nhiều đường, mỡ và muối.
-
-## 🍚 Cơm tấm thường có bao nhiêu calo?
-
+<p>Cơm tấm sườn bì chả là món ăn sáng/trưa yêu thích của hàng triệu người Việt. Ngon, no, rẻ — nhưng ẩn chứa khá nhiều đường, mỡ và muối.</p>
+<h2>Cơm tấm thường có bao nhiêu calo?</h2>
 <table>
 <thead>
 <tr>
@@ -55,39 +53,35 @@ Cơm tấm sườn bì chả là món ăn sáng/trưa yêu thích của hàng tr
 </tr>
 </tbody>
 </table>
-> **Một suất cơm tấm đầy đủ có thể chiếm 40-50% năng lượng cả ngày và gần như toàn bộ lượng muối cho phép.**
-
-## ⚠️ 3 vấn đề chính
-
-### 1. Đường — sườn ướp rất ngọt
-
-Sườn ướp với đường, nước mắm, dầu hào — một miếng sườn có thể chứa 10-15g đường. Thêm bì (thịt da heo trộn thính) cũng được ướp ngọt.
-
-**Cách xử lý:**
-- Gọi "bớt mỡ hành" — mỡ hành thường có đường
-- Không chan nước mắm lên cơm — nước mắm pha rất ngọt
-- Chấm nước mắm riêng, pha loãng
-
-### 2. Mỡ — sườn nhiều mỡ + mỡ hành + đồ chua dầu
-
-Sườn heo thường có tỉ lệ mỡ 20-30%. Thêm mỡ hành, mỡ trên bì, chả chiên → tổng chất béo có thể lên 25-30g.
-
-**Cách xử lý:**
-- Chọn miếng sườn nạc (gọi riêng)
-- Bỏ mỡ hành
-- Cơm tấm bì chả: chả chiên thường nhiều dầu — có thể bỏ
-
-### 3. Muối — sườn ướp + nước mắm + đồ chua
-
-Sườn ướp mặn ngọt, thêm nước mắm chan, thêm đồ chua — tổng muối có thể 4-5g, gần bằng giới hạn cả ngày.
-
-**Cách xử lý:**
-- Gọi "bớt nước mắm"
-- Không ăn hết đồ chua (dưa leo, cà rốt ngâm — muối + đường)
-- Tự pha nước chấm loãng
-
-## ✅ 5 mẹo gọi cơm tấm lành mạnh
-
+<blockquote>
+<p><strong>Một suất cơm tấm đầy đủ có thể chiếm 40-50% năng lượng cả ngày và gần như toàn bộ lượng muối cho phép.</strong></p>
+</blockquote>
+<h2>3 vấn đề chính</h2>
+<h3>1. Đường — sườn ướp rất ngọt</h3>
+<p>Sườn ướp với đường, nước mắm, dầu hào — một miếng sườn có thể chứa 10-15g đường. Thêm bì (thịt da heo trộn thính) cũng được ướp ngọt.</p>
+<p><strong>Cách xử lý:</strong></p>
+<ul>
+<li>Gọi "bớt mỡ hành" — mỡ hành thường có đường</li>
+<li>Không chan nước mắm lên cơm — nước mắm pha rất ngọt</li>
+<li>Chấm nước mắm riêng, pha loãng</li>
+</ul>
+<h3>2. Mỡ — sườn nhiều mỡ + mỡ hành + đồ chua dầu</h3>
+<p>Sườn heo thường có tỉ lệ mỡ 20-30%. Thêm mỡ hành, mỡ trên bì, chả chiên → tổng chất béo có thể lên 25-30g.</p>
+<p><strong>Cách xử lý:</strong></p>
+<ul>
+<li>Chọn miếng sườn nạc (gọi riêng)</li>
+<li>Bỏ mỡ hành</li>
+<li>Cơm tấm bì chả: chả chiên thường nhiều dầu — có thể bỏ</li>
+</ul>
+<h3>3. Muối — sườn ướp + nước mắm + đồ chua</h3>
+<p>Sườn ướp mặn ngọt, thêm nước mắm chan, thêm đồ chua — tổng muối có thể 4-5g, gần bằng giới hạn cả ngày.</p>
+<p><strong>Cách xử lý:</strong></p>
+<ul>
+<li>Gọi "bớt nước mắm"</li>
+<li>Không ăn hết đồ chua (dưa leo, cà rốt ngâm — muối + đường)</li>
+<li>Tự pha nước chấm loãng</li>
+</ul>
+<h2>5 mẹo gọi cơm tấm lành mạnh</h2>
 <table>
 <thead>
 <tr>
@@ -118,6 +112,7 @@ Sườn ướp mặn ngọt, thêm nước mắm chan, thêm đồ chua — tổ
 </tr>
 </tbody>
 </table>
-> **Kết luận:** Cơm tấm là món ngon, no, rẻ — nhưng ăn thường xuyên dễ tăng cân, tăng huyết áp. Chỉ cần vài mẹo nhỏ khi gọi: bỏ mỡ hành, bớt nước mắm, thêm rau, chọn sườn nạc — là có thể ăn lành mạnh hơn nhiều.
-
+<blockquote>
+<p><strong>Kết luận:</strong> Cơm tấm là món ngon, no, rẻ — nhưng ăn thường xuyên dễ tăng cân, tăng huyết áp. Chỉ cần vài mẹo nhỏ khi gọi: bỏ mỡ hành, bớt nước mắm, thêm rau, chọn sườn nạc — là có thể ăn lành mạnh hơn nhiều.</p>
+</blockquote>
 </ArticleLayout>

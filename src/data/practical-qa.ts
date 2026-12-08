@@ -166,7 +166,7 @@ const qa: Record<string, PracticalQA> = {
     whenDoctor: "Suy dinh dưỡng nặng (sụt >10% cân trong 3 tháng), hoặc không ăn được qua miệng.",
     summary: "Người ung thư cần ăn đủ đạm và năng lượng — không kiêng khem quá mức trừ khi có chỉ định.",
   },
-  "tao-bon-ibs": {
+  "dinh-duong-hoi-chung-tieu-hoa-ibs": {
     canEat: "Có, tăng chất xơ và nước là chìa khóa. Với IBS: thử Low FODMAP.",
     howMuch: "Chất xơ: 25-30g/ngày (tăng từ từ). Nước: 2-2.5 lít/ngày. Với IBS: thử 2 tuần Low FODMAP.",
     swapWith: "Rau luộc thay rau sống nếu đầy hơi. Chuối chín thay táo (ít FODMAP). Sữa chua thay sữa tươi.",

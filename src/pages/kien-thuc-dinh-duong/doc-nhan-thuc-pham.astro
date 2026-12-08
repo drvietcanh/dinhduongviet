@@ -1,29 +1,26 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-const article = { slug: "doc-nhan-thuc-pham", title: "Cách đọc nhãn sữa, bánh, ngũ cốc, nước uống — Chống bị marketing dẫn dắt", description: "Hướng dẫn đọc bảng dinh dưỡng và thành phần trên nhãn thực phẩm Việt Nam. Biết ngay sản phẩm nào đáng mua.", emoji: "🏷️", category: "education", categoryName: "Bài viết giáo dục", date: "2026-06-02", readTime: 7, featured: false };
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["doc-nhan-thuc-pham"];
 ---
 
 <ArticleLayout article={article as any}>
-
-Bao bì thực phẩm thường được thiết kế để **bán hàng**, không phải để **thông tin dinh dưỡng**. "Ít đường" có thể vẫn ngọt. "Giàu canxi" có thể ít đạm. Bài này giúp bạn đọc nhãn thông minh.
-
-## 📋 Nhãn thực phẩm Việt Nam có gì?
-
-Theo QCVN, nhãn thực phẩm Việt Nam phải có:
-
-1. **Tên sản phẩm**
-2. **Danh sách thành phần** (theo thứ tự từ nhiều đến ít)
-3. **Bảng dinh dưỡng** (năng lượng, đạm, béo, carb, natri...)
-4. **Hạn sử dụng**
-5. **Khối lượng tịnh**
-6. **Tên và địa chỉ nhà sản xuất**
-
-> **Quan trọng nhất:** Danh sách thành phần và bảng dinh dưỡng.
-
----
-
-## 🥇 Đọc thành phần: Thành phần nào nhiều nhất, ghi trước
-
+<p>Bao bì thực phẩm thường được thiết kế để <strong>bán hàng</strong>, không phải để <strong>thông tin dinh dưỡng</strong>. "Ít đường" có thể vẫn ngọt. "Giàu canxi" có thể ít đạm. Bài này giúp bạn đọc nhãn thông minh.</p>
+<h2>Nhãn thực phẩm Việt Nam có gì?</h2>
+<p>Theo QCVN, nhãn thực phẩm Việt Nam phải có:</p>
+<ol>
+<li><strong>Tên sản phẩm</strong></li>
+<li><strong>Danh sách thành phần</strong> (theo thứ tự từ nhiều đến ít)</li>
+<li><strong>Bảng dinh dưỡng</strong> (năng lượng, đạm, béo, carb, natri...)</li>
+<li><strong>Hạn sử dụng</strong></li>
+<li><strong>Khối lượng tịnh</strong></li>
+<li><strong>Tên và địa chỉ nhà sản xuất</strong></li>
+</ol>
+<blockquote>
+<p><strong>Quan trọng nhất:</strong> Danh sách thành phần và bảng dinh dưỡng.</p>
+</blockquote>
+<hr />
+<h2>Đọc thành phần: Thành phần nào nhiều nhất, ghi trước</h2>
 <table>
 <thead>
 <tr>
@@ -34,7 +31,7 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 <tbody>
 <tr>
 <td>Thành phần đầu tiên</td>
-<td>**Chiếm nhiều nhất** trong sản phẩm</td>
+<td><strong>Chiếm nhiều nhất</strong> trong sản phẩm</td>
 </tr>
 <tr>
 <td>Thành phần thứ 2</td>
@@ -46,22 +43,18 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 </tr>
 </tbody>
 </table>
-### Ví dụ: Đọc nhãn sữa hạt
-
-> **Thành phần:** Nước lọc, đường, hạt điều, dầu thực vật, chất ổn định...
-
-→ **Đường là thành phần thứ 2** → sản phẩm có thể có nhiều đường hơn hạt điều!
-
-### Ví dụ: Đọc nhãn ngũ cốc
-
-> **Thành phần:** Bột mì, đường, dầu thực vật, cacao, sữa bột...
-
-→ **Đường đứng thứ 2** → ngũ cốc này ngọt, không phải loại lành mạnh.
-
----
-
-## 🥈 Đọc bảng dinh dưỡng: 5 chỉ số chính
-
+<h3>Ví dụ: Đọc nhãn sữa hạt</h3>
+<blockquote>
+<p><strong>Thành phần:</strong> Nước lọc, đường, hạt điều, dầu thực vật, chất ổn định...</p>
+</blockquote>
+<p>→ <strong>Đường là thành phần thứ 2</strong> → sản phẩm có thể có nhiều đường hơn hạt điều!</p>
+<h3>Ví dụ: Đọc nhãn ngũ cốc</h3>
+<blockquote>
+<p><strong>Thành phần:</strong> Bột mì, đường, dầu thực vật, cacao, sữa bột...</p>
+</blockquote>
+<p>→ <strong>Đường đứng thứ 2</strong> → ngũ cốc này ngọt, không phải loại lành mạnh.</p>
+<hr />
+<h2>Đọc bảng dinh dưỡng: 5 chỉ số chính</h2>
 <table>
 <thead>
 <tr>
@@ -72,36 +65,34 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 </thead>
 <tbody>
 <tr>
-<td>**Năng lượng**</td>
+<td><strong>Năng lượng</strong></td>
 <td>Phù hợp nhu cầu</td>
 <td>Quá cao so với kích thước phần</td>
 </tr>
 <tr>
-<td>**Đạm**</td>
+<td><strong>Đạm</strong></td>
 <td>Cao (trên 3g/100ml với sữa)</td>
 <td>Thấp</td>
 </tr>
 <tr>
-<td>**Chất béo bão hòa**</td>
+<td><strong>Chất béo bão hòa</strong></td>
 <td>Thấp (dưới 3g/100g)</td>
 <td>Cao (trên 5g/100g)</td>
 </tr>
 <tr>
-<td>**Đường**</td>
+<td><strong>Đường</strong></td>
 <td>Thấp (dưới 5g/100g hoặc 100ml)</td>
 <td>Cao (trên 10g/100g)</td>
 </tr>
 <tr>
-<td>**Natri (muối)**</td>
+<td><strong>Natri (muối)</strong></td>
 <td>Thấp (dưới 200mg/phần)</td>
 <td>Cao (trên 400mg/phần)</td>
 </tr>
 </tbody>
 </table>
----
-
-## 🥉 "Bẫy marketing" thường gặp
-
+<hr />
+<h2>"Bẫy marketing" thường gặp</h2>
 <table>
 <thead>
 <tr>
@@ -111,34 +102,33 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 </thead>
 <tbody>
 <tr>
-<td>**"Ít đường"**</td>
+<td><strong>"Ít đường"</strong></td>
 <td>Có thể vẫn có 10-15g đường/100g — chỉ ít hơn bản thường. Xem bảng dinh dưỡng</td>
 </tr>
 <tr>
-<td>**"Không đường"**</td>
+<td><strong>"Không đường"</strong></td>
 <td>Có thể có đường tự nhiên (từ trái cây, sữa). Xem "đường" trong bảng</td>
 </tr>
 <tr>
-<td>**"Giàu canxi"**</td>
+<td><strong>"Giàu canxi"</strong></td>
 <td>Có thể nhiều canxi nhưng ít đạm — sữa hạt điển hình</td>
 </tr>
 <tr>
-<td>**"Tách béo"**</td>
+<td><strong>"Tách béo"</strong></td>
 <td>Bỏ béo nhưng có thể thêm đường để ngon</td>
 </tr>
 <tr>
-<td>**"Tự nhiên"**</td>
+<td><strong>"Tự nhiên"</strong></td>
 <td>Không có định nghĩa pháp lý — có thể vẫn nhiều đường/muối</td>
 </tr>
 <tr>
-<td>**"0g chất béo chuyển hóa"**</td>
+<td><strong>"0g chất béo chuyển hóa"</strong></td>
 <td>Luật VN cho phép ghi 0 nếu dưới 0.5g/phần — ăn nhiều vẫn có thể nạp đáng kể</td>
 </tr>
 </tbody>
 </table>
-### Ví dụ thực tế
-
-**Sữa hạt óc chó (nhãn ghi "Giàu canxi, ít béo"):**
+<h3>Ví dụ thực tế</h3>
+<p><strong>Sữa hạt óc chó (nhãn ghi "Giàu canxi, ít béo"):</strong></p>
 <table>
 <thead>
 <tr>
@@ -164,18 +154,15 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 <td>⚠️ Trung bình</td>
 </tr>
 <tr>
-<td>**Thành phần**</td>
+<td><strong>Thành phần</strong></td>
 <td>Nước, đường, óc chó (3%),...</td>
 <td>⚠️ Đường nhiều hơn óc chó</td>
 </tr>
 </tbody>
 </table>
-→ Sản phẩm này **bổ sung canxi**, nhưng **ít đạm, có đường, không như quảng cáo.**
-
----
-
-## ✅ Checklist chọn thực phẩm đóng gói
-
+<p>→ Sản phẩm này <strong>bổ sung canxi</strong>, nhưng <strong>ít đạm, có đường, không như quảng cáo.</strong></p>
+<hr />
+<h2>Checklist chọn thực phẩm đóng gói</h2>
 <table>
 <thead>
 <tr>
@@ -210,6 +197,68 @@ Theo QCVN, nhãn thực phẩm Việt Nam phải có:
 </tr>
 </tbody>
 </table>
-> **Kết luận:** Đừng chỉ tin vào mặt trước bao bì — hãy lật ra sau và đọc bảng dinh dưỡng + thành phần. 3 điều cần nhớ: (1) Thành phần đầu là gì? (2) Đường bao nhiêu? (3) Đạm/Chất xơ có đáng kể không? Tập thói quen này giúp bạn bớt bị marketing dẫn dắt khi chọn thực phẩm.
-
+<blockquote>
+<p><strong>Kết luận:</strong> Đừng chỉ tin vào mặt trước bao bì — hãy lật ra sau và đọc bảng dinh dưỡng + thành phần. 3 điều cần nhớ: (1) Thành phần đầu là gì? (2) Đường bao nhiêu? (3) Đạm/Chất xơ có đáng kể không? Tập thói quen này giúp bạn bớt bị marketing dẫn dắt khi chọn thực phẩm.</p>
+</blockquote>
+<hr />
+<h2>Ví dụ giải mã nhãn dinh dưỡng mẫu</h2>
+<div class="section card">
+    <div class="nl-layout">
+      <div class="nl-label">
+        <div class="nl-title">THÔNG TIN DINH DƯỠNG</div>
+        <div class="nl-line"><span>Khẩu phần: 1 gói (75g)</span></div>
+        <div class="nl-line"><span>Số khẩu phần: 1</span></div>
+        <div class="nl-line nl-divider"></div>
+        <div class="nl-line"><span class="nl-head">Năng lượng</span><span class="nl-val">350 kcal</span><span class="nl-pct">18%*</span></div>
+        <div class="nl-line"><span class="nl-head">Chất đạm</span><span class="nl-val">6g</span><span class="nl-pct">10%</span></div>
+        <div class="nl-line"><span class="nl-head">Chất béo</span><span class="nl-val">16g</span><span class="nl-pct">24%</span></div>
+        <div class="nl-line sub"><span class="nl-head">- Chất béo bão hòa</span><span class="nl-val">7g</span><span class="nl-pct">35%</span></div>
+        <div class="nl-line"><span class="nl-head">Carbohydrate</span><span class="nl-val">45g</span><span class="nl-pct">15%</span></div>
+        <div class="nl-line sub"><span class="nl-head">- Đường</span><span class="nl-val">2g</span><span class="nl-pct">—</span></div>
+        <div class="nl-line"><span class="nl-head">Chất xơ</span><span class="nl-val">1g</span><span class="nl-pct">4%</span></div>
+        <div class="nl-line"><span class="nl-head">Natri</span><span class="nl-val">1180mg</span><span class="nl-pct">59%**</span></div>
+        <div class="nl-foot">* % dựa trên khẩu phần 2.000 kcal/ngày<br/>** Một gói Hảo Hảo đã chứa ~59% nhu cầu muối tối đa/ngày!</div>
+      </div>
+      <div class="nl-guide">
+        <h3>🔍 Cách đọc</h3>
+        <ol style="padding-left:16px;line-height:1.8;">
+          <li><strong>Khẩu phần</strong> — Kiểm tra một "khẩu phần" là bao nhiêu. Nhà sản xuất có thể để khẩu phần rất nhỏ để số calo trông thấp.</li>
+          <li><strong>% Giá trị dinh dưỡng</strong> — Là % so với nhu cầu 1 ngày (dựa trên 2.000 kcal).
+            <ul><li>🟢 <strong>&lt; 5%</strong> = thấp, tốt (cho chất béo, natri, đường)</li>
+            <li>🔴 <strong>&gt; 20%</strong> = cao, cần cân nhắc</li></ul>
+          </li>
+          <li><strong>Chất béo bão hòa</strong> — Nên &lt; 10g/ngày. Hạn chế nếu &gt; 3g/khẩu phần.</li>
+          <li><strong>Đường</strong> — WHO khuyến nghị &lt; 25g/ngày. &gt; 10g/khẩu phần là nhiều.</li>
+          <li><strong>Natri</strong> — WHO khuyến nghị dưới 2.000mg/ngày cho người lớn; một số nhãn dùng mốc tham chiếu 2.300mg. &gt; 400mg/khẩu phần là cao.</li>
+          <li><strong>Chất xơ</strong> — Nên &ge; 25g/ngày. &gt; 3g/khẩu phần là tốt. &gt; 5g là rất tốt.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+<h2>Mẹo nhanh khi chọn mua thực phẩm đóng gói</h2>
+<div class="section card">
+    <p class="muted">Các mốc dưới đây là gợi ý sàng lọc nhanh cho người trưởng thành nói chung; người tăng huyết áp, đái tháo đường, bệnh thận, suy tim, phụ nữ mang thai hoặc trẻ nhỏ nên cá nhân hóa theo chỉ định bác sĩ/chuyên gia dinh dưỡng.</p>
+    <div class="grid two" style="gap:12px;">
+      <div style="background:var(--brand-light);padding:12px;border-radius:8px;border:1px solid var(--brand-light2);">
+        <h4>🟢 NÊN MUA nếu</h4>
+        <ul style="font-size:0.88rem;line-height:1.6;padding-left:16px;">
+          <li>Xơ &ge; 3g/khẩu phần</li>
+          <li>Đạm &ge; 10g/khẩu phần (món chính)</li>
+          <li>Natri &lt; 120mg/100g</li>
+          <li>Đường &lt; 5g/khẩu phần</li>
+          <li>Ít béo bão hòa</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface-danger);padding:12px;border-radius:8px;border:1px solid var(--border-danger);">
+        <h4>🔴 HẠN CHẾ nếu</h4>
+        <ul style="font-size:0.88rem;line-height:1.6;padding-left:16px;">
+          <li>Natri &gt; 400mg/khẩu phần</li>
+          <li>Đường &gt; 10g/khẩu phần</li>
+          <li>Béo bão hòa &gt; 3g/khẩu phần</li>
+          <li>% năng lượng từ đường &gt; 10%</li>
+          <li>Khẩu phần "ảo" (gói nhỏ nhưng để khẩu phần lớn)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </ArticleLayout>

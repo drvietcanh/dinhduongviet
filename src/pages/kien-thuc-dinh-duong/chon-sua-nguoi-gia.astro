@@ -1,14 +1,12 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-const article = { slug: "chon-sua-nguoi-gia", title: "Cách chọn sữa cho người lớn tuổi", description: "Người già nên uống sữa gì? Sữa bột, sữa tươi, sữa hạt, sữa dinh dưỡng — so sánh và hướng dẫn chọn.", emoji: "🥛", category: "education", categoryName: "Bài viết giáo dục", date: "2026-06-02", readTime: 7, featured: false };
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["chon-sua-nguoi-gia"];
 ---
 
 <ArticleLayout article={article as any}>
-
-Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưng thị trường có quá nhiều loại sữa — sữa tươi, sữa bột, sữa hạt, sữa dinh dưỡng — khiến người mua dễ bị quảng cáo dẫn dắt.
-
-## 🥛 Người già cần gì ở sữa?
-
+<p>Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưng thị trường có quá nhiều loại sữa — sữa tươi, sữa bột, sữa hạt, sữa dinh dưỡng — khiến người mua dễ bị quảng cáo dẫn dắt.</p>
+<h2>Người già cần gì ở sữa?</h2>
 <table>
 <thead>
 <tr>
@@ -18,29 +16,28 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 </thead>
 <tbody>
 <tr>
-<td>**Canxi cao**</td>
+<td><strong>Canxi cao</strong></td>
 <td>Chống loãng xương — người già cần 1200mg canxi/ngày</td>
 </tr>
 <tr>
-<td>**Vitamin D**</td>
+<td><strong>Vitamin D</strong></td>
 <td>Giúp hấp thu canxi — người già ít ra nắng</td>
 </tr>
 <tr>
-<td>**Đạm**</td>
+<td><strong>Đạm</strong></td>
 <td>Chống teo cơ (sarcopenia) — cần 1-1.2g đạm/kg/ngày</td>
 </tr>
 <tr>
-<td>**Ít đường**</td>
+<td><strong>Ít đường</strong></td>
 <td>Người lớn tuổi dễ gặp đái tháo đường hoặc tiền đái tháo đường</td>
 </tr>
 <tr>
-<td>**Ít muối**</td>
+<td><strong>Ít muối</strong></td>
 <td>Người già thường có huyết áp cao</td>
 </tr>
 </tbody>
 </table>
-## 📊 So sánh các loại sữa
-
+<h2>So sánh các loại sữa</h2>
 <table>
 <thead>
 <tr>
@@ -54,7 +51,7 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 </thead>
 <tbody>
 <tr>
-<td>**Sữa tươi không đường**</td>
+<td><strong>Sữa tươi không đường</strong></td>
 <td>3-3.5g</td>
 <td>120mg</td>
 <td>5g</td>
@@ -62,7 +59,7 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 <td>Dễ đầy bụng nếu không dung nạp lactose</td>
 </tr>
 <tr>
-<td>**Sữa bột không đường** (pha theo hướng dẫn)</td>
+<td><strong>Sữa bột không đường</strong> (pha theo hướng dẫn)</td>
 <td>3-3.5g</td>
 <td>120mg</td>
 <td>5g</td>
@@ -70,7 +67,7 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 <td>Phải pha — bất tiện</td>
 </tr>
 <tr>
-<td>**Sữa dinh dưỡng** (Ensure, Prosure, Glucerna)</td>
+<td><strong>Sữa dinh dưỡng</strong> (Ensure, Prosure, Glucerna)</td>
 <td>4-5g</td>
 <td>150-180mg</td>
 <td>10-15g</td>
@@ -78,15 +75,15 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 <td>Đắt; thường có đường — xem kỹ loại</td>
 </tr>
 <tr>
-<td>**Sữa hạt** (điều, óc chó, gạo)</td>
+<td><strong>Sữa hạt</strong> (điều, óc chó, gạo)</td>
 <td>0.3-1g</td>
 <td>20-50mg</td>
 <td>1-3g</td>
 <td>không có lactose</td>
-<td>**Ít đạm, ít canxi** — không thay thế được sữa bò</td>
+<td><strong>Ít đạm, ít canxi</strong> — không thay thế được sữa bò</td>
 </tr>
 <tr>
-<td>**Sữa đậu nành** (có bổ sung canxi)</td>
+<td><strong>Sữa đậu nành</strong> (có bổ sung canxi)</td>
 <td>3-4g</td>
 <td>120mg</td>
 <td>1-3g</td>
@@ -94,15 +91,15 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 <td>Chọn loại có canxi</td>
 </tr>
 <tr>
-<td>**Sữa đặc có đường**</td>
+<td><strong>Sữa đặc có đường</strong></td>
 <td>2.5g</td>
 <td>90mg</td>
-<td>**45g**</td>
+<td><strong>45g</strong></td>
 <td>Giá rẻ</td>
 <td>Quá ngọt — không cho người già</td>
 </tr>
 <tr>
-<td>**Sữa chua**</td>
+<td><strong>Sữa chua</strong></td>
 <td>3-4g</td>
 <td>120mg</td>
 <td>4-10g</td>
@@ -111,10 +108,8 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 </tr>
 </tbody>
 </table>
-## ✅ Cách chọn sữa cho người già
-
-### Bước 1: Xác định nhu cầu
-
+<h2>Cách chọn sữa cho người già</h2>
+<h3>Bước 1: Xác định nhu cầu</h3>
 <table>
 <thead>
 <tr>
@@ -153,8 +148,7 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 </tr>
 </tbody>
 </table>
-### Bước 2: Đọc nhãn
-
+<h3>Bước 2: Đọc nhãn</h3>
 <table>
 <thead>
 <tr>
@@ -185,10 +179,9 @@ Sữa là nguồn canxi và đạm quan trọng cho người lớn tuổi. Nhưn
 </tr>
 </tbody>
 </table>
-### Bước 3: Lượng uống
-
-Người già nên uống **300-500ml sữa/ngày** (tương đương 1.5-2 ly sữa). Uống 1 ly sáng + 1 ly tối trước ngủ 1 giờ.
-
-> **Kết luận:** Với nhiều người lớn tuổi, **sữa tươi không đường** hoặc **sữa bột không đường** là lựa chọn thực tế vì có đạm, canxi và ít đường hơn. Sữa dinh dưỡng nên dùng khi ăn kém, suy dinh dưỡng hoặc có chỉ định. Sữa hạt cần đọc nhãn vì nhiều loại ít đạm/canxi nếu không được tăng cường.
-
+<h3>Bước 3: Lượng uống</h3>
+<p>Người già nên uống <strong>300-500ml sữa/ngày</strong> (tương đương 1.5-2 ly sữa). Uống 1 ly sáng + 1 ly tối trước ngủ 1 giờ.</p>
+<blockquote>
+<p><strong>Kết luận:</strong> Với nhiều người lớn tuổi, <strong>sữa tươi không đường</strong> hoặc <strong>sữa bột không đường</strong> là lựa chọn thực tế vì có đạm, canxi và ít đường hơn. Sữa dinh dưỡng nên dùng khi ăn kém, suy dinh dưỡng hoặc có chỉ định. Sữa hạt cần đọc nhãn vì nhiều loại ít đạm/canxi nếu không được tăng cường.</p>
+</blockquote>
 </ArticleLayout>

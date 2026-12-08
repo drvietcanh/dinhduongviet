@@ -1,14 +1,12 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-const article = { slug: "an-quan-khi-benh-nen", title: "Ăn quán khi bị đái tháo đường, tăng huyết áp, gout — Cần biết gì?", description: "Hướng dẫn ăn ngoài hàng quán cho người có bệnh nền: đái tháo đường, tăng huyết áp, gout.", emoji: "🍽️", category: "education", categoryName: "Bài viết giáo dục", date: "2026-06-02", readTime: 7, featured: false };
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["an-quan-khi-benh-nen"];
 ---
 
 <ArticleLayout article={article as any}>
-
-Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi lại hoặc gia đình. Khi bệnh đang ổn định, việc ăn quán có thể an toàn hơn nếu chọn món có chủ đích, điều chỉnh khẩu phần, giảm nước chấm/gia vị và theo dõi đáp ứng cá nhân.
-
-## 🍽️ Nguyên tắc chung cho mọi bệnh
-
+<p>Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi lại hoặc gia đình. Khi bệnh đang ổn định, việc ăn quán có thể an toàn hơn nếu chọn món có chủ đích, điều chỉnh khẩu phần, giảm nước chấm/gia vị và theo dõi đáp ứng cá nhân.</p>
+<h2>Nguyên tắc chung cho mọi bệnh</h2>
 <table>
 <thead>
 <tr>
@@ -39,12 +37,9 @@ Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi 
 </tr>
 </tbody>
 </table>
----
-
-## 🩸 Nếu bị đái tháo đường
-
-### Món nên gọi
-
+<hr />
+<h2>Nếu bị đái tháo đường</h2>
+<h3>Món nên gọi</h3>
 <table>
 <thead>
 <tr>
@@ -67,24 +62,21 @@ Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi 
 </tr>
 </tbody>
 </table>
-### Món tránh
-
-- Cơm chiên, mì xào (nhiều dầu + tinh bột)
-- Chè, kem, nước ngọt (đường)
-- Nước chấm ngọt (tương ớt, sốt cà)
-- Cơm tấm (sườn ướp nhiều đường)
-
-### Mẹo
-
-- Ăn rau trước, đạm giữa, tinh bột cuối
-- Đo đường huyết trước và 2h sau ăn để biết món nào ảnh hưởng thế nào
-
----
-
-## 🫗 Nếu bị tăng huyết áp
-
-### Món nên gọi
-
+<h3>Món tránh</h3>
+<ul>
+<li>Cơm chiên, mì xào (nhiều dầu + tinh bột)</li>
+<li>Chè, kem, nước ngọt (đường)</li>
+<li>Nước chấm ngọt (tương ớt, sốt cà)</li>
+<li>Cơm tấm (sườn ướp nhiều đường)</li>
+</ul>
+<h3>Mẹo</h3>
+<ul>
+<li>Ăn rau trước, đạm giữa, tinh bột cuối</li>
+<li>Đo đường huyết trước và 2h sau ăn để biết món nào ảnh hưởng thế nào</li>
+</ul>
+<hr />
+<h2>Nếu bị tăng huyết áp</h2>
+<h3>Món nên gọi</h3>
 <table>
 <thead>
 <tr>
@@ -107,24 +99,21 @@ Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi 
 </tr>
 </tbody>
 </table>
-### Món tránh
-
-- Món kho, rim, lẩu (nhiều muối)
-- Dưa muối, cà muối (rất mặn)
-- Nước chấm mặn (nước mắm nguyên chất)
-- Bia rượu
-
-### Mẹo
-
-- Tự pha nước chấm: 1 mắm + 3-4 nước + chanh + tỏi ớt
-- Mang theo chai nước lọc — tránh mua nước ngọt
-
----
-
-## 🦶 Nếu bị gout
-
-### Món nên gọi
-
+<h3>Món tránh</h3>
+<ul>
+<li>Món kho, rim, lẩu (nhiều muối)</li>
+<li>Dưa muối, cà muối (rất mặn)</li>
+<li>Nước chấm mặn (nước mắm nguyên chất)</li>
+<li>Bia rượu</li>
+</ul>
+<h3>Mẹo</h3>
+<ul>
+<li>Tự pha nước chấm: 1 mắm + 3-4 nước + chanh + tỏi ớt</li>
+<li>Mang theo chai nước lọc — tránh mua nước ngọt</li>
+</ul>
+<hr />
+<h2>Nếu bị gout</h2>
+<h3>Món nên gọi</h3>
 <table>
 <thead>
 <tr>
@@ -147,23 +136,21 @@ Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi 
 </tr>
 </tbody>
 </table>
-### Món tránh
-
-- Nội tạng (gan, lòng, bao tử)
-- Hải sản có vỏ (tôm, cua, ghẹ, sò)
-- Nước hầm xương, nước dùng đậm
-- Bia rượu
-- Nước ngọt
-
-### Mẹo
-
-- Uống nước vừa đủ trong ngày; tránh để quá khát hoặc nước tiểu quá cô đặc
-- Chọn đậu hũ, trứng, rau làm món chính
-
----
-
-## 📋 Checklist khi ăn ngoài
-
+<h3>Món tránh</h3>
+<ul>
+<li>Nội tạng (gan, lòng, bao tử)</li>
+<li>Hải sản có vỏ (tôm, cua, ghẹ, sò)</li>
+<li>Nước hầm xương, nước dùng đậm</li>
+<li>Bia rượu</li>
+<li>Nước ngọt</li>
+</ul>
+<h3>Mẹo</h3>
+<ul>
+<li>Uống nước vừa đủ trong ngày; tránh để quá khát hoặc nước tiểu quá cô đặc</li>
+<li>Chọn đậu hũ, trứng, rau làm món chính</li>
+</ul>
+<hr />
+<h2>Checklist khi ăn ngoài</h2>
 <table>
 <thead>
 <tr>
@@ -194,6 +181,7 @@ Nhiều người có bệnh nền vẫn phải ăn ngoài vì công việc, đi 
 </tr>
 </tbody>
 </table>
-> **Mẹo:** Không ngại gọi món theo nhu cầu sức khỏe — bạn là khách hàng, bạn có quyền yêu cầu. Một quán tốt là quán sẵn sàng đáp ứng yêu cầu của bạn. Nếu không thể điều chỉnh → chọn quán khác.
-
+<blockquote>
+<p><strong>Mẹo:</strong> Không ngại gọi món theo nhu cầu sức khỏe — bạn là khách hàng, bạn có quyền yêu cầu. Một quán tốt là quán sẵn sàng đáp ứng yêu cầu của bạn. Nếu không thể điều chỉnh → chọn quán khác.</p>
+</blockquote>
 </ArticleLayout>
