@@ -377,10 +377,11 @@ const quickStarts = [
     }
     .sp-tab:hover { border-color: var(--brand); transform: translateY(-1px); box-shadow: var(--shadow); color: var(--brand); }
     .sp-tab.sp-active { background: var(--brand-light); color: var(--brand-dark); border-color: var(--brand-light2); font-weight: 600; box-shadow: none; transform: none; }
+    :global([data-theme="dark"]) .sp-tab.sp-active { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
     .sp-count {
       display: inline-block;
       margin-left: 4px;
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
       opacity: 0.7;
     }
 
@@ -415,6 +416,7 @@ const quickStarts = [
     }
     .aud-btn:hover { border-color: var(--brand); color: var(--ink); box-shadow: var(--shadow); transform: translateY(-1px); }
     .aud-btn.aud-active { background: var(--brand-light); color: var(--brand); border-color: var(--brand-light2); font-weight: 600; box-shadow: none; transform: none; }
+    :global([data-theme="dark"]) .aud-btn.aud-active { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
 
     /* Sections */
     .ki-section {
@@ -445,7 +447,7 @@ const quickStarts = [
     .spec-emoji { font-size: 1.2rem; }
     .spec-name { font-size: 0.95rem; }
     .spec-count {
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       color: var(--ink-tertiary);
       font-weight: 400;
     }
@@ -476,7 +478,7 @@ const quickStarts = [
       padding-left: 10px;
     }
     .sub-count {
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
       color: var(--ink-tertiary);
       font-weight: 400;
     }
@@ -498,6 +500,17 @@ const quickStarts = [
     .ki-footer-links p { margin-bottom: 12px; }
     .ki-footer-links .ki-actions { justify-content: center; }
 
+    @media (max-width: 768px) {
+      .sp-tab {
+        min-height: 44px;
+        padding: 8px 14px;
+        font-size: 0.8125rem;
+      }
+      .aud-btn {
+        min-height: 44px;
+        font-size: 0.8125rem;
+      }
+    }
     @media (max-width: 640px) {
       .ki-page { padding-inline: 1rem; }
       .ki-hero h1 { font-size: 1.6rem; }
@@ -527,14 +540,14 @@ const quickStarts = [
       }
       .ki-tabs::-webkit-scrollbar { display: none; }
       .sp-tab {
-        font-size: 0.78rem;
-        padding: 6px 10px;
-        min-height: 38px;
+        font-size: 0.8125rem;
+        padding: 8px 12px;
+        min-height: 44px;
         flex: 0 0 auto;
         scroll-snap-align: start;
       }
       .aud-btn {
-        min-height: 36px;
+        min-height: 44px;
         text-align: left;
       }
       .ki-section-title {

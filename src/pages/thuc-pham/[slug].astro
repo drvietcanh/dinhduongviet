@@ -342,7 +342,15 @@ var foodSchema = {
   </div>
 
   <section class="section">
-    <PortionCalculator nutrients={food.nutrients} baseAmountG={100} defaultAmountG={100} title={`Đổi khẩu phần ${food.name}`} />
+    <PortionCalculator
+      nutrients={food.nutrients}
+      baseAmountG={100}
+      defaultAmountG={100}
+      title={`Đổi khẩu phần ${food.name}`}
+      foodId={food.id}
+      servingWeightG={(food as { servingWeightG?: number }).servingWeightG}
+      servingLabel={(food as { servingLabel?: string }).servingLabel}
+    />
   </section>
 
   <section class="section card next-step-card">
@@ -758,15 +766,17 @@ var foodSchema = {
     border-color: color-mix(in srgb, #ef4444 28%, var(--card-border));
   }
 
-  [data-theme="dark"] .quality-badge.is-verified {
+  :global([data-theme="dark"]) .quality-badge.is-verified {
+    background: #064e3b;
     color: #6ee7b7;
   }
 
-  [data-theme="dark"] .quality-badge.is-caution {
-    color: #fbbf24;
+  :global([data-theme="dark"]) .quality-badge.is-caution {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
   }
 
-  [data-theme="dark"] .quality-badge.is-review {
+  :global([data-theme="dark"]) .quality-badge.is-review {
     color: #fca5a5;
   }
 
@@ -809,8 +819,14 @@ var foodSchema = {
     color:var(--ink-secondary);
   }
   #vn-crossref :global(.vn-ref-diff) {
-    color:#d97706;
+    color:#92400e;
     font-weight:600;
+  }
+  :global([data-theme="dark"]) #vn-crossref :global(.vn-ref-diff) {
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    padding: 2px 6px;
+    border-radius: 6px;
   }
   #vn-crossref :global(.vn-ref-match) {
     color:var(--brand);

@@ -383,13 +383,14 @@ const dropdownId = `ac-suggestions-${variant}`;
     color: var(--ink);
   }
   .ac-input:focus { outline: none; box-shadow: none; }
+  .ac-input:focus-visible { outline: 3px solid var(--focus-ring, #059669); outline-offset: 2px; }
   .ac-actions { display: flex; align-items: center; gap: 6px; padding-right: 6px; flex-shrink: 0; }
   .ac-hotkey {
     background: var(--bg-soft);
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: 4px 8px;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 700;
     color: var(--ink-secondary);
     pointer-events: none;
@@ -511,7 +512,7 @@ const dropdownId = `ac-suggestions-${variant}`;
   }
   .ac-item-meta { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
   .ac-item-type {
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--brand-light);
@@ -520,7 +521,7 @@ const dropdownId = `ac-suggestions-${variant}`;
     white-space: nowrap;
   }
   .ac-item-kcal {
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     color: var(--ink-tertiary);
     font-weight: 500;
     white-space: nowrap;
@@ -567,6 +568,10 @@ const dropdownId = `ac-suggestions-${variant}`;
     background: var(--brand-light);
   }
   @media (max-width: 768px) {
+    input.ac-input,
+    autocomplete-search[data-variant="nav"] .ac-input {
+      min-height: 44px;
+    }
     autocomplete-search[data-variant="nav"] {
       max-width: none;
       min-width: 0;

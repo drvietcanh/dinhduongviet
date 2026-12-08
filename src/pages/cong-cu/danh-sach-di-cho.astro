@@ -14,28 +14,67 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     .recipe-panel { flex: 1; }
     .list-panel { flex: 1; position: sticky; top: 20px; align-self: flex-start; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
 
-    .search-box { margin-bottom: 16px; }
+    .search-box { margin-bottom: 12px; }
     .search-box input {
-      width: 100%; padding: 10px 14px; border: 1px solid var(--card-border); border-radius: var(--radius);
+      width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--card-border); border-radius: var(--radius);
       font-size: 0.95rem; box-sizing: border-box; transition: border-color var(--transition), box-shadow var(--transition);
       background: var(--bg); color: var(--ink);
     }
     .search-box input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
 
+    .category-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .cat-chip {
+      min-height: 44px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--card-border); background: var(--card); color: var(--ink-secondary);
+      font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .cat-chip:hover { border-color: var(--brand); color: var(--brand); }
+    .cat-chip.is-active {
+      background: var(--brand); border-color: var(--brand); color: var(--on-brand, #ffffff); font-weight: 700;
+    }
+    :global([data-theme="dark"]) .cat-chip.is-active {
+      color: var(--on-brand, #052e1f);
+    }
+
+    .recipe-summary-bar {
+      font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 10px;
+    }
+
     .recipe-item {
-      display: flex; align-items: center; gap: 10px;
+      display: flex; align-items: center; gap: 12px; min-height: 44px;
       padding: 10px 12px; border-bottom: 1px solid var(--line-light); cursor: pointer;
       transition: background var(--transition);
     }
     .recipe-item:hover { background: var(--bg-soft); }
-    .recipe-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--brand); cursor: pointer; flex-shrink: 0; }
+    .recipe-item input[type="checkbox"] {
+      width: 22px; height: 22px; min-width: 22px; min-height: 22px;
+      accent-color: var(--brand); cursor: pointer; flex-shrink: 0;
+    }
     .ri-name { font-weight: 600; flex: 1; }
     .ri-calo { color: var(--ink-tertiary); font-size: 0.85rem; white-space: nowrap; }
     .ri-checked { color: var(--brand); }
     .count-badge {
-      display: inline-block; background: var(--brand); color: white;
-      border-radius: 12px; padding: 2px 10px; font-size: 0.75rem; font-weight: 700;
+      display: inline-block; background: var(--brand); color: var(--on-brand, #ffffff);
+      border-radius: 12px; padding: 2px 10px; font-size: 0.8125rem; font-weight: 700;
       margin-left: 6px;
+    }
+    :global([data-theme="dark"]) .count-badge {
+      color: var(--on-brand, #052e1f);
+    }
+
+    .recipe-load-more-wrap {
+      display: flex; justify-content: center; margin-top: 16px;
+    }
+    .recipe-load-more-btn {
+      min-height: 44px; padding: 10px 20px; border-radius: 999px;
+      border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand, #ffffff);
+      font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    :global([data-theme="dark"]) .recipe-load-more-btn {
+      color: var(--on-brand, #052e1f);
     }
 
     .recipe-group { margin-bottom: 16px; }
@@ -52,10 +91,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       padding-bottom: 6px; border-bottom: 2px solid var(--card-border); margin-bottom: 8px;
     }
     .list-item {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px; border-bottom: 1px solid var(--line-light); font-size: 0.9rem;
+      display: flex; align-items: center; gap: 12px; min-height: 44px;
+      padding: 10px 8px; border-bottom: 1px solid var(--line-light); font-size: 0.9rem;
+      cursor: pointer;
     }
-    .list-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--brand); cursor: pointer; flex-shrink: 0; }
+    .list-item input[type="checkbox"] {
+      width: 22px; height: 22px; min-width: 22px; min-height: 22px;
+      accent-color: var(--brand); cursor: pointer; flex-shrink: 0;
+    }
     .li-name { flex: 1; }
     .li-amt { color: var(--ink-tertiary); font-size: 0.85rem; white-space: nowrap; }
     .li-checked { text-decoration: line-through; color: var(--ink-tertiary); }
@@ -64,8 +107,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .clear-btn {
-      padding: 6px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
-      cursor: pointer; font-size: 0.8rem; color: var(--ink-secondary); font-weight: 600; transition: all var(--transition);
+      min-height: 44px;
+      padding: 8px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+      cursor: pointer; font-size: 0.85rem; color: var(--ink-secondary); font-weight: 600; transition: all var(--transition);
     }
     .clear-btn:hover { background: var(--bg-soft); transform: translateY(-1px); }
     .clear-btn:active { transform: translateY(0); }
@@ -80,7 +124,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     .bridge-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
     .bridge-actions a,
     .bridge-actions button {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border-radius:var(--radius);
+      display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 14px; border-radius:var(--radius);
       border:1px solid var(--card-border); background:var(--card); color:var(--brand); font-weight:700;
       text-decoration:none; cursor:pointer; font-size:0.86rem;
     }
@@ -117,8 +161,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
         <div id="shop-status" class="status-banner" role="status" aria-live="polite" hidden></div>
         <div class="search-box">
-          <input type="text" id="recipe-search" placeholder="🔍 Tìm món ăn...">
+          <input type="text" id="recipe-search" placeholder="🔍 Tìm món ăn..." aria-label="Tìm món ăn">
         </div>
+        <div id="category-chips" class="category-chips" role="group" aria-label="Lọc theo nhóm món"></div>
+        <div id="recipe-summary" class="recipe-summary-bar" aria-live="polite"></div>
         <div id="recipe-list">
           <div style="text-align:center;padding:40px;color:var(--ink-tertiary)">⏳ Đang tải...</div>
         </div>
@@ -149,7 +195,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     let recipes = [];
     let foods = [];
     let selectedCounts = {};
+    const PAGE_SIZE = 20;
+    let visibleLimit = PAGE_SIZE;
+    let activeCategory = "all";
     const WEEK_PLAN_KEY = "ddv_week_plan_v1";
+    const WEEK_PLAN_LEGACY_KEY = "ddv_week_plan";
     const SHOPPING_CHECKS_KEY = "ddv_shopping_checks_v1";
     let shoppingChecks = loadShoppingChecks();
 
@@ -254,6 +304,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       // Only recipes with ingredients
       recipes = r.filter(rec => rec.ingredients && rec.ingredients.length > 0);
       foods = f;
+      renderCategoryChips();
       maybeLoadWeekPlan();
       const addParam = new URLSearchParams(window.location.search).get("add");
       if (addParam) {
@@ -274,27 +325,79 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       container.firstChild.textContent = "Chưa tải được dữ liệu món ăn. Hãy thử tải lại trang.";
     });
 
+    function getRecipeCategory(r) {
+      return (r && (r.category || r.mealType)) ? String(r.category || r.mealType) : "Món khác";
+    }
+
+    function renderCategoryChips() {
+      const chipWrap = document.getElementById("category-chips");
+      if (!chipWrap) return;
+      const cats = Array.from(new Set(recipes.map(getRecipeCategory))).sort((a, b) => a.localeCompare(b, "vi"));
+      clearNode(chipWrap);
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `cat-chip${activeCategory === "all" ? " is-active" : ""}`;
+      allBtn.textContent = `Tất cả (${recipes.length})`;
+      allBtn.addEventListener("click", () => {
+        activeCategory = "all";
+        visibleLimit = PAGE_SIZE;
+        renderCategoryChips();
+        renderRecipes(document.getElementById("recipe-search").value);
+      });
+      chipWrap.appendChild(allBtn);
+
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-chip${activeCategory === cat ? " is-active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          visibleLimit = PAGE_SIZE;
+          renderCategoryChips();
+          renderRecipes(document.getElementById("recipe-search").value);
+        });
+        chipWrap.appendChild(btn);
+      });
+    }
+
     // Render recipe list
     function renderRecipes(filter = "") {
       const q = normalizeText(filter);
       const container = document.getElementById("recipe-list");
+      const summaryEl = document.getElementById("recipe-summary");
 
-      let filtered = q
-        ? recipes.filter(r =>
-            normalizeText(r.name).includes(q) ||
-            (r.aliases && r.aliases.some(a => normalizeText(a).includes(q)))
-          )
-        : recipes;
+      let filtered = recipes.filter((r) => {
+        if (activeCategory !== "all" && getRecipeCategory(r) !== activeCategory) return false;
+        if (!q) return true;
+        return normalizeText(r.name).includes(q) ||
+          (r.aliases && r.aliases.some(a => normalizeText(a).includes(q)));
+      });
+
+      // Prioritize selected dishes first so saved week plan / checked items stay on top
+      filtered = filtered.slice().sort((a, b) => {
+        const aSel = selectedCounts[a.id] > 0 ? 1 : 0;
+        const bSel = selectedCounts[b.id] > 0 ? 1 : 0;
+        if (aSel !== bSel) return bSel - aSel;
+        return String(a.name || "").localeCompare(String(b.name || ""), "vi");
+      });
 
       if (!filtered.length) {
+        if (summaryEl) summaryEl.textContent = "0 món phù hợp";
         renderRecipeEmpty(container, filter.trim());
         return;
+      }
+
+      const shown = filtered.slice(0, visibleLimit);
+      if (summaryEl) {
+        summaryEl.textContent = `Hiển thị ${shown.length} / ${filtered.length} món`;
       }
 
       clearNode(container);
 
       const groups = {};
-      filtered.forEach(r => {
+      shown.forEach(r => {
         const letter = r.name.charAt(0).toUpperCase();
         if (!groups[letter]) groups[letter] = [];
         groups[letter].push(r);
@@ -353,10 +456,28 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
         container.appendChild(group);
       });
+
+      if (filtered.length > shown.length) {
+        const remaining = filtered.length - shown.length;
+        const wrap = document.createElement("div");
+        wrap.className = "recipe-load-more-wrap";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recipe-load-more-btn";
+        btn.id = "recipe-load-more";
+        btn.textContent = `Xem thêm ${Math.min(PAGE_SIZE, remaining)} món (còn ${remaining})`;
+        btn.addEventListener("click", () => {
+          visibleLimit += PAGE_SIZE;
+          renderRecipes(document.getElementById("recipe-search").value);
+        });
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
+      }
     }
 
     // Search
     document.getElementById("recipe-search").addEventListener("input", function() {
+      visibleLimit = PAGE_SIZE;
       renderRecipes(this.value);
     });
 
@@ -369,14 +490,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     function maybeLoadWeekPlan() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("from") === "week-plan") {
-        loadWeekPlanSelection(false);
+      if (params.get("from") === "week-plan" || localStorage.getItem(WEEK_PLAN_KEY) || localStorage.getItem(WEEK_PLAN_LEGACY_KEY)) {
+        loadWeekPlanSelection(params.get("from") === "week-plan");
       }
     }
 
     function loadWeekPlanSelection(showMessage) {
       let plan = null;
-      try { plan = JSON.parse(localStorage.getItem(WEEK_PLAN_KEY) || "null"); } catch(e) {}
+      try {
+        plan = JSON.parse(localStorage.getItem(WEEK_PLAN_KEY) || localStorage.getItem(WEEK_PLAN_LEGACY_KEY) || "null");
+      } catch(e) {}
       if (!plan || !Array.isArray(plan.days)) {
         if (showMessage) showStatus("Chưa có thực đơn tuần đã lưu. Hãy tạo thực đơn trước.", true);
         return false;
