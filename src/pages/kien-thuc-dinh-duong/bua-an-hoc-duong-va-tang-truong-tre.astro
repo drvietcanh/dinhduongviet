@@ -1,7 +1,115 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-an-hoc-duong-va-tang-truong-tre'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["bua-an-hoc-duong-va-tang-truong-tre"];
+if (!art) throw new Error("Article not found: bua-an-hoc-duong-va-tang-truong-tre");
 ---
-<ArticleLayout article={article}>
-<p>Bữa học đường nên bổ sung cho bữa gia đình, không biến thành cuộc thi ăn hoặc giảm cân.</p><ul><li>Ưu tiên món có rau/quả, tinh bột, đạm và nước; hạn chế nước ngọt và ăn vặt nhiều lần.</li><li>Theo dõi chiều cao, cân nặng theo biểu đồ tăng trưởng thay vì chỉ nhìn cân nặng.</li><li>Trẻ sụt cân, tăng trưởng chậm, mệt kéo dài hoặc thừa cân nhanh cần được đánh giá.</li></ul>
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Buổi sáng nào bé Khang (9 tuổi) cũng vội vàng đi học với nửa ổ bánh mì ngọt hoặc bỏ bữa luôn vì dậy muộn. Trưa ăn bán trú ở trường bé hay chừa lại rau, chiều tan học lại uống thêm ly trà sữa hoặc ăn gói bim bim trước cổng. Sau một học kỳ, mẹ thấy bé tăng cân nhanh quanh bụng nhưng chiều cao lại nhích rất chậm.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Bữa ăn học đường cần đủ 4 nhóm chất và phối hợp nhịp nhàng với bữa sáng, bữa tối ở nhà — không ép ăn quá mức cũng không cho trẻ nhịn ăn giảm cân. Hãy ưu tiên bữa sáng có đạm và tinh bột chậm, giảm nước ngọt/snack siêu chế biến và theo dõi chiều cao, cân nặng định kỳ theo biểu đồ tăng trưởng.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao trẻ tuổi học đường dễ vừa thừa cân vừa thiếu vi chất?</h2>
+    <p>Từ 6–15 tuổi, trẻ bước vào giai đoạn tích lũy xương, cơ và trí não trước và trong dậy thì nên nhu cầu sắt, kẽm, canxi, vitamin D rất cao. Nếu trẻ bỏ bữa sáng hoặc ăn nhiều đồ ngọt, nước có gas, snack chiên rán, năng lượng nạp vào dư thừa dưới dạng mỡ nhưng lại thiếu hụt vi chất cần cho chiều cao và sự tập trung trên lớp.</p>
+    <p>Bạn có thể ước lượng nhanh khẩu phần theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">công cụ nhu cầu dinh dưỡng trẻ em</a> hoặc <a href="/cong-cu/tra-cuu-nhu-cau-dinh-duong">tra cứu nhu cầu dinh dưỡng</a>.</p>
+  </section>
+
+  <!-- 4. Ăn gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên cho trẻ đi học</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Bữa sáng đủ đạm và tinh bột:</strong> <a href="/thuc-pham/trung-ga">Trứng gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, bánh mì hoặc cháo/phở tự nấu — giúp trẻ tỉnh táo suốt buổi sáng.</li>
+        <li><strong>Nguồn canxi và vitamin D:</strong> <a href="/thuc-pham/sua-tuoi">Sữa tươi</a> không đường/ít đường, <a href="/thuc-pham/sua-chua">sữa chua</a>, cá nhỏ ăn được xương, kết hợp vận động ngoài trời buổi sáng/chiều.</li>
+        <li><strong>Nguồn sắt và kẽm:</strong> Thịt bò nạc, cá, <a href="/thuc-pham/dau-phu">đậu phụ</a>, trứng giúp phòng thiếu máu, mệt mỏi và biếng ăn.</li>
+        <li><strong>Rau xanh và trái cây tươi:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, cải ngọt, cà rốt, chuối, cam, ổi.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Món nên hạn chế trong cặp sách và cổng trường</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đồ uống có đường:</strong> <a href="/thuc-pham/tra-sua">Trà sữa</a>, <a href="/thuc-pham/nuoc-ngot-coca">nước ngọt có gas</a>, sữa có đường hương liệu dùng hằng ngày dễ gây thừa cân và sâu răng.</li>
+        <li><strong>Snack siêu chế biến:</strong> Bim bim, xúc xích chiên lại, gà rán nhiều dầu, kẹo mút thay cho bữa chính.</li>
+        <li><strong>Đồ uống chứa caffeine:</strong> Trà đặc, cà phê sữa, nước tăng lực không phù hợp với trẻ em đang phát triển.</li>
+        <li><strong>Ép ăn hoặc cho trẻ nhịn ăn kiêng cực đoan:</strong> Tạo tâm lý sợ ăn hoặc làm chậm tăng trưởng chiều cao.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Định lượng đơn giản theo bàn tay của trẻ</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Sữa và chế phẩm sữa:</strong> Khoảng 2–3 đơn vị/ngày (ví dụ 1 hộp sữa tươi 180 ml không đường + 1 hộp sữa chua) tùy độ tuổi; xem thêm tại <a href="/cong-cu/dia-an-lanh-manh">đĩa ăn lành mạnh</a>.</li>
+      <li><strong>Đạm mỗi bữa chính:</strong> 1 miếng thịt/cá kích thước bằng lòng bàn tay của chính trẻ (hoặc 1–2 quả trứng/1 bìa đậu phụ).</li>
+      <li><strong>Rau củ và trái cây:</strong> Ít nhất nửa đĩa ăn trưa/tối là rau củ nhiều màu; 1–2 phần trái cây tươi vào bữa phụ thay bánh kẹo.</li>
+      <li><strong>Nước lọc:</strong> Chuẩn bị sẵn bình nước cá nhân mang theo đến lớp (khoảng 1–1,5 lít/ngày với trẻ tiểu học, tăng thêm khi chơi thể thao).</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý phối hợp bữa sáng — bán trú — bữa tối 1 ngày</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (tại nhà)</td>
+          <td>1 bát bún thịt nạc băm + 1 hộp sữa tươi không đường</td>
+          <td>Ăn trước giờ vào lớp 30–45 phút</td>
+        </tr>
+        <tr>
+          <td>Trưa (bán trú)</td>
+          <td>Cơm + cá kho hoặc thịt rim + canh rau ngót/bí đỏ + trái cây</td>
+          <td>Nhắc trẻ ăn đủ phần rau và uống nước lọc</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hộp sữa chua + 1 quả chuối hoặc nửa quả ổi</td>
+          <td>Dùng ngay khi tan học thay cho trà sữa cổng trường</td>
+        </tr>
+        <tr>
+          <td>Tối (gia đình)</td>
+          <td>Cơm vừa đủ + trứng chiên ít dầu hoặc đậu phụ + rau cải luộc</td>
+          <td>Bổ sung nhóm thực phẩm bữa trưa ở trường còn thiếu</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo thực tế và khi nào cần đưa trẻ đi khám</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Xem thực đơn bán trú của trường vào đầu tuần để điều chỉnh bữa tối ở nhà cho đỡ trùng món hoặc thiếu rau.</li>
+      <li>Đo chiều cao, cân nặng của trẻ mỗi 3–6 tháng và rà thói quen ăn uống qua <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</li>
+      <li>Khuyến khích trẻ vận động tối thiểu 60 phút mỗi ngày (chơi bóng, nhảy dây, đạp xe) để kích thích phát triển xương và khối cơ.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Khi nào cần đưa trẻ đi khám dinh dưỡng hoặc nhi khoa?</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Trẻ sụt cân, đứng cân hoặc không tăng chiều cao nhiều tháng liền; thừa cân béo phì tăng nhanh; da xanh xao, hay mệt mỏi kém tập trung trên lớp; táo bón kéo dài hoặc có biểu hiện dậy thì quá sớm/quá muộn.</p>
+    </div>
+  </section>
+</div>
 </ArticleLayout>
