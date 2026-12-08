@@ -69,6 +69,8 @@ export type Food = {
   category: string;
   state: "raw" | "cooked" | "processed" | "dried" | "roasted";
   basis: string;
+  servingWeightG?: number;
+  servingLabel?: string;
   edibleNote: string;
   imageUrl?: string;
   tags?: string[];

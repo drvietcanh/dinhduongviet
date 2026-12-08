@@ -394,17 +394,17 @@ export const extraFoods7 = [
   {
     id: "trung-ga-luoc", slug: "trung-ga-luoc", name: "Trứng gà luộc",
     aliases: ["trung ga luoc", "boiled egg"],
-    category: "Trứng sữa", state: "cooked", basis: "1 quả (50g)",
+    category: "Trứng sữa", state: "cooked", basis: "100g", servingWeightG: 50, servingLabel: "1 quả 50g",
     edibleNote: "Trứng gà luộc chín, cả lòng đỏ và trắng.",
-    nutrients: { energyKcal: 78, proteinG: 6.3, carbG: 0.6, fatG: 5.3, saturatedFatG: 1.6, cholesterolMg: 187, sodiumMg: 62, potassiumMg: 63, calciumMg: 25, ironMg: 0.6, vitaminAUg: 270, vitaminDUg: 1.1, cholineMg: 147 },
+    nutrients: { energyKcal: 156, proteinG: 12.6, carbG: 1.2, fatG: 10.6, saturatedFatG: 3.2, cholesterolMg: 374, sodiumMg: 124, potassiumMg: 126, calciumMg: 50, ironMg: 1.2, vitaminAUg: 540, vitaminDUg: 2.2, cholineMg: 294 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
     id: "trung-ga-chien", slug: "trung-ga-chien", name: "Trứng gà chiên",
     aliases: ["trung ga chien", "fried egg"],
-    category: "Trứng sữa", state: "cooked", basis: "1 quả (45g)",
+    category: "Trứng sữa", state: "cooked", basis: "100g", servingWeightG: 45, servingLabel: "1 quả 45g",
     edibleNote: "Trứng gà chiên dầu mỡ, lòng đào hoặc chín.",
-    nutrients: { energyKcal: 110, proteinG: 6.5, carbG: 0.6, fatG: 9, saturatedFatG: 2.5, cholesterolMg: 190, sodiumMg: 100, potassiumMg: 65, calciumMg: 25, vitaminAUg: 270, vitaminDUg: 1.1 },
+    nutrients: { energyKcal: 244, proteinG: 14.4, carbG: 1.3, fatG: 20, saturatedFatG: 5.6, cholesterolMg: 422, sodiumMg: 222, potassiumMg: 144, calciumMg: 56, vitaminAUg: 600, vitaminDUg: 2.4 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -418,9 +418,9 @@ export const extraFoods7 = [
   {
     id: "trung-ga-non", slug: "trung-ga-non", name: "Trứng gà non (trứng tơ)",
     aliases: ["trung ga non", "young hen egg"],
-    category: "Trứng sữa", state: "raw", basis: "1 quả (~30g)",
+    category: "Trứng sữa", state: "raw", basis: "100g", servingWeightG: 30, servingLabel: "1 quả ~30g",
     edibleNote: "Trứng gà tơ, nhỏ hơn trứng gà thường, lòng đỏ to.",
-    nutrients: { energyKcal: 55, proteinG: 4.5, carbG: 0.4, fatG: 4, cholesterolMg: 130, calciumMg: 18, vitaminAUg: 200 },
+    nutrients: { energyKcal: 183, proteinG: 15, carbG: 1.3, fatG: 13.3, cholesterolMg: 433, calciumMg: 60, vitaminAUg: 667 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
