@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 
 const steps = [
+  { cmd: "node", args: ["scripts/build-redirects.mjs"], label: "Generate public/_redirects from src/data/redirects.mjs" },
   { cmd: "npm", args: ["run", "data:vietnam"], label: "Export Vietnam nutrition API files" },
   { cmd: "npm", args: ["run", "build:astro"], label: "Generate dist/api-foods.json from Astro sources" },
   { cmd: "npm", args: ["run", "data:foods-slim"], label: "Build public/api/foods-slim.json from dist/api-foods.json" },

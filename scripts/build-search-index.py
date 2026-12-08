@@ -38,26 +38,35 @@ with (ROOT / 'src/data/articles.ts').open('r', encoding='utf-8') as f:
 # Find all slug occurrences
 articles = []
 seen = set()
-for m in re.finditer(r"slug:\s*['\"]([^'\"]+)['\"]", content):
+matches = list(re.finditer(r"slug:\s*['\"]([^'\"]+)['\"]", content))
+for idx, m in enumerate(matches):
     slug = m.group(1)
     if slug in seen:
         continue
     seen.add(slug)
-    # Get surrounding context (300 chars after slug)
+    # Bound context to the current article object
     endpos = m.end()
-    ctx = content[endpos:endpos + 400]
+    next_start = matches[idx + 1].start() if idx + 1 < len(matches) else len(content)
+    ctx = content[endpos:min(next_start, endpos + 1200)]
     t_match = re.search(r"title:\s*['\"]([^'\"]+)['\"]", ctx)
     title = t_match.group(1) if t_match else slug
     d_match = re.search(r"description:\s*['\"]([^'\"]+?)['\"]", ctx)
     desc = d_match.group(1) if d_match else ''
-    articles.append({
+    s_match = re.search(r"series:\s*['\"]([^'\"]+)['\"]", ctx)
+    series = s_match.group(1) if s_match else ''
+    url = f'/dung-tin-ngay/{slug}' if series == 'dung-tin-ngay' else f'/kien-thuc-dinh-duong/{slug}'
+    entry = {
         'type': 'article',
         'slug': slug,
+        'url': url,
         'name': title,
         'aliases': [],
         'description': desc,
         'category': 'Bài viết'
-    })
+    }
+    if series:
+        entry['series'] = series
+    articles.append(entry)
 print(f'Articles: {len(articles)}')
 
 # --- Get tools directly from the actual routes ---

@@ -1,10 +1,17 @@
 ---
 import Fonts from "../components/Fonts.astro";
 import ToolMethodologyCard from "../components/ToolMethodologyCard.astro";
-import SiteIcon from "../components/SiteIcon.astro";
+import AutoSearch from "../components/AutoSearch.astro";
+import Icon from "../components/ui/Icon.astro";
 import { getToolMethodology } from "../data/tool-methodology";
 import { foods, recipes } from "../data/nutrition";
 import { articles } from "../data/articles";
+import {
+  NAV_SECTIONS,
+  FOOTER_COLUMNS,
+  BOTTOM_BAR,
+  BREADCRUMB_LABELS,
+} from "../data/navigation";
 export interface Props {
   title: string;
   description?: string;
@@ -12,8 +19,17 @@ export interface Props {
   canonical?: string;
   robots?: string;
   suppressArticleSchema?: boolean;
+  suppressBreadcrumbSchema?: boolean;
 }
-const { title, description, image, canonical, robots, suppressArticleSchema = false } = Astro.props;
+const {
+  title,
+  description,
+  image,
+  canonical,
+  robots,
+  suppressArticleSchema = false,
+  suppressBreadcrumbSchema = false,
+} = Astro.props;
 const defaultImage = "https://dinh-duong-viet.pages.dev/og-default.png";
 const imageUrl = image || defaultImage;
 const canonicalPath = canonical ?? Astro.url.pathname;
@@ -35,37 +51,10 @@ const isArticle = pathname.startsWith("/kien-thuc-dinh-duong/") && pathParts.len
 var breadcrumbItems = [
   { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://dinh-duong-viet.pages.dev/" }
 ];
-var breadcrumbNames = {
-  "thuc-pham": "Thực phẩm",
-  "mon-an": "Món ăn",
-  "kien-thuc-dinh-duong": "Kiến thức dinh dưỡng",
-  "dung-tin-ngay": "Kiểm chứng tin đồn",
-  "thuc-don": "Thực đơn tham khảo",
-  "chinh-sach-bien-tap": "Chính sách biên tập",
-  "theo-benh": "Theo bệnh",
-  "ban-do-benh": "Bản đồ bệnh đầy đủ",
-  "cong-cu": "Công cụ",
-  "tac-gia": "Tác giả",
-  "tim-kiem": "Tìm kiếm",
-  "phuong-phap": "Phương pháp và dữ liệu",
-  "hoi-dap": "Hỏi đáp",
-  "bmi": "BMI",
-  "muc-tieu-can-nang": "Mục tiêu cân nặng",
-  "bang-xep-hang": "Bảng xếp hạng thực phẩm",
-  "so-sanh": "So sánh dinh dưỡng",
-  "so-sanh-thuc-pham": "So sánh thực phẩm",
-  "ke-hoach-bua-an": "Kế hoạch bữa ăn",
-  "loc-thuc-pham": "Lọc thực phẩm",
-  "nuoc-uong": "Nước uống",
-  "doi-don-vi": "Đổi đơn vị",
-  "danh-gia-bua-an": "Đánh giá bữa ăn",
-  "tra-cuu-nhu-cau-dinh-duong": "Tra cứu nhu cầu dinh dưỡng",
-  "thong-ke": "Thống kê"
-};
 var accumulated = "";
 for (var i = 0; i < pathParts.length; i++) {
   accumulated += "/" + pathParts[i];
-  var name = breadcrumbNames[pathParts[i]];
+  var name = BREADCRUMB_LABELS[pathParts[i]];
   if (!name) {
     name = pathParts[i].replace(/-/g, " ").replace(/\b[a-z]/g, function(c) { return c.toUpperCase(); });
   }
@@ -80,7 +69,7 @@ if (breadcrumbItems.length > 1 && pathParts.length > 0) {
   breadcrumbItems[breadcrumbItems.length - 1].name = title;
 }
 var breadcrumbSchema = null;
-if (breadcrumbItems.length > 1) {
+if (!suppressBreadcrumbSchema && breadcrumbItems.length > 1) {
   breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -613,29 +602,79 @@ if (isArticle && !suppressArticleSchema) {
         position: absolute;
         top: calc(100% + 8px);
         left: -12px;
-        z-index: 10;
+        z-index: 40;
         display: grid;
-        min-width: 230px;
+        min-width: 240px;
         padding: 10px;
-        gap: 4px;
+        gap: 2px;
         background: var(--card);
         border: 1px solid var(--line);
         border-radius: 16px;
         box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.34);
-        max-height: min(70vh, 460px);
+        max-height: min(75vh, 520px);
         overflow-y: auto;
       }
+      .nav-mega-menu {
+        min-width: 640px;
+        left: -140px;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+      .nav-mega-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 18px;
+      }
+      .nav-grouped-menu {
+        min-width: 520px;
+        left: -160px;
+        padding: 14px 16px;
+      }
+      .nav-grouped-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 16px;
+      }
+      .nav-subgroup {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .nav-subgroup-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-tertiary);
+        padding: 4px 10px 6px;
+      }
+      .nav-mega-footer {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        margin-top: 4px;
+        display: flex;
+        justify-content: flex-end;
+      }
       .nav-group-menu a {
-        padding: 10px 11px;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 10px;
         border-radius: 10px;
         line-height: 1.35;
         color: var(--ink-secondary);
-        font-weight: 650;
+        font-weight: 600;
+        font-size: 0.88rem;
+        white-space: normal;
       }
       .nav-group-menu a:hover {
         background: var(--brand-light);
         color: var(--brand-dark);
         text-decoration: none;
+      }
+      .nav-mega-footer a {
+        color: var(--brand);
+        font-weight: 700;
       }
       .nav-links a {
         color: var(--ink-secondary);
@@ -724,15 +763,10 @@ if (isArticle && !suppressArticleSchema) {
       .theme-toggle .icon-sun { display: none; }
       [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
       [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-      .footer-col a {
-        display: flex;
-        align-items: center;
-        min-height: 44px;
-        color: var(--ink-secondary);
-      }
+      /* ===================== UNIFIED FOOTER ===================== */
       .footer {
         margin-top: 56px;
-        padding: 32px 20px 16px;
+        padding: 36px 20px 20px;
         border-top: 1px solid var(--line);
         background: var(--bg-soft);
       }
@@ -740,48 +774,64 @@ if (isArticle && !suppressArticleSchema) {
         width: min(100%, 1160px);
         margin-inline: auto;
       }
-      .footer-desktop {
+      .footer-grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 26px 32px;
+        gap: 24px 32px;
       }
       .footer-col {
         min-width: 0;
       }
-      .footer-col h4 {
-        margin: 0 0 8px;
+      .footer-col-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 0 8px;
+        margin: 0;
+        border: 0;
+        background: transparent;
         color: var(--ink);
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         font-weight: 750;
+        text-align: left;
+        cursor: default;
+        pointer-events: none;
       }
-      .footer-col p {
+      .footer-col-chevron {
+        display: none;
         color: var(--ink-secondary);
-        line-height: 1.6;
+        transition: transform 0.18s ease;
       }
-      .footer-col a {
+      .footer-col-links {
+        display: grid;
+        gap: 2px;
+      }
+      .footer-col-links a {
+        display: flex;
+        align-items: center;
         min-height: 44px;
+        color: var(--ink-secondary);
+        font-size: 0.9rem;
         line-height: 1.4;
         transition: color 0.18s ease;
       }
-      .footer-col a:hover {
+      .footer-col-links a:hover {
         color: var(--brand);
         text-decoration: none;
       }
-      .footer-mobile {
-        display: none;
-      }
       .footer-site-disclaimer {
-        width: min(100%, 900px);
-        margin: 24px auto 0;
-        padding: 14px 16px;
-        border: 1px solid var(--card-border);
-        border-radius: var(--radius-lg);
-        background: var(--bg-warning);
+        width: min(100%, 960px);
+        margin: 26px auto 0;
+        padding: 14px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        background: var(--card);
         color: var(--ink-secondary);
         font-size: 0.84rem;
         line-height: 1.6;
       }
-      .footer-site-disclaimer strong { color: var(--text-danger); }
+      .footer-site-disclaimer strong { color: var(--ink); }
       .footer-data-badge {
         display: flex;
         justify-content: center;
@@ -868,26 +918,12 @@ if (isArticle && !suppressArticleSchema) {
           width: 24px;
           height: 24px;
         }
-        .nav-search {
+        .top-bar .wrapper > autocomplete-search[data-variant="nav"] {
           grid-column: 1 / -1;
           grid-row: 2;
           width: 100%;
           max-width: none;
           min-width: 0;
-          min-height: 44px;
-          padding: 0 11px;
-          gap: 6px;
-          border-radius: 16px;
-        }
-        .nav-search:focus-within {
-          max-width: none;
-        }
-        .nav-search input {
-          font-size: 1rem;
-          padding: 5px 0;
-        }
-        .nav-search .search-icon {
-          font-size: 0.8rem;
         }
         .nav-links {
           grid-column: 1 / -1;
@@ -895,9 +931,10 @@ if (isArticle && !suppressArticleSchema) {
           display: none;
           flex-direction: column;
           align-items: stretch;
-          gap: 6px;
+          gap: 8px;
           padding-top: 8px;
-          max-height: min(calc(100vh - 148px), 620px);
+          padding-bottom: 16px;
+          max-height: calc(100dvh - 148px);
           overflow-y: auto;
           overscroll-behavior: contain;
           scrollbar-width: thin;
@@ -914,10 +951,10 @@ if (isArticle && !suppressArticleSchema) {
         .nav-menu-intro strong { font-weight: 800; }
         .nav-menu-intro span { color: var(--ink-tertiary); font-size: .76rem; }
         .nav-group {
-          overflow: hidden;
+          overflow: visible;
           border: 1px solid var(--line);
           border-radius: 12px;
-          padding: 0 10px;
+          padding: 0 12px;
           background: var(--card);
         }
         .nav-group summary {
@@ -926,7 +963,7 @@ if (isArticle && !suppressArticleSchema) {
           justify-content: space-between;
           min-height: 44px;
           padding: 8px 0;
-          font-size: 0.92rem;
+          font-size: 0.94rem;
         }
         .nav-group summary::after {
           content: "+";
@@ -937,25 +974,37 @@ if (isArticle && !suppressArticleSchema) {
         .nav-group[open] summary::after {
           content: "−";
         }
-        .nav-group-menu {
+        .nav-group-menu,
+        .nav-mega-menu,
+        .nav-grouped-menu {
           position: static;
           min-width: 0;
-          max-height: min(46vh, 360px);
-          margin: 0 0 8px;
+          max-height: none;
+          overflow-y: visible;
+          margin: 0 0 10px;
           box-shadow: none;
           background: transparent;
           border: 0;
           border-radius: 0;
           padding: 0;
           gap: 2px;
-          overflow-y: auto;
-          overscroll-behavior: contain;
+        }
+        .nav-mega-grid,
+        .nav-grouped-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .nav-subgroup-title {
+          padding: 6px 8px 4px;
         }
         .nav-group-menu a {
-          min-height: 40px;
+          display: flex;
+          align-items: center;
+          min-height: 44px;
           padding: 8px 10px;
-          font-size: 0.88rem;
+          font-size: 0.92rem;
           border-radius: 8px;
+          white-space: normal;
         }
         .nav-group-menu a:hover,
         .nav-group-menu a:focus-visible {
@@ -964,12 +1013,6 @@ if (isArticle && !suppressArticleSchema) {
         }
         .wrapper.nav-open .nav-links {
           display: flex;
-        }
-        .nav-links a {
-          display: block;
-          padding: 8px 0;
-          font-size: 0.9rem;
-          white-space: normal;
         }
         .hamburger {
           grid-column: 1;
@@ -991,69 +1034,41 @@ if (isArticle && !suppressArticleSchema) {
           text-align: center;
         }
         .footer .wrapper {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 14px;
           width: min(100%, 760px);
         }
         .footer {
           margin-top: 40px;
-          padding: 24px 14px 14px;
+          padding: 24px 14px 16px;
         }
-        .footer-desktop {
-          display: none;
-        }
-        .footer-mobile {
-          display: grid;
+        .footer-grid {
+          grid-template-columns: 1fr;
           gap: 10px;
         }
         .footer-col {
-          padding-bottom: 6px;
-          border-bottom: 1px solid var(--line-light);
-        }
-        .footer-col:last-child {
-          border-bottom: 0;
-        }
-        .footer-accordion {
-          border: 1px solid var(--line-light);
+          border: 1px solid var(--line);
           border-radius: 12px;
           background: var(--card);
-          padding: 0 12px;
+          padding: 0 14px;
         }
-        .footer-accordion summary {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
+        .footer-col-toggle {
           min-height: 44px;
+          padding: 10px 0;
           cursor: pointer;
-          list-style: none;
-          font-size: 0.95rem;
-          font-weight: 700;
-          color: var(--ink);
+          pointer-events: auto;
         }
-        .footer-accordion summary::-webkit-details-marker {
-          display: none;
-        }
-        .footer-accordion summary::after {
-          content: "+";
-          font-size: 1rem;
-          color: var(--ink-secondary);
-        }
-        .footer-accordion[open] summary::after {
-          content: "−";
-        }
-        .footer-accordion-links {
-          display: grid;
-          gap: 2px;
-          padding: 0 0 10px;
-        }
-        .footer-accordion-links a {
-          display: flex;
+        .footer-col-chevron {
+          display: inline-flex;
           align-items: center;
-          min-height: 44px;
-          color: var(--ink-secondary);
-          font-size: 0.9rem;
+        }
+        .footer-col.is-open .footer-col-chevron {
+          transform: rotate(180deg);
+        }
+        .footer-col-links {
+          display: none;
+          padding-bottom: 10px;
+        }
+        .footer-col.is-open .footer-col-links {
+          display: grid;
         }
         .footer-site-disclaimer,
         .footer-data-badge {
@@ -1062,39 +1077,9 @@ if (isArticle && !suppressArticleSchema) {
         }
         .footer-site-disclaimer {
           margin-top: 18px;
-        }
-        .footer-compact-note,
-        .footer-compact-author {
-          padding: 12px 14px;
-          border: 1px solid var(--line-light);
-          border-radius: 12px;
-          background: var(--card);
-        }
-        .footer-compact-note p,
-        .footer-compact-author p {
-          margin: 0;
-          font-size: 0.84rem;
-          line-height: 1.55;
-          color: var(--ink-secondary);
-        }
-        .footer-compact-author {
-          display: grid;
-          gap: 6px;
-        }
-        .footer-compact-author strong {
-          color: var(--ink);
-          font-size: 0.92rem;
-        }
-        .footer-site-disclaimer {
-          margin-top: 22px;
-          text-align: center;
           padding: 14px;
-          background: var(--bg-warning);
-          border: 1px solid var(--card-border);
-          border-radius: var(--radius-lg);
           font-size: 0.82rem;
           line-height: 1.55;
-          color: var(--ink-secondary);
         }
         .footer-data-badge {
           margin-top: 12px;
@@ -1131,38 +1116,66 @@ if (isArticle && !suppressArticleSchema) {
           width: 22px;
           height: 22px;
         }
-        .nav-search {
-          min-height: 34px;
-          padding-inline: 10px;
-        }
-        .nav-search input {
-          font-size: 1rem;
-        }
-        .footer-accordion {
-          padding: 0 10px;
-        }
-        .footer-accordion summary {
-          min-height: 44px;
-          font-size: 0.9rem;
-        }
-        .footer-accordion-links a {
-          min-height: 44px;
-          font-size: 0.9rem;
-        }
-        .footer-compact-note,
-        .footer-compact-author,
         .footer-site-disclaimer {
           padding: 11px 12px;
-        }
-        .footer-compact-note p,
-        .footer-compact-author p,
-        .footer-site-disclaimer {
           font-size: 0.8rem;
           line-height: 1.48;
         }
         .footer-data-badge-inner {
           font-size: 0.78rem;
           padding: 8px 11px;
+        }
+      }
+
+      /* ===================== MOBILE / PWA BOTTOM BAR ===================== */
+      .mobile-bottom-bar {
+        display: none;
+      }
+      @media (max-width: 768px), (display-mode: standalone) {
+        body {
+          padding-bottom: calc(72px + env(safe-area-inset-bottom));
+        }
+        .mobile-bottom-bar {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 95;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 4px;
+          padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+          background: var(--card);
+          border-top: 1px solid var(--line);
+          box-shadow: 0 -6px 20px -12px rgba(15, 23, 42, 0.18);
+        }
+        .bottom-bar-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          min-height: 48px;
+          padding: 4px 6px;
+          border: 0;
+          border-radius: 10px;
+          background: transparent;
+          color: var(--ink-secondary);
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .bottom-bar-item:hover,
+        .bottom-bar-item[aria-current="page"],
+        .bottom-bar-item[aria-expanded="true"] {
+          background: var(--brand-light);
+          color: var(--brand);
+          text-decoration: none;
+        }
+        #scroll-top-btn {
+          bottom: calc(78px + env(safe-area-inset-bottom));
         }
       }
 
@@ -1263,66 +1276,68 @@ if (isArticle && !suppressArticleSchema) {
     <!-- NAV -->
     <nav class="top-bar">
       <div class="wrapper">
-      <button class="hamburger" id="hamburger-btn" aria-label="Mở menu điều hướng" aria-controls="main-nav-links" aria-expanded="false"><SiteIcon name="menu" size={21} class="icon-menu" /><SiteIcon name="close" size={21} class="icon-close" /></button>
-      <a href="/" class="logo">
-        <img src="/logo.svg" alt="Dinh dưỡng Việt" class="logo-svg" width="26" height="26" />
-        <span>Dinh dưỡng Việt</span>
-      </a>
-      <div class="nav-search" role="search">
-        <span class="search-icon"><SiteIcon name="search" size={18} /></span>
-        <input type="search" id="nav-search-input" aria-label="Tìm món, thực phẩm, bệnh hoặc công cụ trên website" placeholder="Tìm món, thực phẩm, bệnh…" autocomplete="off" />
-      </div>
+        <button class="hamburger" id="hamburger-btn" type="button" aria-label="Mở menu điều hướng" aria-controls="main-nav-links" aria-expanded="false">
+          <Icon name="menu" size={21} class="icon-menu" />
+          <Icon name="close" size={21} class="icon-close" />
+        </button>
+        <a href="/" class="logo">
+          <img src="/logo.svg" alt="Dinh dưỡng Việt" class="logo-svg" width="26" height="26" />
+          <span>Dinh dưỡng Việt</span>
+        </a>
+        <AutoSearch variant="nav" />
         <div class="nav-links" id="main-nav-links" aria-label="Điều hướng chính">
           <div class="nav-menu-intro" aria-hidden="true">
             <strong>Điều hướng nhanh</strong>
             <span>Chọn một nhóm để bắt đầu</span>
           </div>
-          <details class="nav-group">
-            <summary>Tra cứu</summary>
-            <div class="nav-group-menu">
-              <a href="/thuc-pham">Thực phẩm</a>
-              <a href="/mon-an">Món ăn</a>
-              <a href="/thuc-don">Thực đơn</a>
-              <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a>
-              <a href="/cong-cu/tra-cuu-thuc-pham-viet">Bảng thành phần thực phẩm Việt</a>
-              <a href="/kien-thuc-dinh-duong">Kiến thức dinh dưỡng</a>
-              <a href="/dung-tin-ngay">Kiểm chứng hiểu lầm</a>
-            </div>
-          </details>
-          <details class="nav-group">
-            <summary>Theo bệnh</summary>
-            <div class="nav-group-menu">
-              <a href="/theo-benh">Lối vào theo bệnh</a>
-              <a href="/theo-benh/tieu-duong">Đái tháo đường</a>
-              <a href="/theo-benh/cao-huyet-ap">Tăng huyết áp</a>
-              <a href="/theo-benh/gan-nhiem-mo">Gan nhiễm mỡ</a>
-              <a href="/theo-benh/da-day-trao-nguoc">Dạ dày, tá tràng</a>
-              <a href="/theo-benh/benh-than">Bệnh thận</a>
-              <a href="/theo-benh/mo-mau-tim-mach">Mỡ máu, tim mạch</a>
-              <a href="/theo-benh/gout-axit-uric">Gout, axit uric</a>
-              <a href="/theo-benh/ung-thu">Ung thư</a>
-              <a href="/theo-benh/xo-gan">Xơ gan</a>
-              <a href="/ban-do-benh">Bản đồ bệnh đầy đủ</a>
-            </div>
-          </details>
-          <details class="nav-group">
-            <summary>Công cụ</summary>
-            <div class="nav-group-menu">
-              <a href="/cong-cu">Tất cả công cụ</a>
-              <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>
-              <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>
-              <a href="/cong-cu/tinh-carb">Tính carb</a>
-              <a href="/cong-cu/tinh-duong-tu-do">Tính đường tự do</a>
-              <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>
-              <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>
-              <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a>
-              <a href="/cong-cu/ke-hoach-bua-an">Kế hoạch bữa ăn</a>
-              <a href="/cong-cu/theo-doi-suc-khoe">Theo dõi sức khỏe</a>
-              <a href="/cong-cu/tra-cuu-nhu-cau-dinh-duong">Tra nhu cầu dinh dưỡng</a>
-            </div>
-          </details>
+          {NAV_SECTIONS.map((section) => (
+            <details class="nav-group">
+              <summary>{section.label}</summary>
+              {section.layout === "mega" && section.groups ? (
+                <div class="nav-group-menu nav-mega-menu">
+                  <div class="nav-mega-grid">
+                    {section.groups.map((group) => (
+                      <div class="nav-subgroup">
+                        <div class="nav-subgroup-title">{group.title}</div>
+                        {group.items.map((item) => (
+                          <a href={item.href}>{item.label}</a>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                  {section.footerLink && (
+                    <div class="nav-mega-footer">
+                      <a href={section.footerLink.href}>{section.footerLink.label}</a>
+                    </div>
+                  )}
+                </div>
+              ) : section.layout === "grouped" && section.groups ? (
+                <div class="nav-group-menu nav-grouped-menu">
+                  <div class="nav-grouped-grid">
+                    {section.groups.map((group) => (
+                      <div class="nav-subgroup">
+                        <div class="nav-subgroup-title">{group.title}</div>
+                        {group.items.map((item) => (
+                          <a href={item.href}>{item.label}</a>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div class="nav-group-menu">
+                  {(section.items || []).map((item) => (
+                    <a href={item.href}>{item.label}</a>
+                  ))}
+                </div>
+              )}
+            </details>
+          ))}
         </div>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật giao diện tối" aria-pressed="false"><SiteIcon name="moon" size={19} class="icon-moon" /><SiteIcon name="sun" size={19} class="icon-sun" /></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Bật giao diện tối" aria-pressed="false">
+          <Icon name="moon" size={19} class="icon-moon" />
+          <Icon name="sun" size={19} class="icon-sun" />
+        </button>
       </div>
     </nav>
 
@@ -1336,162 +1351,23 @@ if (isArticle && !suppressArticleSchema) {
 
     <!-- FOOTER -->
     <footer class="footer" aria-label="Liên kết và thông tin Dinh dưỡng Việt">
-      <div class="wrapper footer-desktop">
-        <div class="footer-col">
-          <h4>Dinh dưỡng Việt</h4>
-          <p style="font-size:0.85rem;">Dữ liệu tham khảo từ Bảng thành phần thực phẩm Việt Nam 2007 và các nguồn quốc tế.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Tra cứu</h4>
-          <a href="/thuc-pham">Thực phẩm</a>
-          <a href="/mon-an">Món ăn</a>
-          <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a>
-          <a href="/cong-cu/tra-cuu-thuc-pham-viet">Bảng thành phần thực phẩm Việt</a>
-        </div>
-        <div class="footer-col">
-          <h4>Theo bệnh</h4>
-          <a href="/theo-benh">Lối vào theo bệnh</a>
-          <a href="/theo-benh/tieu-duong">Đái tháo đường</a>
-          <a href="/theo-benh/cao-huyet-ap">Tăng huyết áp</a>
-          <a href="/theo-benh/gan-nhiem-mo">Gan nhiễm mỡ</a>
-          <a href="/theo-benh/da-day-trao-nguoc">Dạ dày, tá tràng</a>
-          <a href="/theo-benh/benh-than">Bệnh thận</a>
-          <a href="/theo-benh/mo-mau-tim-mach">Mỡ máu, tim mạch</a>
-          <a href="/theo-benh/ung-thu">Ung thư</a>
-          <a href="/theo-benh/xo-gan">Xơ gan</a>
-          <a href="/ban-do-benh">Bản đồ bệnh đầy đủ</a>
-        </div>
-        <div class="footer-col">
-          <h4>Bài viết</h4>
-          <a href="/kien-thuc-dinh-duong">📚 Tất cả bài viết</a>
-          <a href="/kien-thuc-dinh-duong#sec-dinh-duong-tong-quat">🥗 Ăn lành mạnh</a>
-          <a href="/kien-thuc-dinh-duong#sec-noi-tiet">🩺 Đái tháo đường, chuyển hóa</a>
-          <a href="/kien-thuc-dinh-duong#sec-tim-mach">🫀 Tim mạch, tăng huyết áp</a>
-          <a href="/kien-thuc-dinh-duong#sec-tieu-hoa">🥣 Tiêu hóa, gan mật</a>
-          <a href="/kien-thuc-dinh-duong#sec-phu-nu-nhi">👨‍👩‍👧‍👦 Theo giai đoạn sống</a>
-          <a href="/dung-tin-ngay">🔍 Kiểm chứng hiểu lầm</a>
-          <a href="/hoi-dap">❓ Hỏi nhanh - đáp gọn</a>
-        </div>
-        <div class="footer-col">
-          <h4>Công cụ</h4>
-          <a href="/cong-cu">🛠️ Tất cả công cụ</a>
-          <a href="/cong-cu/nhat-ky">📓 Nhật ký ăn uống</a>
-          <a href="/cong-cu/danh-gia-bua-an">🍱 Đánh giá bữa ăn</a>
-          <a href="/cong-cu/tinh-carb">🔢 Tính carb</a>
-          <a href="/cong-cu/tinh-duong-tu-do">🍬 Tính đường tự do</a>
-          <a href="/cong-cu/tinh-chat-xo">🌾 Tính chất xơ</a>
-          <a href="/cong-cu/sang-loc-suy-dinh-duong">🔎 Sàng lọc suy dinh dưỡng</a>
-          <a href="/cong-cu/tinh-gl-bua-an">📈 Tính GL bữa ăn</a>
-          <a href="/cong-cu/ke-hoach-bua-an">📋 Kế hoạch bữa ăn</a>
-          <a href="/cong-cu/theo-doi-suc-khoe">📊 Theo dõi sức khỏe</a>
-        </div>
-        <div class="footer-col">
-          <h4>Thực đơn</h4>
-          <a href="/thuc-don">🍽️ Tất cả thực đơn</a>
-          <a href="/thuc-don#group-noi-tiet">🩸 Đường huyết, gout</a>
-          <a href="/thuc-don#group-tim-mach">❤️ Tim mạch, huyết áp</a>
-          <a href="/thuc-don#group-phu-nu-nhi">👨‍👩‍👧‍👦 Gia đình, người cao tuổi</a>
-        </div>
-        <div class="footer-col">
-          <h4>Hỗ trợ</h4>
-          <a href="/tim-kiem">🔍 Tìm kiếm toàn site</a>
-          <a href="/phuong-phap">📖 Phương pháp - dữ liệu</a>
-          <a href="/chinh-sach-bien-tap">📝 Chính sách biên tập</a>
-          <a href="/ban-do-benh">🗺️ Bản đồ bệnh đầy đủ</a>
-        </div>
-        <div class="footer-col">
-          <h4>Tác giả</h4>
-          <a href="/tac-gia" style="font-weight: 600;">BSCKII Đỗ Việt Cảnh</a>
-          <a href="/chinh-sach-bien-tap">Chính sách biên tập</a>
-          <a href="mailto:drvietcanh@gmail.com">✉️ drvietcanh@gmail.com</a>
-          <a href="tel:0988040484">📞 0988040484</a>
-          <p style="margin: 10px 0 0; font-size: 0.82rem; line-height: 1.6; color: var(--ink-tertiary);">Phụ trách nội dung lâm sàng, rà soát và cập nhật bài viết dinh dưỡng.</p>
-        </div>
-      </div>
-      <div class="wrapper footer-mobile">
-        <div class="footer-compact-note">
-          <p><strong style="color: var(--ink);">Dinh dưỡng Việt</strong> — Dữ liệu tham khảo từ Bảng thành phần thực phẩm Việt Nam 2007 và các nguồn quốc tế.</p>
-        </div>
-        <details class="footer-accordion">
-          <summary>Tra cứu</summary>
-          <div class="footer-accordion-links">
-            <a href="/thuc-pham">Thực phẩm</a>
-            <a href="/mon-an">Món ăn</a>
-            <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a>
-            <a href="/cong-cu/tra-cuu-thuc-pham-viet">Bảng thành phần thực phẩm Việt</a>
+      <div class="wrapper footer-grid">
+        {FOOTER_COLUMNS.map((col) => (
+          <div class="footer-col" data-footer-col={col.id}>
+            <button type="button" class="footer-col-toggle" aria-expanded="false">
+              <span>{col.title}</span>
+              <Icon name="chevron-down" size={18} class="footer-col-chevron" />
+            </button>
+            <div class="footer-col-links">
+              {col.items.map((item) => (
+                <a href={item.href}>{item.label}</a>
+              ))}
+            </div>
           </div>
-        </details>
-        <details class="footer-accordion">
-          <summary>Theo bệnh</summary>
-          <div class="footer-accordion-links">
-            <a href="/theo-benh">🗂️ Lối vào theo bệnh</a>
-            <a href="/theo-benh/tieu-duong">🩸 Đái tháo đường</a>
-            <a href="/theo-benh/cao-huyet-ap">❤️ Tăng huyết áp</a>
-            <a href="/theo-benh/gan-nhiem-mo">🧬 Gan nhiễm mỡ</a>
-            <a href="/theo-benh/da-day-trao-nguoc">🥣 Dạ dày, tá tràng</a>
-            <a href="/theo-benh/benh-than">🫘 Bệnh thận</a>
-            <a href="/theo-benh/mo-mau-tim-mach">🫀 Mỡ máu, tim mạch</a>
-            <a href="/theo-benh/ung-thu">🎗️ Ung thư</a>
-            <a href="/theo-benh/xo-gan">🧬 Xơ gan</a>
-            <a href="/ban-do-benh">🗺️ Bản đồ bệnh đầy đủ</a>
-          </div>
-        </details>
-        <details class="footer-accordion">
-          <summary>Bài viết</summary>
-          <div class="footer-accordion-links">
-            <a href="/kien-thuc-dinh-duong">📚 Tất cả bài viết</a>
-            <a href="/kien-thuc-dinh-duong#sec-dinh-duong-tong-quat">🥗 Ăn lành mạnh</a>
-            <a href="/kien-thuc-dinh-duong#sec-noi-tiet">🩺 Đái tháo đường, chuyển hóa</a>
-            <a href="/kien-thuc-dinh-duong#sec-tim-mach">🫀 Tim mạch, tăng huyết áp</a>
-            <a href="/kien-thuc-dinh-duong#sec-tieu-hoa">🥣 Tiêu hóa, gan mật</a>
-            <a href="/kien-thuc-dinh-duong#sec-phu-nu-nhi">👨‍👩‍👧‍👦 Theo giai đoạn sống</a>
-            <a href="/dung-tin-ngay">🔍 Kiểm chứng hiểu lầm</a>
-            <a href="/hoi-dap">❓ Hỏi nhanh - đáp gọn</a>
-          </div>
-        </details>
-        <details class="footer-accordion">
-          <summary>Công cụ</summary>
-          <div class="footer-accordion-links">
-            <a href="/cong-cu">🛠️ Tất cả công cụ</a>
-            <a href="/cong-cu/nhat-ky">📓 Nhật ký ăn uống</a>
-            <a href="/cong-cu/danh-gia-bua-an">🍱 Đánh giá bữa ăn</a>
-          <a href="/cong-cu/tinh-carb">Tính carb</a>
-          <a href="/cong-cu/tinh-duong-tu-do">Tính đường tự do</a>
-          <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>
-          <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>
-          <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a>
-          <a href="/cong-cu/ke-hoach-bua-an">Kế hoạch bữa ăn</a>
-          <a href="/cong-cu/theo-doi-suc-khoe">Theo dõi sức khỏe</a>
-          </div>
-        </details>
-        <details class="footer-accordion">
-          <summary>Thực đơn</summary>
-          <div class="footer-accordion-links">
-          <a href="/thuc-don">Tất cả thực đơn</a>
-          <a href="/thuc-don#group-noi-tiet">Đường huyết, gout</a>
-          <a href="/thuc-don#group-tim-mach">Tim mạch, huyết áp</a>
-          <a href="/thuc-don#group-phu-nu-nhi">Gia đình, người cao tuổi</a>
-          </div>
-        </details>
-        <details class="footer-accordion">
-          <summary>Hỗ trợ</summary>
-          <div class="footer-accordion-links">
-          <a href="/tim-kiem">Tìm kiếm toàn site</a>
-          <a href="/phuong-phap">Phương pháp - dữ liệu</a>
-          <a href="/chinh-sach-bien-tap">Chính sách biên tập</a>
-          <a href="/ban-do-benh">Bản đồ bệnh đầy đủ</a>
-          </div>
-        </details>
-        <div class="footer-compact-author">
-          <strong>BSCKII Đỗ Việt Cảnh</strong>
-          <a href="/tac-gia">Giới thiệu tác giả</a>
-          <a href="mailto:drvietcanh@gmail.com">drvietcanh@gmail.com</a>
-          <a href="tel:0988040484">0988040484</a>
-          <p>Phụ trách nội dung lâm sàng, rà soát và cập nhật bài viết dinh dưỡng.</p>
-        </div>
+        ))}
       </div>
       <div class="footer-site-disclaimer">
-        <strong>Tuyên bố Miễn trừ Trách nhiệm Y khoa:</strong> Các thông tin và bài viết trên website <em>Dinh dưỡng Việt</em> chỉ mang tính chất tham khảo, không nhằm mục đích thay thế cho chẩn đoán, điều trị hay lời khuyên từ bác sĩ. Bạn cần luôn tham vấn ý kiến bác sĩ chuyên khoa hoặc chuyên gia dinh dưỡng trước khi áp dụng bất kỳ chế độ ăn kiêng nào, đặc biệt khi đang điều trị bệnh lý nền.
+        <strong>Thông tin tham khảo y khoa:</strong> Nội dung trên <em>Dinh dưỡng Việt</em> được biên tập từ Bảng thành phần thực phẩm Việt Nam 2007 và các khuyến nghị dinh dưỡng tham khảo, không thay thế chẩn đoán hoặc phác đồ điều trị của bác sĩ. Hãy trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng trước khi thay đổi chế độ ăn khi đang có bệnh lý nền.
       </div>
       <div class="footer-data-badge">
         <div class="footer-data-badge-inner">
@@ -1504,8 +1380,25 @@ if (isArticle && !suppressArticleSchema) {
       </div>
     </footer>
 
+    <!-- Mobile / PWA Bottom Bar -->
+    <nav class="mobile-bottom-bar" aria-label="Điều hướng nhanh trên di động">
+      {BOTTOM_BAR.map((item) => (
+        item.action === "menu" ? (
+          <button type="button" class="bottom-bar-item" id="bottom-bar-menu-btn" aria-controls="main-nav-links" aria-expanded="false">
+            <Icon name={item.icon} size={20} />
+            <span>{item.label}</span>
+          </button>
+        ) : (
+          <a href={item.href} class="bottom-bar-item">
+            <Icon name={item.icon} size={20} />
+            <span>{item.label}</span>
+          </a>
+        )
+      ))}
+    </nav>
+
     <!-- Scroll to Top Button -->
-    <button id="scroll-top-btn" title="Lên đầu trang" aria-label="Lên đầu trang"><SiteIcon name="arrow-up" size={20} /></button>
+    <button id="scroll-top-btn" type="button" title="Lên đầu trang" aria-label="Lên đầu trang"><Icon name="arrow-up" size={20} /></button>
 
     <script is:inline>
       (function() {
@@ -1522,28 +1415,47 @@ if (isArticle && !suppressArticleSchema) {
       })();
     </script>
 
-    <!-- Nav: Hamburger + Search -->
+    <!-- Nav: Hamburger + Bottom Bar + Footer Accordion -->
     <script is:inline>
       (function() {
         var ham = document.getElementById('hamburger-btn');
+        var bottomMenuBtn = document.getElementById('bottom-bar-menu-btn');
         var wrapper = ham && ham.closest('.wrapper');
+
+        function setNavOpen(open) {
+          if (!wrapper) return;
+          wrapper.classList.toggle('nav-open', open);
+          document.body.classList.toggle('menu-is-open', open);
+          if (ham) {
+            ham.setAttribute('aria-expanded', String(open));
+            ham.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+          }
+          if (bottomMenuBtn) {
+            bottomMenuBtn.setAttribute('aria-expanded', String(open));
+          }
+        }
+
         if (ham && wrapper) {
           ham.addEventListener('click', function() {
-            var isOpen = wrapper.classList.toggle('nav-open');
-            ham.setAttribute('aria-expanded', String(isOpen));
-            ham.setAttribute('aria-label', isOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
-            document.body.classList.toggle('menu-is-open', isOpen);
+            setNavOpen(!wrapper.classList.contains('nav-open'));
           });
-          document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && wrapper.classList.contains('nav-open')) {
-              wrapper.classList.remove('nav-open');
-              document.body.classList.remove('menu-is-open');
-              ham.setAttribute('aria-expanded', 'false');
-              ham.setAttribute('aria-label', 'Mở menu điều hướng');
-              ham.focus();
+        }
+        if (bottomMenuBtn && wrapper) {
+          bottomMenuBtn.addEventListener('click', function() {
+            var next = !wrapper.classList.contains('nav-open');
+            setNavOpen(next);
+            if (next) {
+              window.scrollTo({ top: 0, behavior: 'auto' });
             }
           });
         }
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && wrapper && wrapper.classList.contains('nav-open')) {
+            setNavOpen(false);
+            if (ham) ham.focus();
+          }
+        });
+
         document.querySelectorAll('.nav-group').forEach(function(group) {
           group.addEventListener('toggle', function() {
             if (!group.open) return;
@@ -1554,54 +1466,48 @@ if (isArticle && !suppressArticleSchema) {
           group.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
               group.removeAttribute('open');
-              group.querySelector('summary').focus();
+              group.querySelector('summary')?.focus();
             }
           });
         });
+
         document.querySelectorAll('.nav-links a').forEach(function(link) {
           link.addEventListener('click', function() {
-            if (!wrapper) return;
-            wrapper.classList.remove('nav-open');
-            document.body.classList.remove('menu-is-open');
-            if (ham) {
-              ham.setAttribute('aria-expanded', 'false');
-              ham.setAttribute('aria-label', 'Mở menu điều hướng');
-            }
+            setNavOpen(false);
           });
         });
+
         document.addEventListener('click', function(e) {
           if (!wrapper || wrapper.contains(e.target)) return;
-          wrapper.classList.remove('nav-open');
-          document.body.classList.remove('menu-is-open');
-          if (ham) {
-            ham.setAttribute('aria-expanded', 'false');
-            ham.setAttribute('aria-label', 'Mở menu điều hướng');
-          }
+          if (bottomMenuBtn && bottomMenuBtn.contains(e.target)) return;
+          setNavOpen(false);
           document.querySelectorAll('.nav-group[open]').forEach(function(group) {
             group.removeAttribute('open');
           });
         });
+
         window.addEventListener('resize', function() {
-          if (window.innerWidth > 1024 && wrapper) {
-            wrapper.classList.remove('nav-open');
-            document.body.classList.remove('menu-is-open');
+          if (window.innerWidth > 1024) {
+            setNavOpen(false);
           }
         });
-        var searchInput = document.getElementById('nav-search-input');
-        if (searchInput) {
-          searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter') {
-              var q = this.value.trim();
-              if (q) {
-                window.location.href = '/tim-kiem?q=' + encodeURIComponent(q);
-              }
-            }
+
+        document.querySelectorAll('.footer-col-toggle').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            if (window.innerWidth > 1024) return;
+            var col = btn.closest('.footer-col');
+            if (!col) return;
+            var isOpen = col.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', String(isOpen));
           });
-        }
+        });
+
         var currentPath = window.location.pathname.replace(/\/$/, '') || '/';
-        document.querySelectorAll('.nav-links a').forEach(function(link) {
+        document.querySelectorAll('.nav-links a, .mobile-bottom-bar a').forEach(function(link) {
           var linkPath = new URL(link.href, window.location.origin).pathname.replace(/\/$/, '') || '/';
-          if (linkPath === currentPath) link.setAttribute('aria-current', 'page');
+          if (linkPath === currentPath || (linkPath !== '/' && currentPath.indexOf(linkPath + '/') === 0)) {
+            link.setAttribute('aria-current', 'page');
+          }
         });
         document.querySelectorAll('.nav-group').forEach(function(group) {
           var isCurrentGroup = Array.from(group.querySelectorAll('a')).some(function(link) {
