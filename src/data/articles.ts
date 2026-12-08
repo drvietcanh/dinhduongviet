@@ -5004,6 +5004,7 @@ export const articles: ArticleMeta[] = [
     emoji: "⚠️",
     category: "education",
     categoryName: "Bài viết giáo dục",
+    displayCategory: "dung-tin-ngay",
     specialty: "noi-tiet",
     date: "2026-06-02",
     series: "dung-tin-ngay",

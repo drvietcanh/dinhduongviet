@@ -60,7 +60,7 @@ const qa: Record<string, PracticalQA> = {
     whenDoctor: "Nếu men gan >2 lần giới hạn trên, hoặc có vàng da, vàng mắt — cần khám ngay.",
     summary: "Men gan cao: không rượu, giảm đường, giảm cân. Cà phê đen có thể giúp cải thiện men gan.",
   },
-  "trái-cây-người-tiểu-đường": {
+  "sai-lam-trai-cay-nhieu-tot": {
     canEat: "Có, người đái tháo đường ăn trái cây được — chọn loại ít ngọt và kiểm soát lượng.",
     howMuch: "150-200g trái cây/bữa (bằng 1 nắm tay). Tối đa 2 phần/ngày. Ăn sau bữa chính 30-60 phút.",
     swapWith: "Ổi, thanh long, bưởi, táo, lê, dâu tây — ít ngọt (GI thấp). Tránh: sầu riêng, mít, nhãn, vải, chuối chín.",

@@ -5,7 +5,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
 ---
 
 <BaseLayout title={title} description={desc} canonical="/hoi-dap">
-  <main class="content-page">
+  <div class="content-page">
     <div class="page-header">
       <h1>❓ Hỏi nhanh – đáp gọn</h1>
       <p class="page-desc">{desc}</p>
@@ -19,7 +19,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
     </div>
 
     <div class="faq-list">
-      <div class="faq-item" data-q="đái tháo đường cơm tiểu đường cơm">
+      <div class="faq-item" id="tieu-duong" data-q="đái tháo đường cơm tiểu đường cơm">
         <div class="faq-q">
           <span class="faq-icon">🩸</span>
           <span><strong>Đái tháo đường</strong> có được ăn cơm không?</span>
@@ -40,7 +40,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="gout đậu hũ">
+      <div class="faq-item" id="gout" data-q="gout đậu hũ">
         <div class="faq-q">
           <span class="faq-icon">🦶</span>
           <span><strong>Gout</strong> có được ăn đậu hũ không?</span>
@@ -61,49 +61,49 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="mỡ máu trứng">
+      <div class="faq-item" id="tim-mach" data-q="mỡ máu trứng tim mạch">
         <div class="faq-q">
           <span class="faq-icon">🧪</span>
           <span><strong>Mỡ máu cao</strong> có ăn trứng được không?</span>
           <span class="faq-arrow">▼</span>
         </div>
         <div class="faq-a">
-          <p class="answer"><strong>✅ Phần lớn vẫn ăn được, mức hợp lý.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Trứng có cholesterol, nhưng cholesterol trong thức ăn <strong>ít ảnh hưởng đến mỡ máu</strong> hơn chất béo bão hòa. Hội Tim mạch cho phép 1-2 quả/ngày.</p>
+          <p class="answer"><strong>✅ Không cần kiêng tuyệt đối — có thể ăn ở mức hợp lý tùy tình trạng.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Cholesterol từ trứng thường ít làm tăng LDL-C hơn so với chất béo bão hòa và chất béo chuyển hóa trong khẩu phần. Trứng cũng cung cấp đạm chất lượng cao, vitamin D, B12 và choline.</p>
           <p class="how">💡 <strong>Làm thế nào?</strong></p>
           <ul>
-            <li>Người mỡ máu bình thường: <strong>1 quả/ngày</strong></li>
-            <li>Người mỡ máu cao kèm đái tháo đường/tim mạch: <strong>4-6 quả/tuần</strong></li>
-            <li>Cách chế biến tốt: <strong>luộc, hấp</strong> — tránh chiên dầu</li>
-            <li><strong>Quan trọng hơn:</strong> giảm mỡ bão hòa (thịt mỡ, đồ chiên) và tăng chất xơ (rau, yến mạch) mới là then chốt</li>
+            <li>Người khỏe mạnh, mỡ máu bình thường: có thể ăn khoảng 1 quả/ngày trong bữa ăn cân đối</li>
+            <li>Người rối loạn mỡ máu, đái tháo đường hoặc bệnh tim mạch: thường cân nhắc <strong>3–4 quả/tuần</strong> (tùy tổng chất béo bão hòa và hướng dẫn bác sĩ)</li>
+            <li>Ưu tiên <strong>luộc, hấp</strong> — hạn chế chiên nhiều dầu hoặc ăn kèm thịt xông khói, xúc xích</li>
+            <li><strong>Then chốt hơn:</strong> giảm mỡ bão hòa (thịt mỡ, da, đồ chiên rán) và tăng chất xơ hòa tan (rau xanh, đậu, yến mạch)</li>
           </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu LDL > 4.1 mmol/L hoặc có bệnh tim mạch kèm theo.</p>
-          <a href="/kien-thuc-dinh-duong/trung-thuc-pham" class="faq-link">Xem bài chi tiết →</a>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu LDL-C cao kéo dài, từng có nhồi máu cơ tim/đột quỵ, hoặc đái tháo đường kèm rối loạn lipid máu.</p>
+          <a href="/kien-thuc-dinh-duong/trung-thuc-pham" class="faq-link">Xem bài chi tiết về trứng →</a>
         </div>
       </div>
 
-      <div class="faq-item" data-q="tăng huyết áp muối">
+      <div class="faq-item" id="huyet-ap" data-q="tăng huyết áp muối natri">
         <div class="faq-q">
           <span class="faq-icon">🫗</span>
           <span><strong>Tăng huyết áp</strong> có phải bỏ muối hoàn toàn không?</span>
           <span class="faq-arrow">▼</span>
         </div>
         <div class="faq-a">
-          <p class="answer"><strong>❌ Không, cần giảm muối đúng cách.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Người Việt trung bình ăn <strong>9-12g muối/ngày</strong> (gấp đôi khuyến nghị tối đa 5g). Bỏ hẳn muối đột ngột làm món ăn nhạt nhẽo, khó duy trì lâu dài.</p>
+          <p class="answer"><strong>❌ Không cần bỏ hoàn toàn — cần giảm muối về mức an toàn.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Natri vẫn cần cho dẫn truyền thần kinh và co cơ, nhưng người Việt trung bình ăn 9–12 g muối/ngày. WHO khuyến nghị người trưởng thành ăn <strong>&lt;5 g muối/ngày</strong> (tương đương <strong>&lt;2.000 mg natri/ngày</strong>); giảm từ từ giúp vị giác thích nghi và dễ duy trì.</p>
           <p class="how">💡 <strong>Làm thế nào?</strong></p>
           <ul>
-            <li>Giảm từ từ: <strong>9g → 7g → 5g</strong> trong 4-6 tuần</li>
-            <li>Pha loãng nước mắm: <strong>1 mắm + 3-4 nước + chanh/ớt</strong></li>
-            <li>Hạn chế đồ kho, rim, nước chấm đậm — mặn đậm đặc</li>
-            <li>Dùng gia vị thay muối: tỏi, hành, ớt, tiêu, chanh, sả, gừng, thì là</li>
+            <li>Giảm dần lượng muối và gia vị mặn trong 4–6 tuần để đạt mục tiêu &lt;5 g muối/ngày</li>
+            <li>Pha loãng nước mắm (ví dụ 1 phần nước mắm + 3–4 phần nước + chanh/ớt), chấm nhẹ thay vì chan lên cơm</li>
+            <li>Hạn chế đồ kho mặn, dưa muối, đồ chế biến sẵn và mì ăn liền</li>
+            <li>Tăng gia vị thơm tự nhiên: hành, tỏi, gừng, sả, chanh, tiêu, thì là</li>
           </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu huyết áp > 160/100 dù đã giảm muối, hoặc đang dùng từ 2 thuốc huyết áp trở lên.</p>
-          <a href="/kien-thuc-dinh-duong/sai-lam-an-nhat" class="faq-link">Xem bài chi tiết →</a>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu huyết áp &gt;160/100 mmHg dù đã giảm muối, hoặc có kèm suy tim, suy thận cần mức natri cá thể hóa.</p>
+          <a href="/kien-thuc-dinh-duong/giam-muoi-mon-ngon" class="faq-link">Xem bài cách giảm muối mà món vẫn ngon →</a>
         </div>
       </div>
 
-      <div class="faq-item" data-q="dạ dày chua">
+      <div class="faq-item" id="da-day" data-q="dạ dày chua">
         <div class="faq-q">
           <span class="faq-icon">😣</span>
           <span><strong>Đau dạ dày</strong> có cần kiêng chua hoàn toàn không?</span>
@@ -125,7 +125,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="gan nhiễm mỡ mỡ">
+      <div class="faq-item" id="gan" data-q="gan nhiễm mỡ mỡ">
         <div class="faq-q">
           <span class="faq-icon">🫁</span>
           <span><strong>Gan nhiễm mỡ</strong> có phải do ăn mỡ không?</span>
@@ -147,7 +147,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="suy thận đạm">
+      <div class="faq-item" id="than" data-q="suy thận đạm">
         <div class="faq-q">
           <span class="faq-icon">🫘</span>
           <span><strong>Suy thận</strong> có phải kiêng đạm hoàn toàn không?</span>
@@ -164,7 +164,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
             <li><strong>Đang lọc máu:</strong> 1.0-1.2g/kg/ngày (cần bù qua lọc)</li>
           </ul>
           <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Không tự kiêng đạm, kali, phospho nếu chưa biết giai đoạn bệnh và xét nghiệm gần nhất. Luôn hỏi bác sĩ thận hoặc chuyên gia dinh dưỡng trước khi thay đổi.</p>
-          <a href="/kien-thuc-dinh-duong/soi-than-dinh-duong" class="faq-link">Xem bài viết về thận →</a>
+          <a href="/kien-thuc-dinh-duong/suy-than" class="faq-link">Xem bài viết về suy thận →</a>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="nước hầm xương canxi">
+      <div class="faq-item" id="xuong-khop" data-q="nước hầm xương canxi loãng xương">
         <div class="faq-q">
           <span class="faq-icon">🦴</span>
           <span><strong>Nước hầm xương</strong> có thật sự bổ xương không?</span>
@@ -254,48 +254,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="huyet ap muoi huyet-ap">
-        <div class="faq-q">
-          <span class="faq-icon">🧂</span>
-          <span><strong>Tăng huyết áp</strong> có phải bỏ muối hoàn toàn không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Không, chỉ giảm. Cơ thể vẫn cần một ít muối để hoạt động.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Muối (natri) cần cho dẫn truyền thần kinh và co cơ. Người Việt trung bình ăn 9-12g muối/ngày. Mục tiêu là giảm xuống dưới 5g, lý tưởng 2g cho người tăng huyết áp.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Pha loãng nước mắm 1:4 (1 mắm + 4 nước)</li>
-            <li>Dùng gia vị thơm (hành, tỏi, gừng, sả, ớt, tiêu) thay muối</li>
-            <li>Chấm nhẹ — không chan nước mắm lên cơm</li>
-            <li>Cắt giảm từ từ: tuần 1 giảm 1/3, tuần 3 giảm 1/2. Sau 4-6 tuần vị giác quen dần</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu có suy tim hoặc suy thận kèm — cần hướng dẫn cụ thể từ bác sĩ về lượng muối.</p>
-          <a href="/kien-thuc-dinh-duong/giam-muoi-mon-ngon" class="faq-link">Xem bài cách giảm muối mà món vẫn ngon →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="mo-mau trung mo-mau">
-        <div class="faq-q">
-          <span class="faq-icon">🥚</span>
-          <span><strong>Mỡ máu</strong> có ăn trứng được không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Có, 3-4 quả/tuần là vừa.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Cholesterol từ trứng ít ảnh hưởng đến mỡ máu hơn chất béo bão hòa và đường. Trứng giàu đạm, vitamin D, B12, choline — rất tốt nếu ăn vừa phải.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Người mỡ máu cao: 3-4 quả trứng/tuần (kể cả lòng đỏ)</li>
-            <li>Ưu tiên luộc, hấp — hạn chế chiên dầu</li>
-            <li>Kết hợp với rau xanh, không ăn kèm thịt xông khói, xúc xích</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đã bị nhồi máu cơ tim hoặc đái tháo đường nặng kèm mỡ máu — hỏi bác sĩ về lượng trứng phù hợp.</p>
-          <a href="/kien-thuc-dinh-duong/trung-thuc-pham" class="faq-link">Xem bài chi tiết về trứng →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="da-day cafe da-day">
+      <div class="faq-item" id="da-day-cafe" data-q="da-day cafe da-day">
         <div class="faq-q">
           <span class="faq-icon">☕</span>
           <span><strong>Đau dạ dày</strong> có uống cà phê được không?</span>
@@ -358,7 +317,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         </div>
       </div>
 
-      <div class="faq-item" data-q="nguoi-gia an-it bo-sung nguoi-gia">
+      <div class="faq-item" id="nguoi-gia" data-q="nguoi-gia an-it bo-sung nguoi-gia">
         <div class="faq-q">
           <span class="faq-icon">👴</span>
           <span><strong>Người già ăn ít</strong> thì nên bổ sung gì?</span>
@@ -400,9 +359,122 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
           <a href="/kien-thuc-dinh-duong/sai-lam-thieu-mau-uong-sat" class="faq-link">Xem bài thiếu máu →</a>
         </div>
       </div>
+      <div class="faq-item" id="beo-phi" data-q="béo phì giảm cân nhịn bữa tối">
+        <div class="faq-q">
+          <span class="faq-icon">⚖️</span>
+          <span><strong>Có nên nhịn bữa tối</strong> để giảm cân không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>⚠️ Không bắt buộc — tổng năng lượng và chất lượng cả ngày quan trọng hơn.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Nhịn bữa tối có thể làm đói khuya, ăn bù hoặc mất khối cơ nếu thiếu đạm. Giảm cân bền vững cần thâm hụt năng lượng vừa phải, đủ đạm và ngủ đủ.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Ăn bữa tối nhẹ trước giờ ngủ 2–3 giờ, ưu tiên rau và đạm nạc, giảm tinh bột tinh chế</li>
+            <li>Giữ đủ 3 bữa đều hoặc điều chỉnh khẩu phần phù hợp nhịp sinh hoạt</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đang dùng thuốc hạ đường huyết, có tiền sử rối loạn ăn uống hoặc bệnh lý dạ dày.</p>
+          <a href="/kien-thuc-dinh-duong/giam-can-khoa-hoc" class="faq-link">Xem bài giảm cân khoa học →</a>
+        </div>
+      </div>
+
+      <div class="faq-item" id="tuyen-giap" data-q="cường giáp tuyến giáp ăn nhiều">
+        <div class="faq-q">
+          <span class="faq-icon">🦋</span>
+          <span><strong>Cường giáp</strong> có cần ăn nhiều hơn không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>✅ Thường cần tăng năng lượng và đạm nếu đang sụt cân.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Cường giáp làm tăng chuyển hóa cơ bản nên dễ sụt cân, teo cơ và mệt mỏi; nhưng không nên bù bằng đồ ngọt hay đồ chiên rán.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Chia 4–5 bữa nhỏ giàu đạm (cá, thịt nạc, trứng, đậu, sữa)</li>
+            <li>Hạn chế thực phẩm rất giàu iod (rong biển, tảo bẹ) và caffeine nếu hay hồi hộp</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu sụt cân nhanh, tim đập nhanh &gt;100 lần/phút hoặc chuẩn bị điều trị iod phóng xạ.</p>
+          <a href="/kien-thuc-dinh-duong/cuong-giap-basedow" class="faq-link">Xem bài dinh dưỡng cường giáp →</a>
+        </div>
+      </div>
+
+      <div class="faq-item" id="tieu-hoa" data-q="táo bón tiêu hóa rau nước">
+        <div class="faq-q">
+          <span class="faq-icon">🥬</span>
+          <span><strong>Táo bón</strong> có phải chỉ do thiếu rau không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>❌ Không — còn phụ thuộc nước uống, vận động, thuốc và thói quen đi tiêu.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Ăn nhiều chất xơ nhưng uống thiếu nước có thể làm phân khô cứng hơn. Táo bón còn liên quan ít vận động, nhịn đi tiêu hoặc một số thuốc.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Tăng chất xơ từ từ (rau, trái cây nguyên quả, đậu, ngũ cốc nguyên hạt) kèm uống đủ nước</li>
+            <li>Đi bộ nhẹ sau ăn và tập thói quen đi tiêu đúng giờ</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu táo bón mới xuất hiện ở người &gt;50 tuổi, kèm sụt cân, thiếu máu hoặc đi ngoài ra máu.</p>
+          <a href="/kien-thuc-dinh-duong/tao-bon-kinh-nien-an-rau-gi" class="faq-link">Xem bài táo bón kinh niên →</a>
+        </div>
+      </div>
+
+      <div class="faq-item" id="soi-than" data-q="sỏi thận canxi nước">
+        <div class="faq-q">
+          <span class="faq-icon">💧</span>
+          <span><strong>Sỏi thận</strong> có phải kiêng canxi không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>❌ Không nên tự cắt sạch canxi từ thực phẩm.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Canxi từ thực phẩm trong bữa ăn giúp gắn kết oxalat tại ruột và làm giảm hấp thu oxalat; kiêng quá mức canxi từ thức ăn có thể tăng nguy cơ tạo sỏi canxi oxalat.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Uống đủ nước đều trong ngày (trừ khi có chỉ định hạn chế dịch)</li>
+            <li>Giảm muối, hạn chế đạm động vật quá mức và giữ canxi thực phẩm ở mức hợp lý</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu có sỏi tái phát nhiều lần, đau quặn thận, tiểu máu hoặc muốn dùng viên uống canxi/vitamin D.</p>
+          <a href="/kien-thuc-dinh-duong/soi-than-dinh-duong" class="faq-link">Xem bài dinh dưỡng sỏi thận →</a>
+        </div>
+      </div>
+
+      <div class="faq-item" id="ung-thu" data-q="ung thư kiêng đường dinh dưỡng">
+        <div class="faq-q">
+          <span class="faq-icon">🎗️</span>
+          <span><strong>Bị ung thư</strong> có nên kiêng đường tuyệt đối để “bỏ đói khối u” không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>❌ Không — nhịn ăn hay cắt sạch tinh bột có thể gây suy kiệt.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Mọi tế bào khỏe mạnh đều cần glucose. Việc tự ý nhịn ăn hoặc kiêng khem cực đoan làm giảm khối cơ, giảm sức chống chịu với hóa xạ trị và tăng nguy cơ gián đoạn điều trị.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Hạn chế đường bổ sung và nước ngọt, nhưng vẫn giữ đủ năng lượng từ cơm, khoai, ngũ cốc và đủ đạm</li>
+            <li>Chia nhiều bữa nhỏ nếu chán ăn, buồn nôn trong quá trình điều trị</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Khi sụt cân nhanh, ăn kém dưới 50% khẩu phần nhiều ngày hoặc có đái tháo đường kèm theo.</p>
+          <a href="/kien-thuc-dinh-duong/tin-don-nhin-doi-ung-thu" class="faq-link">Xem bài về tin đồn nhịn đói khi ung thư →</a>
+        </div>
+      </div>
+
+      <div class="faq-item" id="mang-thai" data-q="mang thai bà bầu sắt">
+        <div class="faq-q">
+          <span class="faq-icon">🤰</span>
+          <span><strong>Bà bầu</strong> có cần uống sắt mỗi ngày không?</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <p class="answer"><strong>✅ Thường có chỉ định bổ sung theo khám thai, kết hợp thực phẩm giàu sắt.</strong></p>
+          <p class="why">🔄 <strong>Vì sao?</strong> Nhu cầu sắt trong thai kỳ tăng cao để tạo máu cho mẹ và thai nhi; chế độ ăn thông thường nhiều khi khó bù đủ nếu dự trữ sắt thấp.</p>
+          <p class="how">💡 <strong>Làm thế nào?</strong></p>
+          <ul>
+            <li>Dùng viên sắt/acid folic theo đúng liều bác sĩ sản khoa kê</li>
+            <li>Uống tách thời điểm uống canxi hoặc sữa ít nhất 1–2 giờ để tránh cản trở hấp thu</li>
+          </ul>
+          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu buồn nôn, táo bón nhiều khi uống sắt hoặc xét nghiệm cho thấy thiếu máu nặng.</p>
+          <a href="/kien-thuc-dinh-duong/phu-nu-mang-thai" class="faq-link">Xem bài dinh dưỡng thai kỳ →</a>
+        </div>
+      </div>
     </div>
     <p id="faq-empty" class="faq-empty" hidden role="status">Chưa tìm thấy câu hỏi phù hợp. Thử từ khóa ngắn hơn hoặc bỏ dấu.</p>
-  </main>
+  </div>
 
   <style>
     .page-header { text-align:center; margin-bottom:24px; }
@@ -435,7 +507,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
     .answer { font-size:1.05rem; background:var(--brand-light); padding:10px 14px; border-radius:var(--radius); color:var(--brand-dark); border-left:3px solid var(--brand); }
     .why { color:var(--ink-secondary); font-size:0.9rem; }
     .how { font-weight:600; margin-top:14px !important; color:var(--ink); }
-    .when { margin-top:14px !important; padding:10px 14px; background:#fff7ed; border-radius:var(--radius); font-size:0.9rem; color:#b45309; border-left:3px solid #f59e0b; }
+    .when { margin-top:14px !important; padding:10px 14px; background:var(--bg-warning); border-radius:var(--radius); font-size:0.9rem; color:var(--text-danger); border-left:3px solid var(--border-danger); }
     @media(max-width:480px){ .faq-q { padding:12px; font-size:0.95rem; } }
   </style>
 
@@ -515,6 +587,14 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
       applySearch();
     });
     applySearch();
+    if (window.location.hash) {
+      var targetItem = document.getElementById(window.location.hash.slice(1));
+      var targetQ = targetItem && targetItem.querySelector(".faq-q");
+      var targetA = targetQ && targetQ.nextElementSibling;
+      if (targetQ && targetA && !targetA.classList.contains("open")) {
+        toggleFaq(targetQ);
+      }
+    }
   })();
   </script>
 </BaseLayout>

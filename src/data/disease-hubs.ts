@@ -164,7 +164,6 @@ export const diseaseHubs: DiseaseHubConfig[] = [
       { href: "/cong-cu/ke-hoach-bua-an", label: "Lập kế hoạch bữa ăn" },
       { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn" },
       { href: "/cong-cu/tim-mon-tu-nguyen-lieu", label: "Tìm món từ nguyên liệu" },
-      { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn" },
     ],
   },
   {

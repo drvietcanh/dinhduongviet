@@ -1,7 +1,6 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-import DietMealPlan from "../../components/DietMealPlan.astro";
 const art = articleBySlug["loang-xuong"];
 if (!art) throw new Error("Article not found: loang-xuong");
 ---
@@ -15,7 +14,7 @@ if (!art) throw new Error("Article not found: loang-xuong");
 </section>
 
 <!-- 2️⃣ TL;DR -->
-<section class="section card" style="background:#e3f2fd;border:1px solid #90caf9;">
+<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
   <p style="font-size:1.05rem;margin:0;">
     <strong>👉 Người lớn tuổi cần <u>1000–1200mg canxi/ngày</u> từ thực phẩm, kết hợp <u>vitamin D 600–800 IU/ngày</u>
     (tắm nắng sáng 15 phút), và <u>tập thể dục chịu lực</u> (đi bộ, leo cầu thang) để xương chắc khỏe.</strong>

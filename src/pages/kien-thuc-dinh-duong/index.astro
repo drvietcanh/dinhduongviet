@@ -113,7 +113,7 @@ const quickStarts = [
       <label class="ki-search-label" for="ki-article-search">Tìm nhanh trong {articles.length.toLocaleString("vi-VN")} bài viết</label>
       <div class="ki-search-row">
         <input id="ki-article-search" type="search" placeholder="Ví dụ: tiểu đường, gout, bữa sáng, thuốc…" autocomplete="off" aria-describedby="ki-search-summary" />
-        <button id="ki-search-clear" type="button" hidden>Xóa tìm kiếm</button>
+        <button id="ki-search-clear" class="ki-search-clear" type="button" hidden>Xóa tìm kiếm</button>
       </div>
       <p id="ki-search-summary" class="ki-search-summary" role="status" aria-live="polite">Đang hiển thị bài viết theo chuyên khoa.</p>
     </div>
@@ -164,7 +164,7 @@ const quickStarts = [
 
       return (
         <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
-          <details class="ki-details" open={defaultOpen}>
+          <details class="ki-details" open={defaultOpen} data-default-open={defaultOpen ? "true" : "false"}>
             <summary class="ki-section-title">
               <span class="spec-header">
                 <span class="spec-emoji">{g.meta.emoji}</span>
@@ -595,11 +595,16 @@ const quickStarts = [
         if (matches) visible += 1;
       });
 
+      var hasFilter = Boolean(query) || activeSpecialty !== 'all' || activeAudience !== 'all';
       articleSections.forEach(function(section) {
         var sectionKey = section.getAttribute('data-sp-section');
         var sectionSpecialtyMatches = activeSpecialty === 'all' || sectionKey === activeSpecialty;
         var sectionVisible = section.querySelectorAll('[data-article-card]:not([hidden])').length;
         section.hidden = !sectionSpecialtyMatches || sectionVisible === 0;
+        var details = section.querySelector('.ki-details');
+        if (details) {
+          details.open = hasFilter ? !section.hidden : details.getAttribute('data-default-open') === 'true';
+        }
         section.querySelectorAll('.ki-subgroup').forEach(function(subgroup) {
           subgroup.hidden = subgroup.querySelectorAll('[data-article-card]:not([hidden])').length === 0;
         });
