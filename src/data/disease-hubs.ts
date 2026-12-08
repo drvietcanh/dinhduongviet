@@ -435,7 +435,7 @@ export const diseaseHubs: DiseaseHubConfig[] = [
     mythDescription: "Sữa hạt hay nước hầm xương không cung cấp đủ đạm và canxi như nhiều gia đình lầm tưởng.",
     faqItems: [
       { q: "Người lớn tuổi răng yếu, ăn ít nên bổ sung đạm thế nào?", a: "Chia 4–5 bữa nhỏ, dùng thực phẩm mềm giàu đạm như trứng, đậu hũ non, cá băm, sữa/sữa chua ít đường hoặc cháo nấu cùng thịt/cá xay.", href: "/hoi-dap#nguoi-gia" },
-      { q: "Nước hầm xương có thay thế được sữa và thực phẩm giàu canxi không?", a: "Không. Lượng canxi hòa tan trong nước hầm xương rất thấp trong khi lại chứa nhiều chất béo bão hòa.", href: "/dung-tin-ngay/nuoc-ham-xuong-canxi" },
+      { q: "Nước hầm xương có thay thế được sữa và thực phẩm giàu canxi không?", a: "Không. Lượng canxi hòa tan trong nước hầm xương rất thấp trong khi lại chứa nhiều chất béo bão hòa.", href: "/kien-thuc-dinh-duong/nuoc-ham-xuong-canxi" },
     ],
     toolLinks: [
       { href: "/cong-cu/tinh-nhu-cau-dam", label: "Tính nhu cầu đạm" },
