@@ -1,4 +1,6 @@
 ---
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import PortionCalculator from "../../components/PortionCalculator.astro";
@@ -18,6 +20,75 @@ export function getStaticPaths() {
     ...foods.map((food) => ({ params: { slug: food.slug } })),
     ...Object.keys(foodSlugAliases).map((slug) => ({ params: { slug } }))
   ];
+}
+
+let cachedVnCrossref: Record<string, { code: string; name: string }> | null = null;
+let cachedVnFoodsByCode: Map<string, { code: string; energy_kcal?: number | null }> | null = null;
+
+function getVnCrossrefData() {
+  if (!cachedVnCrossref || !cachedVnFoodsByCode) {
+    const root = process.cwd();
+    try {
+      cachedVnCrossref = JSON.parse(readFileSync(path.join(root, "public", "api", "vn-crossref.json"), "utf8"));
+    } catch {
+      cachedVnCrossref = {};
+    }
+    try {
+      const vnList = JSON.parse(readFileSync(path.join(root, "public", "api", "vietnam-foods.json"), "utf8"));
+      cachedVnFoodsByCode = new Map(
+        (Array.isArray(vnList) ? vnList : []).map((f: { code: string; energy_kcal?: number | null }) => [f.code, f])
+      );
+    } catch {
+      cachedVnFoodsByCode = new Map();
+    }
+  }
+  return { crossrefMap: cachedVnCrossref!, vnFoodsByCode: cachedVnFoodsByCode! };
+}
+
+function normalizeCrossrefText(value: string): string {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function normalizeCrossrefWithMarks(value: string): string {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function tokenOverlapRatio(left: string, right: string): number {
+  const leftTokens = normalizeCrossrefText(left).split(" ").filter((token) => token.length >= 2);
+  const rightTokens = normalizeCrossrefText(right).split(" ").filter((token) => token.length >= 2);
+  if (!leftTokens.length || !rightTokens.length) return 0;
+  const rightSet = new Set(rightTokens);
+  const overlap = leftTokens.filter((token) => rightSet.has(token)).length;
+  return overlap / Math.min(leftTokens.length, rightTokens.length);
+}
+
+const ALLOWED_CROSSREF_TRANSFORMS = new Set([
+  "com-trang",
+  "com-gao-lut",
+  "com-nep",
+  "gao-te",
+  "bot-gao",
+  "bot-nghe",
+  "cha-bong",
+]);
+
+function isPlausibleCrossref(slug: string, appName: string, refName: string): boolean {
+  if (ALLOWED_CROSSREF_TRANSFORMS.has(slug)) return true;
+  if (!refName || /^\d+$/.test(String(refName).trim())) return false;
+  const appPlain = normalizeCrossrefText(appName);
+  const refPlain = normalizeCrossrefText(refName);
+  if (appPlain === refPlain && normalizeCrossrefWithMarks(appName) !== normalizeCrossrefWithMarks(refName)) return false;
+  return tokenOverlapRatio(appName, refName) >= 0.5;
 }
 
 const requestedSlug = Astro.params.slug ?? "";
@@ -43,6 +114,25 @@ const needsReview = Boolean(
   food.sourceReviewStatus === "candidate_pending_dietitian_review" ||
   food.sourceReviewStatus === "needs_external_source"
 );
+
+const { crossrefMap, vnFoodsByCode } = getVnCrossrefData();
+const crRef = crossrefMap[food.slug];
+const vnFood = crRef && isPlausibleCrossref(food.slug, food.name, crRef.name)
+  ? vnFoodsByCode.get(crRef.code)
+  : null;
+const vnCrossref = vnFood && vnFood.energy_kcal != null
+  ? (() => {
+      const exKcal = food.nutrients.energyKcal;
+      const diff = exKcal != null ? Math.abs(exKcal - vnFood.energy_kcal) : 0;
+      const pct = exKcal != null && vnFood.energy_kcal > 0 ? Math.round((diff / vnFood.energy_kcal) * 100) : null;
+      return {
+        name: crRef.name,
+        code: vnFood.code,
+        energyKcal: vnFood.energy_kcal,
+        pct,
+      };
+    })()
+  : null;
 const qualityTone = food.confidence === "high" && !needsReview
   ? "is-verified"
   : needsReview || food.confidence === "low"
@@ -221,7 +311,35 @@ var foodSchema = {
 
   <HealthAlert nutrients={food.nutrients} name={food.name} category={food.category} />
 
-  <div id="vn-crossref" class="crossref-shell" data-slug={food.slug} data-name={food.name} data-exkcal={food.nutrients.energyKcal}></div>
+  <div id="vn-crossref" class="crossref-shell">
+    {vnCrossref && (
+      <div class="card vn-ref-card">
+        <div class="section-head">
+          <h2>Nguồn dữ liệu Việt</h2>
+          <p>Đối chiếu nhanh với mã tương ứng trong Bảng thành phần thực phẩm Việt Nam 2007.</p>
+        </div>
+        <div class="vn-ref-head">
+          <div><strong>Bảng TP thực phẩm Việt 2007</strong><span class="vn-ref-source"> · Viện Dinh Dưỡng</span></div>
+          <a href="/cong-cu/tra-cuu-thuc-pham-viet" class="vn-ref-link">Mở bảng Việt →</a>
+        </div>
+        <div class="vn-ref-meta">
+          <div><span class="vn-ref-meta-label">Tương ứng:</span> <strong>{vnCrossref.name}</strong></div>
+          <div>
+            <span class="vn-ref-meta-label">Năng lượng VN 2007:</span> <strong>{vnCrossref.energyKcal} kcal</strong>
+            {vnCrossref.pct !== null && vnCrossref.pct > 15
+              ? <span class="vn-ref-diff"> (lệch {vnCrossref.pct}%)</span>
+              : <span class="vn-ref-match"> Phù hợp</span>}
+          </div>
+          <div><span class="vn-ref-meta-label">Mã số:</span> <strong>#{vnCrossref.code}</strong></div>
+        </div>
+        {vnCrossref.pct !== null && vnCrossref.pct > 30 && (
+          <div class="vn-ref-warning">
+            Số liệu hiện tại vẫn nên xem là ước tính. Khi cần dùng chính thức, ưu tiên đối chiếu lại theo mã #{vnCrossref.code} của Viện Dinh Dưỡng.
+          </div>
+        )}
+      </div>
+    )}
+  </div>
 
   <section class="section">
     <PortionCalculator nutrients={food.nutrients} baseAmountG={100} defaultAmountG={100} title={`Đổi khẩu phần ${food.name}`} />
@@ -1088,81 +1206,3 @@ var foodSchema = {
     .source-copy p { font-size: 0.82rem; line-height: 1.45; }
   }
 </style>
-
-<script is:inline>
-  (async function() {
-    function normalize(value) {
-      return String(value || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/đ/g, 'd')
-        .replace(/Đ/g, 'D')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim();
-    }
-    function normalizeWithMarks(value) {
-      return String(value || '')
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}]+/gu, ' ')
-        .trim();
-    }
-    function tokenOverlapRatio(left, right) {
-      var leftTokens = normalize(left).split(' ').filter(function(token){ return token.length >= 2; });
-      var rightTokens = normalize(right).split(' ').filter(function(token){ return token.length >= 2; });
-      if (!leftTokens.length || !rightTokens.length) return 0;
-      var rightSet = new Set(rightTokens);
-      var overlap = leftTokens.filter(function(token){ return rightSet.has(token); }).length;
-      return overlap / Math.min(leftTokens.length, rightTokens.length);
-    }
-    function isPlausibleCrossref(slug, appName, refName) {
-      var allowedTransforms = new Set(['com-trang', 'com-gao-lut', 'com-nep', 'gao-te', 'bot-gao', 'bot-nghe', 'cha-bong']);
-      if (allowedTransforms.has(slug)) return true;
-      if (!refName || /^\d+$/.test(String(refName).trim())) return false;
-      var appPlain = normalize(appName);
-      var refPlain = normalize(refName);
-      if (appPlain === refPlain && normalizeWithMarks(appName) !== normalizeWithMarks(refName)) return false;
-      return tokenOverlapRatio(appName, refName) >= 0.5;
-    }
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-    var container = document.getElementById('vn-crossref');
-    if (!container) return;
-    var slug = container.getAttribute('data-slug');
-    var appName = container.getAttribute('data-name') || slug;
-    if (!slug) return;
-    try {
-      var crResponse = await fetch('/api/vn-crossref.json');
-      var cr = await crResponse.json();
-      var ref = cr[slug];
-      if (!ref) return;
-      if (!isPlausibleCrossref(slug, appName, ref.name)) return;
-      var vnResponse = await fetch('/api/vietnam-foods.json');
-      var vn = await vnResponse.json();
-      var vnFood = vn.find(function(f){return f.code===ref.code});
-      if (!vnFood || vnFood.energy_kcal == null) return;
-      var exKcalStr = container.getAttribute('data-exkcal');
-      var exKcal = exKcalStr ? parseFloat(exKcalStr) : null;
-      var diff = exKcal !== null ? Math.abs(exKcal - vnFood.energy_kcal) : 0;
-      var pct = exKcal !== null && vnFood.energy_kcal > 0 ? Math.round(diff / vnFood.energy_kcal * 100) : null;
-      var safeName = escapeHtml(ref.name);
-      var safeCode = escapeHtml(vnFood.code);
-      var safeKcal = escapeHtml(vnFood.energy_kcal);
-      var html = '<div class="card vn-ref-card">';
-      html += '<div class="section-head"><h2>Nguồn dữ liệu Việt</h2><p>Đối chiếu nhanh với mã tương ứng trong Bảng thành phần thực phẩm Việt Nam 2007.</p></div>';
-      html += '<div class="vn-ref-head"><div><strong>Bảng TP thực phẩm Việt 2007</strong><span class="vn-ref-source"> · Viện Dinh Dưỡng</span></div><a href="/cong-cu/tra-cuu-thuc-pham-viet" class="vn-ref-link">Mở bảng Việt →</a></div>';
-      html += '<div class="vn-ref-meta"><div><span class="vn-ref-meta-label">Tương ứng:</span> <strong>' + safeName + '</strong></div><div><span class="vn-ref-meta-label">Năng lượng VN 2007:</span> <strong>' + safeKcal + ' kcal</strong>' + (pct !== null && pct > 15 ? ' <span class="vn-ref-diff">(lệch ' + escapeHtml(pct) + '%)</span>' : ' <span class="vn-ref-match">Phù hợp</span>') + '</div><div><span class="vn-ref-meta-label">Mã số:</span> <strong>#' + safeCode + '</strong></div></div>';
-      if (pct !== null && pct > 30) {
-        html += '<div class="vn-ref-warning">Số liệu hiện tại vẫn nên xem là ước tính. Khi cần dùng chính thức, ưu tiên đối chiếu lại theo mã #' + safeCode + ' của Viện Dinh Dưỡng.</div>';
-      }
-      html += '</div>';
-      container.innerHTML = html;
-    } catch (err) {}
-  })();
-</script>

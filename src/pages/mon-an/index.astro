@@ -5,9 +5,15 @@ import DataSummary from "../../components/DataSummary.astro";
 import { recipes } from "../../data/nutrition";
 import { calculateRecipe, confidenceLabel, allTags, tagLabel } from "../../lib/nutrition";
 
-const recipeCards = recipes.map((recipe) => {
+const PAGE_SIZE = 24;
+const sortedRecipes = [...recipes].sort((a, b) => a.name.localeCompare(b.name, "vi"));
+const totalRecipesCount = sortedRecipes.length;
+const allRecipeTags = new Set<string>();
+
+const recipeCards = sortedRecipes.slice(0, PAGE_SIZE).map((recipe) => {
   const nutrients = calculateRecipe(recipe);
   const tags = allTags({ tags: recipe.tags, nutrients });
+  tags.forEach((t) => allRecipeTags.add(t));
   const clinicallyReviewed = recipe.confidence === "high" && recipe.sourceId !== "recipe-estimate-v1";
   const quickFits = [];
 
@@ -28,6 +34,16 @@ const recipeCards = recipes.map((recipe) => {
         ? `${recipe.portionNote.slice(0, 72)}...`
         : recipe.portionNote,
   };
+});
+
+// Collect all tag labels used across the entire recipe bank for client-side rendering
+sortedRecipes.forEach((recipe) => {
+  const nutrients = calculateRecipe(recipe);
+  allTags({ tags: recipe.tags, nutrients }).forEach((t) => allRecipeTags.add(t));
+});
+const tagLabelMap: Record<string, string> = {};
+allRecipeTags.forEach((t) => {
+  tagLabelMap[t] = tagLabel(t);
 });
 ---
 
@@ -139,7 +155,7 @@ const recipeCards = recipes.map((recipe) => {
       <a href="/cong-cu/ke-hoach-bua-an">Đưa vào kế hoạch bữa ăn →</a>
       <a href="/thuc-pham">Quay về tra từng thực phẩm →</a>
     </div>
-    <div class="grid two" id="recipe-grid">
+    <div class="grid two" id="recipe-grid" data-total-recipes={totalRecipesCount} data-tag-labels={JSON.stringify(tagLabelMap)}>
       {recipeCards.map(({ recipe, nutrients, tags, quickFits, confidence, shortNote, showConfidence, clinicallyReviewed }) => (
           <a
             class="card result-link recipe-card"
@@ -176,6 +192,9 @@ const recipeCards = recipes.map((recipe) => {
           </a>
       ))}
     </div>
+    <div class="recipe-load-more-wrap" id="recipe-load-more-wrap" hidden={totalRecipesCount <= PAGE_SIZE}>
+      <button type="button" id="recipe-load-more" class="button secondary">Xem thêm 24 món</button>
+    </div>
     <div class="empty-state" id="recipe-empty-state" hidden>
       <strong>Không có món nào khớp bộ lọc hiện tại.</strong>
       <p>Hãy nới giới hạn kcal, natri hoặc quay về một mục tiêu rộng hơn trước.</p>
@@ -184,6 +203,14 @@ const recipeCards = recipes.map((recipe) => {
 </BaseLayout>
 
 <script is:inline>
+  var PAGE_SIZE = 24;
+  var recipeGrid = document.getElementById('recipe-grid');
+  var totalRecipesCount = Number(recipeGrid?.getAttribute('data-total-recipes') || 0);
+  var tagLabelMap = {};
+  try {
+    tagLabelMap = JSON.parse(recipeGrid?.getAttribute('data-tag-labels') || '{}');
+  } catch (e) {}
+
   var recipeSort = document.getElementById('recipe-sort');
   var recipeProfile = document.getElementById('recipe-profile');
   var recipeTag = document.getElementById('recipe-tag');
@@ -193,8 +220,14 @@ const recipeCards = recipes.map((recipe) => {
   var recipeQuery = document.getElementById('recipe-query');
   var recipeSummary = document.getElementById('recipe-summary');
   var recipeEmptyState = document.getElementById('recipe-empty-state');
+  var recipeLoadMoreWrap = document.getElementById('recipe-load-more-wrap');
+  var recipeLoadMoreBtn = document.getElementById('recipe-load-more');
   var recipeFilterPanel = document.querySelector('.filter-panel');
   var params = new URLSearchParams(window.location.search);
+
+  var allRecipes = null;
+  var recipesPromise = null;
+  var visibleLimit = PAGE_SIZE;
 
   var hasInitialRecipeFilters = ['q', 'profile', 'tag', 'sort', 'maxKcal', 'minProtein', 'maxSodium']
     .some(function(key) { return params.has(key); });
@@ -209,109 +242,217 @@ const recipeCards = recipes.map((recipe) => {
     return Number.isFinite(value) ? value : null;
   }
 
-  function tagsOf(card) {
-    return (card.getAttribute('data-tags') || '').split(' ').filter(Boolean);
-  }
-
-  function hasTag(card, tag) {
-    return tagsOf(card).indexOf(tag) >= 0;
-  }
-
   function normalizeRecipeQuery(value) {
     return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
-  function matchesProfile(card, profile) {
-    var kcal = Number(card.getAttribute('data-kcal') || 0);
-    var clinicallyReviewed = card.getAttribute('data-clinically-reviewed') === 'true';
-    var rawSodium = card.getAttribute('data-sodium');
-    var sodium = rawSodium === null || rawSodium === '' ? null : Number(rawSodium);
-    if (profile === 'diabetes') return clinicallyReviewed && (hasTag(card, 'glycemic-load-low') || hasTag(card, 'glycemic-index-low'));
-    if (profile === 'hypertension') return clinicallyReviewed && sodium !== null && Number.isFinite(sodium) && sodium <= 600;
-    if (profile === 'weight') return kcal <= 500;
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function confidenceLabelText(conf) {
+    if (conf === 'high') return 'Độ tin cậy cao';
+    if (conf === 'medium') return 'Cần đối chiếu nguồn';
+    return 'ước tính tham khảo';
+  }
+
+  function loadAllRecipes() {
+    if (allRecipes) return Promise.resolve(allRecipes);
+    if (!recipesPromise) {
+      recipesPromise = fetch('/api/recipes-slim.json')
+        .then(function(res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
+          allRecipes = Array.isArray(data) ? data : [];
+          return allRecipes;
+        })
+        .catch(function(err) {
+          recipesPromise = null;
+          if (recipeSummary) recipeSummary.textContent = 'Không thể tải danh sách món ăn đầy đủ. Vui lòng thử lại.';
+          throw err;
+        });
+    }
+    return recipesPromise;
+  }
+
+  function matchesProfileItem(item, profile) {
+    if (profile === 'all') return true;
+    if (item.profiles && typeof item.profiles[profile] === 'boolean') {
+      return item.profiles[profile];
+    }
+    var clinicallyReviewed = Boolean(item.clinicallyReviewed);
+    var tags = item.tags || [];
+    if (profile === 'diabetes') return clinicallyReviewed && (tags.indexOf('glycemic-load-low') >= 0 || tags.indexOf('glycemic-index-low') >= 0);
+    if (profile === 'hypertension') return clinicallyReviewed && item.sodium !== null && Number.isFinite(item.sodium) && item.sodium <= 600;
+    if (profile === 'weight') return item.kcal <= 500;
     return true;
   }
 
-  function sortRecipes() {
-    var val = recipeSort?.value || 'name-asc';
-    var grid = document.getElementById('recipe-grid');
-    if (!grid) return;
-    var cards = Array.from(grid.querySelectorAll('.recipe-card'));
-    cards.sort(function(a, b) {
-      var aName = (a.querySelector('h2')?.textContent || '');
-      var bName = (b.querySelector('h2')?.textContent || '');
-      if (val === 'name-asc') return aName.localeCompare(bName, 'vi');
-      if (val === 'name-desc') return bName.localeCompare(aName, 'vi');
-      if (val === 'calo-asc') return (parseFloat(a.getAttribute('data-kcal') || '0')) - (parseFloat(b.getAttribute('data-kcal') || '0'));
-      if (val === 'calo-desc') return (parseFloat(b.getAttribute('data-kcal') || '0')) - (parseFloat(a.getAttribute('data-kcal') || '0'));
-      if (val === 'protein-desc') return (parseFloat(b.getAttribute('data-protein') || '0')) - (parseFloat(a.getAttribute('data-protein') || '0'));
-      if (val === 'sodium-asc') {
-        var aSodium = a.getAttribute('data-sodium'), bSodium = b.getAttribute('data-sodium');
-        if (aSodium === null || aSodium === '') return bSodium === null || bSodium === '' ? 0 : 1;
-        if (bSodium === null || bSodium === '') return -1;
-        return Number(aSodium) - Number(bSodium);
-      }
-      return 0;
-    });
-    cards.forEach(function(card) { grid.appendChild(card); });
+  function renderCardHtml(item) {
+    var tags = item.tags || [];
+    var quickFits = [];
+    if (item.clinicallyReviewed && tags.indexOf('low-sodium') >= 0) quickFits.push({ label: 'THA', tone: 'green' });
+    if (item.clinicallyReviewed && tags.indexOf('glycemic-index-low') >= 0) quickFits.push({ label: 'ĐTĐ', tone: 'blue' });
+    if (item.kcal <= 300) quickFits.push({ label: 'Giảm cân', tone: 'amber' });
+
+    var tagPills = tags.slice(0, 2).map(function(t) {
+      return '<span class="mini-tag">' + escapeHtml(tagLabelMap[t] || t) + '</span>';
+    }).join('');
+    var fitPills = quickFits.slice(0, 2).map(function(fit) {
+      return '<span class="mini-tag fit-tag fit-' + escapeHtml(fit.tone) + '">' + escapeHtml(fit.label) + '</span>';
+    }).join('');
+    var confHtml = item.confidence !== 'high'
+      ? '<span class="recipe-confidence">' + escapeHtml(confidenceLabelText(item.confidence)) + '</span>'
+      : '';
+    var noteHtml = item.portionNote
+      ? '<p class="muted recipe-note">' + escapeHtml(item.portionNote) + '</p>'
+      : '';
+    var sodiumText = item.sodium == null ? 'Chưa có dữ liệu natri' : (Math.round(item.sodium) + 'mg natri');
+    var proteinText = Number(item.protein || 0).toFixed(1) + 'g đạm';
+
+    return '<a class="card result-link recipe-card" href="/mon-an/' + escapeHtml(item.slug) + '"'
+      + ' data-tags="' + escapeHtml(tags.join(' ')) + '"'
+      + ' data-kcal="' + Math.round(item.kcal || 0) + '"'
+      + ' data-protein="' + Number(item.protein || 0).toFixed(1) + '"'
+      + ' data-sodium="' + (item.sodium == null ? '' : Math.round(item.sodium)) + '"'
+      + ' data-clinically-reviewed="' + (item.clinicallyReviewed ? 'true' : 'false') + '">'
+      + '<div class="recipe-topline"><span class="badge">' + escapeHtml(item.servingName) + '</span>' + confHtml + '</div>'
+      + '<h2 class="recipe-title">' + escapeHtml(item.name) + '</h2>'
+      + '<div class="recipe-metrics"><span>' + Math.round(item.kcal || 0) + ' kcal</span><span>' + proteinText + '</span><span>' + sodiumText + '</span></div>'
+      + '<div class="recipe-tag-row">' + tagPills + fitPills + '</div>'
+      + noteHtml
+      + '<div class="recipe-card-footer"><span>Xem chi tiết</span></div>'
+      + '</a>';
   }
 
-  function applyRecipeFilters() {
+  function filterAndSortRecipes(list) {
     var tag = recipeTag?.value || 'all';
     var profile = recipeProfile?.value || 'all';
     var maxKcal = numberValue(recipeMaxKcal);
     var minProtein = numberValue(recipeMinProtein);
     var maxSodium = numberValue(recipeMaxSodium);
     var query = normalizeRecipeQuery(recipeQuery?.value);
-    var visible = 0;
-    document.querySelectorAll('.recipe-card').forEach(function(card) {
-      var name = normalizeRecipeQuery(card.querySelector('.recipe-title')?.textContent);
-      var kcal = Number(card.getAttribute('data-kcal') || 0);
-      var protein = Number(card.getAttribute('data-protein') || 0);
-      var rawSodium = card.getAttribute('data-sodium');
-      var sodium = rawSodium === null || rawSodium === '' ? null : Number(rawSodium);
-      var ok = true;
-      if (query && name.indexOf(query) === -1) ok = false;
-      if (tag !== 'all' && !hasTag(card, tag)) ok = false;
-      if (maxKcal !== null && kcal > maxKcal) ok = false;
-      if (minProtein !== null && protein < minProtein) ok = false;
-      if (maxSodium !== null && (sodium === null || !Number.isFinite(sodium) || sodium > maxSodium)) ok = false;
-      if (!matchesProfile(card, profile)) ok = false;
-      card.style.display = ok ? '' : 'none';
-      if (ok) visible += 1;
+    var sortVal = recipeSort?.value || 'name-asc';
+
+    var filtered = list.filter(function(item) {
+      if (query) {
+        var nameNorm = normalizeRecipeQuery(item.name);
+        var aliasMatch = Array.isArray(item.aliases) && item.aliases.some(function(a) {
+          return normalizeRecipeQuery(a).indexOf(query) !== -1;
+        });
+        if (nameNorm.indexOf(query) === -1 && !aliasMatch) return false;
+      }
+      if (tag !== 'all' && (!item.tags || item.tags.indexOf(tag) === -1)) return false;
+      if (maxKcal !== null && item.kcal > maxKcal) return false;
+      if (minProtein !== null && item.protein < minProtein) return false;
+      if (maxSodium !== null && (item.sodium === null || !Number.isFinite(item.sodium) || item.sodium > maxSodium)) return false;
+      if (!matchesProfileItem(item, profile)) return false;
+      return true;
     });
-    if (recipeSummary) recipeSummary.textContent = 'Đang hiển thị ' + visible + ' / ' + document.querySelectorAll('.recipe-card').length + ' món ăn.';
-    if (recipeEmptyState) recipeEmptyState.hidden = visible !== 0;
+
+    filtered.sort(function(a, b) {
+      if (sortVal === 'name-asc') return String(a.name || '').localeCompare(String(b.name || ''), 'vi');
+      if (sortVal === 'name-desc') return String(b.name || '').localeCompare(String(a.name || ''), 'vi');
+      if (sortVal === 'calo-asc') return (a.kcal || 0) - (b.kcal || 0);
+      if (sortVal === 'calo-desc') return (b.kcal || 0) - (a.kcal || 0);
+      if (sortVal === 'protein-desc') return (b.protein || 0) - (a.protein || 0);
+      if (sortVal === 'sodium-asc') {
+        if (a.sodium == null) return b.sodium == null ? 0 : 1;
+        if (b.sodium == null) return -1;
+        return a.sodium - b.sodium;
+      }
+      return 0;
+    });
+
+    return filtered;
   }
 
-  [recipeSort, recipeProfile, recipeTag, recipeMaxKcal, recipeMinProtein, recipeMaxSodium].forEach(function(el) {
-    el?.addEventListener('change', function() {
-      sortRecipes();
-      applyRecipeFilters();
+  function renderFromList(list) {
+    if (!recipeGrid) return;
+    var filtered = filterAndSortRecipes(list);
+    var totalMatched = filtered.length;
+    var slice = filtered.slice(0, visibleLimit);
+    recipeGrid.innerHTML = slice.map(renderCardHtml).join('');
+    if (recipeSummary) {
+      recipeSummary.textContent = 'Đang hiển thị ' + slice.length + ' / ' + totalMatched + ' món ăn' + (totalMatched !== list.length ? ' (tổng ' + list.length + ' món).' : '.');
+    }
+    if (recipeEmptyState) recipeEmptyState.hidden = totalMatched !== 0;
+    if (recipeLoadMoreWrap && recipeLoadMoreBtn) {
+      var remaining = totalMatched - slice.length;
+      recipeLoadMoreWrap.hidden = remaining <= 0;
+      if (remaining > 0) {
+        recipeLoadMoreBtn.textContent = 'Xem thêm ' + Math.min(PAGE_SIZE, remaining) + ' món';
+      }
+    }
+  }
+
+  function applyRecipeFilters(resetLimit) {
+    if (resetLimit) visibleLimit = PAGE_SIZE;
+    if (allRecipes) {
+      renderFromList(allRecipes);
+      return;
+    }
+    if (recipeLoadMoreBtn) recipeLoadMoreBtn.disabled = true;
+    loadAllRecipes().then(function(list) {
+      if (recipeLoadMoreBtn) recipeLoadMoreBtn.disabled = false;
+      renderFromList(list);
+    }).catch(function() {
+      if (recipeLoadMoreBtn) recipeLoadMoreBtn.disabled = false;
     });
-    el?.addEventListener('input', applyRecipeFilters);
+  }
+
+  recipeLoadMoreBtn?.addEventListener('click', function() {
+    visibleLimit += PAGE_SIZE;
+    applyRecipeFilters(false);
   });
-  recipeQuery?.addEventListener('input', applyRecipeFilters);
+
+  [recipeSort, recipeProfile, recipeTag, recipeMaxKcal, recipeMinProtein, recipeMaxSodium].forEach(function(el) {
+    el?.addEventListener('change', function() { applyRecipeFilters(true); });
+    el?.addEventListener('input', function() { applyRecipeFilters(true); });
+  });
+  recipeQuery?.addEventListener('input', function() { applyRecipeFilters(true); });
   document.getElementById('recipe-reset')?.addEventListener('click', function() {
     if (recipeQuery) recipeQuery.value = '';
     if (recipeProfile) recipeProfile.value = 'all';
     if (recipeTag) recipeTag.value = 'all';
+    if (recipeSort) recipeSort.value = 'name-asc';
     [recipeMaxKcal, recipeMinProtein, recipeMaxSodium].forEach(function(el) { if (el) el.value = ''; });
-    applyRecipeFilters();
+    applyRecipeFilters(true);
   });
+
   function applyUrlPresets() {
     if (params.get('q') && recipeQuery) recipeQuery.value = params.get('q');
     var profile = params.get('profile');
     var tag = params.get('tag');
+    var sort = params.get('sort');
     if (profile && recipeProfile?.querySelector('option[value="' + CSS.escape(profile) + '"]')) recipeProfile.value = profile;
     if (tag && recipeTag?.querySelector('option[value="' + CSS.escape(tag) + '"]')) recipeTag.value = tag;
+    if (sort && recipeSort?.querySelector('option[value="' + CSS.escape(sort) + '"]')) recipeSort.value = sort;
     if (params.get('maxKcal') && recipeMaxKcal) recipeMaxKcal.value = params.get('maxKcal');
     if (params.get('minProtein') && recipeMinProtein) recipeMinProtein.value = params.get('minProtein');
     if (params.get('maxSodium') && recipeMaxSodium) recipeMaxSodium.value = params.get('maxSodium');
   }
+
   applyUrlPresets();
-  sortRecipes();
-  applyRecipeFilters();
+  if (hasInitialRecipeFilters) {
+    applyRecipeFilters(true);
+  } else {
+    var initialCount = recipeGrid ? recipeGrid.querySelectorAll('.recipe-card').length : 0;
+    if (recipeSummary) recipeSummary.textContent = 'Đang hiển thị ' + initialCount + ' / ' + totalRecipesCount + ' món ăn.';
+    if (recipeLoadMoreWrap && recipeLoadMoreBtn) {
+      var initialRemaining = totalRecipesCount - initialCount;
+      recipeLoadMoreWrap.hidden = initialRemaining <= 0;
+      if (initialRemaining > 0) {
+        recipeLoadMoreBtn.textContent = 'Xem thêm ' + Math.min(PAGE_SIZE, initialRemaining) + ' món';
+      }
+    }
+  }
 </script>
 
 <style>
@@ -769,5 +910,14 @@ const recipeCards = recipes.map((recipe) => {
     }
     .recipe-topline { gap: 4px; }
     .recipe-title { font-size: 0.9rem; }
+  }
+  .recipe-load-more-wrap {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  #recipe-load-more {
+    min-height: 44px;
+    padding-inline: 24px;
   }
 </style>
