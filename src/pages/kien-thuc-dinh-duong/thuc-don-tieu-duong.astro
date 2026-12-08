@@ -2,343 +2,112 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 const article = articleBySlug["thuc-don-tieu-duong"];
+if (!article) throw new Error("Article not found: thuc-don-tieu-duong");
 ---
 
-<ArticleLayout article={article as any}>
-<p>Đây là <strong>ví dụ tham khảo một ngày ăn theo kiểu món Việt</strong>, không phải thực đơn điều trị hay mục tiêu năng lượng/carbohydrate áp dụng cho mọi người. Nhu cầu và lượng cơm, bún, bánh mì cần điều chỉnh theo thể trạng, bệnh kèm (đặc biệt bệnh thận), thuốc, mức vận động, sở thích và mục tiêu do nhóm điều trị thống nhất. Các lượng ghi dưới đây chỉ giúp hình dung khẩu phần; thành phần thực tế thay đổi theo giống thực phẩm, cách nấu và kích cỡ phần ăn.</p>
-<p>Có thể bắt đầu bằng cách chia đĩa: ưu tiên rau không chứa nhiều tinh bột, thêm nguồn đạm phù hợp và một phần thực phẩm giàu tinh bột; đây là khung linh hoạt, không phải tỷ lệ bắt buộc. Nếu đang tiêm insulin theo carbohydrate hoặc dùng thuốc có nguy cơ hạ đường huyết, không tự thay đổi lượng/timing bữa ăn hay liều thuốc; cần khớp kế hoạch ăn với hướng dẫn của bác sĩ/chuyên gia dinh dưỡng.</p>
-<hr />
-<h2>Bữa sáng — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Ghi chú</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bánh mì nguyên cám</td>
-<td>2 lát (60g)</td>
-<td>Chọn theo kế hoạch ăn cá nhân; xem nhãn nếu cần đếm carbohydrate</td>
-</tr>
-<tr>
-<td>Trứng ốp la (không dầu)</td>
-<td>1 quả</td>
-<td>—</td>
-</tr>
-<tr>
-<td>1 ly sữa tươi không đường</td>
-<td>200ml</td>
-<td>Khẩu phần và carbohydrate tùy sản phẩm</td>
-</tr>
-<tr>
-<td>1/2 quả ổi</td>
-<td>50g</td>
-<td>Trái cây nguyên quả, khẩu phần phù hợp kế hoạch ăn</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Trứng ốp bằng chảo chống dính, không dầu. Bánh mì có thể thay bằng 1 chén cháo yến mạch (30g yến mạch khô).</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Cơm tấm: 1 chén cơm gạo lứt + cá nục kho + dưa leo</li>
-<li>Phở: 1/2 tô phở bò (ít phở, nhiều thịt, thêm rau sống)</li>
-</ul>
-<hr />
-<h2>Bữa trưa — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Ghi chú</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm gạo lứt</td>
-<td>3/4 chén (100g cơm)</td>
-<td>Điều chỉnh theo nhu cầu cá nhân; cân/đong khi kế hoạch điều trị yêu cầu</td>
-</tr>
-<tr>
-<td>Cá thu nướng</td>
-<td>100g</td>
-<td>—</td>
-</tr>
-<tr>
-<td>Rau cải luộc</td>
-<td>200g</td>
-<td>Ưu tiên rau đa dạng, chế biến phù hợp</td>
-</tr>
-<tr>
-<td>Canh bí đao tôm</td>
-<td>1 bát</td>
-<td>Chú ý lượng tôm, gia vị và khẩu phần cơm đi kèm</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Cá nướng/áp chảo với gia vị thơm; dùng lượng dầu vừa phải. Rau chế biến chín vừa theo khả năng nhai, nuốt và dung nạp.</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Cá thu → ức gà nướng / đậu hũ sốt cà / tôm hấp sả</li>
-<li>Rau cải → rau ngót / bông cải xanh / mướp đắng</li>
-<li>Cơm gạo lứt → khoai lang luộc (1 củ vừa) / bún gạo lứt</li>
-</ul>
-<hr />
-<h2>Bữa phụ — nếu phù hợp nhu cầu</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sữa chua không đường</td>
-<td>1 hộp (100g)</td>
-</tr>
-<tr>
-<td>1 nắm hạnh nhân</td>
-<td>15g</td>
-</tr>
-<tr>
-<td>Trà xanh không đường</td>
-<td>1 tách</td>
-</tr>
-</tbody>
-</table>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>1 quả táo + 1/2 nắm hạt bí</li>
-<li>1 ly sữa đậu nành không đường + 1 lát bánh mì nguyên cám</li>
-</ul>
-<hr />
-<h2>Bữa tối — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Ghi chú</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm gạo lứt</td>
-<td>1/2 chén (70g)</td>
-<td>Điều chỉnh theo kế hoạch ăn cá nhân</td>
-</tr>
-<tr>
-<td>Ức gà xào nấm</td>
-<td>80g gà + 100g nấm</td>
-<td>Chọn cách chế biến và lượng phù hợp</td>
-</tr>
-<tr>
-<td>Rau muống luộc</td>
-<td>200g</td>
-<td>Rau đa dạng, có thể thay đổi theo mùa</td>
-</tr>
-<tr>
-<td>Canh chua ít ngọt</td>
-<td>1 bát</td>
-<td>Hạn chế thêm đường; lượng tinh bột tùy công thức</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Gà xào nấm với 1 muỗng dầu olive, tỏi, hành. Canh chua dùng me tự nhiên, không thêm đường.</p>
-<p><strong>🔄 Thay thế:</strong> Ức gà có thể đổi thành cá lóc hấp bầu, tôm rim nhạt hoặc đậu phụ sốt nấm. Thời điểm ăn nên phù hợp lịch sinh hoạt và phác đồ thuốc; không có giờ ăn tối cố định phù hợp cho tất cả.</p>
-<hr />
-<h2>Lưu ý chung</h2>
-<table>
-<thead>
-<tr>
-<th>Nguyên tắc</th>
-<th>Chi tiết</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Uống nước</td>
-<td>Uống theo nhu cầu và hướng dẫn cá nhân; bệnh thận, suy tim, phù hoặc đang được hạn chế dịch cần theo đúng chỉ định.</td>
-</tr>
-<tr>
-<td>Ăn rau trước</td>
-<td>Rau trước → đạm → cơm cuối — có thể hỗ trợ giảm đỉnh đường huyết sau ăn ở một số người</td>
-</tr>
-<tr>
-<td>Theo dõi</td>
-<td>Theo dõi theo kế hoạch của nhóm điều trị; mục tiêu glucose và thời điểm đo được cá thể hóa.</td>
-</tr>
-<tr>
-<td>Không bỏ bữa</td>
-<td>Lịch ăn cần khớp với thuốc. Insulin và một số thuốc có thể gây hạ đường huyết nếu bữa ăn thay đổi; hỏi nhóm điều trị trước khi nhịn/bỏ bữa hoặc đổi lượng carbohydrate.</td>
-</tr>
-<tr>
-<td>Vận động</td>
-<td>Vận động đều đặn theo khả năng và khuyến nghị y tế; chọn thời điểm an toàn, nhất là khi có biến chứng hoặc nguy cơ hạ đường huyết.</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Mẹo nếu đi ăn ngoài:</strong> Chọn phần cơm/tinh bột theo kế hoạch cá nhân, gọi thêm rau và nguồn đạm phù hợp; ưu tiên nước không đường. Không cần loại bỏ hoàn toàn cơm hay trái cây.</p>
-</blockquote>
-<hr />
-<h2>Phiên bản bình dân, tiết kiệm</h2>
-<p>Đây là gợi ý món ăn, <strong>không phải đơn thực đơn hay mục tiêu kcal/carbohydrate áp dụng cho mọi người</strong>. Lượng cơm, bún, bánh mì cần phù hợp thể trạng, thuốc, bệnh kèm (nhất là bệnh thận), vận động và kế hoạch do nhóm điều trị thống nhất. Nếu dùng insulin hoặc thuốc có nguy cơ hạ đường huyết, không tự bỏ bữa hay thay đổi lượng carbohydrate/thuốc.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng: Có thể chọn phở với phần bánh phở phù hợp kế hoạch ăn, thêm rau; hoặc bánh mì kèm trứng và sữa không đường. Thành phần carbohydrate thay đổi theo quán, loại bánh mì và kích cỡ phần ăn.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Cơm với khẩu phần theo kế hoạch cá nhân, cá kho nêm vừa, rau luộc và canh bí đỏ. Lưu ý natri trong món kho, tôm khô và nước chấm.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🥜 Nếu đói hoặc lịch thuốc cần bữa phụ, có thể chọn sữa chua không đường kèm một phần trái cây, hoặc sữa đậu nành không đường.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối: Cơm theo khẩu phần cá nhân, thịt gà hoặc đạm phù hợp, rau; có thể ăn trái cây nguyên quả trong khẩu phần phù hợp. Không có quy tắc phải ăn trái cây sau bữa đúng 30 phút.</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Không cần bỏ cơm, nhưng khẩu phần tinh bột nên được cá thể hóa thay vì áp một lượng chén/ngày. Ưu tiên nước không đường; giảm lượng nước mắm/nước chấm đã dùng (pha loãng không làm mất natri của phần nước mắm). Mục tiêu đường huyết và cách theo dõi cần theo kế hoạch của nhân viên y tế.</p>
-<hr />
-<h2>Phiên bản cho người bận rộn</h2>
-<p>Đây là các lựa chọn thuận tiện, không phải thực đơn điều trị hoặc mục tiêu năng lượng/carbohydrate chung. Khẩu phần và thời điểm ăn cần khớp với thuốc, bệnh kèm, lịch sinh hoạt và kế hoạch của nhóm điều trị; người dùng insulin hoặc một số thuốc hạ đường huyết không nên tự bỏ bữa hay đổi lượng ăn.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng: Có thể chọn cà phê/sữa không đường kèm bánh mì và trứng, hoặc sữa chua và món ăn sáng phù hợp. Cà phê sữa vẫn có thể chứa carbohydrate nếu có sữa; kiểm tra thành phần và khẩu phần.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Khi gọi cơm văn phòng, có thể chọn lượng cơm theo kế hoạch cá nhân, thêm rau và chọn cá, trứng, đậu phụ hoặc thịt nạc. Với cơm tấm/phở/bún bò, khẩu phần và carbohydrate thay đổi theo quán; chú ý nước chấm, nước dùng và đồ uống đi kèm.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🥛 Nếu đói hoặc theo kế hoạch thuốc, có thể chọn sữa không đường với một lượng hạt vừa phải, hoặc sữa chua không đường và trái cây.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối: Có thể chọn cơm gà xé kèm rau, cháo cá hoặc cơm phần cá nướng và rau; điều chỉnh phần tinh bột theo kế hoạch ăn và thuốc.</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Ưu tiên nước lọc hoặc đồ uống không đường. Khi ăn ngoài, chọn khẩu phần tinh bột phù hợp, thêm rau và đạm; xem nước chấm/sốt vì có thể nhiều natri hoặc đường. Mục tiêu glucose và bữa phụ được cá thể hóa, không áp mức kcal cố định.</p>
-<hr />
-<h2>Phiên bản cho người cao tuổi</h2>
-<p>Đây là gợi ý món ăn cho người lớn tuổi, không phải thực đơn có mức kcal/carbohydrate cố định. Nhu cầu ăn uống phụ thuộc tình trạng dinh dưỡng, bệnh kèm, răng miệng, khả năng nhai/nuốt, thuốc và mục tiêu điều trị. Nếu ho sặc, nghẹn hoặc khó nuốt, cần được đánh giá chuyên môn; không tự xay/đổi độ đặc vì nguy cơ sặc. Khẩu phần bữa phụ và giờ ăn cần khớp với thuốc hạ đường huyết.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng: Có thể chọn cháo nấu mềm với thịt/trứng hoặc sữa đậu nành kèm món bánh phù hợp khả năng nhai. Điều chỉnh độ mềm theo nhu cầu cá nhân; không cần dùng bánh giòn nếu khó nhai/nuốt.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Cơm mềm hoặc dạng tinh bột phù hợp, cá hấp gỡ xương, rau củ chế biến theo độ đặc/miếng đã được đánh giá an toàn và canh. Bệnh thận, suy tim hoặc suy dinh dưỡng cần khẩu phần riêng.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🥛 Bữa phụ: Có thể dùng sữa; sản phẩm dinh dưỡng đường uống chuyên biệt nên được cân nhắc sau đánh giá của bác sĩ/chuyên gia dinh dưỡng, nhất là khi có bệnh thận hoặc suy tim.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối: Cháo hoặc món tinh bột mềm kèm trứng/đậu phụ và rau nấu chín; lựa chọn theo khả năng nhai, nuốt và kế hoạch thuốc. Không có mốc giờ ăn tối chung bắt buộc.</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Chọn độ mềm và số bữa theo đánh giá nhai/nuốt, khẩu vị và tình trạng dinh dưỡng; không cần chia 4–5 bữa cho tất cả. Nếu có hạ đường huyết, làm theo kế hoạch xử trí đã được hướng dẫn. Khi người bệnh lơ mơ, bất tỉnh hoặc không nuốt an toàn, không cho ăn/uống qua miệng; gọi cấp cứu và dùng glucagon nếu đã được kê, người chăm sóc biết cách sử dụng. Mục tiêu glucose ở người lớn tuổi cần cá thể hóa.</p>
+<ArticleLayout article={article}>
+<section class="section card">
+  <h2>Tình huống thường gặp</h2>
+  <p>Sáng nào chú Hùng cũng ăn bánh mì ốp la hoặc tô phở lớn, trưa làm hai bát cơm đầy cho chắc bụng. Từ ngày bác sĩ báo tiểu đường type 2, chú loay hoay không biết nên ăn gì, sợ ăn cơm là đường huyết tăng vọt.</p>
+  <p>Thực tế, bạn không cần bỏ cơm hay ăn kiêng kham khổ. Chỉ cần đổi thứ tự ăn, cân lại lượng tinh bột và chọn món Việt quen thuộc hợp lý hơn.</p>
+</section>
+
+<section class="section card">
+  <h2>Câu trả lời ngắn</h2>
+  <p><strong>Bạn vẫn ăn được cơm, phở và trái cây mỗi ngày, nhưng cần chia khẩu phần vừa phải và ăn kèm nhiều rau xanh cùng đạm nạc.</strong> Mục tiêu là giúp đường huyết sau ăn tăng chậm, ổn định suốt cả ngày.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Tinh bột từ cơm trắng hay bún phở khi ăn một mình sẽ tiêu hóa nhanh, làm đường huyết tăng vọt sau bữa ăn. Khi bạn ăn rau trước, rồi tới thịt cá và cơm sau cùng, chất xơ và đạm sẽ làm chậm tốc độ hấp thu đường vào máu.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Rau xanh không tinh bột:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, cải ngọt, bông cải xanh, bầu bí giúp no lâu và chậm tăng đường huyết.</li>
+    <li><strong>Đạm nạc ít béo:</strong> <a href="/thuc-pham/uc-ga">Ức gà</a>, cá thu, cá nục, <a href="/thuc-pham/trung-ga">trứng gà</a>, đậu phụ giúp giữ khối cơ và ổn định đường máu.</li>
+    <li><strong>Tinh bột chậm vừa đủ:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a> lượng vừa phải, cơm gạo lứt, khoai lang luộc hoặc yến mạch.</li>
+    <li><strong>Trái cây nguyên quả ít ngọt:</strong> Ổi, bưởi, thanh long, táo ăn nguyên miếng thay vì ép nước.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Đồ uống có đường:</strong> Trà sữa, nước ngọt, nước ép đóng hộp làm đường huyết tăng rất nhanh; nên thay bằng nước lọc hoặc trà nhạt.</li>
+    <li><strong>Tinh bột tinh chế ăn vội:</strong> Xôi nhiều, bánh ngọt, chè đặc; nếu thèm hãy ăn lượng nhỏ sau bữa chính có rau.</li>
+    <li><strong>Món chiên rán nhiều dầu mỡ:</strong> Da gà, thịt mỡ, đồ chiên giòn làm tăng kháng insulin và hại tim mạch.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <ul>
+    <li><strong>Tinh bột mỗi bữa:</strong> Khoảng 3/4 đến 1 bát con cơm (100–130g cơm chín), tùy mức đường huyết và vận động.</li>
+    <li><strong>Rau xanh:</strong> 1–2 nắm tay lớn rau luộc hoặc hấp mỗi bữa (khoảng 150–200g).</li>
+    <li><strong>Đạm:</strong> 1 miếng thịt hoặc cá bằng lòng bàn tay không tính ngón (80–100g).</li>
+    <li><strong>Trái cây phụ:</strong> 1 phần bằng nắm tay (ví dụ nửa quả ổi hoặc 2 múi bưởi).</li>
+  </ul>
+  <p>Bạn có thể dùng <a href="/cong-cu/tinh-gl-bua-an">công cụ tính GL bữa ăn</a> để ước lượng tải lượng đường cho món Việt mình hay nấu.</p>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bữa</th>
+        <th>Món gợi ý</th>
+        <th>Ghi chú khẩu phần</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng</td>
+        <td>1/2 tô <a href="/mon-an/pho-bo">phở bò</a> nạc ít bánh hoặc 2 lát bánh mì nguyên cám + 1 trứng ốp</td>
+        <td>Thêm nhiều rau thơm, giá trụng; hạn chế nước béo</td>
+      </tr>
+      <tr>
+        <td>Trưa</td>
+        <td>Cơm + cá nục kho nhạt + rau cải luộc + canh bí đao</td>
+        <td>3/4–1 bát con cơm, 100g cá, 200g rau</td>
+      </tr>
+      <tr>
+        <td>Phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1/2 quả ổi</td>
+        <td>Ăn cách bữa chính 2–3 giờ</td>
+      </tr>
+      <tr>
+        <td>Tối</td>
+        <td>Cơm + ức gà áp chảo + rau muống luộc + đậu phụ hấp</td>
+        <td>3/4 bát con cơm, 100g ức gà, ăn tối trước 19h30</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Phiên bản bình dân, tiết kiệm</h3>
+  <p>Sáng ăn 1 bát cháo đậu xanh nấu loãng vừa kèm 1 quả trứng luộc. Trưa và tối dùng cơm với cá nục kho, đậu phụ sốt cà và rau muống, cải xanh mua theo mùa.</p>
+
+  <h3>Phiên bản cho người bận rộn</h3>
+  <p>Nếu ăn cơm quán, bạn gọi 1 suất cơm ít cơm, thêm 1 đĩa rau luộc riêng và chọn cá kho hoặc gà luộc bỏ da. Tránh chan nhiều nước kho mặn ngọt vào cơm.</p>
+
+  <h3>Phiên bản cho người cao tuổi</h3>
+  <p>Nấu cơm mềm hơn bình thường, ưu tiên cá hấp gỡ xương, trứng, đậu phụ non và rau thái nhỏ nấu mềm. Có thể chia thêm 1 bữa phụ nhẹ với sữa không đường nếu ăn bữa chính ít.</p>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Áp dụng thứ tự ăn: uống một ít canh hoặc ăn rau trước, rồi tới đạm, cuối cùng mới ăn cơm.</li>
+    <li>Đi bộ nhẹ 10–15 phút sau bữa ăn chính giúp giảm đỉnh đường huyết sau ăn rõ rệt.</li>
+    <li>Thử tự theo dõi khẩu phần bằng <a href="/cong-cu/lap-thuc-don-tuan">công cụ lập thực đơn tuần</a> nếu bạn đang muốn đổi món đều đặn.</li>
+  </ul>
+  <p><strong>Khi nào cần đi khám ngay:</strong> Nếu bạn run tay, vã mồ hôi, choáng váng nghi hạ đường huyết dưới 3,9 mmol/L, hoặc đường huyết đo nhiều lần trên 13,9 mmol/L kèm khát nước nhiều, tiểu nhiều, mệt lả.</p>
+</section>
+
+<section class="section card">
+  <h2>Nguồn tham khảo</h2>
+  <p>Nội dung được biên soạn theo khuyến cáo của Hiệp hội Đái tháo đường Hoa Kỳ (ADA), Tổ chức Y tế Thế giới (WHO) và Viện Dinh dưỡng Quốc gia Việt Nam.</p>
+</section>
 </ArticleLayout>
