@@ -29,7 +29,7 @@ const specOrder = [
   "dinh-duong-the-thao",
   "ung-thu"
 ];
-const MAX_PER_SPECIALTY = 6;
+const MAX_PER_SPECIALTY = 2;
 const knownOrder = [...new Set([...specOrder, ...Object.keys(SPECIALTIES)])];
 const grouped = knownOrder.map(key => {
   const allItems = articles.filter(a => a.specialty === key);
@@ -165,7 +165,7 @@ const quickStarts = [
       </div>
     </section>
 
-    <!-- Specialty Sections (SSR at most 6 representative articles per specialty) -->
+    <!-- Specialty Sections (SSR at most 2 representative articles per specialty) -->
     {grouped.map(g => (
       <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
         <div class="ki-spec-head">
