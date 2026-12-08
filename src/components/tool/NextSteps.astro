@@ -1,0 +1,133 @@
+---
+import Icon, { type IconName } from "../ui/Icon.astro";
+
+export interface NextStepItem {
+  href: string;
+  label: string;
+  description?: string;
+  icon?: IconName;
+}
+
+export interface Props {
+  title?: string;
+  items: Array<NextStepItem>;
+  class?: string;
+}
+
+const {
+  title = "Bước tiếp theo",
+  items = [],
+  class: className = "",
+} = Astro.props;
+---
+
+{items.length > 0 && (
+  <nav class:list={["tool-next-steps", className]} aria-label={title}>
+    <h2 class="tool-next-steps__title">{title}</h2>
+    <ul class="tool-next-steps__list">
+      {items.slice(0, 4).map((item) => (
+        <li class="tool-next-steps__item">
+          <a class="tool-next-steps__link" href={item.href}>
+            <span class="tool-next-steps__icon" aria-hidden="true">
+              <Icon name={item.icon ?? "arrow-right"} size={18} />
+            </span>
+            <span class="tool-next-steps__text">
+              <strong class="tool-next-steps__label">{item.label}</strong>
+              {item.description && (
+                <span class="tool-next-steps__desc">{item.description}</span>
+              )}
+            </span>
+            <span class="tool-next-steps__chevron" aria-hidden="true">
+              <Icon name="chevron-right" size={16} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .tool-next-steps {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+
+  .tool-next-steps__title {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .tool-next-steps__list {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tool-next-steps__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tool-next-steps__link:hover {
+    background: var(--brand-subtle);
+    border-color: var(--brand-light2);
+    text-decoration: none;
+  }
+
+  .tool-next-steps__link:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .tool-next-steps__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--brand-light);
+    color: var(--brand);
+  }
+
+  .tool-next-steps__text {
+    display: grid;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tool-next-steps__label {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tool-next-steps__desc {
+    font-size: var(--text-xs, 0.8125rem);
+    color: var(--ink-secondary);
+    line-height: 1.4;
+  }
+
+  .tool-next-steps__chevron {
+    flex: 0 0 auto;
+    color: var(--ink-tertiary);
+  }
+</style>

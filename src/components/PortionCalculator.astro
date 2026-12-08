@@ -57,7 +57,11 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
     const payload = JSON.parse(payloadEl.textContent || "{}");
     const defaultValue = Number(input.value) || payload.baseAmountG || 100;
 
-    function render() {
+    function emitPortionChange(grams) {
+      window.dispatchEvent(new CustomEvent("ddv:portion-change", { detail: { grams } }));
+    }
+
+    function render(shouldEmit = false) {
       const amount = Math.max(1, Number(input.value) || defaultValue);
       current.textContent = amount.toLocaleString("vi-VN");
       body.innerHTML = payload.keys.map((key) => {
@@ -67,14 +71,15 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
         const unit = scaled === undefined ? "" : ` ${meta.unit}`;
         return `<tr><td>${meta.label}</td><td><strong>${formatNutritionValue(scaled)}</strong>${unit}</td></tr>`;
       }).join("");
+      if (shouldEmit) emitPortionChange(amount);
     }
 
-    input.addEventListener("input", render);
+    input.addEventListener("input", () => render(true));
     reset.addEventListener("click", () => {
       input.value = String(defaultValue);
-      render();
+      render(true);
     });
-    render();
+    render(false);
   });
 </script>
 

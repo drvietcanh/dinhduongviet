@@ -1,0 +1,592 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/ui/PageHeader.astro";
+import Callout from "../components/ui/Callout.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Dữ liệu của tôi" },
+];
+
+const datasets = [
+  {
+    key: "ddv_profile_v1",
+    name: "Hồ sơ cá nhân",
+    description: "Tuổi, giới tính, chiều cao, cân nặng, vòng eo, mức vận động và lưu ý sức khỏe.",
+    href: "/cong-cu/muc-tieu-dinh-duong",
+    actionLabel: "Cập nhật hồ sơ",
+  },
+  {
+    key: "ddv_targets_v1",
+    name: "Mục tiêu dinh dưỡng",
+    description: "Mức năng lượng (kcal), đạm, carb, chất béo, chất xơ và nước mỗi ngày.",
+    href: "/cong-cu/muc-tieu-dinh-duong",
+    actionLabel: "Chỉnh mục tiêu",
+  },
+  {
+    key: "mt-diary-v2",
+    name: "Nhật ký ăn uống",
+    description: "Các món ăn và thực phẩm đã ghi theo từng ngày và từng bữa.",
+    href: "/cong-cu/nhat-ky",
+    actionLabel: "Mở nhật ký",
+  },
+  {
+    key: "health-track-v1",
+    name: "Theo dõi sức khỏe",
+    description: "Lịch sử cân nặng, vòng eo và các chỉ số theo dõi cá nhân.",
+    href: "/cong-cu/theo-doi-suc-khoe",
+    actionLabel: "Mở theo dõi",
+  },
+  {
+    key: "ddv_week_plan_v1",
+    name: "Thực đơn tuần",
+    description: "Kế hoạch bữa ăn 7 ngày đã lưu trên trình duyệt.",
+    href: "/cong-cu/lap-thuc-don-tuan",
+    actionLabel: "Mở thực đơn",
+  },
+  {
+    key: "ddv_shopping_checks_v1",
+    name: "Danh sách đi chợ",
+    description: "Trạng thái đánh dấu nguyên liệu cần mua theo thực đơn.",
+    href: "/cong-cu/danh-sach-di-cho",
+    actionLabel: "Mở danh sách",
+  },
+  {
+    key: "ddv_packaged_foods_v1",
+    name: "Thực phẩm đóng gói",
+    description: "Các sản phẩm đóng gói bạn tự thêm từ nhãn dinh dưỡng.",
+    href: "/cong-cu/them-thuc-pham-dong-goi",
+    actionLabel: "Quản lý sản phẩm",
+  },
+];
+---
+
+<BaseLayout
+  title="Dữ liệu của tôi - Dinh dưỡng Việt"
+  description="Xem, sao lưu, khôi phục hoặc xóa các dữ liệu dinh dưỡng cá nhân đang lưu cục bộ trên trình duyệt."
+  canonical="/du-lieu-cua-toi"
+  robots="noindex,follow"
+  suppressBreadcrumbSchema={true}
+>
+  <PageHeader
+    variant="tool"
+    eyebrow="Quyền riêng tư & sao lưu"
+    title="Dữ liệu của tôi"
+    description="Kiểm tra các mục dữ liệu đang lưu trên trình duyệt này, xuất bản sao lưu JSON hoặc xóa từng phần bất cứ lúc nào."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={false}
+  />
+
+  <Callout variant="tip" title="Dữ liệu chỉ lưu cục bộ trên trình duyệt của bạn" class="data-privacy-callout">
+    <p>
+      Toàn bộ hồ sơ, mục tiêu, nhật ký và thực đơn trên <strong>Dinh dưỡng Việt</strong> được lưu trực tiếp trong
+      <code>localStorage</code> của trình duyệt này, không gửi lên máy chủ. Khi đổi thiết bị hoặc xóa bộ nhớ trình
+      duyệt, hãy xuất file JSON để sao lưu trước.
+    </p>
+  </Callout>
+
+  <section class="data-backup-card" aria-labelledby="backup-heading">
+    <div class="data-backup-card__copy">
+      <h2 id="backup-heading">Sao lưu &amp; khôi phục toàn bộ</h2>
+      <p>Xuất tất cả dữ liệu hợp lệ thành một file <code>.json</code> hoặc nhập lại từ file sao lưu đã tải về.</p>
+    </div>
+
+    <div class="data-backup-card__actions">
+      <Button id="exportDataBtn" variant="primary" type="button">
+        <Icon name="download" size={18} />
+        <span>Xuất sao lưu JSON</span>
+      </Button>
+
+      <label class="ui-btn ui-btn--secondary ui-btn--md data-import-label" for="importDataInput">
+        <Icon name="upload" size={18} />
+        <span>Nhập từ file JSON</span>
+        <input id="importDataInput" type="file" accept="application/json,.json" class="sr-only" />
+      </label>
+    </div>
+
+    <p id="backupStatus" class="data-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="data-list-section" aria-labelledby="datasets-heading">
+    <div class="data-list-header">
+      <h2 id="datasets-heading">Các nhóm dữ liệu đang lưu</h2>
+      <span id="datasetSummaryBadge" class="data-summary-pill">Đang kiểm tra...</span>
+    </div>
+
+    <div class="data-grid" data-dataset-list>
+      {datasets.map((item) => (
+        <article class="data-item" data-dataset-key={item.key}>
+          <div class="data-item__head">
+            <div>
+              <h3 class="data-item__title">{item.name}</h3>
+              <p class="data-item__desc">{item.description}</p>
+            </div>
+            <span class="data-item__state" data-state-badge>Đang đọc...</span>
+          </div>
+
+          <p class="data-item__meta" data-state-meta>Đang kiểm tra dữ liệu cục bộ.</p>
+
+          <div class="data-item__actions">
+            <Button href={item.href} variant="secondary" size="sm">
+              <span>{item.actionLabel}</span>
+            </Button>
+            <button
+              type="button"
+              class="data-delete-btn"
+              data-delete-trigger
+              hidden
+            >
+              <Icon name="trash" size={16} />
+              <span>Xóa mục này</span>
+            </button>
+          </div>
+
+          <div class="data-confirm" data-confirm-box hidden>
+            <p class="data-confirm__text">Xác nhận xóa dữ liệu "{item.name}" khỏi trình duyệt này?</p>
+            <div class="data-confirm__buttons">
+              <button type="button" class="data-confirm__yes" data-confirm-yes>Xác nhận xóa</button>
+              <button type="button" class="data-confirm__no" data-confirm-no>Hủy</button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    PROFILE_KEY,
+    TARGETS_KEY,
+    DIARY_KEY,
+    HEALTH_TRACK_KEY,
+    WEEK_PLAN_KEY,
+    SHOPPING_CHECKS_KEY,
+    PACKAGED_FOODS_KEY,
+    readProfile,
+    readTargets,
+    exportAllUserData,
+    importAllUserData,
+    clearUserDataKey,
+  } from "../lib/user-store";
+
+  function safeReadRaw(key: string): unknown {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function describeDataset(key: string): { hasData: boolean; detail: string } {
+    if (key === PROFILE_KEY) {
+      const profile = readProfile();
+      if (!profile) return { hasData: false, detail: "Chưa lưu hồ sơ cá nhân." };
+      const parts: string[] = [];
+      if (profile.heightCm) parts.push(`${profile.heightCm} cm`);
+      if (profile.weightKg) parts.push(`${profile.weightKg} kg`);
+      if (profile.age) parts.push(`${profile.age} tuổi`);
+      return {
+        hasData: true,
+        detail: parts.length > 0 ? `Đã lưu (${parts.join(" · ")})` : "Đã lưu hồ sơ cá nhân.",
+      };
+    }
+
+    if (key === TARGETS_KEY) {
+      const targets = readTargets();
+      if (!targets) return { hasData: false, detail: "Chưa lưu mục tiêu dinh dưỡng." };
+      const parts: string[] = [];
+      if (targets.kcal) parts.push(`${Math.round(targets.kcal)} kcal/ngày`);
+      if (targets.proteinG) parts.push(`${Math.round(targets.proteinG)}g đạm`);
+      return {
+        hasData: true,
+        detail: parts.length > 0 ? `Đã lưu (${parts.join(" · ")})` : "Đã lưu mục tiêu dinh dưỡng.",
+      };
+    }
+
+    const raw = safeReadRaw(key);
+
+    if (key === DIARY_KEY) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+        return { hasData: false, detail: "Chưa có nhật ký ăn uống." };
+      }
+      const days = Object.keys(raw as Record<string, unknown>).filter((dayKey) => {
+        const day = (raw as Record<string, unknown>)[dayKey];
+        if (!day || typeof day !== "object" || Array.isArray(day)) return false;
+        return Object.values(day as Record<string, unknown>).some((slot) => Array.isArray(slot) && slot.length > 0);
+      });
+      return days.length > 0
+        ? { hasData: true, detail: `Có dữ liệu của ${days.length} ngày.` }
+        : { hasData: false, detail: "Chưa có nhật ký ăn uống." };
+    }
+
+    if (key === HEALTH_TRACK_KEY) {
+      const count = Array.isArray(raw) ? raw.length : raw && typeof raw === "object" ? Object.keys(raw).length : 0;
+      return count > 0
+        ? { hasData: true, detail: `Có ${count} bản ghi theo dõi.` }
+        : { hasData: false, detail: "Chưa có bản ghi theo dõi sức khỏe." };
+    }
+
+    if (key === WEEK_PLAN_KEY) {
+      const hasObj = Boolean(raw && typeof raw === "object");
+      return hasObj
+        ? { hasData: true, detail: "Đã lưu thực đơn tuần." }
+        : { hasData: false, detail: "Chưa lưu thực đơn tuần." };
+    }
+
+    if (key === SHOPPING_CHECKS_KEY) {
+      const count =
+        raw && typeof raw === "object" && !Array.isArray(raw)
+          ? Object.values(raw as Record<string, unknown>).filter(Boolean).length
+          : 0;
+      return count > 0
+        ? { hasData: true, detail: `Đang lưu ${count} mục đã đánh dấu.` }
+        : { hasData: false, detail: "Chưa có danh sách đánh dấu đi chợ." };
+    }
+
+    if (key === PACKAGED_FOODS_KEY) {
+      const count = Array.isArray(raw) ? raw.length : 0;
+      return count > 0
+        ? { hasData: true, detail: `Đã lưu ${count} thực phẩm đóng gói.` }
+        : { hasData: false, detail: "Chưa có thực phẩm đóng gói tự thêm." };
+    }
+
+    return { hasData: false, detail: "Chưa có dữ liệu." };
+  }
+
+  function renderDatasets() {
+    const cards = document.querySelectorAll<HTMLElement>("[data-dataset-key]");
+    let activeCount = 0;
+
+    cards.forEach((card) => {
+      const key = card.dataset.datasetKey ?? "";
+      const stateBadge = card.querySelector<HTMLElement>("[data-state-badge]");
+      const stateMeta = card.querySelector<HTMLElement>("[data-state-meta]");
+      const deleteBtn = card.querySelector<HTMLButtonElement>("[data-delete-trigger]");
+      const confirmBox = card.querySelector<HTMLElement>("[data-confirm-box]");
+      const info = describeDataset(key);
+
+      if (info.hasData) activeCount += 1;
+
+      if (stateBadge) {
+        stateBadge.textContent = info.hasData ? "Đã lưu" : "Trống";
+        stateBadge.classList.toggle("is-stored", info.hasData);
+        stateBadge.classList.toggle("is-empty", !info.hasData);
+      }
+      if (stateMeta) {
+        stateMeta.textContent = info.detail;
+      }
+      if (deleteBtn) {
+        deleteBtn.hidden = !info.hasData;
+      }
+      if (confirmBox) {
+        confirmBox.hidden = true;
+      }
+    });
+
+    const summaryBadge = document.getElementById("datasetSummaryBadge");
+    if (summaryBadge) {
+      summaryBadge.textContent = `${activeCount}/${cards.length} nhóm có dữ liệu`;
+    }
+  }
+
+  const statusEl = document.getElementById("backupStatus");
+  const exportBtn = document.getElementById("exportDataBtn");
+  const importInput = document.getElementById("importDataInput") as HTMLInputElement | null;
+
+  function setStatus(message: string, tone: "ok" | "error" = "ok") {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.dataset.tone = tone;
+  }
+
+  exportBtn?.addEventListener("click", () => {
+    const bundle = exportAllUserData();
+    const keyCount = Object.keys(bundle.data).length;
+    if (keyCount === 0) {
+      setStatus("Hiện chưa có dữ liệu nào để xuất sao lưu.", "error");
+      return;
+    }
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `dinh-duong-viet-backup-${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setStatus(`Đã xuất sao lưu ${keyCount} nhóm dữ liệu.`, "ok");
+  });
+
+  importInput?.addEventListener("change", async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = importAllUserData(text);
+      if (result.importedKeys.length === 0) {
+        setStatus("File JSON không hợp lệ hoặc không chứa dữ liệu sao lưu của Dinh dưỡng Việt.", "error");
+      } else {
+        const skippedNote =
+          result.skippedKeys.length > 0 ? ` (Bỏ qua ${result.skippedKeys.length} khóa không hợp lệ.)` : "";
+        setStatus(`Đã khôi phục ${result.importedKeys.length} nhóm dữ liệu.${skippedNote}`, "ok");
+        renderDatasets();
+      }
+    } catch {
+      setStatus("Không thể đọc file sao lưu. Vui lòng thử lại với file JSON hợp lệ.", "error");
+    } finally {
+      importInput.value = "";
+    }
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-dataset-key]").forEach((card) => {
+    const key = card.dataset.datasetKey ?? "";
+    const trigger = card.querySelector<HTMLButtonElement>("[data-delete-trigger]");
+    const confirmBox = card.querySelector<HTMLElement>("[data-confirm-box]");
+    const yesBtn = card.querySelector<HTMLButtonElement>("[data-confirm-yes]");
+    const noBtn = card.querySelector<HTMLButtonElement>("[data-confirm-no]");
+
+    trigger?.addEventListener("click", () => {
+      if (confirmBox) confirmBox.hidden = false;
+      trigger.hidden = true;
+    });
+
+    noBtn?.addEventListener("click", () => {
+      if (confirmBox) confirmBox.hidden = true;
+      if (trigger) trigger.hidden = false;
+    });
+
+    yesBtn?.addEventListener("click", () => {
+      clearUserDataKey(key);
+      renderDatasets();
+      setStatus("Đã xóa nhóm dữ liệu đã chọn khỏi trình duyệt này.", "ok");
+    });
+  });
+
+  renderDatasets();
+</script>
+
+<style>
+  .data-privacy-callout {
+    margin-bottom: 24px;
+  }
+
+  .data-backup-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 12px);
+    padding: 20px;
+    margin-bottom: 28px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .data-backup-card__copy h2 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .data-backup-card__copy p {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--ink-secondary);
+  }
+
+  .data-backup-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .data-import-label {
+    position: relative;
+  }
+
+  .data-import-label:focus-within {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .data-status {
+    margin: 0;
+    min-height: 1.25em;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  .data-status[data-tone="error"] {
+    color: var(--text-danger, #b91c1c);
+  }
+
+  .data-list-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .data-list-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .data-summary-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill, 999px);
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .data-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 12px);
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .data-item__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .data-item__title {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .data-item__desc {
+    margin: 0;
+    font-size: var(--text-xs, 0.8125rem);
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .data-item__state {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill, 999px);
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    border: 1px solid var(--line);
+  }
+
+  .data-item__state.is-stored {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    border-color: var(--brand-light2);
+  }
+
+  .data-item__meta {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .data-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .data-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid var(--border-danger, #fecaca);
+    background: var(--surface-danger, #fef2f2);
+    color: var(--text-danger, #991b1b);
+    font: inherit;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .data-delete-btn[hidden] {
+    display: none;
+  }
+
+  .data-confirm {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .data-confirm[hidden] {
+    display: none;
+  }
+
+  .data-confirm__text {
+    margin: 0;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 700;
+    color: var(--text-danger, #991b1b);
+  }
+
+  .data-confirm__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .data-confirm__yes,
+  .data-confirm__no {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm, 12px);
+    font: inherit;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .data-confirm__yes {
+    background: #dc2626;
+    border: 1px solid #dc2626;
+    color: #ffffff;
+  }
+
+  .data-confirm__no {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+</style>
