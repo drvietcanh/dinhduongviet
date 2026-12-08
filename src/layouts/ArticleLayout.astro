@@ -5,6 +5,11 @@ import { marked } from 'marked';
 import BaseLayout from "./BaseLayout.astro";
 import SocialShare from "../components/SocialShare.astro";
 import Breadcrumbs, { type BreadcrumbItem } from "../components/ui/Breadcrumbs.astro";
+import EatAvoid from "../components/article/EatAvoid.astro";
+import PortionGuide from "../components/article/PortionGuide.astro";
+import MenuTable from "../components/article/MenuTable.astro";
+import RedFlags from "../components/article/RedFlags.astro";
+import RelatedLinks from "../components/article/RelatedLinks.astro";
 import type { ArticleMeta } from "../data/articles";
 import { getRelatedArticles, articleBySlug, SERIES, SPECIALTIES, DEFAULT_MEDICAL_REVIEWER, EVIDENCE_LABELS, getEffectiveSources } from "../data/articles";
 import practicalQA from "../data/practical-qa";
@@ -208,7 +213,18 @@ const nextStepMap: Record<string, { href: string; label: string }[]> = {
 };
 const nextSteps = focusAudience ? nextStepMap[focusAudience] : null;
 
-const tldrRaw = (article as any).tldr;
+const meta = article as any;
+const tldrRaw = meta.tldr;
+const hasEatAvoid =
+  (Array.isArray(meta.eat) && meta.eat.length > 0) ||
+  (Array.isArray(meta.limit) && meta.limit.length > 0);
+const hasPortion = Array.isArray(meta.portion) && meta.portion.length > 0;
+const hasMenu = Array.isArray(meta.menu) && meta.menu.length > 0;
+const hasRedFlags = Array.isArray(meta.redFlags) && meta.redFlags.length > 0;
+const hasRelatedLinks =
+  (Array.isArray(meta.relatedFoods) && meta.relatedFoods.length > 0) ||
+  (Array.isArray(meta.relatedRecipes) && meta.relatedRecipes.length > 0) ||
+  (Array.isArray(meta.relatedTools) && meta.relatedTools.length > 0);
 const tldrItems: string[] = Array.isArray(tldrRaw)
   ? tldrRaw.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
   : typeof tldrRaw === "string" && tldrRaw.trim().length > 0
@@ -338,7 +354,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     ? { label: seriesInfo.name, href: "/" + article.series }
     : { label: "Kiến thức", href: "/kien-thuc-dinh-duong" },
   ...(article.specialty && SPECIALTIES[article.specialty]
-    ? [{ label: SPECIALTIES[article.specialty].name, href: `/kien-thuc-dinh-duong#sec-${article.specialty}` }]
+    ? [{ label: SPECIALTIES[article.specialty].name, href: `/kien-thuc-dinh-duong/chuyen-khoa/${article.specialty}` }]
     : []),
   { label: article.title },
 ];
@@ -373,11 +389,19 @@ const mappedPriorityTags = (article.tags || [])
       <h1 class="article-title">{article.title}</h1>
       {lead && <p class="article-lead">{lead}</p>}
       <div class="editorial-meta" aria-label="Thông tin biên tập">
-        <span>Phụ trách nội dung: <a href="/tac-gia">{reviewer}</a></span>
-        <span>Cập nhật: {dateStr}</span>
-        {reviewedDateStr && <span>Rà soát chuyên môn: {reviewedDateStr}</span>}
-        {evidenceLabel && <span>Mức nguồn: {evidenceLabel}</span>}
-        <a href="/chinh-sach-bien-tap">Chính sách biên tập</a>
+        {reviewedDateStr ? (
+          <>
+            <span>Rà soát y khoa: <a href="/tac-gia">{reviewer}</a> · {reviewedDateStr}</span>
+            <span>Cập nhật: {dateStr}</span>
+            {evidenceLabel && <span>Mức nguồn: {evidenceLabel}</span>}
+            <a href="/chinh-sach-bien-tap">Chính sách biên tập</a>
+          </>
+        ) : (
+          <>
+            <span>Cập nhật: {dateStr}</span>
+            <a href="/chinh-sach-bien-tap">Chính sách biên tập</a>
+          </>
+        )}
       </div>
       <div class="trust-strip" aria-label="Thông tin độ tin cậy của bài viết">
         <span>Nội dung tham khảo, không thay thế khám bệnh</span>
@@ -468,6 +492,18 @@ const mappedPriorityTags = (article.tags || [])
 
     <!-- Article body -->
       <div class="article-body" set:html={renderedContent} />
+
+    {hasEatAvoid && <EatAvoid eat={meta.eat} limit={meta.limit} />}
+    {hasPortion && <PortionGuide items={meta.portion} />}
+    {hasMenu && <MenuTable rows={meta.menu} />}
+    {hasRedFlags && <RedFlags items={meta.redFlags} />}
+    {hasRelatedLinks && (
+      <RelatedLinks
+        foods={meta.relatedFoods}
+        recipes={meta.relatedRecipes}
+        tools={meta.relatedTools}
+      />
+    )}
 
     <!-- Practical Q&A box -->
     

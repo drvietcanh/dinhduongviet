@@ -1,0 +1,42 @@
+---
+import Callout from "../ui/Callout.astro";
+
+export interface Props {
+  items: string[];
+}
+
+const { items = [] } = Astro.props;
+
+const flagList = Array.isArray(items)
+  ? items.filter((item) => typeof item === "string" && item.trim().length > 0)
+  : [];
+---
+
+{flagList.length > 0 && (
+  <div class="article-red-flags">
+    <Callout variant="danger" title="Khi nào cần đi khám ngay" icon="alert-triangle">
+      <ul class="red-flags-list">
+        {flagList.map((flag) => (
+          <li>{flag}</li>
+        ))}
+      </ul>
+    </Callout>
+  </div>
+)}
+
+<style>
+  .article-red-flags {
+    margin: 24px 0;
+  }
+
+  .red-flags-list {
+    margin: 6px 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+  }
+</style>

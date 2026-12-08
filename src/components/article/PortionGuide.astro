@@ -1,0 +1,122 @@
+---
+import Icon from "../ui/Icon.astro";
+import Badge from "../ui/Badge.astro";
+
+export interface PortionItem {
+  item: string;
+  amount: string;
+  visual?: string;
+}
+
+export interface Props {
+  items: PortionItem[];
+}
+
+const { items = [] } = Astro.props;
+
+const portionList = Array.isArray(items)
+  ? items.filter(
+      (entry) =>
+        entry &&
+        typeof entry.item === "string" &&
+        entry.item.trim().length > 0 &&
+        typeof entry.amount === "string" &&
+        entry.amount.trim().length > 0
+    )
+  : [];
+---
+
+{portionList.length > 0 && (
+  <section class="article-portion-guide" aria-label="Gợi ý khẩu phần tham khảo">
+    <div class="portion-guide-head">
+      <span class="portion-guide-icon" aria-hidden="true">
+        <Icon name="bowl" size={20} />
+      </span>
+      <h2 class="portion-guide-title">Khẩu phần gợi ý</h2>
+      <Badge variant="neutral" shape="pill">Ước lượng trực quan</Badge>
+    </div>
+    <div class="portion-guide-grid">
+      {portionList.map((entry) => (
+        <div class="portion-guide-card">
+          <div class="portion-guide-top">
+            <strong class="portion-guide-item">{entry.item}</strong>
+            <Badge variant="brand" shape="tag">{entry.amount}</Badge>
+          </div>
+          {entry.visual && <p class="portion-guide-visual">{entry.visual}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .article-portion-guide {
+    margin: 24px 0;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+  }
+
+  .portion-guide-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .portion-guide-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--brand, #047857);
+  }
+
+  .portion-guide-title {
+    margin: 0;
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1 1 auto;
+  }
+
+  .portion-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .portion-guide-card {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm, 12px);
+    background: var(--bg-soft);
+    border: 1px solid var(--line-light, var(--line));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .portion-guide-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .portion-guide-item {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .portion-guide-visual {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+</style>

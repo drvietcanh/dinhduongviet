@@ -1,0 +1,217 @@
+---
+import Icon from "../ui/Icon.astro";
+import { foodBySlug, recipeBySlug } from "../../lib/nutrition";
+import { TOOL_METHODOLOGY_BY_SLUG } from "../../data/tool-methodology";
+import { BREADCRUMB_LABELS } from "../../data/navigation";
+
+export interface Props {
+  foods?: string[];
+  recipes?: string[];
+  tools?: string[];
+}
+
+const TOOL_TITLE_BY_SLUG: Record<string, string> = {
+  bmi: "BMI & Tỷ lệ vòng eo",
+  "chi-so-gi": "Chỉ số GI thực phẩm Việt",
+  "danh-gia-bua-an": "Đánh giá bữa ăn",
+  "danh-sach-di-cho": "Danh sách đi chợ",
+  "dia-an-lanh-manh": "Đĩa ăn lành mạnh & Khẩu phần",
+  "dinh-duong-thai-ky": "Dinh dưỡng thai kỳ",
+  "doi-don-vi": "Đổi đơn vị thực phẩm",
+  "duong-do-uong": "Đường đồ uống & Đường tự do",
+  "lap-thuc-don-tuan": "Lập thực đơn tuần & 1 ngày",
+  "loc-thuc-pham": "Lọc & xếp hạng thực phẩm",
+  "muc-tieu-dinh-duong": "Mục tiêu dinh dưỡng",
+  "nhat-ky": "Nhật ký & Thống kê 7 ngày",
+  "nhu-cau-dinh-duong-tre-em": "Nhu cầu dinh dưỡng trẻ em",
+  "nuoc-muoi-mon-an": "Muối trong món ăn",
+  "nuoc-uong": "Nhu cầu nước mỗi ngày",
+  "sang-loc-suy-dinh-duong": "Sàng lọc nguy cơ suy dinh dưỡng",
+  "so-sanh-thuc-pham": "So sánh thực phẩm & món ăn",
+  "them-thuc-pham-dong-goi": "Thêm thực phẩm đóng gói",
+  "theo-doi-suc-khoe": "Theo dõi chỉ số sức khỏe",
+  "tim-mon-tu-nguyen-lieu": "Tìm món từ nguyên liệu",
+  "tinh-calo-tieu-thu": "Calo tiêu thụ khi vận động",
+  "tinh-chat-xo": "Tính chất xơ",
+  "tinh-gl-bua-an": "Tính GL & Carb bữa ăn",
+  "tinh-nhu-cau-dam": "Tính nhu cầu đạm",
+  "tra-cuu-nhu-cau-dinh-duong": "Tra cứu nhu cầu dinh dưỡng",
+  "tra-cuu-thuc-pham-viet": "Bảng thành phần thực phẩm Việt",
+  "tuong-tac-thuoc-thuc-pham": "Tương tác thuốc - thực phẩm",
+};
+
+const { foods = [], recipes = [], tools = [] } = Astro.props;
+
+const resolvedFoods = (Array.isArray(foods) ? foods : [])
+  .map((slug) => (typeof slug === "string" ? foodBySlug(slug.trim()) : undefined))
+  .filter((item): item is NonNullable<ReturnType<typeof foodBySlug>> => Boolean(item))
+  .slice(0, 6);
+
+const resolvedRecipes = (Array.isArray(recipes) ? recipes : [])
+  .map((slug) => (typeof slug === "string" ? recipeBySlug(slug.trim()) : undefined))
+  .filter((item): item is NonNullable<ReturnType<typeof recipeBySlug>> => Boolean(item))
+  .slice(0, 6);
+
+const resolvedTools = (Array.isArray(tools) ? tools : [])
+  .map((rawSlug) => {
+    if (typeof rawSlug !== "string") return null;
+    const slug = rawSlug.trim();
+    if (!slug) return null;
+    const title = TOOL_TITLE_BY_SLUG[slug] || BREADCRUMB_LABELS[slug];
+    if (!title && !(slug in TOOL_METHODOLOGY_BY_SLUG)) return null;
+    return {
+      slug,
+      title: title || slug,
+    };
+  })
+  .filter((item): item is { slug: string; title: string } => Boolean(item))
+  .slice(0, 6);
+
+const hasAny =
+  resolvedFoods.length > 0 || resolvedRecipes.length > 0 || resolvedTools.length > 0;
+---
+
+{hasAny && (
+  <section class="article-related-links" aria-label="Tra cứu liên quan trong Dinh dưỡng Việt">
+    <div class="related-links-head">
+      <Icon name="layers" size={20} />
+      <h2 class="related-links-title">Tra cứu & công cụ liên quan</h2>
+    </div>
+
+    <div class="related-links-groups">
+      {resolvedFoods.length > 0 && (
+        <div class="related-links-group">
+          <div class="related-links-label">Thực phẩm liên quan</div>
+          <div class="related-links-chips">
+            {resolvedFoods.map((food) => (
+              <a href={`/thuc-pham/${food.slug}`} class="related-link-chip">
+                <Icon name="leaf" size={16} />
+                <span>{food.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {resolvedRecipes.length > 0 && (
+        <div class="related-links-group">
+          <div class="related-links-label">Món ăn gợi ý</div>
+          <div class="related-links-chips">
+            {resolvedRecipes.map((recipe) => (
+              <a href={`/mon-an/${recipe.slug}`} class="related-link-chip">
+                <Icon name="utensils" size={16} />
+                <span>{recipe.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {resolvedTools.length > 0 && (
+        <div class="related-links-group">
+          <div class="related-links-label">Công cụ hữu ích</div>
+          <div class="related-links-chips">
+            {resolvedTools.map((tool) => (
+              <a href={`/cong-cu/${tool.slug}`} class="related-link-chip related-link-chip--tool">
+                <Icon name="calculator" size={16} />
+                <span>{tool.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .article-related-links {
+    margin: 28px 0;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+  }
+
+  .related-links-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--brand, #047857);
+  }
+
+  .related-links-title {
+    margin: 0;
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .related-links-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .related-links-label {
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-bottom: 8px;
+  }
+
+  .related-links-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .related-link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill, 999px);
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.35;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .related-link-chip:hover {
+    border-color: var(--brand, #047857);
+    color: var(--brand, #047857);
+    background: var(--brand-subtle, #f0fdf4);
+    text-decoration: none;
+  }
+
+  .related-link-chip--tool {
+    background: var(--brand-light, #ecfdf5);
+    border-color: var(--brand-light2, #d1fae5);
+    color: var(--brand-strong, #065f46);
+  }
+
+  .related-link-chip--tool:hover {
+    background: var(--brand-light2, #d1fae5);
+  }
+
+  :global([data-theme="dark"]) .related-link-chip:hover {
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    border-color: #34d399;
+  }
+
+  :global([data-theme="dark"]) .related-link-chip--tool {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+  }
+</style>

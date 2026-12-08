@@ -1,0 +1,142 @@
+---
+import Icon from "../ui/Icon.astro";
+
+export interface MenuRow {
+  meal: string;
+  dishes: string;
+  note?: string;
+}
+
+export interface Props {
+  rows: MenuRow[];
+  caption?: string;
+}
+
+const { rows = [], caption } = Astro.props;
+
+const rowList = Array.isArray(rows)
+  ? rows.filter(
+      (row) =>
+        row &&
+        typeof row.meal === "string" &&
+        row.meal.trim().length > 0 &&
+        typeof row.dishes === "string" &&
+        row.dishes.trim().length > 0
+    )
+  : [];
+
+const hasNotes = rowList.some((row) => typeof row.note === "string" && row.note.trim().length > 0);
+const headingText = caption?.trim() || "Thực đơn gợi ý trong ngày";
+---
+
+{rowList.length > 0 && (
+  <section class="article-menu-section" aria-label={headingText}>
+    <div class="menu-section-head">
+      <span class="menu-section-icon" aria-hidden="true">
+        <Icon name="utensils" size={20} />
+      </span>
+      <h2 class="menu-section-title">{headingText}</h2>
+    </div>
+    <div class="table-scroll menu-table-wrap">
+      <table class="menu-table">
+        <thead>
+          <tr>
+            <th scope="col">Bữa ăn</th>
+            <th scope="col">Món gợi ý</th>
+            {hasNotes && <th scope="col">Lưu ý</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rowList.map((row) => (
+            <tr>
+              <td class="menu-meal">{row.meal}</td>
+              <td class="menu-dishes">{row.dishes}</td>
+              {hasNotes && <td class="menu-note">{row.note || "—"}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<style>
+  .article-menu-section {
+    margin: 24px 0;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+  }
+
+  .menu-section-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .menu-section-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--brand, #047857);
+  }
+
+  .menu-section-title {
+    margin: 0;
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .menu-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm, 12px);
+  }
+
+  .menu-table {
+    width: 100%;
+    min-width: 440px;
+    border-collapse: collapse;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.55;
+  }
+
+  .menu-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  .menu-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-light, var(--line));
+    color: var(--ink-secondary);
+    vertical-align: top;
+  }
+
+  .menu-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .menu-meal {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .menu-dishes {
+    color: var(--ink);
+  }
+
+  .menu-note {
+    color: var(--ink-secondary);
+  }
+</style>

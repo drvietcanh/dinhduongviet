@@ -1,0 +1,244 @@
+---
+import Icon from "../ui/Icon.astro";
+import Badge from "../ui/Badge.astro";
+
+export interface EatItem {
+  item: string;
+  why?: string;
+  link?: string;
+}
+
+export interface LimitItem {
+  item: string;
+  why?: string;
+  swap?: string;
+}
+
+export interface Props {
+  eat?: EatItem[];
+  limit?: LimitItem[];
+}
+
+const { eat = [], limit = [] } = Astro.props;
+
+const eatList = Array.isArray(eat)
+  ? eat.filter((entry) => entry && typeof entry.item === "string" && entry.item.trim().length > 0)
+  : [];
+const limitList = Array.isArray(limit)
+  ? limit.filter((entry) => entry && typeof entry.item === "string" && entry.item.trim().length > 0)
+  : [];
+
+const hasContent = eatList.length > 0 || limitList.length > 0;
+---
+
+{hasContent && (
+  <section class="article-eat-avoid" aria-label="Thực phẩm nên ưu tiên và nên hạn chế">
+    <div class:list={["eat-avoid-grid", { "eat-avoid-grid--single": eatList.length === 0 || limitList.length === 0 }]}>
+      {eatList.length > 0 && (
+        <div class="eat-avoid-card eat-avoid-card--eat">
+          <div class="eat-avoid-head">
+            <span class="eat-avoid-icon eat-avoid-icon--eat" aria-hidden="true">
+              <Icon name="check-circle" size={18} />
+            </span>
+            <h2 class="eat-avoid-title">Nên ưu tiên</h2>
+            <Badge variant="brand" shape="pill">{eatList.length}</Badge>
+          </div>
+          <ul class="eat-avoid-list">
+            {eatList.map((entry) => (
+              <li class="eat-avoid-item">
+                <div class="eat-avoid-item-main">
+                  {entry.link ? (
+                    <a href={entry.link} class="eat-avoid-link">
+                      <span>{entry.item}</span>
+                      <Icon name="arrow-right" size={14} />
+                    </a>
+                  ) : (
+                    <strong class="eat-avoid-name">{entry.item}</strong>
+                  )}
+                </div>
+                {entry.why && <p class="eat-avoid-why">{entry.why}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {limitList.length > 0 && (
+        <div class="eat-avoid-card eat-avoid-card--limit">
+          <div class="eat-avoid-head">
+            <span class="eat-avoid-icon eat-avoid-icon--limit" aria-hidden="true">
+              <Icon name="alert-triangle" size={18} />
+            </span>
+            <h2 class="eat-avoid-title">Nên hạn chế</h2>
+            <Badge variant="warning" shape="pill">{limitList.length}</Badge>
+          </div>
+          <ul class="eat-avoid-list">
+            {limitList.map((entry) => (
+              <li class="eat-avoid-item">
+                <div class="eat-avoid-item-main">
+                  <strong class="eat-avoid-name">{entry.item}</strong>
+                </div>
+                {entry.why && <p class="eat-avoid-why">{entry.why}</p>}
+                {entry.swap && (
+                  <p class="eat-avoid-swap">
+                    <Icon name="refresh" size={14} />
+                    <span>Thay bằng: {entry.swap}</span>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<style>
+  .article-eat-avoid {
+    margin: 24px 0;
+  }
+
+  .eat-avoid-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .eat-avoid-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .eat-avoid-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+    padding: 18px;
+  }
+
+  .eat-avoid-card--eat {
+    border-top: 3px solid var(--brand, #047857);
+  }
+
+  .eat-avoid-card--limit {
+    border-top: 3px solid #d97706;
+  }
+
+  .eat-avoid-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eat-avoid-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .eat-avoid-icon--eat {
+    color: var(--brand, #047857);
+  }
+
+  .eat-avoid-icon--limit {
+    color: #b45309;
+  }
+
+  .eat-avoid-title {
+    margin: 0;
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1 1 auto;
+  }
+
+  .eat-avoid-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .eat-avoid-item {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm, 12px);
+    background: var(--bg-soft);
+    border: 1px solid var(--line-light, var(--line));
+  }
+
+  .eat-avoid-item-main {
+    display: flex;
+    align-items: center;
+  }
+
+  .eat-avoid-name {
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .eat-avoid-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--brand, #047857);
+    text-decoration: none;
+    line-height: 1.45;
+  }
+
+  .eat-avoid-link:hover {
+    text-decoration: underline;
+  }
+
+  .eat-avoid-why {
+    margin: 4px 0 0;
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .eat-avoid-swap {
+    margin: 8px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    color: var(--brand-strong, #065f46);
+    background: var(--brand-subtle, #f0fdf4);
+    border: 1px solid var(--brand-light2, #d1fae5);
+    border-radius: 8px;
+    padding: 4px 10px;
+    line-height: 1.45;
+  }
+
+  :global([data-theme="dark"]) .eat-avoid-icon--limit {
+    color: #fbbf24;
+  }
+
+  :global([data-theme="dark"]) .eat-avoid-link {
+    color: #34d399;
+  }
+
+  :global([data-theme="dark"]) .eat-avoid-swap {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+  }
+
+  @media (max-width: 680px) {
+    .eat-avoid-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
