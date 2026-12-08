@@ -135,3 +135,20 @@ Các bước kiểm tra sau khi deploy:
    - Tại ô **Add a new sitemap**, nhập `sitemap-index.xml` và nhấn **Submit**.
    - Kiểm tra trạng thái hiển thị **Success** và số lượng URL được phát hiện từ `sitemap-0.xml` khớp với số trang hợp lệ.
    - Dùng **URL Inspection** kiểm tra 1–2 URL mới (ví dụ `/thuc-pham`, `/dung-tin-ngay/dung-tin-ngay-trai-cay-thay-com`) và nhấn **Request Indexing** nếu cần cập nhật chỉ mục sớm.
+
+
+---
+
+## 6. Kết quả xác minh Playwright E2E trên `dist/` (2026-12-08)
+
+- **Phạm vi kiểm thử:** Bản build tĩnh `dist/` (1.935 trang) trên Desktop (`1280x800`, Light & Dark) và Mobile (`390x844`, Light & Dark).
+- **Lỗi console / pageerror / tràn ngang:** `0` console error, `0` page error, `0` horizontal overflow trên mọi trang kiểm thử.
+- **Chi tiết 4 luồng E2E:**
+  1. **Điều hướng 5 nhóm + Mega-menu 13 hub + Mobile bottom bar:** Desktop ghi nhận `5` nhóm điều hướng, `.nav-mega-menu` chứa `14` liên kết (`13` hub + `1` liên kết xem tất cả trong `5` cột `.nav-mega-grid`), chuyển đổi `data-theme="dark"` hoạt động; Mobile ghi nhận thanh điều hướng dưới `.mobile-bottom-bar` hiển thị dạng `grid` với `4` mục.
+  2. **Công cụ lâm sàng tách module thuần (`src/lib/`):**
+     - `/cong-cu/bmi` (`bmi-calculator.ts` + `#vong-eo`): `68 kg / 170 cm` -> `23.5`; vòng eo `88 cm / 170 cm` -> `Tỷ lệ: 0.52`.
+     - `/cong-cu/sang-loc-suy-dinh-duong` (`malnutrition-screening.ts`): `72 tuổi, 165 cm, 50 kg (trước 56 kg)` -> hiển thị kết quả sàng lọc đầy đủ.
+     - `/cong-cu/tinh-chat-xo` (`fiber-sugar-calculators.ts`): chọn thực phẩm đầu tiên -> tổng chất xơ cập nhật `5.4 g`.
+     - `/cong-cu/duong-do-uong#duong-tu-do` (`fiber-sugar-calculators.ts`): `2000 kcal`, `30 g đường tự do` -> `Dưới ngưỡng 10% năng lượng/ngày`.
+  3. **Mục tiêu dinh dưỡng -> Nhật ký tuần -> Xuất JSON:** `/cong-cu/muc-tieu-dinh-duong` lưu hồ sơ thành công (`"Đã lưu hồ sơ và mục tiêu 2158 kcal/ngày vào bộ nhớ trình duyệt."`), `/cong-cu/nhat-ky?tab=week` mở tab tuần (`#mt-panel-week` hiển thị), `/du-lieu-cua-toi` xuất tệp JSON hợp lệ (`4` khóa dữ liệu).
+  4. **Thực đơn tuần bền vững -> Danh sách đi chợ:** `/cong-cu/lap-thuc-don-tuan` tạo thực đơn tuần (`1912` ký tự) và giữ nguyên sau `page.reload()` (`1912` ký tự); `/cong-cu/danh-sach-di-cho` tải từ thực đơn tuần thành công (`1399` ký tự).
