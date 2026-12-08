@@ -202,6 +202,12 @@ const searchIntents = [
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    function safeHref(url) {
+      var s = String(url || '').trim();
+      if (/^\/(?!\/)/.test(s) || /^https?:\/\//i.test(s)) return s;
+      return '#';
+    }
+
     function highlight(text, q) {
       var safeText = escapeHtml(text);
       if (!q) return safeText;
@@ -231,20 +237,22 @@ const searchIntents = [
       return emojis[cat] || '📦';
     }
 
-    function articleSlugToUrl(slug) {
-      // Determine URL based on slug pattern
-      if (slug.startsWith('dung-tin-ngay-')) return '/dung-tin-ngay/' + slug;
-      if (slug === '10-hieu-lam-dinh-duong-nguoi-benh') return '/kien-thuc-dinh-duong/' + slug;
-      if (slug.startsWith('canh-bao-hieu-lam-')) return '/kien-thuc-dinh-duong/' + slug;
-      return '/kien-thuc-dinh-duong/' + slug;
+    function articleSlugToUrl(slug, series) {
+      var safeSlug = encodeURIComponent(String(slug || ''));
+      if (series === 'dung-tin-ngay' || String(slug || '').startsWith('dung-tin-ngay-')) {
+        return '/dung-tin-ngay/' + safeSlug + '/';
+      }
+      return '/kien-thuc-dinh-duong/' + safeSlug + '/';
     }
 
     function itemUrl(item) {
-      if (item.type === 'food') return '/thuc-pham/' + item.slug;
-      if (item.type === 'recipe') return '/mon-an/' + item.slug;
-      if (item.type === 'tool') return '/cong-cu/' + item.slug;
-      if (item.type === 'hub') return '/theo-benh/' + item.slug;
-      return articleSlugToUrl(item.slug);
+      if (item && item.url) return safeHref(item.url);
+      var safeSlug = encodeURIComponent(String((item && item.slug) || ''));
+      if (item.type === 'food') return '/thuc-pham/' + safeSlug + '/';
+      if (item.type === 'recipe') return '/mon-an/' + safeSlug + '/';
+      if (item.type === 'tool') return '/cong-cu/' + safeSlug + '/';
+      if (item.type === 'hub') return '/theo-benh/' + safeSlug + '/';
+      return articleSlugToUrl(item.slug, item.series);
     }
 
     function setSuggestionsOpen(open) {
@@ -310,7 +318,7 @@ const searchIntents = [
             tag = item.type === 'food' ? item.category : 'Món ăn';
             emoji = item.type === 'food' ? getCategoryEmoji(item.category) : '🍽️';
           }
-          html += '<a role="option" class="sug-item" href="' + escapeHtml(url) + '">' + emoji + ' <strong>' + highlight(item.name, q) + '</strong> <span class="sug-tag">' + escapeHtml(tag) + '</span></a>';
+          html += '<a role="option" class="sug-item" href="' + escapeHtml(safeHref(url)) + '">' + emoji + ' <strong>' + highlight(item.name, q) + '</strong> <span class="sug-tag">' + escapeHtml(tag) + '</span></a>';
         });
         html += '</div>';
       }
@@ -396,16 +404,18 @@ const searchIntents = [
     function renderItems(list) {
       return list.map(function(item) {
         if (item.type === 'hub') {
-          return '<a class="result-item" href="' + escapeHtml(itemUrl(item)) + '">' +
+          return '<a class="result-item" href="' + escapeHtml(safeHref(itemUrl(item))) + '">' +
             '<span class="result-emoji">' + escapeHtml(item.emoji || '🩺') + '</span>' +
             '<span class="result-info"><span class="result-name">' + highlight(item.name, query) + '</span>' +
             (item.description ? '<span class="result-meta">' + highlight(item.description.slice(0, 120), query) + '</span>' : '') +
             '</span><span class="badge badge-hub">Theo bệnh</span></a>';
         }
         if (item.type === 'article') {
-          var url = articleSlugToUrl(item.slug);
+          var url = escapeHtml(safeHref(itemUrl(item)));
           var nameHtml = highlight(item.name, query);
-          var descHtml = item.description ? '<span class="result-meta">' + highlight(item.description.slice(0, 100), query) + '</span>' : '';
+          var descHtml = item.description
+            ? '<span class="result-meta">' + highlight(String(item.description).slice(0, 100), query) + '</span>'
+            : (item.series === 'dung-tin-ngay' ? '<span class="result-meta">Đừng tin ngay · Kiểm chứng thông tin</span>' : '');
           return '<a class="result-item" href="' + url + '">' +
             '<span class="result-emoji">📖</span>' +
             '<span class="result-info">' +
@@ -416,7 +426,7 @@ const searchIntents = [
             '</a>';
         }
         if (item.type === 'tool') {
-          var url = '/cong-cu/' + item.slug;
+          var url = escapeHtml(safeHref(itemUrl(item)));
           var nameHtml = highlight(item.name, query);
           var descHtml = item.description ? '<span class="result-meta">' + highlight(item.description, query) + '</span>' : '';
           return '<a class="result-item" href="' + url + '">' +
@@ -431,7 +441,7 @@ const searchIntents = [
         var emoji = item.type === 'food' ? getCategoryEmoji(item.category) : '🍽️';
         var badgeCls = item.type === 'food' ? 'badge-food' : 'badge-recipe';
         var badgeText = item.type === 'food' ? item.category : 'Món ăn';
-        var url = item.type === 'food' ? '/thuc-pham/' + item.slug : '/mon-an/' + item.slug;
+        var url = escapeHtml(safeHref(itemUrl(item)));
         var nameHtml = highlight(item.name, query);
 
         var meta = '';

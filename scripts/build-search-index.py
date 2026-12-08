@@ -24,6 +24,7 @@ for item in recipe_api:
     all_recipes.append({
         'type': 'recipe',
         'slug': item['slug'],
+        'url': f"/mon-an/{item['slug']}/",
         'name': name,
         'aliases': item.get('aliases', []),
         'description': description,
@@ -35,10 +36,14 @@ print(f'Recipes: {len(all_recipes)}')
 with (ROOT / 'src/data/articles.ts').open('r', encoding='utf-8') as f:
     content = f.read()
 
-# Find all slug occurrences
+# Find all slug occurrences (supports both quoted JSON keys and unquoted TS keys)
+def unescape_js_string(value):
+    return value.replace('\\"', '"').replace("\\'", "'").replace('\\\\', '\\')
+
+
 articles = []
 seen = set()
-matches = list(re.finditer(r"slug:\s*['\"]([^'\"]+)['\"]", content))
+matches = list(re.finditer(r"""(?:"slug"|'slug'|slug)\s*:\s*["']([^"']+)["']""", content))
 for idx, m in enumerate(matches):
     slug = m.group(1)
     if slug in seen:
@@ -48,20 +53,20 @@ for idx, m in enumerate(matches):
     endpos = m.end()
     next_start = matches[idx + 1].start() if idx + 1 < len(matches) else len(content)
     ctx = content[endpos:min(next_start, endpos + 1200)]
-    t_match = re.search(r"title:\s*['\"]([^'\"]+)['\"]", ctx)
-    title = t_match.group(1) if t_match else slug
-    d_match = re.search(r"description:\s*['\"]([^'\"]+?)['\"]", ctx)
-    desc = d_match.group(1) if d_match else ''
-    s_match = re.search(r"series:\s*['\"]([^'\"]+)['\"]", ctx)
+    t_match = re.search(
+        r"""(?:"title"|'title'|title)\s*:\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')""",
+        ctx,
+    )
+    raw_title = (t_match.group(1) if t_match.group(1) is not None else t_match.group(2)) if t_match else slug
+    title = unescape_js_string(raw_title)
+    s_match = re.search(r"""(?:"series"|'series'|series)\s*:\s*["']([^"']+)["']""", ctx)
     series = s_match.group(1) if s_match else ''
-    url = f'/dung-tin-ngay/{slug}' if series == 'dung-tin-ngay' else f'/kien-thuc-dinh-duong/{slug}'
+    url = f'/dung-tin-ngay/{slug}/' if series == 'dung-tin-ngay' else f'/kien-thuc-dinh-duong/{slug}/'
     entry = {
         'type': 'article',
         'slug': slug,
         'url': url,
         'name': title,
-        'aliases': [],
-        'description': desc,
         'category': 'Bài viết'
     }
     if series:
@@ -111,6 +116,7 @@ for tool_path in sorted((ROOT / 'src/pages/cong-cu').glob('*.astro')):
     tools.append({
         'type': 'tool',
         'slug': tool_path.stem,
+        'url': f'/cong-cu/{tool_path.stem}/',
         'name': name or tool_path.stem.replace('-', ' ').title(),
         'aliases': [],
         'description': description,
@@ -133,6 +139,7 @@ for slug, name, short_name, emoji, description in hub_pattern.findall(hub_source
     hubs.append({
         'type': 'hub',
         'slug': slug,
+        'url': f'/theo-benh/{slug}/',
         'name': name,
         'aliases': [short_name] if short_name != name else [],
         'description': description,
@@ -161,6 +168,7 @@ for item in food_slim:
     food = {
         'type': 'food',
         'slug': slug,
+        'url': f'/thuc-pham/{slug}/',
         'name': item['name'],
         'aliases': item.get('aliases', []) + xref.get(slug, {}).get('aliases', []),
         'description': f"Tra cứu {item['name']}: khoảng {round(item['kcal'])} kcal / {basis}, nhóm {item['category']}.",
