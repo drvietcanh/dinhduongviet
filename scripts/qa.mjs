@@ -513,6 +513,145 @@ function checkNavigationIntegrity() {
   }
 }
 
+function checkManifestAndSwAssets() {
+  const publicDir = path.join(root, "public");
+  const distDir = path.join(root, "dist");
+  const hasDist = fs.existsSync(distDir);
+
+  const manifestPath = path.join(publicDir, "manifest.json");
+  if (!fs.existsSync(manifestPath)) {
+    fail("public/manifest.json is missing.");
+  } else {
+    const manifest = readJson("public/manifest.json");
+    const assetRefs = [
+      ...(manifest.icons || []).map((item) => item?.src),
+      ...(manifest.screenshots || []).map((item) => item?.src),
+      ...(manifest.shortcuts || []).flatMap((s) => (s?.icons || []).map((i) => i?.src)),
+    ].filter(Boolean);
+
+    for (const src of new Set(assetRefs)) {
+      const rel = String(src).replace(/^\/+/, "");
+      if (!fs.existsSync(path.join(publicDir, rel))) {
+        fail(`Manifest asset missing in public/: ${src}`);
+      }
+      if (hasDist && !fs.existsSync(path.join(distDir, rel))) {
+        fail(`Manifest asset missing in dist/: ${src}`);
+      }
+    }
+  }
+
+  const swPath = path.join(publicDir, "sw.js");
+  if (!fs.existsSync(swPath)) {
+    fail("public/sw.js is missing.");
+  } else {
+    const swText = fs.readFileSync(swPath, "utf8");
+    const precacheMatch = swText.match(/const\s+PRECACHE\s*=\s*\[([\s\S]*?)\];/);
+    if (!precacheMatch) {
+      fail("Could not find PRECACHE array in public/sw.js.");
+    } else {
+      const astroGenerated = new Set(["/404.html", "/api-foods.json", "/api-recipes.json"]);
+      const entries = [...precacheMatch[1].matchAll(/["'](\/[^"']+)["']/g)].map((m) => m[1]);
+      for (const assetPath of new Set(entries)) {
+        if (hasDist) {
+          if (!fs.existsSync(resolveDistTarget(distDir, assetPath))) {
+            fail(`SW PRECACHE asset missing in dist/: ${assetPath}`);
+          }
+        } else if (!astroGenerated.has(assetPath)) {
+          const rel = assetPath.replace(/^\/+/, "");
+          if (!fs.existsSync(path.join(publicDir, rel))) {
+            fail(`SW PRECACHE asset missing in public/: ${assetPath}`);
+          }
+        }
+      }
+    }
+  }
+}
+
+function checkDistBudgetsAndShards() {
+  const distDir = path.join(root, "dist");
+  if (!fs.existsSync(distDir)) return;
+
+  const maxHtmlBytes = 250 * 1024;
+  const budgetedPages = [
+    "dist/cong-cu/tinh-gl-bua-an/index.html",
+    "dist/cong-cu/danh-gia-bua-an/index.html",
+    "dist/cong-cu/nhat-ky/index.html",
+  ];
+
+  for (const relPath of budgetedPages) {
+    const fullPath = path.join(root, relPath);
+    if (!fs.existsSync(fullPath)) {
+      fail(`Budgeted HTML page missing: ${relPath}`);
+      continue;
+    }
+    const sizeBytes = fs.statSync(fullPath).size;
+    if (sizeBytes > maxHtmlBytes) {
+      const sizeKb = (sizeBytes / 1024).toFixed(1);
+      fail(`${relPath} exceeds 250 KB budget (${sizeKb} KB).`);
+    }
+  }
+
+  const shardsDir = path.join(distDir, "api", "vietnam-nutrients");
+  if (!fs.existsSync(shardsDir)) {
+    fail("dist/api/vietnam-nutrients/ directory is missing.");
+  } else {
+    const jsonShards = fs.readdirSync(shardsDir).filter((name) => name.endsWith(".json"));
+    if (jsonShards.length === 0) {
+      fail("dist/api/vietnam-nutrients/ has no JSON shard files.");
+    }
+  }
+}
+
+function checkSitemapTrailingSlashAndNoindex() {
+  const distDir = path.join(root, "dist");
+  const sitemapPath = path.join(distDir, "sitemap-0.xml");
+  if (!fs.existsSync(sitemapPath)) return;
+
+  const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const noindexPattern = /<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex|<meta\s+[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i;
+
+  for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const locUrl = match[1].trim();
+    let pathname;
+    try {
+      pathname = new URL(locUrl).pathname;
+    } catch {
+      fail(`Invalid URL in dist/sitemap-0.xml: ${locUrl}`);
+      continue;
+    }
+
+    const hasFileExt = Boolean(path.posix.extname(pathname));
+    if (!hasFileExt && !pathname.endsWith("/")) {
+      fail(`Sitemap <loc> missing trailing slash: ${locUrl}`);
+    }
+
+    const targetFile = resolveDistTarget(distDir, pathname);
+    if (targetFile.endsWith(".html") && fs.existsSync(targetFile)) {
+      const html = fs.readFileSync(targetFile, "utf8");
+      if (noindexPattern.test(html)) {
+        fail(`Sitemap <loc> points to noindex HTML page: ${locUrl}`);
+      }
+    }
+  }
+}
+
+function checkDistSearchIndexArticles() {
+  const distDir = path.join(root, "dist");
+  if (!fs.existsSync(distDir)) return;
+
+  const distSearchPath = path.join(distDir, "api", "search-index.json");
+  if (!fs.existsSync(distSearchPath)) {
+    fail("dist/api/search-index.json is missing.");
+    return;
+  }
+
+  const searchIndex = readJson("dist/api/search-index.json");
+  const articleCount = searchIndex.filter((item) => item.type === "article").length;
+  if (articleCount < 350) {
+    fail(`dist/api/search-index.json has ${articleCount} article items (expected >= 350).`);
+  }
+}
+
 checkBrandConsistency();
 checkDuplicateDataKeys();
 checkPlaceholders();
@@ -525,6 +664,10 @@ checkHighRiskRecipeNotes();
 checkDiseaseHubReferences();
 await checkRedirectsAndSitemap();
 checkNavigationIntegrity();
+checkManifestAndSwAssets();
+checkDistBudgetsAndShards();
+checkSitemapTrailingSlashAndNoindex();
+checkDistSearchIndexArticles();
 
 const contentResult = await runContentChecks({ silent: false });
 for (const message of contentResult.hardFailures) {
