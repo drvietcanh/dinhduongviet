@@ -193,19 +193,93 @@ const nextStepMap: Record<string, { href: string; label: string }[]> = {
 };
 const nextSteps = focusAudience ? nextStepMap[focusAudience] : null;
 
-// Render markdown inside slot content
+const tldrRaw = (article as any).tldr;
+const tldrItems: string[] = Array.isArray(tldrRaw)
+  ? tldrRaw.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+  : typeof tldrRaw === "string" && tldrRaw.trim().length > 0
+    ? [tldrRaw.trim()]
+    : [];
+const summaryItems: string[] = tldrItems.length > 0
+  ? tldrItems
+  : qa?.summary
+    ? [qa.summary]
+    : [];
+
+function extractVerbatimMarkdownSlot(slug: string): string | null {
+  const candidates = [
+    path.join(process.cwd(), "src", "pages", "dung-tin-ngay", `${slug}.astro`),
+    path.join(process.cwd(), "src", "pages", "kien-thuc-dinh-duong", `${slug}.astro`),
+  ];
+  const filePath = candidates.find((p) => fs.existsSync(p));
+  if (!filePath) return null;
+
+  const raw = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const fmMatch = raw.match(/^\s*---\n[\s\S]*?\n---/);
+  if (!fmMatch) return null;
+
+  const body = raw.slice(fmMatch[0].length);
+  const openStart = body.search(/<ArticleLayout\b/);
+  if (openStart === -1) return null;
+
+  // Scan opening tag end while respecting {...} expressions and quoted strings
+  let braceDepth = 0;
+  let quote: string | null = null;
+  let tagEnd = -1;
+  for (let i = openStart; i < body.length; i++) {
+    const ch = body[i];
+    if (quote) {
+      if (ch === "\\" && i + 1 < body.length) {
+        i++;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+    } else if (ch === "{") {
+      braceDepth++;
+    } else if (ch === "}") {
+      if (braceDepth > 0) braceDepth--;
+    } else if (ch === ">" && braceDepth === 0) {
+      tagEnd = i;
+      break;
+    }
+  }
+  if (tagEnd === -1) return null;
+
+  const closeIdx = body.lastIndexOf("</ArticleLayout>");
+  if (closeIdx === -1 || closeIdx <= tagEnd) return null;
+
+  const slotText = body.slice(tagEnd + 1, closeIdx);
+  const hasMarkdownMarkers = /^(?:## |### |---$|> |\|.+\|$)/m.test(slotText);
+  if (!hasMarkdownMarkers) return null;
+
+  const withoutCodeBlocks = slotText.replace(/```[\s\S]*?```/g, "");
+  if (/<[A-Z]/.test(withoutCodeBlocks) || /\{[^}]*\}/.test(withoutCodeBlocks)) {
+    return null;
+  }
+
+  return slotText;
+}
+
+// Render markdown inside slot content (prefer verbatim source slot for pure Markdown articles)
 const rawSlot = await Astro.slots.render("default");
+const sourceSlot = extractVerbatimMarkdownSlot(article.slug) ?? rawSlot;
 // Normalize: add blank lines after HTML blocks so marked can parse following markdown
-const normalized = rawSlot
+const normalized = sourceSlot
   // Add blank line after HTML blocks before markdown: headings, blockquotes, bullet lists
   .replace(/<\/(table|div|section|ul|ol|blockquote)>\n(?!\n)([#>\-\*])/g, '</$1>\n\n$2');
-const rawRenderedContent = marked.parse(normalized, { async: false })
+const rawRenderedContent = marked.parse(normalized, { async: false, gfm: true, breaks: false })
   // Fix remaining **bold** inside HTML blocks (section, table, div, li...)
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   // Fix remaining *italic*
-  .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+  .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
+  // Wrap tables in a scroll container so wide tables scroll cleanly on mobile
+  .replace(/<table\b[\s\S]*?<\/table>/g, (tbl) => `<div class="table-scroll">${tbl}</div>`);
 
 const articleToc: { id: string; text: string }[] = [];
+const leadingEmojiRe = /^(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
 const slugifyHeading = (text: string) =>
   text
     .toLowerCase()
@@ -217,12 +291,13 @@ const slugifyHeading = (text: string) =>
     .replace(/\s+/g, "-")
     .slice(0, 72);
 const renderedContent = rawRenderedContent.replace(/<h2>(.*?)<\/h2>/g, (_match, inner) => {
-  const text = String(inner).replace(/<[^>]+>/g, "").trim();
+  const cleanedInner = String(inner).replace(leadingEmojiRe, "").trimStart();
+  const text = cleanedInner.replace(/<[^>]+>/g, "").trim();
   const baseId = slugifyHeading(text) || `muc-${articleToc.length + 1}`;
   const duplicateCount = articleToc.filter((item) => item.id === baseId || item.id.startsWith(`${baseId}-`)).length;
   const id = duplicateCount ? `${baseId}-${duplicateCount + 1}` : baseId;
   articleToc.push({ id, text });
-  return `<h2 id="${id}">${inner}<a class="heading-anchor" href="#${id}" aria-label="Liên kết đến mục ${text}">#</a></h2>`;
+  return `<h2 id="${id}">${cleanedInner}<a class="heading-anchor" href="#${id}" aria-label="Liên kết đến mục ${text}">#</a></h2>`;
 });
 
 const jsonLd = {
@@ -328,18 +403,18 @@ const jsonLd = {
     )}
 
     <!-- Tóm tắt nhanh -->
-    <div class="article-summary-box">
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-        <strong style="font-size: 1rem;">Tóm tắt nhanh</strong>
+    {summaryItems.length > 0 && (
+      <div class="article-summary-box">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <strong style="font-size: 1rem;">Tóm tắt nhanh</strong>
+        </div>
+        <ul style="margin: 0; padding-left: 1.4rem; font-size: 0.88rem; line-height: 1.7;">
+          {summaryItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
       </div>
-      <ul style="margin: 0; padding-left: 1.4rem; font-size: 0.88rem; line-height: 1.7;">
-        <li>{qa?.summary || 'Không cần kiêng tuyệt đối — điều chỉnh là chính.'}</li>
-        <li>Quan trọng là <strong>lượng ăn</strong> và <strong>cách phối hợp</strong> thực phẩm.</li>
-        <li>Ưu tiên thực phẩm tươi, <strong>ít đường</strong>, <strong>ít muối</strong>, <strong>ít chế biến sẵn</strong>.</li>
-        <li>Có bệnh thận/tim/đái tháo đường cần <strong>cá thể hóa</strong> — không áp dụng máy móc.</li>
-        <li>Có triệu chứng bất thường: sụt cân, mệt nhiều, đau — <strong>nên đi khám</strong> ngay.</li>
-      </ul>
-    </div>
+    )}
 
     {(focusAudience || quickDecision) && (
       <section class="decision-box">
@@ -1289,10 +1364,14 @@ const jsonLd = {
     list-style-position: outside;
   }
 
-  /* Responsive tables on mobile */
-  .article-body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-collapse: collapse; }
-  .article-body td, .article-body th { white-space: nowrap; }
+  /* Responsive tables on mobile and desktop */
+  .article-body .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; border-radius: var(--radius); }
+  .article-body .table-scroll table { display: table; width: 100%; margin: 0; border-collapse: collapse; }
+  .article-body td, .article-body th { white-space: normal; overflow-wrap: break-word; }
   .article-body th, .article-body td { padding: 8px 12px; border: 1px solid var(--line-light); }
+  @media (max-width: 600px) {
+    .article-body .table-scroll table { min-width: 440px; }
+  }
 
   /* Project-wide clinical editorial direction: quiet surfaces and stable interactions. */
   .article-header,
