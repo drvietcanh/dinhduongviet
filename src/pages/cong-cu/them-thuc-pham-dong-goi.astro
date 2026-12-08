@@ -93,7 +93,7 @@ const domain = "dinhduongviet.vn";
    <div class="card">
     <h2>📋 Thực phẩm của tôi <span class="badge" id="foodCount">0</span></h2>
     <div class="search-bar">
-     <input type="text" id="listSearch" placeholder="Tìm trong thực phẩm của tôi..." />
+     <input type="text" id="listSearch" aria-label="Tìm trong thực phẩm của tôi" placeholder="Tìm trong thực phẩm của tôi..." />
     </div>
     <div id="diaryQuickBox" class="diary-quick-box" hidden>
      <div class="diary-quick-title" id="dqTitle">➕ Ghi vào nhật ký hôm nay</div>
@@ -138,15 +138,15 @@ const domain = "dinhduongviet.vn";
     <h2 id="formTitle">✏️ Thêm mới</h2>
     <div class="form-grid">
      <div class="form-group">
-      <label>Tên sản phẩm *</label>
+      <label for="fName">Tên sản phẩm *</label>
       <input type="text" id="fName" placeholder="VD: Mì gói Hảo Hảo tôm chua cay" />
      </div>
      <div class="form-group">
-      <label>Thương hiệu</label>
+      <label for="fBrand">Thương hiệu</label>
       <input type="text" id="fBrand" placeholder="VD: Acecook" />
      </div>
      <div class="form-group">
-      <label>Mã vạch / barcode</label>
+      <label for="fBarcode">Mã vạch / barcode</label>
       <div class="field-inline">
        <input type="text" id="fBarcode" inputmode="numeric" placeholder="VD: 893..." />
        <button type="button" class="scan-btn" id="scanBarcodeBtn" title="Chọn ảnh có mã vạch để quét">📷 Quét</button>
@@ -155,11 +155,11 @@ const domain = "dinhduongviet.vn";
       <span class="hint">Có thể chọn ảnh mã vạch; trình duyệt hỗ trợ BarcodeDetector sẽ tự điền số.</span>
      </div>
      <div class="form-group">
-      <label>Ngày đọc nhãn</label>
+      <label for="fLabelDate">Ngày đọc nhãn</label>
       <input type="date" id="fLabelDate" />
      </div>
      <div class="form-group full-width">
-      <label>Danh mục</label>
+      <label for="fCategory">Danh mục</label>
       <select id="fCategory">
        <option value="Mì, bún, phở ăn liền">Mì, bún, phở ăn liền</option>
        <option value="Đồ uống đóng chai">Đồ uống đóng chai</option>
@@ -175,7 +175,7 @@ const domain = "dinhduongviet.vn";
       </select>
      </div>
      <div class="form-group full-width">
-      <label>Trạng thái nguồn</label>
+      <label for="fSourceStatus">Trạng thái nguồn</label>
       <select id="fSourceStatus">
        <option value="label-entered">Đã nhập từ nhãn sản phẩm</option>
        <option value="needs-photo-review">Cần đối chiếu lại ảnh nhãn</option>
@@ -188,64 +188,64 @@ const domain = "dinhduongviet.vn";
     <h3 style="font-size:0.9rem;color:#4a5568;margin:12px 0 8px;">📊 Dữ liệu theo khẩu phần trên nhãn</h3>
     <div class="form-grid">
      <div class="form-group">
-      <label>Khẩu phần trên nhãn (g/ml)</label>
+      <label for="fServing">Khẩu phần trên nhãn (g/ml)</label>
       <input type="number" id="fServing" placeholder="100" value="100" step="1" />
       <span class="hint">Hiển thị là theo khẩu phần bạn nhập từ bao bì.</span>
      </div>
      <div class="form-group">
-      <label>Năng lượng (kcal) *</label>
+      <label for="fKcal">Năng lượng (kcal) *</label>
       <input type="number" id="fKcal" placeholder="450" step="1" />
      </div>
      <div class="form-group">
-      <label>Đạm (g) *</label>
+      <label for="fProtein">Đạm (g) *</label>
       <input type="number" id="fProtein" placeholder="8" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Carb (g) *</label>
+      <label for="fCarb">Carb (g) *</label>
       <input type="number" id="fCarb" placeholder="60" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Đường (g)</label>
+      <label for="fSugar">Đường (g)</label>
       <input type="number" id="fSugar" placeholder="5" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Chất xơ (g)</label>
+      <label for="fFiber">Chất xơ (g)</label>
       <input type="number" id="fFiber" placeholder="2" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Chất béo (g) *</label>
+      <label for="fFat">Chất béo (g) *</label>
       <input type="number" id="fFat" placeholder="18" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Béo bão hòa (g)</label>
+      <label for="fSatFat">Béo bão hòa (g)</label>
       <input type="number" id="fSatFat" placeholder="8" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Cholesterol (mg)</label>
+      <label for="fChol">Cholesterol (mg)</label>
       <input type="number" id="fChol" placeholder="0" step="1" />
      </div>
      <div class="form-group">
-      <label>Natri (mg)</label>
+      <label for="fSodium">Natri (mg)</label>
       <input type="number" id="fSodium" placeholder="800" step="1" />
      </div>
      <div class="form-group">
-      <label>Kali (mg)</label>
+      <label for="fKali">Kali (mg)</label>
       <input type="number" id="fKali" placeholder="100" step="1" />
      </div>
      <div class="form-group">
-      <label>Canxi (mg)</label>
+      <label for="fCalcium">Canxi (mg)</label>
       <input type="number" id="fCalcium" placeholder="80" step="1" />
      </div>
      <div class="form-group">
-      <label>Sắt (mg)</label>
+      <label for="fIron">Sắt (mg)</label>
       <input type="number" id="fIron" placeholder="2" step="0.1" />
      </div>
      <div class="form-group">
-      <label>Vitamin C (mg)</label>
+      <label for="fVitC">Vitamin C (mg)</label>
       <input type="number" id="fVitC" placeholder="0" step="1" />
      </div>
      <div class="form-group full-width">
-      <label>Ghi chú</label>
+      <label for="fNotes">Ghi chú</label>
       <textarea id="fNote" rows="2" placeholder="Ví dụ: vị, dạng đóng gói, ghi chú cần đối chiếu lại với nhãn..." style="resize:vertical;"></textarea>
      </div>
     </div>

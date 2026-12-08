@@ -1,388 +1,414 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Icon, { type IconName } from "../../components/ui/Icon.astro";
+import Badge from "../../components/ui/Badge.astro";
 import { getToolMethodology } from "../../data/tool-methodology";
-const siteTitle = "Công cụ dinh dưỡng | Dinh dưỡng Việt";
-const siteDesc = "Công cụ dinh dưỡng gọn, dễ dùng cho người Việt: tra cứu thực phẩm, đọc bữa ăn và theo dõi các chỉ số cơ bản.";
-function splitToolCopy(desc) {
-  const parts = desc.split(". ");
-  const actionText = (parts.shift() ?? desc).trim().replace(/[.!?]+$/, "");
-  const useWhenText = parts.join(". ").trim().replace(/^Dùng khi:?\s*/i, "").replace(/[.!?]+$/, "");
-  return {
-    action: actionText ? `${actionText}.` : desc,
-    useWhen: useWhenText || "cần áp dụng ngay vào bữa ăn hoặc chỉ số hằng ngày",
-  };
-}
 
-function displayToolStatus(tool) {
+const siteTitle = "Công cụ dinh dưỡng | Dinh dưỡng Việt";
+const siteDesc =
+  "27 công cụ dinh dưỡng gọn, dễ dùng cho người Việt: tra cứu thực phẩm, đánh giá bữa ăn, lập thực đơn và theo dõi chỉ số cá nhân.";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ dinh dưỡng" },
+];
+
+type ToolItem = {
+  icon: IconName;
+  name: string;
+  href: string;
+  desc: string;
+  status: string;
+};
+
+type ToolGroup = {
+  title: string;
+  summary: string;
+  items: ToolItem[];
+};
+
+function displayToolStatus(tool: ToolItem) {
   const methodology = getToolMethodology(tool.href);
   if (methodology?.formulas?.length) return "Có công thức & nguồn";
   return methodology?.status || tool.status || "Tra cứu";
 }
 
-const toolGroups = [
+const toolGroups: ToolGroup[] = [
   {
-    title: "Bắt đầu với dữ liệu thực phẩm",
-    summary: "Dành cho tra nhanh calo, so sánh món và lên ý tưởng bữa ăn từ dữ liệu sẵn có.",
+    title: "Hồ sơ & mục tiêu",
+    summary: "Đặt mục tiêu năng lượng, BMR/TDEE, macro, BMI/vòng eo và tra cứu nhu cầu dinh dưỡng chuẩn.",
     items: [
-      { icon: "🇻🇳", name: "Bảng TP thực phẩm Việt", href: "/cong-cu/tra-cuu-thuc-pham-viet", desc: "Tra thành phần dinh dưỡng thực phẩm Việt. Có nguồn dữ liệu và giới hạn dùng.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🔎", name: "Lọc thực phẩm", href: "/cong-cu/loc-thuc-pham", desc: "Lọc thực phẩm theo nhóm và chỉ số dinh dưỡng. Dùng khi cần thu hẹp lựa chọn nhanh.", status: "Tra cứu", statusType: "stable" },
-      { icon: "⚖️", name: "So sánh thực phẩm", href: "/cong-cu/so-sanh-thuc-pham", desc: "So sánh thành phần dinh dưỡng giữa nhiều thực phẩm. Dùng khi cần chọn nhanh giữa các lựa chọn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🍱", name: "So sánh bữa ăn", href: "/cong-cu/so-sanh-bua-an", desc: "So sánh dữ liệu dinh dưỡng giữa các bữa ăn. Dùng khi cần nhìn rõ khác biệt khẩu phần.", status: "Tra cứu", statusType: "stable" },
-      { icon: "📦", name: "Thêm thực phẩm đóng gói", href: "/cong-cu/them-thuc-pham-dong-goi", desc: "Nhập dữ liệu từ nhãn sản phẩm và lưu trên thiết bị. Dùng khi món chưa có trong dữ liệu sẵn có.", status: "Bổ trợ", statusType: "support" },
+      { icon: "sliders", name: "Mục tiêu dinh dưỡng", href: "/cong-cu/muc-tieu-dinh-duong", desc: "Định hướng mục tiêu tổng thể, ước tính BMR/TDEE và phân bổ macro tham khảo, có bộ lọc an toàn.", status: "Hồ sơ & mục tiêu" },
+      { icon: "scale", name: "BMI & Tỷ lệ vòng eo", href: "/cong-cu/bmi", desc: "Tính BMI theo chuẩn châu Á và chỉ số vòng eo/chiều cao để sàng lọc nhanh ở người lớn.", status: "Sàng lọc" },
+      { icon: "calculator", name: "Tính nhu cầu đạm", href: "/cong-cu/tinh-nhu-cau-dam", desc: "Ước tính khoảng đạm tham khảo theo cân nặng và bối cảnh, có cổng an toàn bệnh thận.", status: "Có công thức" },
+      { icon: "book", name: "Tra cứu nhu cầu dinh dưỡng", href: "/cong-cu/tra-cuu-nhu-cau-dinh-duong", desc: "Tra năng lượng, đạm, béo, vitamin và khoáng chất theo tuổi, giới, lao động và thai kỳ.", status: "Bảng RNI" },
     ],
   },
   {
-    title: "Chỉ số cơ thể",
-    summary: "Phù hợp khi cần nhìn nhanh cân nặng, vòng eo và các mốc theo dõi cơ bản.",
+    title: "Tra cứu & so sánh",
+    summary: "Tra thành phần dinh dưỡng 100g, lọc xếp hạng, so sánh thực phẩm hoặc món ăn cạnh nhau.",
     items: [
-      { icon: "⚖️", name: "Tính BMI tham khảo", href: "/cong-cu/bmi", desc: "Tính BMI ở mức tham khảo. Có nhắc giới hạn của chỉ số này.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🎯", name: "Mục tiêu cân nặng", href: "/cong-cu/muc-tieu-can-nang", desc: "Định hướng mục tiêu cân nặng tham khảo. Dùng khi cần một mốc bắt đầu rõ hơn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "📊", name: "Theo dõi sức khỏe", href: "/cong-cu/theo-doi-suc-khoe", desc: "Ghi nhật ký chỉ số sức khỏe. Dùng khi cần theo dõi nhiều chỉ số cùng lúc.", status: "Tra cứu", statusType: "stable" },
+      { icon: "database", name: "Bảng TP thực phẩm Việt", href: "/cong-cu/tra-cuu-thuc-pham-viet", desc: "Tra cứu thành phần dinh dưỡng thực phẩm Việt theo 100g phần ăn được.", status: "Tra cứu" },
+      { icon: "filter", name: "Lọc & xếp hạng thực phẩm", href: "/cong-cu/loc-thuc-pham", desc: "Lọc theo nhóm, chỉ số và sắp xếp thực phẩm giàu đạm, xơ, canxi, sắt hoặc ít natri.", status: "Tra cứu" },
+      { icon: "compare", name: "So sánh thực phẩm & món ăn", href: "/cong-cu/so-sanh-thuc-pham", desc: "So sánh 2–4 thực phẩm (100g) hoặc 2–4 món ăn Việt Nam cạnh nhau.", status: "So sánh" },
+      { icon: "activity", name: "Chỉ số GI thực phẩm Việt", href: "/cong-cu/chi-so-gi", desc: "Tra chỉ số đường huyết GI tham khảo của các thực phẩm chứa tinh bột phổ biến.", status: "Tra cứu" },
+      { icon: "refresh", name: "Đổi đơn vị thực phẩm", href: "/cong-cu/doi-don-vi", desc: "Quy đổi nhanh từ chén, muỗng, bát, lát sang gram hoặc ml tham khảo.", status: "Quy đổi" },
     ],
   },
   {
-    title: "Năng lượng và khẩu phần",
-    summary: "Dùng khi muốn ước tính năng lượng, đạm và lượng ăn phù hợp hơn với mục tiêu hằng ngày.",
+    title: "Đánh giá bữa ăn",
+    summary: "Ước tính năng lượng, tải đường huyết GL, carb, đường tự do, muối và chất xơ của bữa ăn.",
     items: [
-      { icon: "🔥", name: "Calo tiêu thụ khi tập", href: "/cong-cu/tinh-calo-tieu-thu", desc: "Ước tính năng lượng tiêu hao khi vận động. Không dùng để đặt mục tiêu giảm cân hay ăn bù.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🥩", name: "Tính nhu cầu đạm", href: "/cong-cu/tinh-nhu-cau-dam", desc: "Ước tính lượng đạm theo cân nặng, bệnh lý và mục tiêu chính.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🎯", name: "Mục tiêu dinh dưỡng", href: "/cong-cu/muc-tieu-dinh-duong", desc: "Định hướng mục tiêu dinh dưỡng tham khảo. Dùng khi cần một mốc bắt đầu rõ hơn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🔬", name: "Đánh giá khẩu phần Việt", href: "/cong-cu/khau-phan-viet-clinical", desc: "Ước tính khẩu phần Việt để giáo dục dinh dưỡng. Có cờ cần cá thể hóa.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🔁", name: "Đổi đơn vị", href: "/cong-cu/doi-don-vi", desc: "Quy đổi đơn vị thực phẩm ở mức tham khảo. Dùng khi cần đổi theo dụng cụ hoặc thể tích.", status: "Tra cứu", statusType: "stable" },
-      { icon: "📐", name: "Tra cứu nhu cầu dinh dưỡng", href: "/cong-cu/tra-cuu-nhu-cau-dinh-duong", desc: "Tra năng lượng, đạm, béo, bột đường, vitamin và khoáng chất theo nhóm tuổi, giới, lao động và sinh lý.", status: "Có bảng RNI 2026", statusType: "stable" },
+      { icon: "utensils", name: "Đánh giá bữa ăn", href: "/cong-cu/danh-gia-bua-an", desc: "Ghép thực phẩm và món ăn Việt để ước tính tổng dinh dưỡng bữa ăn kèm cờ lâm sàng.", status: "Đánh giá" },
+      { icon: "chart", name: "Tính GL & Carb bữa ăn", href: "/cong-cu/tinh-gl-bua-an", desc: "Ước tính tải lượng đường huyết (GL) và đếm phần carb (15g) cho cả bữa.", status: "Đường huyết" },
+      { icon: "droplet", name: "Đường đồ uống & Đường tự do", href: "/cong-cu/duong-do-uong", desc: "Tra đường trong đồ uống phổ biến và tính % đường tự do theo mốc WHO (<10%, <5%).", status: "Tra cứu" },
+      { icon: "info", name: "Muối trong món ăn", href: "/cong-cu/nuoc-muoi-mon-an", desc: "Tra cứu lượng natri/muối ước tính trong món ăn Việt quen thuộc.", status: "Tim mạch" },
+      { icon: "leaf", name: "Tính chất xơ", href: "/cong-cu/tinh-chat-xo", desc: "Cộng lượng chất xơ theo khẩu phần và đối chiếu mốc khuyến nghị trong ngày.", status: "Theo dõi" },
+      { icon: "bowl", name: "Đĩa ăn lành mạnh & Khẩu phần", href: "/cong-cu/dia-an-lanh-manh", desc: "Kiểm tra nhanh 4 nhóm thực phẩm trên đĩa ăn và hướng dẫn khẩu phần dân gian.", status: "Định hướng" },
     ],
   },
   {
-    title: "Carb, đường huyết, GI/GL",
-    summary: "Hữu ích nhất khi cần kiểm soát đường huyết, chọn tinh bột hợp lý và đọc bữa ăn rõ hơn.",
+    title: "Thực đơn & đi chợ",
+    summary: "Sắp xếp khung thực đơn tuần hoặc 1 ngày, lên danh sách mua sắm và gợi ý món từ nguyên liệu sẵn có.",
     items: [
-      { icon: "🌾", name: "Chỉ số GI thực phẩm Việt", href: "/cong-cu/chi-so-gi", desc: "Tra chỉ số GI của thực phẩm Việt. Dùng khi cần chọn tinh bột hợp lý hơn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "⚖️", name: "Tính GL từ bữa ăn", href: "/cong-cu/tinh-gl-bua-an", desc: "Ghép nhiều thực phẩm để ước tính tải đường huyết của cả bữa ăn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🔢", name: "Tính carb trong bữa ăn", href: "/cong-cu/tinh-carb", desc: "Ước tính lượng carb trong món và khẩu phần Việt.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🧋", name: "Đường trong đồ uống", href: "/cong-cu/duong-do-uong", desc: "Tra lượng đường tham khảo trong một số đồ uống. Dùng khi cần đọc nhanh trước khi chọn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🍬", name: "Tính tỷ lệ đường tự do", href: "/cong-cu/tinh-duong-tu-do", desc: "Quy đổi đường tự do thành tỷ lệ năng lượng theo mốc WHO 5% và 10%.", status: "Có công thức", statusType: "stable" },
+      { icon: "calendar", name: "Lập thực đơn tuần & 1 ngày", href: "/cong-cu/lap-thuc-don-tuan", desc: "Gợi ý khung thực đơn 7 ngày hoặc 1 ngày theo mức kcal và ưu tiên dinh dưỡng.", status: "Thực đơn" },
+      { icon: "shopping-bag", name: "Danh sách đi chợ", href: "/cong-cu/danh-sach-di-cho", desc: "Tổng hợp nguyên liệu cần mua theo món ăn hoặc từ thực đơn tuần đã lưu.", status: "Đi chợ" },
+      { icon: "search", name: "Tìm món từ nguyên liệu", href: "/cong-cu/tim-mon-tu-nguyen-lieu", desc: "Gợi ý món ăn Việt phù hợp từ những nguyên liệu bạn đang có sẵn trong bếp.", status: "Gợi ý" },
     ],
   },
   {
-    title: "Muối, nước, bệnh mạn",
-    summary: "Tập trung vào những chỉ số cần thận trọng hơn khi có bệnh nền, thai kỳ hoặc trẻ em.",
+    title: "Theo dõi cá nhân",
+    summary: "Ghi nhật ký ăn uống, xem biểu đồ thống kê 7 ngày, theo dõi chỉ số sức khỏe và lưu thực phẩm đóng gói.",
     items: [
-      { icon: "💧", name: "Nhu cầu nước mỗi ngày", href: "/cong-cu/nuoc-uong", desc: "Ước tính nước cho người khỏe. Có chặn nhóm cần cá thể hóa.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🧂", name: "Muối trong món ăn", href: "/cong-cu/nuoc-muoi-mon-an", desc: "Tra muối ước tính trong món ăn. Dùng khi cần đọc nhanh cho tăng huyết áp hoặc tim mạch.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🌾", name: "Tính chất xơ", href: "/cong-cu/tinh-chat-xo", desc: "Cộng chất xơ theo khẩu phần và theo dõi tiến độ mục tiêu trong ngày.", status: "Có công thức", statusType: "stable" },
-      { icon: "🔎", name: "Sàng lọc nguy cơ suy dinh dưỡng", href: "/cong-cu/sang-loc-suy-dinh-duong", desc: "Sàng lọc giáo dục theo BMI, sụt cân, giảm ăn và viêm; không phải chẩn đoán.", status: "Sàng lọc", statusType: "stable" },
-      { icon: "🤰", name: "Dinh dưỡng thai kỳ", href: "/cong-cu/dinh-duong-thai-ky", desc: "Tính BMI trước thai kỳ, khoảng tăng cân, năng lượng theo tam cá nguyệt và mốc vi chất tham khảo.", status: "Có công thức tham khảo", statusType: "stable" },
-      { icon: "👶", name: "Nhu cầu dinh dưỡng trẻ em", href: "/cong-cu/nhu-cau-dinh-duong-tre-em", desc: "Tra khoảng năng lượng theo tuổi, giới và mức vận động cho trẻ 2–18 tuổi; có cổng an toàn tăng trưởng.", status: "Có bảng kcal tham khảo", statusType: "stable" },
+      { icon: "journal", name: "Nhật ký & Thống kê 7 ngày", href: "/cong-cu/nhat-ky", desc: "Ghi bữa ăn hằng ngày, đối chiếu mục tiêu và xem biểu đồ tổng hợp 7 ngày trên thiết bị.", status: "Lưu cục bộ" },
+      { icon: "heart", name: "Theo dõi chỉ số sức khỏe", href: "/cong-cu/theo-doi-suc-khoe", desc: "Ghi chép cân nặng, đường huyết, huyết áp và các chỉ số theo ngày.", status: "Lưu cục bộ" },
+      { icon: "flame", name: "Calo tiêu thụ khi vận động", href: "/cong-cu/tinh-calo-tieu-thu", desc: "Ước tính năng lượng tiêu hao theo hoạt động thể chất và cân nặng.", status: "Vận động" },
+      { icon: "clipboard", name: "Thêm thực phẩm đóng gói", href: "/cong-cu/them-thuc-pham-dong-goi", desc: "Nhập thông tin từ nhãn dinh dưỡng sản phẩm để dùng chung trong nhật ký.", status: "Bổ trợ" },
     ],
   },
   {
-    title: "Thuốc, thực phẩm & bệnh mạn",
-    summary: "Tra các cặp tương tác thường gặp để chuẩn bị câu hỏi cho bác sĩ hoặc dược sĩ; không phải máy kiểm tra đơn thuốc cá nhân.",
+    title: "An toàn & sàng lọc",
+    summary: "Sàng lọc nguy cơ, tra cứu theo giai đoạn sống và kiểm tra tương tác thuốc – thực phẩm.",
     items: [
-      { icon: "💊", name: "Tương tác thuốc - thực phẩm", href: "/cong-cu/tuong-tac-thuoc-thuc-pham", desc: "Tra cứu có nguồn về warfarin, statin, thuốc tuyến giáp, kháng sinh, thuốc huyết áp, thuốc đái tháo đường và thực phẩm thường gặp.", status: "Có nguồn lâm sàng", statusType: "stable" },
-    ],
-  },
-  {
-    title: "Thực đơn, đi chợ, nhật ký",
-    summary: "Phù hợp khi đã có mục tiêu tương đối rõ và muốn biến nó thành việc làm được mỗi ngày.",
-    items: [
-      { icon: "📓", name: "Nhật ký ăn uống", href: "/cong-cu/nhat-ky", desc: "Ghi thực phẩm và món ăn theo từng bữa, rồi xem tổng hợp ngày và tuần.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🍽️", name: "Đĩa ăn lành mạnh", href: "/cong-cu/dia-an-lanh-manh", desc: "Định hướng đĩa ăn chung. Dùng khi cần nhìn nhanh tỷ lệ nhóm thực phẩm.", status: "Tra cứu", statusType: "stable" },
-      { icon: "📋", name: "Kế hoạch bữa ăn", href: "/cong-cu/ke-hoach-bua-an", desc: "Lập khung bữa ăn tham khảo. Dùng khi cần bắt đầu từ một nhịp ăn rõ hơn.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🧪", name: "Đánh giá bữa ăn", href: "/cong-cu/danh-gia-bua-an", desc: "Chọn đúng công cụ để đọc bữa ăn: khẩu phần, carb, GL, đạm, nước hoặc so sánh món.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🗓️", name: "Lập thực đơn tuần", href: "/cong-cu/lap-thuc-don-tuan", desc: "Gợi ý khung thực đơn tuần tham khảo. Dùng khi cần nhìn cả tuần thay vì từng bữa.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🛒", name: "Danh sách đi chợ", href: "/cong-cu/danh-sach-di-cho", desc: "Tạo danh sách đi chợ tham khảo để nhắc việc mua thực phẩm.", status: "Tra cứu", statusType: "stable" },
-      { icon: "🍳", name: "Tìm món từ nguyên liệu", href: "/cong-cu/tim-mon-tu-nguyen-lieu", desc: "Gợi ý món ăn từ nguyên liệu bạn đang có. Dùng khi cần ý tưởng nấu nhanh.", status: "Tra cứu", statusType: "stable" },
+      { icon: "droplet", name: "Nhu cầu nước mỗi ngày", href: "/cong-cu/nuoc-uong", desc: "Ước tính lượng nước tham khảo cho người khỏe, có cổng an toàn suy tim/bệnh thận.", status: "An toàn" },
+      { icon: "stethoscope", name: "Sàng lọc nguy cơ suy dinh dưỡng", href: "/cong-cu/sang-loc-suy-dinh-duong", desc: "Sàng lọc giáo dục theo BMI, sụt cân, giảm ăn và tình trạng viêm.", status: "Sàng lọc" },
+      { icon: "pregnant", name: "Dinh dưỡng thai kỳ", href: "/cong-cu/dinh-duong-thai-ky", desc: "Ước tính BMI trước mang thai, khoảng tăng cân, năng lượng và mốc vi chất thai kỳ.", status: "Thai kỳ" },
+      { icon: "baby", name: "Nhu cầu dinh dưỡng trẻ em", href: "/cong-cu/nhu-cau-dinh-duong-tre-em", desc: "Tra khoảng năng lượng tham khảo cho trẻ 2–18 tuổi kèm lưu ý biểu đồ tăng trưởng.", status: "Nhi khoa" },
+      { icon: "pill", name: "Tương tác thuốc - thực phẩm", href: "/cong-cu/tuong-tac-thuoc-thuc-pham", desc: "Tra các cặp tương tác thuốc – thực phẩm thường gặp và checklist câu hỏi cho bác sĩ/dược sĩ.", status: "Có nguồn" },
     ],
   },
 ];
+
+const totalTools = toolGroups.reduce((sum, group) => sum + group.items.length, 0);
+
 const quickStarts = [
   {
-    title: "Tôi muốn giảm cân an toàn",
-    desc: "Bắt đầu từ mục tiêu cân nặng, khung bữa ăn và một công cụ nhìn lại bữa ăn hằng ngày.",
+    title: "Quản lý cân nặng & mục tiêu",
+    desc: "Tính BMI, vòng eo và đặt mốc năng lượng/macro an toàn trước khi lập thực đơn.",
     links: [
-      { href: "/cong-cu/muc-tieu-can-nang", label: "Mục tiêu cân nặng" },
-      { href: "/cong-cu/ke-hoach-bua-an", label: "Kế hoạch bữa ăn" },
-      { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn" },
+      { href: "/cong-cu/bmi", label: "BMI & Vòng eo" },
+      { href: "/cong-cu/muc-tieu-dinh-duong", label: "Mục tiêu dinh dưỡng" },
+      { href: "/cong-cu/lap-thuc-don-tuan", label: "Lập thực đơn" },
     ],
   },
   {
-    title: "Tôi cần kiểm soát đường huyết",
-    desc: "Đi theo thứ tự carb, GL bữa ăn rồi theo dõi sức khỏe nếu cần ghi nhiều chỉ số cùng lúc.",
+    title: "Kiểm soát đường huyết",
+    desc: "Đọc chỉ số GI, ước tính tải lượng đường huyết GL/Carb của bữa ăn và theo dõi chỉ số.",
     links: [
-      { href: "/cong-cu/tinh-carb", label: "Tính carb" },
-      { href: "/cong-cu/tinh-gl-bua-an", label: "Tính GL bữa ăn" },
+      { href: "/cong-cu/chi-so-gi", label: "Tra chỉ số GI" },
+      { href: "/cong-cu/tinh-gl-bua-an", label: "Tính GL & Carb" },
       { href: "/cong-cu/theo-doi-suc-khoe", label: "Theo dõi sức khỏe" },
     ],
   },
   {
-    title: "Tôi muốn tra nhanh thực phẩm Việt",
-    desc: "Phù hợp khi cần so sánh món, xem calo hoặc lên ý tưởng bữa ăn gia đình.",
+    title: "Tra nhanh & so sánh món Việt",
+    desc: "Tìm thực phẩm giàu dưỡng chất, đối chiếu nhiều món và ghi lại vào nhật ký.",
     links: [
-      { href: "/cong-cu/tra-cuu-thuc-pham-viet", label: "Bảng TP thực phẩm Việt" },
+      { href: "/cong-cu/loc-thuc-pham", label: "Lọc & xếp hạng" },
       { href: "/cong-cu/so-sanh-thuc-pham", label: "So sánh thực phẩm" },
-      { href: "/cong-cu/ke-hoach-bua-an", label: "Kế hoạch bữa ăn" },
+      { href: "/cong-cu/nhat-ky", label: "Nhật ký & 7 ngày" },
     ],
   },
 ];
-const totalTools = toolGroups.reduce((sum, group) => sum + group.items.length, 0);
-const starterLinks = [
-  { href: "/cong-cu/tra-cuu-thuc-pham-viet", label: "Bảng TP thực phẩm Việt" },
-  { href: "/cong-cu/tinh-carb", label: "Tính carb" },
-  { href: "/cong-cu/tinh-chat-xo", label: "Tính chất xơ" },
-  { href: "/cong-cu/sang-loc-suy-dinh-duong", label: "Sàng lọc suy dinh dưỡng" },
-  { href: "/cong-cu/bmi", label: "BMI" },
-  { href: "/cong-cu/ke-hoach-bua-an", label: "Kế hoạch bữa ăn" },
-];
-const holdBackTools = [
-  { name: "So sánh dinh dưỡng", reason: "Chỉ là trang trung gian dẫn sang 2 công cụ so sánh cụ thể, nên làm dài thêm một bước bấm mà không tăng giá trị." },
-  { name: "Bảng xếp hạng thực phẩm", reason: "Dễ tạo cảm giác chấm điểm thực phẩm theo kiểu tốt - xấu, trong khi dữ liệu dinh dưỡng cần đặt trong ngữ cảnh khẩu phần và bệnh cảnh." },
-  { name: "Tỷ lệ mỡ cơ thể", reason: "Nghiêng về giải thích khái niệm hơn là hành động trực tiếp; nên để như bài kiến thức hoặc công cụ phụ thay vì lối vào chính." },
-  { name: "Khẩu phần đơn giản", reason: "Vai trò đang chồng với đánh giá khẩu phần Việt và đĩa ăn lành mạnh, nên không cần nổi bật ngang hàng." },
-  { name: "Tính macro tham khảo", reason: "Chỉ phù hợp khi người dùng đã có nền về năng lượng và mục tiêu rõ; không nên là tool lõi cho số đông." },
-  { name: "Tính năng lượng tham khảo", reason: "Vẫn hữu ích, nhưng nên là công cụ lớp hai sau khi đã xác định mục tiêu cân nặng và bữa ăn cơ bản." },
-  { name: "Tương tác thuốc", reason: "Khung nhắc việc chung không có danh sách thuốc và nguồn theo từng hoạt chất; giữ ở lớp phụ để tránh người dùng nhầm là máy kiểm tra đơn thuốc." },
-];
 ---
 
-<BaseLayout title={siteTitle} description={siteDesc} canonical="/cong-cu">
-  <style is:global>
-    .cctools { max-width: 980px; margin: 0 auto; padding: 24px 0; }
-    .cctools h1 { font-size: 1.6rem; margin-bottom: 6px; }
-    .cctools .lead { color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 18px; }
-    .cc-summary { color: var(--ink-secondary); font-size: 0.88rem; margin-bottom: 24px; }
-    .cc-search-panel { margin: 0 0 26px; padding: 14px; border: 1px solid var(--card-border); border-radius: var(--radius-lg); background: var(--bg-soft); }
-    .cc-search-label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 0.82rem; font-weight: 800; }
-    .cc-search-row { display: flex; align-items: center; gap: 8px; }
-    .cc-search-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
-    .cc-search-row input:focus { outline: 0; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
-    .cc-search-clear { min-height: 44px; padding: 5px 12px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--card); color: var(--ink-secondary); cursor: pointer; font: inherit; font-size: .76rem; font-weight: 750; }
-    .cc-search-clear:focus-visible { outline: 3px solid color-mix(in srgb,var(--brand) 45%,transparent); outline-offset: 2px; }
-    .cc-search-clear:hover { border-color: var(--brand-light2); color: var(--brand-dark); }
-    .cc-search-summary { margin: 7px 0 0; color: var(--ink-tertiary); font-size: .76rem; }
-    .cc-group { margin-top: 28px; }
-    .cc-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .cc-group-head h2 { margin: 0; font-size: 1.15rem; }
-    .cc-count { color: var(--ink-tertiary); font-size: 0.82rem; white-space: nowrap; }
-    .cc-group-summary { margin: -2px 0 12px; color: var(--ink-secondary); font-size: 0.84rem; line-height: 1.5; max-width: 760px; }
-    .cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .cc-card {
-      display: block;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-      box-shadow: var(--shadow-sm);
-      min-height: 100%;
-    }
-    [data-theme="dark"] .cc-card {
-      background: var(--card);
-      border-color: var(--card-border);
-    }
-    .cc-card:hover {
-      border-color: var(--brand-light2);
-      box-shadow: var(--shadow);
-    }
-    .cc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .cc-icon { font-size: 1.35rem; line-height: 1; }
-    .cc-card h3 { margin: 0; font-size: 1rem; font-weight: 700; flex: 1; }
-    .cc-card h3 span { color: var(--brand); }
-    .cc-card p { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.5; }
-    .cc-card p strong { color: var(--ink); font-size: 0.86rem; }
-    .cc-usewhen {
-      margin-top: 7px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .cc-card-cta {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
-      color: var(--brand-dark);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .cc-card:focus-visible,
-    .cc-note-links a:focus-visible,
-    .cc-quick-links a:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
-      outline-offset: 2px;
-    }
-    .cc-status { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 9px; border-radius: 999px; background: var(--brand-light); color: var(--brand); font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-    .cc-status.is-stable { background: var(--brand-light); color: var(--brand-dark); }
-    .cc-note { margin-top: 24px; padding: 16px; background: var(--brand-light); border-radius: var(--radius-lg); font-size: 0.85rem; color: var(--ink-secondary); }
-    .cc-note strong { color: var(--ink); }
-    .cc-note-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .cc-note-links a { display: inline-flex; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--brand-light2); background: var(--card); color: var(--brand-dark); font-size: 0.8rem; font-weight: 600; text-decoration: none; }
-    .cc-note-links a:hover { background: var(--brand-subtle); }
-    .cc-holdback-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .cc-holdback-card { border: 1px dashed var(--card-border); border-radius: 16px; background: var(--bg-soft); padding: 16px; }
-    .cc-holdback-card h3 { margin: 0 0 6px; font-size: 0.95rem; }
-    .cc-holdback-card p { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.55; }
-    .cc-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 28px; }
-    .cc-quick-card { background: var(--bg-soft); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 16px; }
-    .cc-quick-card h2 { margin: 0 0 6px; font-size: 0.98rem; }
-    .cc-quick-card p { margin: 0 0 10px; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.55; }
-    .cc-quick-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-    .cc-quick-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; font-size: 0.8rem; font-weight: 600; color: var(--brand); background: var(--card); border: 1px solid var(--card-border); border-radius: 999px; padding: 7px 12px; text-align: center; }
-    .cc-quick-links a:hover { border-color: var(--brand-light2); background: var(--brand-light); }
-    @media(max-width:700px) {
-      .cc-grid { grid-template-columns: 1fr; }
-      .cc-quick-grid { grid-template-columns: 1fr; }
-      .cc-holdback-list { grid-template-columns: 1fr; }
-      .cc-card { min-height: 44px; padding: 16px; }
-      .cc-group-head { align-items: flex-start; flex-direction: column; gap: 2px; }
-      .cc-quick-links { grid-template-columns: 1fr; }
-      .cc-search-row { align-items: stretch; flex-direction: column; }
-      .cc-search-row input { font-size: 16px; }
-      .cc-search-clear { width: 100%; }
-      .cc-note-links a { min-height: 44px; align-items: center; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .cc-card, .cc-search-clear, .cc-note-links a, .cc-quick-links a { transition: none; }
-    }
-    @media (max-width: 600px) {
-      .cc-card h3 { font-size: 0.95rem; }
-      .cc-card p { font-size: 0.82rem; }
-    }
-</style>
+<BaseLayout title={siteTitle} description={siteDesc} canonical="/cong-cu" suppressBreadcrumbSchema={true}>
+  <PageHeader
+    variant="landing"
+    eyebrow={`${totalTools} công cụ chuẩn hóa`}
+    title="Công cụ dinh dưỡng"
+    description="Bộ công cụ tính toán, tra cứu và theo dõi dinh dưỡng dành cho người Việt — lưu cục bộ trên trình duyệt, không thu thập dữ liệu cá nhân."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  >
+    <a slot="actions" href="/du-lieu-cua-toi" class="cc-data-link">
+      <Icon name="shield" size={16} />
+      <span>Dữ liệu của tôi</span>
+    </a>
+  </PageHeader>
 
   <div class="cctools">
-    <h1>🛠️ Công cụ</h1>
-    <p class="lead">{siteDesc}</p>
-    <p class="cc-summary">Hiện có {totalTools} công cụ được ưu tiên hiển thị trên trang chính. Kết quả chỉ dùng ở mức tham khảo và cần cá thể hóa khi có bệnh nền, thuốc đang dùng, thai kỳ hoặc mục tiêu điều trị.</p>
-
-    <div class="cc-search-panel" role="search" aria-label="Tìm công cụ dinh dưỡng">
-      <label class="cc-search-label" for="tool-library-search">Tìm nhanh trong {totalTools} công cụ</label>
+    <div class="cc-search-panel">
+      <label class="cc-search-label" for="cc-tool-search">Tìm nhanh trong {totalTools} công cụ</label>
       <div class="cc-search-row">
-        <input id="tool-library-search" type="search" placeholder="Ví dụ: carb, huyết áp, thai kỳ, đi chợ…" autocomplete="off" aria-describedby="tool-search-summary" />
-        <button id="tool-search-clear" class="cc-search-clear" type="button" hidden>Xóa tìm kiếm</button>
+        <input id="cc-tool-search" type="search" placeholder="Ví dụ: BMI, GL, carb, đạm, thực đơn, tương tác thuốc..." autocomplete="off" />
+        <button id="cc-tool-clear" class="cc-search-clear" type="button" hidden>Xóa</button>
       </div>
-      <p id="tool-search-summary" class="cc-search-summary" role="status" aria-live="polite">Đang hiển thị toàn bộ công cụ theo nhóm nhu cầu.</p>
+      <p id="cc-search-summary" class="cc-search-summary" aria-live="polite">
+        Đang hiển thị toàn bộ {totalTools} công cụ trong {toolGroups.length} nhóm.
+      </p>
     </div>
 
-    <section aria-labelledby="quick-start-tools">
-      <div class="cc-group-head" style="margin-bottom: 10px;">
-        <h2 id="quick-start-tools">Bắt đầu nhanh</h2>
-        <span class="cc-count">3 lộ trình gợi ý</span>
-      </div>
-      <div class="cc-quick-grid">
-        {quickStarts.map((item) => (
-          <div class="cc-quick-card">
-            <h2>{item.title}</h2>
-            <p>{item.desc}</p>
-            <div class="cc-quick-links">
-              {item.links.map((link) => (
-                <a href={link.href}>{link.label}</a>
-              ))}
-            </div>
+    <div class="cc-quick-grid">
+      {quickStarts.map((qs) => (
+        <article class="cc-quick-card">
+          <h2>{qs.title}</h2>
+          <p>{qs.desc}</p>
+          <div class="cc-quick-links">
+            {qs.links.map((l) => (
+              <a href={l.href}>{l.label}</a>
+            ))}
           </div>
-        ))}
-      </div>
-    </section>
+        </article>
+      ))}
+    </div>
 
-    {toolGroups.map(group => (
-      <section class="cc-group" data-tool-group aria-labelledby={`group-${group.title.replace(/\s+/g, "-").toLowerCase()}`}>
+    {toolGroups.map((group) => (
+      <section class="cc-group" data-tool-group>
         <div class="cc-group-head">
-          <h2 id={`group-${group.title.replace(/\s+/g, "-").toLowerCase()}`}>{group.title}</h2>
+          <h2>{group.title}</h2>
           <span class="cc-count">{group.items.length} công cụ</span>
         </div>
         <p class="cc-group-summary">{group.summary}</p>
         <div class="cc-grid">
-          {group.items.map(t => (
-            <a href={t.href} class="cc-card" data-tool-card data-tool-search={`${group.title} ${t.name} ${t.desc} ${t.status ?? ""} ${t.href}`}>
+          {group.items.map((tool) => (
+            <a
+              class="cc-card"
+              href={tool.href}
+              data-tool-search={`${tool.name} ${tool.desc} ${group.title} ${tool.status}`.toLowerCase()}
+            >
               <div class="cc-top">
-                <span class="cc-icon">{t.icon}</span>
-                <h3>{t.name}</h3>
-                {t.status && <span class:list={["cc-status", t.statusType === "stable" && "is-stable"]}>{displayToolStatus(t)}</span>}
+                <span class="cc-icon-wrap" aria-hidden="true">
+                  <Icon name={tool.icon} size={20} />
+                </span>
+                <h3>{tool.name}</h3>
+                <Badge variant="brand" shape="pill">{displayToolStatus(tool)}</Badge>
               </div>
-              <p><strong>{splitToolCopy(t.desc).action}</strong></p>
-              <p class="cc-usewhen">Dùng khi: {splitToolCopy(t.desc).useWhen}</p>
-              <div class="cc-card-cta">Mở công cụ</div>
+              <p>{tool.desc}</p>
+              <div class="cc-card-cta">
+                <span>Mở công cụ</span>
+                <Icon name="arrow-right" size={16} />
+              </div>
             </a>
           ))}
         </div>
       </section>
-      ))}
+    ))}
 
-    <div class="cc-note">
-      <strong>📌 Nếu đang mới bắt đầu:</strong> Hãy mở 1 công cụ tra cứu dữ liệu, 1 công cụ đọc bữa ăn, và 1 công cụ theo dõi cơ bản trước. Như vậy sẽ dễ áp dụng hơn là nhảy ngay vào các công cụ nâng cao.
-      <div class="cc-note-links">
-        {starterLinks.map((link) => <a href={link.href}>{link.label}</a>)}
-      </div>
-    </div>
-
-    <section class="cc-group" aria-labelledby="hold-back-tools">
-      <div class="cc-group-head">
-        <h2 id="hold-back-tools">Công cụ không nên đặt nổi bật lúc này</h2>
-        <span class="cc-count">{holdBackTools.length} mục nên để sau</span>
-      </div>
-      <p class="cc-group-summary">Những mục dưới đây không nhất thiết phải xóa vĩnh viễn, nhưng không nên là công cụ lõi trên bề mặt chính cho người dùng phổ thông ở thời điểm hiện tại.</p>
-      <div class="cc-holdback-list">
-        {holdBackTools.map((item) => (
-          <article class="cc-holdback-card">
-            <h3>{item.name}</h3>
-            <p>{item.reason}</p>
-          </article>
-        ))}
-      </div>
+    <section class="cc-note" aria-label="Quyền riêng tư và phạm vi">
+      <strong>Lưu ý dữ liệu &amp; phạm vi:</strong>
+      <p>
+        Toàn bộ hồ sơ, mục tiêu, nhật ký và thực đơn chỉ lưu cục bộ trên trình duyệt của bạn.
+        Bạn có thể xem, sao lưu JSON hoặc xóa bất cứ lúc nào tại <a href="/du-lieu-cua-toi">Dữ liệu của tôi</a>.
+        Các công cụ chỉ mang tính tham khảo giáo dục, không thay thế chẩn đoán hay chỉ định điều trị của bác sĩ.
+      </p>
     </section>
   </div>
+
+  <script>
+    const searchEl = document.getElementById("cc-tool-search") as HTMLInputElement | null;
+    const clearEl = document.getElementById("cc-tool-clear") as HTMLButtonElement | null;
+    const summaryEl = document.getElementById("cc-search-summary");
+    const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-tool-group]"));
+
+    function normalize(v: string) {
+      return v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
+    }
+
+    function filterTools() {
+      const q = normalize(searchEl?.value || "");
+      if (clearEl) clearEl.hidden = !q;
+      let visibleCount = 0;
+
+      groups.forEach((group) => {
+        const cards = Array.from(group.querySelectorAll<HTMLElement>(".cc-card"));
+        let groupVisible = 0;
+        cards.forEach((card) => {
+          const hay = normalize(card.dataset.toolSearch || card.textContent || "");
+          const match = !q || hay.includes(q);
+          card.hidden = !match;
+          if (match) {
+            groupVisible += 1;
+            visibleCount += 1;
+          }
+        });
+        group.hidden = groupVisible === 0;
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = q
+          ? `Tìm thấy ${visibleCount} công cụ phù hợp với "${searchEl?.value.trim()}".`
+          : `Đang hiển thị toàn bộ ${visibleCount} công cụ trong ${groups.length} nhóm.`;
+      }
+    }
+
+    searchEl?.addEventListener("input", filterTools);
+    clearEl?.addEventListener("click", () => {
+      if (searchEl) {
+        searchEl.value = "";
+        searchEl.focus();
+      }
+      filterTools();
+    });
+  </script>
 </BaseLayout>
 
-<script is:inline>
-  (function() {
-    var input = document.getElementById('tool-library-search');
-    var clear = document.getElementById('tool-search-clear');
-    var summary = document.getElementById('tool-search-summary');
-    var groups = Array.from(document.querySelectorAll('[data-tool-group]'));
-    if (!input || !groups.length) return;
-    var params = new URLSearchParams(window.location.search);
-    var initialQuery = params.get('q') || '';
-    var allCards = Array.from(document.querySelectorAll('[data-tool-card]'));
-    if (initialQuery) input.value = initialQuery;
+<style>
+  .cc-data-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .cc-data-link:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  .cctools { max-width: 1040px; margin: 0 auto; padding: 8px 0 36px; }
+  .cc-search-panel {
+    margin: 0 0 22px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg-soft);
+  }
+  .cc-search-label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 0.9rem; font-weight: 700; }
+  .cc-search-row { display: flex; align-items: center; gap: 8px; }
+  .cc-search-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .cc-search-row input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .cc-search-clear {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+  }
+  .cc-search-summary { margin: 8px 0 0; color: var(--ink-secondary); font-size: 0.84rem; }
 
-    function normalize(value) {
-      return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    }
+  .cc-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cc-quick-card {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cc-quick-card h2 { margin: 0; font-size: 1.02rem; }
+  .cc-quick-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.5; flex: 1; }
+  .cc-quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .cc-quick-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--brand);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cc-quick-links a:hover { border-color: var(--brand); }
 
-    function applyToolSearch() {
-      var query = normalize(input.value);
-      var visible = 0;
-      groups.forEach(function(group) {
-        var groupVisible = 0;
-        group.querySelectorAll('[data-tool-card]').forEach(function(card) {
-          var matches = !query || normalize(card.getAttribute('data-tool-search')).indexOf(query) !== -1;
-          card.hidden = !matches;
-          if (matches) groupVisible += 1;
-        });
-        group.hidden = Boolean(query && groupVisible === 0);
-        visible += groupVisible;
-      });
-      if (clear) clear.hidden = !query;
-      if (summary) summary.textContent = query
-        ? ('Tìm thấy ' + visible.toLocaleString('vi-VN') + ' / ' + allCards.length.toLocaleString('vi-VN') + ' công cụ phù hợp.')
-        : 'Đang hiển thị toàn bộ công cụ theo nhóm nhu cầu.';
-    }
+  .cc-group { margin-top: 28px; }
+  .cc-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .cc-group-head h2 { margin: 0; font-size: 1.18rem; }
+  .cc-count { color: var(--ink-secondary); font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .cc-group-summary { margin: 0 0 14px; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.5; }
 
-    function syncUrl() {
-      var next = new URLSearchParams(window.location.search);
-      var value = input.value.trim();
-      if (value) next.set('q', value); else next.delete('q');
-      var nextUrl = window.location.pathname + (next.toString() ? '?' + next.toString() : '') + window.location.hash;
-      window.history.replaceState({}, '', nextUrl);
-    }
+  .cc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .cc-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .cc-card:hover { border-color: var(--brand); }
+  .cc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .cc-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cc-card h3 { margin: 0; font-size: 1rem; font-weight: 700; flex: 1; color: var(--ink); }
+  .cc-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.55; flex: 1; }
+  .cc-card-cta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    color: var(--brand);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
 
-    input.addEventListener('input', function() { applyToolSearch(); syncUrl(); });
-    clear && clear.addEventListener('click', function() { input.value = ''; input.focus(); applyToolSearch(); syncUrl(); });
-    applyToolSearch();
-  })();
-</script>
-
+  .cc-note {
+    margin-top: 32px;
+    padding: 18px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+  .cc-note strong { color: var(--ink); }
+  .cc-note p { margin: 6px 0 0; }
+  .cc-note a { color: var(--brand); font-weight: 700; }
+</style>

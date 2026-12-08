@@ -1,8 +1,57 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
 
-const title = "Đĩa ăn lành mạnh | Dinh dưỡng Việt";
-const desc = "Định hướng cách nhìn bữa ăn theo mô hình đĩa ăn, kèm các tình huống cần cá thể hóa với bác sĩ hoặc chuyên gia dinh dưỡng.";
+const title = "Đĩa ăn lành mạnh & Khẩu phần tham khảo | Dinh dưỡng Việt";
+const desc = "Định hướng cách nhìn bữa ăn theo mô hình đĩa ăn và ước lượng khẩu phần dân gian bằng chén, muỗng, lát hoặc lòng bàn tay.";
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Đĩa ăn & Khẩu phần" },
+];
+
+const portionGroups = [
+  {
+    title: "Tinh bột",
+    items: [
+      "1 chén cơm trắng",
+      "1 bát bún tươi vừa",
+      "1 bát bánh phở vừa",
+      "1 củ khoai lang cỡ vừa",
+      "2 lát bánh mì nguyên cám",
+    ],
+  },
+  {
+    title: "Đạm",
+    items: [
+      "1 miếng thịt nạc cỡ lòng bàn tay",
+      "1 miếng cá phi lê cỡ lòng bàn tay",
+      "1 quả trứng",
+      "1 miếng đậu phụ",
+      "10-12 con tôm cỡ vừa",
+    ],
+  },
+  {
+    title: "Rau và trái cây",
+    items: [
+      "1 bát rau luộc",
+      "1 đĩa rau sống",
+      "1 quả cam cỡ vừa",
+      "1 quả chuối cỡ vừa",
+      "2 lát dưa hấu",
+    ],
+  },
+  {
+    title: "Dụng cụ dân gian",
+    items: [
+      "1 muỗng canh dầu ăn",
+      "1 muỗng cà phê đường",
+      "1 ly sữa khoảng 200 ml",
+      "1 nắm nhỏ các loại hạt",
+      "1 lát phô mai",
+    ],
+  },
+];
 
 const cautionGroups = [
   "Đái tháo đường, bệnh thận, lọc máu, suy tim, xơ gan hoặc bệnh gan tiến triển.",
@@ -21,36 +70,36 @@ const prepItems = [
 
 const relatedTools = [
   {
-    href: "/cong-cu/khau-phan-viet-clinical",
-    title: "Đánh giá khẩu phần Việt",
+    href: "/cong-cu/danh-gia-bua-an",
+    title: "Đánh giá bữa ăn",
     text: "Ước tính khẩu phần để giáo dục dinh dưỡng, có cờ cần cá thể hóa.",
-    badge: "Đã rà soát",
+    badge: "Đánh giá",
   },
   {
     href: "/cong-cu/muc-tieu-dinh-duong",
     title: "Mục tiêu dinh dưỡng",
     text: "Định hướng mục tiêu dinh dưỡng tham khảo với cờ cần cá thể hóa.",
-    badge: "Đã rà soát",
+    badge: "Mục tiêu",
   },
   {
     href: "/cong-cu/nuoc-uong",
     title: "Nhu cầu nước mỗi ngày",
     text: "Ước tính nước cho người khỏe, có chặn nhóm cần cá thể hóa.",
-    badge: "Đã rà soát",
+    badge: "Nước uống",
   },
 ];
 ---
 
-<BaseLayout title={title} description={desc} canonical="/cong-cu/dia-an-lanh-manh">
+<BaseLayout title={title} description={desc} canonical="/cong-cu/dia-an-lanh-manh" suppressBreadcrumbSchema={true}>
+  <PageHeader
+    variant="tool"
+    eyebrow="Đánh giá bữa ăn"
+    title="Đĩa ăn lành mạnh &amp; Khẩu phần tham khảo"
+    description={desc}
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  />
   <main class="plate-shell" aria-labelledby="page-title">
-    <section class="hero-panel">
-      <p class="eyebrow">Định hướng an toàn</p>
-      <h1 id="page-title">Đĩa ăn lành mạnh</h1>
-      <p>
-        Công cụ này chỉ giúp bạn nhìn bữa ăn theo hướng cân đối và chuẩn bị câu hỏi khi cần tư vấn cá thể.
-        Nội dung không thay thế bác sĩ hoặc chuyên gia dinh dưỡng, và không dùng để tự đổi thuốc hay chế độ chăm sóc bệnh nền.
-      </p>
-    </section>
 
     <section class="notice-panel" aria-label="Phạm vi an toàn">
       <h2>Phạm vi công cụ</h2>
@@ -92,6 +141,25 @@ const relatedTools = [
         <label class="checker-item"><input type="checkbox" data-plate="drink" /> <span>💧 Nước/đồ uống phù hợp</span><small>Ưu tiên nước; hạn chế đồ uống có đường</small></label>
       </div>
       <p class="checker-result" id="checker-result" aria-live="polite">Bắt đầu bằng cách chọn các nhóm có trong bữa.</p>
+    </section>
+
+    <section id="khau-phan" class="check-panel" aria-labelledby="khau-phan-title">
+      <h2 id="khau-phan-title">Khẩu phần tham khảo bằng dụng cụ dân gian</h2>
+      <p class="muted" style="margin: 0 0 12px;">
+        Dùng chén, bát, muỗng hoặc lòng bàn tay để hình dung nhanh lượng thực phẩm thường gặp (chỉ mang tính minh họa, có thể thay đổi theo cách chế biến).
+      </p>
+      <div class="grid-two">
+        {portionGroups.map((group) => (
+          <article class="info-card">
+            <h3 style="margin: 0 0 8px; font-size: 1rem;">{group.title}</h3>
+            <ul style="margin: 0; padding-left: 18px;">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </section>
 
     <section class="check-panel" aria-label="Tình huống cần cá thể hóa">

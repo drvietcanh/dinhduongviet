@@ -170,9 +170,14 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       PROTEIN_FOOD_EXAMPLES,
       PROTEIN_GLOBAL_SAFETY_NOTE,
     } from "../../lib/protein-requirement";
+    import { readProfile } from "../../lib/user-store";
 
-    const weightEl = document.getElementById("weight");
-    const profileEl = document.getElementById("profile");
+    const weightEl = document.getElementById("weight") as HTMLInputElement | null;
+    const profileEl = document.getElementById("profile") as HTMLSelectElement | null;
+    const savedProfile = readProfile();
+    if (savedProfile?.weightKg && weightEl) {
+      weightEl.value = String(savedProfile.weightKg);
+    }
     const resultEl = document.getElementById("result");
     const resultCard = document.getElementById("result-card");
     const modeBadge = document.getElementById("mode-badge");

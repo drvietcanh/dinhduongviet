@@ -44,8 +44,18 @@ const desc = "Công cụ giáo dục giúp nhận diện khi nào người lớn
   </main>
 
   <script>
+    import { readProfile } from "../../lib/user-store";
     const form = document.getElementById("screening-form");
     const result = document.getElementById("result");
+    const savedProfile = readProfile();
+    if (savedProfile) {
+      const ageEl = document.getElementById("age") as HTMLInputElement | null;
+      const heightEl = document.getElementById("height") as HTMLInputElement | null;
+      const cwEl = document.getElementById("current-weight") as HTMLInputElement | null;
+      if (savedProfile.age && ageEl) ageEl.value = String(savedProfile.age);
+      if (savedProfile.heightCm && heightEl) heightEl.value = String(savedProfile.heightCm);
+      if (savedProfile.weightKg && cwEl) cwEl.value = String(savedProfile.weightKg);
+    }
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
       const age = Number(document.getElementById("age")?.value);
@@ -67,7 +77,8 @@ const desc = "Công cụ giáo dục giúp nhận diện khi nào người lớn
         <div class="metrics"><span>BMI: <strong>${bmi.toFixed(1)}</strong></span><span>Sụt cân: <strong>${Math.max(0, loss).toFixed(1)}%</strong></span></div>
         <p>${needsReview ? "Bạn có cả dấu hiệu hình thái và yếu tố nguyên nhân. Hãy mang kết quả này đến bác sĩ/chuyên gia dinh dưỡng; không tự dùng sản phẩm bổ sung thay thế đánh giá." : possibleRisk ? "Một số dấu hiệu đang hiện diện. Theo dõi cân nặng, lượng ăn và triệu chứng; nên trao đổi chuyên môn nếu kéo dài hoặc nặng lên." : "Kết quả này không loại trừ suy dinh dưỡng. Nếu bạn vẫn sụt cân, yếu cơ hoặc ăn kém, hãy đi đánh giá trực tiếp."}</p>
         <small>Đây là sàng lọc tham khảo, không phải chẩn đoán GLIM hoàn chỉnh.</small>`;
-      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      result.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     });
   </script>
 

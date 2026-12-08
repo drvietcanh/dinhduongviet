@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
 import { recipes } from "../../data/nutrition";
 import { calculateRecipe } from "../../lib/nutrition";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Lập thực đơn tuần & 1 ngày" },
+];
 
 // Precompute all recipe data for embedding
 const recipeData = recipes.map(r => {
@@ -74,17 +81,27 @@ const SAFETY_GROUPS = {
 const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 ---
 
-<BaseLayout title="Lập thực đơn tuần tự động - Dinh dưỡng Việt" canonical="/cong-cu/lap-thuc-don-tuan">
-  <span class="badge">⭐ Công cụ</span>
-  <h1>🗓️ Lập thực đơn tuần tự động</h1>
-  <p class="lead">Gợi ý khung thực đơn 7 ngày ở mức tham khảo từ món Việt quen thuộc, giúp bạn sắp xếp bữa ăn nhiều ngày mà không thay thế tư vấn chuyên môn.</p>
+<BaseLayout title="Lập thực đơn tuần & 1 ngày - Dinh dưỡng Việt" canonical="/cong-cu/lap-thuc-don-tuan" suppressBreadcrumbSchema={true}>
+  <PageHeader
+    variant="tool"
+    eyebrow="Thực đơn & đi chợ"
+    title="Lập thực đơn tuần &amp; gợi ý 1 ngày"
+    description="Gợi ý khung thực đơn 7 ngày hoặc 1 ngày ở mức tham khảo từ món Việt quen thuộc, không thay thế tư vấn chuyên môn."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  />
+
+  <div class="plan-mode-tabs" role="tablist" aria-label="Chế độ lập thực đơn">
+    <button type="button" role="tab" class="plan-mode-tab active" id="mode-week-btn" data-mode="week" aria-selected="true">Thực đơn 7 ngày</button>
+    <button type="button" role="tab" class="plan-mode-tab" id="mode-day-btn" data-mode="day" aria-selected="false">Gợi ý 1 ngày</button>
+  </div>
 
   <div class="disclaimer">Khung thực đơn và các con số trong trang này chỉ là ước tính tham khảo. Nếu bạn có bệnh nền, dùng thuốc, mang thai, đang nuôi con bú, là trẻ em, người cao tuổi hoặc cần chế độ ăn cần theo dõi riêng, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi áp dụng.</div>
 
   <section class="card config-section">
     <div class="config-grid">
       <div class="conf-item">
-        <label>🎯 Mức năng lượng tham khảo mỗi ngày</label>
+        <label for="calTarget">Mức năng lượng tham khảo mỗi ngày</label>
         <select id="calTarget">
           <option value="1500">1500 kcal — Mốc tham khảo nhẹ</option>
           <option value="1800">1800 kcal — Mốc tham khảo vừa</option>
@@ -95,14 +112,14 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         </select>
       </div>
       <div class="conf-item">
-        <label>🩺 Trường hợp cần hỏi chuyên môn</label>
+        <label for="diseaseFilter">Trường hợp cần hỏi chuyên môn</label>
         <select id="diseaseFilter">
           <option value="">Không có</option>
           {ALL_SAFETY_KEYS.map(k => <option value={k}>{SAFETY_GROUPS[k]}</option>)}
         </select>
       </div>
       <div class="conf-item">
-        <label>🍳 Bữa sáng</label>
+        <label for="breakfastMode">Bữa sáng</label>
         <select id="breakfastMode">
           <option value="auto">Tự động</option>
           <option value="none">Không ăn sáng</option>
@@ -111,7 +128,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         </select>
       </div>
       <div class="conf-item">
-        <label>🥗 Ưu tiên tham khảo</label>
+        <label for="dietMode">Ưu tiên tham khảo</label>
         <select id="dietMode">
           <option value="">Không</option>
           <option value="it-natri">Ít natri</option>
@@ -130,8 +147,8 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     <div id="planStatus" class="plan-status" role="status" aria-live="polite" hidden></div>
   </section>
 
-  <div id="loading" class="loading-state">🔄 Đang tính toán thực đơn...</div>
-  <div id="planContainer"></div>
+  <div id="loading" class="loading-state">Đang tính toán thực đơn...</div>
+  <div id="planContainer" aria-live="polite"></div>
   <div id="weekSummary" class="week-summary" style="display:none;"></div>
   <div id="healthTip" class="health-tip" style="display:none;"></div>
 
@@ -574,7 +591,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
   function applySavedTarget() {
     try {
-      var raw = localStorage.getItem('mt-target-v2');
+      var raw = localStorage.getItem('ddv_targets_v1') || localStorage.getItem('mt-target-v2');
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       var kcal = Number(parsed && parsed.kcal);
@@ -725,17 +742,74 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   document.getElementById('exportBtn')?.addEventListener('click', window.exportPlan);
   document.getElementById('shoppingBtn')?.addEventListener('click', window.openShoppingFromPlan);
 
+  // Mode switching (?mode=week | ?mode=day)
+  var currentPlanMode = 'week';
+  var modeTabs = Array.from(document.querySelectorAll('.plan-mode-tab'));
+  function setPlanMode(mode, syncUrl) {
+    currentPlanMode = mode === 'day' ? 'day' : 'week';
+    modeTabs.forEach(function(btn) {
+      var active = btn.getAttribute('data-mode') === currentPlanMode;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    var genBtn = document.getElementById('generatePlanBtn');
+    if (genBtn) genBtn.textContent = currentPlanMode === 'day' ? 'Gợi ý thực đơn 1 ngày' : 'Tạo thực đơn tuần';
+    var cards = document.querySelectorAll('#planContainer .day-card');
+    cards.forEach(function(card, idx) {
+      card.style.display = (currentPlanMode === 'day' && idx > 0) ? 'none' : '';
+    });
+    var summary = document.getElementById('weekSummary');
+    if (summary && currentPlanMode === 'day') summary.style.display = 'none';
+    if (syncUrl) {
+      var url = new URL(window.location.href);
+      if (currentPlanMode === 'week') url.searchParams.delete('mode');
+      else url.searchParams.set('mode', currentPlanMode);
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+  modeTabs.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setPlanMode(btn.getAttribute('data-mode') || 'week', true);
+    });
+  });
+
+  // URL params: ?mode=day, ?dis=<key>, ?add=recipe:<slug>
+  var urlParams = new URLSearchParams(window.location.search);
+  var disParam = urlParams.get('dis');
+  if (disParam) {
+    var disEl = document.getElementById('diseaseFilter');
+    if (disEl && Array.from(disEl.options).some(function(o) { return o.value === disParam; })) {
+      disEl.value = disParam;
+    }
+  }
+
   applySavedTarget();
-  restoreSavedPlan();
+  var restored = restoreSavedPlan();
+  var addParam = urlParams.get('add');
+  if (addParam && addParam.indexOf('recipe:') === 0) {
+    var addSlug = addParam.slice('recipe:'.length).trim();
+    var foundRecipe = RECIPES.find(function(r) { return r.slug === addSlug; });
+    if (foundRecipe) {
+      showPlanStatus('Đã nhận món "' + foundRecipe.name + '" từ trang chi tiết. Nhấn Tạo thực đơn để cập nhật.');
+    }
+  }
+  setPlanMode(urlParams.get('mode') || 'week', false);
+  if (!restored && urlParams.get('mode') === 'day') {
+    window.generatePlan();
+    setTimeout(function() { setPlanMode('day', false); }, 50);
+  }
 })();
 </script>
 
 <style is:global>
+  .plan-mode-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .plan-mode-tab { min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-secondary); font-weight:700; font-size:0.9rem; cursor:pointer; }
+  .plan-mode-tab.active { background:var(--brand); border-color:var(--brand); color:var(--on-brand, #ffffff); }
   .config-section { padding: 20px; margin-bottom: 16px; }
   .config-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .conf-item { }
   .conf-item label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:4px; color:var(--ink-secondary); }
-  .conf-item select { width:100%; padding:9px 12px; border:1px solid var(--card-border); border-radius:var(--radius); background:var(--card); font-size:0.9rem; color:var(--ink); transition: border-color var(--transition), box-shadow var(--transition); }
+  .conf-item select { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--card-border); border-radius:var(--radius); background:var(--card); font-size:1rem; color:var(--ink); transition: border-color var(--transition), box-shadow var(--transition); }
   .conf-item select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
   .gen-row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
   .btn-gen { padding:11px 28px; background:var(--brand); color:white; border:none; border-radius:var(--radius); font-weight:700; font-size:0.95rem; cursor:pointer; transition:all var(--transition); }

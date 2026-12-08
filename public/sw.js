@@ -1,5 +1,5 @@
-// Dinh dưỡng Việt - Service Worker v4
-const CACHE = "ddv-v4";
+// Dinh dưỡng Việt - Service Worker v5
+const CACHE = "ddv-v5";
 const FALLBACK = "/404.html";
 
 // Core pages cached on install; other pages are cached after a successful visit.
@@ -12,6 +12,8 @@ const PRECACHE_PAGES = [
   "/cong-cu/nhat-ky",
   "/cong-cu/theo-doi-suc-khoe",
   "/cong-cu/tuong-tac-thuoc-thuc-pham",
+  "/cong-cu/danh-gia-bua-an",
+  "/cong-cu/muc-tieu-dinh-duong",
 ];
 
 // Small shared assets and offline search/fallback data.
