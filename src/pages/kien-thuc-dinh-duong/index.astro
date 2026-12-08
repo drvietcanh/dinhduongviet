@@ -29,18 +29,25 @@ const specOrder = [
   "dinh-duong-the-thao",
   "ung-thu"
 ];
+const MAX_PER_SPECIALTY = 6;
 const knownOrder = [...new Set([...specOrder, ...Object.keys(SPECIALTIES)])];
-const knownSpecialties = new Set(knownOrder);
-const grouped = knownOrder.map(key => ({
-  key,
-  meta: SPECIALTIES[key],
-  items: articles.filter(a => a.specialty === key),
-})).filter(g => g.meta && g.items.length > 0);
+const grouped = knownOrder.map(key => {
+  const allItems = articles.filter(a => a.specialty === key);
+  const repItems = [...allItems]
+    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+    .slice(0, MAX_PER_SPECIALTY);
+  return {
+    key,
+    meta: SPECIALTIES[key],
+    totalCount: allItems.length,
+    items: repItems,
+  };
+}).filter(g => g.meta && g.totalCount > 0);
 
-const unknownItems = articles.filter(a => !a.specialty || a.specialty === "unknown");
+const unknownItems = articles.filter(a => !a.specialty || a.specialty === "unknown").slice(0, MAX_PER_SPECIALTY);
 
-// Featured (from any specialty, non-specialty specific)
-const featured = articles.filter(a => a.featured && a.series !== "dung-tin-ngay");
+// Featured (from any specialty, non-specialty specific, capped at 6 for lean SSR)
+const featured = articles.filter(a => a.featured && a.series !== "dung-tin-ngay").slice(0, 6);
 const articleSearchText = (article: ArticleMeta) => [
   article.title,
   article.description,
@@ -123,7 +130,7 @@ const quickStarts = [
       <button type="button" class="sp-tab sp-active" data-sp="all" aria-pressed="true">📋 Tất cả</button>
       {grouped.map(g => (
         <button type="button" class="sp-tab" data-sp={g.key} aria-pressed="false">
-          {g.meta.emoji} {g.meta.name} <span class="sp-count">{g.items.length}</span>
+          {g.meta.emoji} {g.meta.name} <span class="sp-count">{g.totalCount}</span>
         </button>
       ))}
     </div>
@@ -140,6 +147,12 @@ const quickStarts = [
     </details>
     <p id="ki-search-empty" class="ki-search-empty" hidden role="status">Chưa tìm thấy bài viết phù hợp. Thử từ khóa khác hoặc mở lại bộ lọc đối tượng.</p>
 
+    <section id="ki-live-search-section" class="ki-section" hidden>
+      <h2 class="ki-section-title">🔎 Kết quả tìm kiếm trong toàn bộ thư viện</h2>
+      <div id="ki-live-search-results" class="ki-article-grid"></div>
+    </section>
+
+    <div id="ki-sections-wrap">
     <!-- Featured (only in "All" mode) -->
     <section id="sec-featured" class="ki-section" data-sp-section="featured">
       <h2 class="ki-section-title">🌟 Bài viết nổi bật</h2>
@@ -152,45 +165,34 @@ const quickStarts = [
       </div>
     </section>
 
-    <!-- Specialty Sections -->
-    {grouped.map(g => {
-      // Sub-group by display category
-      const subGroups = dcKeys
-        .map(dc => ({ key: dc, ...dcLabel[dc], items: g.items.filter((a: ArticleMeta) => a.displayCategory === dc) }))
-        .filter(sg => sg.items.length > 0);
-
-      // Large sections stay collapsed initially to keep the page scannable.
-      const defaultOpen = !(g.items.length > 15);
-
-      return (
-        <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
-          <details class="ki-details" open={defaultOpen} data-default-open={defaultOpen ? "true" : "false"}>
-            <summary class="ki-section-title">
+    <!-- Specialty Sections (SSR at most 6 representative articles per specialty) -->
+    {grouped.map(g => (
+      <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
+        <div class="ki-spec-head">
+          <div>
+            <h2 class="ki-section-title">
               <span class="spec-header">
                 <span class="spec-emoji">{g.meta.emoji}</span>
                 <span class="spec-name">{g.meta.name}</span>
-                <span class="spec-count">{g.items.length} bài</span>
+                <span class="spec-count">{g.totalCount} bài</span>
               </span>
-              <span class="ki-toggle-arrow">▼</span>
-            </summary>
+            </h2>
             <p class="spec-desc">{g.meta.desc}</p>
+          </div>
+          <a class="ki-view-all" href={`/kien-thuc-dinh-duong/chuyen-khoa/${g.key}`}>
+            Xem tất cả {g.totalCount} bài →
+          </a>
+        </div>
 
-            {subGroups.map(sg => (
-              <div class="ki-subgroup">
-                <h3 class="ki-sub-title">{sg.name} <span class="sub-count">({sg.items.length})</span></h3>
-                <div class="ki-article-grid">
-                  {sg.items.map((a: ArticleMeta) => (
-                    <div data-article-card data-audience={(a.audience||[]).join(',')} data-article-search={articleSearchText(a)}>
-                      <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </details>
-        </section>
-      );
-    })}
+        <div class="ki-article-grid">
+          {g.items.map((a: ArticleMeta) => (
+            <div data-article-card data-audience={(a.audience||[]).join(',')} data-article-search={articleSearchText(a)}>
+              <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
 
     {unknownItems.length > 0 && (
       <section id="sec-unknown" class="ki-section" data-sp-section="unknown">
@@ -204,6 +206,7 @@ const quickStarts = [
         </div>
       </section>
     )}
+    </div>
 
     <div class="ki-footer-links">
       <p class="muted">Chưa tìm thấy bài viết phù hợp?</p>
@@ -554,6 +557,35 @@ const quickStarts = [
       .article-item { padding: 12px; }
       .article-item h3 { font-size: 0.9rem; }
       .article-item p { font-size: 0.82rem; }
+      .ki-spec-head { flex-direction: column; align-items: flex-start; }
+    }
+    .ki-spec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .ki-view-all {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 5px 14px;
+      border: 1px solid var(--brand-light2);
+      border-radius: 999px;
+      background: var(--brand-subtle);
+      color: var(--brand-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ki-view-all:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+      text-decoration: none;
     }
 </style>
 
@@ -564,60 +596,134 @@ const quickStarts = [
     var articleSearchClear = document.getElementById('ki-search-clear');
     var articleSearchSummary = document.getElementById('ki-search-summary');
     var articleSearchEmpty = document.getElementById('ki-search-empty');
-    var articleCards = Array.from(document.querySelectorAll('[data-article-card]'));
-    var articleSections = Array.from(document.querySelectorAll('[data-sp-section]'));
+    var sectionsWrap = document.getElementById('ki-sections-wrap');
+    var liveSearchSection = document.getElementById('ki-live-search-section');
+    var liveSearchResults = document.getElementById('ki-live-search-results');
+    var articleCards = Array.from(document.querySelectorAll('#ki-sections-wrap [data-article-card]'));
+    var articleSections = Array.from(document.querySelectorAll('#ki-sections-wrap [data-sp-section]'));
     var articleParams = new URLSearchParams(window.location.search);
     if (articleSearchInput && articleParams.get('q')) articleSearchInput.value = articleParams.get('q');
+
+    var articleIndexCache = null;
+    var articleIndexPromise = null;
 
     function normalizeArticleSearch(value) {
       return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     }
 
-    function articleMatches(card) {
-      var query = normalizeArticleSearch(articleSearchInput && articleSearchInput.value);
-      var audienceList = (card.getAttribute('data-audience') || '').split(',').filter(Boolean);
-      var matchesQuery = !query || normalizeArticleSearch(card.getAttribute('data-article-search')).indexOf(query) !== -1;
-      var matchesAudience = activeAudience === 'all' || audienceList.indexOf(activeAudience) >= 0;
-      return matchesQuery && matchesAudience;
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function applyArticleFilters() {
+    function loadArticleIndex() {
+      if (articleIndexCache) return Promise.resolve(articleIndexCache);
+      if (!articleIndexPromise) {
+        articleIndexPromise = fetch('/api/search-index.json')
+          .then(function(res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function(data) {
+            articleIndexCache = (Array.isArray(data) ? data : []).filter(function(item) {
+              return item && item.type === 'article';
+            });
+            return articleIndexCache;
+          })
+          .catch(function(err) {
+            articleIndexPromise = null;
+            throw err;
+          });
+      }
+      return articleIndexPromise;
+    }
+
+    function renderLiveArticleCard(item) {
+      var href = item.url || ('/kien-thuc-dinh-duong/' + item.slug);
+      var badge = item.series === 'dung-tin-ngay' ? '🔍 Đừng Tin Ngay' : '📚 Kiến thức';
+      return '<a href="' + escapeHtml(href) + '" class="ac-card">'
+        + '<span class="ac-specialty">' + badge + '</span>'
+        + '<div class="ac-top">'
+        + '<span class="ac-emoji" aria-hidden="true">📄</span>'
+        + '<div class="ac-info">'
+        + '<h3 class="ac-title">' + escapeHtml(item.name) + '</h3>'
+        + '<p class="ac-desc">' + escapeHtml(item.description || '') + '</p>'
+        + '</div></div></a>';
+    }
+
+    function articleMatchesLocal(card) {
+      var audienceList = (card.getAttribute('data-audience') || '').split(',').filter(Boolean);
+      return activeAudience === 'all' || audienceList.indexOf(activeAudience) >= 0;
+    }
+
+    function applyLocalFilters() {
+      if (sectionsWrap) sectionsWrap.hidden = false;
+      if (liveSearchSection) liveSearchSection.hidden = true;
+
       var visible = 0;
-      var query = normalizeArticleSearch(articleSearchInput && articleSearchInput.value);
       articleCards.forEach(function(card) {
         var section = card.closest('[data-sp-section]');
         var sectionKey = section && section.getAttribute('data-sp-section');
-        var specialtyMatches = activeSpecialty === 'all'
-          ? true
-          : sectionKey === activeSpecialty;
-        var matches = specialtyMatches && articleMatches(card);
+        var specialtyMatches = activeSpecialty === 'all' ? true : sectionKey === activeSpecialty;
+        var matches = specialtyMatches && articleMatchesLocal(card);
         card.hidden = !matches;
         if (matches) visible += 1;
       });
 
-      var hasFilter = Boolean(query) || activeSpecialty !== 'all' || activeAudience !== 'all';
       articleSections.forEach(function(section) {
         var sectionKey = section.getAttribute('data-sp-section');
         var sectionSpecialtyMatches = activeSpecialty === 'all' || sectionKey === activeSpecialty;
         var sectionVisible = section.querySelectorAll('[data-article-card]:not([hidden])').length;
         section.hidden = !sectionSpecialtyMatches || sectionVisible === 0;
-        var details = section.querySelector('.ki-details');
-        if (details) {
-          details.open = hasFilter ? !section.hidden : details.getAttribute('data-default-open') === 'true';
-        }
-        section.querySelectorAll('.ki-subgroup').forEach(function(subgroup) {
-          subgroup.hidden = subgroup.querySelectorAll('[data-article-card]:not([hidden])').length === 0;
-        });
       });
 
-      if (articleSearchClear) articleSearchClear.hidden = !query;
+      if (articleSearchClear) articleSearchClear.hidden = true;
       if (articleSearchEmpty) articleSearchEmpty.hidden = visible !== 0;
       if (articleSearchSummary) {
-        articleSearchSummary.textContent = query
-          ? ('Tìm thấy ' + visible.toLocaleString('vi-VN') + ' / ' + articleCards.length.toLocaleString('vi-VN') + ' bài viết phù hợp.')
-          : (activeAudience === 'all' ? 'Đang hiển thị bài viết theo chuyên khoa.' : 'Đang lọc bài viết theo đối tượng đã chọn.');
+        articleSearchSummary.textContent = activeAudience === 'all'
+          ? 'Đang hiển thị bài viết tiêu biểu theo chuyên khoa. Bấm "Xem tất cả" để đọc toàn bộ chuyên khoa.'
+          : 'Đang lọc bài viết tiêu biểu theo đối tượng đã chọn.';
       }
       syncArticleUrl();
+    }
+
+    function applyArticleFilters() {
+      var rawQuery = (articleSearchInput && articleSearchInput.value || '').trim();
+      var query = normalizeArticleSearch(rawQuery);
+
+      if (!query) {
+        applyLocalFilters();
+        return;
+      }
+
+      if (articleSearchClear) articleSearchClear.hidden = false;
+      if (sectionsWrap) sectionsWrap.hidden = true;
+      if (articleSearchSummary) articleSearchSummary.textContent = 'Đang tìm trong toàn bộ thư viện bài viết…';
+      syncArticleUrl();
+
+      loadArticleIndex().then(function(indexItems) {
+        var currentQuery = normalizeArticleSearch(articleSearchInput && articleSearchInput.value);
+        if (!currentQuery) return;
+        var matched = indexItems.filter(function(item) {
+          var haystack = normalizeArticleSearch([
+            item.name,
+            item.description,
+            item.series,
+            item.slug,
+            Array.isArray(item.aliases) ? item.aliases.join(' ') : ''
+          ].join(' '));
+          return haystack.indexOf(currentQuery) !== -1;
+        });
+
+        var capped = matched.slice(0, 60);
+        if (liveSearchResults) liveSearchResults.innerHTML = capped.map(renderLiveArticleCard).join('');
+        if (liveSearchSection) liveSearchSection.hidden = capped.length === 0;
+        if (articleSearchEmpty) articleSearchEmpty.hidden = matched.length !== 0;
+        if (articleSearchSummary) {
+          articleSearchSummary.textContent = 'Tìm thấy ' + matched.length.toLocaleString('vi-VN') + ' bài viết phù hợp trong toàn bộ thư viện' + (matched.length > 60 ? ' (hiển thị 60 kết quả đầu).' : '.');
+        }
+      }).catch(function() {
+        if (articleSearchSummary) articleSearchSummary.textContent = 'Không thể tải chỉ mục tìm kiếm bài viết.';
+      });
     }
 
     function syncArticleUrl() {
@@ -629,24 +735,28 @@ const quickStarts = [
     }
 
     function filterSpecialty(sp) {
-      document.querySelectorAll('.sp-tab').forEach(b => {
+      document.querySelectorAll('.sp-tab').forEach(function(b) {
         var active = b.getAttribute('data-sp') === sp;
         b.classList.toggle('sp-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      var btn = document.querySelector('.sp-tab[data-sp="' + sp + '"]');
       activeSpecialty = sp;
+      if (articleSearchInput && articleSearchInput.value.trim()) {
+        articleSearchInput.value = '';
+      }
       applyArticleFilters();
     }
 
     function filterAudience(aud) {
-      document.querySelectorAll('.aud-btn').forEach(b => {
+      document.querySelectorAll('.aud-btn').forEach(function(b) {
         var active = b.getAttribute('data-filter') === aud;
         b.classList.toggle('aud-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      var btn = document.querySelector('.aud-btn[data-filter="' + aud + '"]');
       activeAudience = aud;
+      if (articleSearchInput && articleSearchInput.value.trim()) {
+        articleSearchInput.value = '';
+      }
       applyArticleFilters();
     }
 

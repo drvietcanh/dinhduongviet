@@ -1,0 +1,318 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHeader from "../../../components/ui/PageHeader.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import { articles, SPECIALTIES, type ArticleMeta } from "../../../data/articles";
+
+export function getStaticPaths() {
+  return Object.keys(SPECIALTIES).map((specialty) => ({
+    params: { specialty },
+  }));
+}
+
+const { specialty } = Astro.params;
+const specMeta = SPECIALTIES[specialty!];
+const specArticles = articles.filter((a) => a.specialty === specialty);
+
+const dcLabel: Record<string, string> = {
+  "bai-viet": "📝 Bài viết",
+  "mon-an": "🍜 Món ăn & Thực phẩm",
+  "thuc-don": "📋 Thực đơn mẫu",
+  "dung-tin-ngay": "🔍 Đừng Tin Ngay",
+};
+const dcKeys = ["bai-viet", "mon-an", "thuc-don", "dung-tin-ngay"].filter((dc) =>
+  specArticles.some((a) => (a.displayCategory || "bai-viet") === dc)
+);
+
+const articleSearchText = (article: ArticleMeta) =>
+  [
+    article.title,
+    article.description,
+    article.series,
+    ...(article.tags ?? []),
+    ...(article.audience ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+const title = `${specMeta.name} - Kiến thức dinh dưỡng | Dinh dưỡng Việt`;
+const desc = `${specMeta.desc} Tổng hợp ${specArticles.length} bài viết dinh dưỡng chuyên khoa ${specMeta.name.toLowerCase()}.`;
+---
+
+<BaseLayout
+  title={title}
+  description={desc}
+  canonical={`/kien-thuc-dinh-duong/chuyen-khoa/${specialty}`}
+  suppressBreadcrumbSchema={true}
+>
+  <div class="ki-spec-page">
+    <PageHeader
+      variant="landing"
+      eyebrow="Chuyên khoa dinh dưỡng"
+      title={`${specMeta.emoji} ${specMeta.name}`}
+      description={specMeta.desc}
+      breadcrumbs={[
+        { label: "Trang chủ", href: "/" },
+        { label: "Kiến thức dinh dưỡng", href: "/kien-thuc-dinh-duong" },
+        { label: specMeta.name },
+      ]}
+      emitBreadcrumbSchema={true}
+    >
+      <Fragment slot="meta">
+        <span>{specArticles.length.toLocaleString("vi-VN")} bài viết trong chuyên khoa này</span>
+      </Fragment>
+      <Fragment slot="actions">
+        <a href="/kien-thuc-dinh-duong" class="cta-alt-btn">← Tất cả chuyên khoa</a>
+        <a href="/tim-kiem" class="cta-btn">🔍 Tìm toàn bộ thư viện</a>
+      </Fragment>
+    </PageHeader>
+
+    <div class="ki-search-panel" role="search" aria-label={`Tìm trong chuyên khoa ${specMeta.name}`}>
+      <label class="ki-search-label" for="spec-article-search">
+        Tìm nhanh trong {specArticles.length.toLocaleString("vi-VN")} bài viết {specMeta.name}
+      </label>
+      <div class="ki-search-row">
+        <input
+          id="spec-article-search"
+          type="search"
+          placeholder="Nhập từ khóa bài viết, thực phẩm, triệu chứng…"
+          autocomplete="off"
+          aria-describedby="spec-search-summary"
+        />
+        <button id="spec-search-clear" class="ki-search-clear" type="button" hidden>Xóa</button>
+      </div>
+      <p id="spec-search-summary" class="ki-search-summary" role="status" aria-live="polite">
+        Đang hiển thị {specArticles.length.toLocaleString("vi-VN")} bài viết.
+      </p>
+    </div>
+
+    {dcKeys.length > 1 && (
+      <div class="ki-tabs" role="group" aria-label="Lọc theo loại bài viết">
+        <button type="button" class="dc-tab dc-active" data-dc="all" aria-pressed="true">
+          📋 Tất cả ({specArticles.length})
+        </button>
+        {dcKeys.map((dc) => {
+          const count = specArticles.filter((a) => (a.displayCategory || "bai-viet") === dc).length;
+          return (
+            <button type="button" class="dc-tab" data-dc={dc} aria-pressed="false">
+              {dcLabel[dc]} ({count})
+            </button>
+          );
+        })}
+      </div>
+    )}
+
+    <p id="spec-search-empty" class="ki-search-empty" hidden role="status">
+      Chưa tìm thấy bài viết phù hợp trong chuyên khoa này.
+    </p>
+
+    <div class="ki-article-grid" id="spec-article-grid">
+      {specArticles.map((a) => (
+        <div
+          data-article-card
+          data-dc={a.displayCategory || "bai-viet"}
+          data-article-search={articleSearchText(a)}
+        >
+          <ArticleCard
+            title={a.title}
+            slug={a.slug}
+            emoji={a.emoji}
+            description={a.description}
+            readTime={a.readTime}
+            date={a.date}
+            audience={a.audience}
+            tags={a.tags}
+            series={a.series}
+            specialty={a.specialty}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      var activeDc = 'all';
+      var searchInput = document.getElementById('spec-article-search');
+      var clearBtn = document.getElementById('spec-search-clear');
+      var summaryEl = document.getElementById('spec-search-summary');
+      var emptyEl = document.getElementById('spec-search-empty');
+      var cards = Array.from(document.querySelectorAll('#spec-article-grid [data-article-card]'));
+      var dcTabs = Array.from(document.querySelectorAll('.dc-tab'));
+
+      function normalizeText(value) {
+        return String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
+      }
+
+      function applyFilter() {
+        var query = normalizeText(searchInput && searchInput.value);
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var dc = card.getAttribute('data-dc') || 'bai-viet';
+          var text = normalizeText(card.getAttribute('data-article-search'));
+          var okDc = activeDc === 'all' || dc === activeDc;
+          var okQuery = !query || text.indexOf(query) !== -1;
+          var show = okDc && okQuery;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (clearBtn) clearBtn.hidden = !query;
+        if (emptyEl) emptyEl.hidden = visible !== 0;
+        if (summaryEl) {
+          summaryEl.textContent = 'Đang hiển thị ' + visible.toLocaleString('vi-VN') + ' / ' + cards.length.toLocaleString('vi-VN') + ' bài viết.';
+        }
+      }
+
+      dcTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDc = btn.getAttribute('data-dc') || 'all';
+          dcTabs.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('dc-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          applyFilter();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilter);
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          applyFilter();
+        });
+      }
+    })();
+  </script>
+
+  <style>
+    .ki-spec-page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+    }
+    .cta-alt-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      background: var(--card);
+    }
+    .cta-alt-btn:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; }
+    .ki-search-panel {
+      margin: 18px 0;
+      padding: 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      background: var(--bg-soft);
+    }
+    .ki-search-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .ki-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ki-search-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+    }
+    .ki-search-row input:focus {
+      border-color: var(--brand);
+      outline: 0;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .ki-search-clear {
+      min-height: 44px;
+      padding: 6px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .ki-search-summary { margin: 8px 0 0; color: var(--ink-tertiary); font-size: 0.8rem; }
+    .ki-search-empty {
+      margin: 0 0 16px;
+      padding: 14px;
+      border: 1px dashed var(--brand-light2);
+      border-radius: 12px;
+      background: var(--brand-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.86rem;
+    }
+    .ki-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .dc-tab {
+      min-height: 40px;
+      padding: 6px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dc-tab.dc-active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .ki-article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+  </style>
+</BaseLayout>

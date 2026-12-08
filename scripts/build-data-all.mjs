@@ -6,6 +6,7 @@ const steps = [
   { cmd: "npm", args: ["run", "build:astro"], label: "Generate dist/api-foods.json from Astro sources" },
   { cmd: "npm", args: ["run", "data:foods-slim"], label: "Build public/api/foods-slim.json from dist/api-foods.json" },
   { cmd: "npm", args: ["run", "data:foods-full"], label: "Build public/api/foods-full.json from dist/api-foods.json" },
+  { cmd: "node", args: ["scripts/build-recipes-slim.mjs"], label: "Build public/api/recipes-slim.json from dist/api-recipes.json" },
   { cmd: "node", args: ["scripts/build-ingredient-map.mjs"], label: "Build public/ingredient-map.json from dist API data" },
   { cmd: "npm", args: ["run", "data:search"], label: "Build public/api/search-index.json from current public API data" },
   { cmd: "npm", args: ["run", "build:astro"], label: "Copy regenerated public API files into dist" },

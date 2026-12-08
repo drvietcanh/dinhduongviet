@@ -64,6 +64,7 @@ const searchIntents = [
     let activeFilter = 'all';
     let query = '';
     let selectedIdx = -1;
+    let hasUserTyped = false;
 
     const $input = document.getElementById('searchInput');
     const $results = document.getElementById('results');
@@ -548,15 +549,27 @@ const searchIntents = [
     // Input handler with suggestions
     var debounceTimer;
     $input.addEventListener('input', function() {
+      hasUserTyped = true;
       clearTimeout(debounceTimer);
       $clear.style.display = this.value ? 'block' : 'none';
       renderSuggestions(this.value);
       debounceTimer = setTimeout(function() { render(); }, 120);
     });
 
-    // Focus: show suggestions
+    // Focus: show suggestions only when user actively focuses empty input or has typed
     $input.addEventListener('focus', function() {
-      renderSuggestions(this.value);
+      if (hasUserTyped || !this.value.trim()) {
+        renderSuggestions(this.value);
+      }
+    });
+
+    // Blur: close suggestions unless focus moved inside dropdown
+    $input.addEventListener('blur', function() {
+      setTimeout(function() {
+        if (!$suggestions.contains(document.activeElement)) {
+          setSuggestionsOpen(false);
+        }
+      }, 120);
     });
 
     // Click outside: close suggestions
@@ -604,6 +617,11 @@ const searchIntents = [
     // Keyboard navigation
     $input.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') { setSuggestionsOpen(false); return; }
+      if (e.key === 'Enter' && selectedIdx < 0) {
+        setSuggestionsOpen(false);
+        render();
+        return;
+      }
       var items = $suggestions.querySelectorAll('.sug-item');
       if (!items.length) return;
       if (e.key === 'ArrowDown') {
@@ -629,9 +647,8 @@ const searchIntents = [
       }
     });
 
-    // Focus if there's a value
+    // Show clear button if there's an initial query (do NOT auto-focus or auto-open suggestions)
     if ($input.value) {
-      $input.select();
       $clear.style.display = 'block';
     }
   })();
