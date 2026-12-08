@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
 import { foods, recipes } from "../../data/nutrition";
 import { calculateRecipe } from "../../lib/nutrition";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Nhật ký & Thống kê 7 ngày" },
+];
 
 const foodData = foods.map(f => ({
   id: f.id, slug: f.slug, name: f.name, category: f.category,
@@ -23,28 +30,43 @@ const recipeData = recipes.map(r => {
   };
 });
 ---
-<BaseLayout title="Nhật ký ăn uống | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày và tổng hợp dữ liệu dinh dưỡng ở mức tham khảo." canonical="/cong-cu/nhat-ky" robots="noindex,follow">
+<BaseLayout title="Nhật ký ăn uống & Thống kê 7 ngày | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày, tổng hợp dữ liệu dinh dưỡng và xem biểu đồ 7 ngày trên thiết bị." canonical="/cong-cu/nhat-ky" robots="noindex,follow" suppressBreadcrumbSchema={true}>
+  <PageHeader
+    variant="tool"
+    eyebrow="Theo dõi cá nhân"
+    title="Nhật ký ăn uống &amp; Thống kê 7 ngày"
+    description="Ghi lại bữa ăn hằng ngày và xem biểu đồ tổng hợp 7 ngày gần nhất lưu cục bộ trên trình duyệt."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  />
   <div id="mt-root">
-    <div style="margin-bottom:20px">
-      <h1>📓 Nhật ký ăn uống</h1>
-      <p style="color:var(--ink-secondary);">Ghi lại bữa ăn hằng ngày và xem tổng hợp dữ liệu đã nhập ở mức tham khảo, không thay thế tư vấn chuyên môn.</p>
+    <div style="margin-bottom:16px">
       <div class="mt-safety-note">
-        Nhật ký này lưu trên trình duyệt của bạn. Nếu bạn có bệnh nền, đang dùng thuốc, mang thai, là trẻ em, người cao tuổi hoặc cần chế độ ăn điều trị, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi dùng dữ liệu này để thay đổi chế độ ăn.
+        Nhật ký này chỉ lưu cục bộ trên trình duyệt của bạn. Nếu có bệnh nền, đang dùng thuốc, mang thai hoặc cần chế độ ăn điều trị, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.
+        <a href="/du-lieu-cua-toi" style="margin-left:8px;font-weight:700;color:var(--brand);">Quản lý &amp; sao lưu dữ liệu →</a>
       </div>
     </div>
 
+    <div class="mt-tabs" role="tablist" aria-label="Chế độ xem nhật ký">
+      <button type="button" role="tab" class="mt-tab is-active" id="mt-tab-btn-day" data-tab="day" aria-selected="true">Nhật ký ngày</button>
+      <button type="button" role="tab" class="mt-tab" id="mt-tab-btn-week" data-tab="week" aria-selected="false">Thống kê 7 ngày</button>
+    </div>
+
+    <div id="mt-status" class="mt-status" role="status" aria-live="polite" hidden></div>
+
+    <div id="mt-panel-day" role="tabpanel" aria-labelledby="mt-tab-btn-day">
     <div class="mt-nav">
-      <button type="button" class="mt-btn mt-btn-icon" id="mt-prev-date" title="Ngày trước">◀</button>
+      <button type="button" class="mt-btn mt-btn-icon" id="mt-prev-date" title="Ngày trước" aria-label="Ngày trước">◀</button>
       <div style="flex:1;text-align:center;">
         <label class="sr-only" for="mt-date">Ngày ghi nhật ký</label>
         <input type="date" id="mt-date" aria-label="Ngày ghi nhật ký" />
       </div>
-      <button type="button" class="mt-btn mt-btn-icon" id="mt-next-date" title="Ngày sau">▶</button>
+      <button type="button" class="mt-btn mt-btn-icon" id="mt-next-date" title="Ngày sau" aria-label="Ngày sau">▶</button>
       <button type="button" class="mt-btn" id="mt-today-btn">Hôm nay</button>
-      <button type="button" class="mt-btn" id="mt-copy-btn" title="Sao chép từ hôm qua" style="display:none;">📋 Hôm qua</button>
-      <button type="button" class="mt-btn" id="mt-export-csv" title="Xuất CSV tất cả nhật ký">📤 CSV</button>
-      <button type="button" class="mt-btn" id="mt-export-pdf" title="Xuất PDF ngày hiện tại">🖨️ PDF</button>
-      <button type="button" class="mt-btn" id="mt-clear-data" title="Xóa toàn bộ nhật ký đang lưu trên thiết bị">🗑️ Xóa dữ liệu</button>
+      <button type="button" class="mt-btn" id="mt-copy-btn" title="Sao chép từ hôm qua" style="display:none;">Sao chép hôm qua</button>
+      <button type="button" class="mt-btn" id="mt-export-csv" title="Xuất CSV tất cả nhật ký">Xuất CSV</button>
+      <button type="button" class="mt-btn" id="mt-export-pdf" title="Xuất PDF ngày hiện tại">In / PDF</button>
+      <button type="button" class="mt-btn" id="mt-clear-data" title="Xóa toàn bộ nhật ký đang lưu trên thiết bị">Xóa nhật ký</button>
     </div>
 
     <div class="mt-summary" id="mt-summary"></div>
@@ -53,6 +75,40 @@ const recipeData = recipes.map(r => {
 
     <div style="text-align:center;margin:20px 0;">
       <button type="button" class="mt-btn mt-add-btn" id="mt-add-btn">+ Thêm thực phẩm / món ăn</button>
+    </div>
+    </div>
+
+    <div id="mt-panel-week" role="tabpanel" aria-labelledby="mt-tab-btn-week" hidden>
+      <div id="mt-week-empty" class="mt-empty-banner" hidden>
+        <p>Chưa có dữ liệu nhật ký trong 7 ngày gần nhất.</p>
+      </div>
+      <div class="mt-week-cards">
+        <div class="mt-week-stat"><span class="muted">Trung bình năng lượng</span><strong id="wk-avg-calo">0 kcal</strong></div>
+        <div class="mt-week-stat"><span class="muted">Ngày cao nhất</span><strong id="wk-max-calo">0 kcal</strong></div>
+        <div class="mt-week-stat"><span class="muted">Trung bình Đạm / Carb / Béo</span><strong id="wk-avg-macros">0g P · 0g C · 0g F</strong></div>
+        <div class="mt-week-stat"><span class="muted">Số ngày đã ghi</span><strong id="wk-logged-days">0 / 7 ngày</strong></div>
+      </div>
+      <div id="wk-chart-card" class="mt-week-chart-card" hidden>
+        <div class="mt-week-chart-head">
+          <div>
+            <h2>Năng lượng 7 ngày qua (kcal)</h2>
+            <p class="muted" id="wk-target-status"></p>
+          </div>
+          <a href="/cong-cu/muc-tieu-dinh-duong" style="font-weight:700;color:var(--brand);font-size:0.88rem;">Chỉnh mục tiêu →</a>
+        </div>
+        <div id="wk-calo-chart" class="mt-svg-chart-wrap" role="img" aria-label="Biểu đồ năng lượng 7 ngày qua"></div>
+      </div>
+      <div id="wk-table-card" class="mt-week-chart-card" hidden>
+        <h2>Chi tiết 7 ngày gần nhất</h2>
+        <div style="overflow-x:auto;">
+          <table class="mt-daily-table">
+            <thead>
+              <tr><th>Ngày</th><th>Năng lượng</th><th>Đạm (P)</th><th>Carb (C)</th><th>Béo (F)</th></tr>
+            </thead>
+            <tbody id="wk-daily-tbody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -151,10 +207,31 @@ const recipeData = recipes.map(r => {
 
   function loadTargets() {
     try {
+      const v1Raw = localStorage.getItem("ddv_targets_v1");
+      if (v1Raw) {
+        const parsed = JSON.parse(v1Raw);
+        if (parsed && typeof parsed === "object") {
+          targets = {
+            kcal: parsed.kcal,
+            protein: parsed.proteinG,
+            carb: parsed.carbG,
+            fat: parsed.fatG,
+          };
+          return;
+        }
+      }
       const raw = localStorage.getItem(TARGET_SK);
       if (raw) targets = JSON.parse(raw);
     } catch (e) {}
     if (!targets || typeof targets !== "object" || Array.isArray(targets)) targets = {};
+  }
+
+  function showStatus(msg, isWarn) {
+    var statusEl = document.getElementById("mt-status");
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("is-warn", Boolean(isWarn));
+    statusEl.hidden = false;
   }
 
   function targetFor(key) {
@@ -376,17 +453,12 @@ const recipeData = recipes.map(r => {
     } else {
       var targetEmpty = document.createElement("p");
       targetEmpty.className = "mt-target-empty";
-      targetEmpty.textContent = "Chưa có mục tiêu số để đối chiếu. Bạn có thể lưu mốc năng lượng hoặc macro từ công cụ bên dưới.";
+      targetEmpty.textContent = "Chưa có mục tiêu số để đối chiếu. Bạn có thể thiết lập mốc năng lượng và macro tham khảo.";
       var targetLink = document.createElement("a");
-      targetLink.href = "/cong-cu/tinh-nang-luong";
-      targetLink.textContent = "Ước tính năng lượng tham khảo →";
-      var macroLink = document.createElement("a");
-      macroLink.href = "/cong-cu/tinh-macro";
-      macroLink.textContent = "Tính macro tham khảo →";
-      macroLink.style.marginLeft = "14px";
+      targetLink.href = "/cong-cu/muc-tieu-dinh-duong";
+      targetLink.textContent = "Thiết lập mục tiêu dinh dưỡng →";
       targetBox.appendChild(targetEmpty);
       targetBox.appendChild(targetLink);
-      targetBox.appendChild(macroLink);
     }
     el.appendChild(targetBox);
     el.appendChild(note);
@@ -510,8 +582,18 @@ const recipeData = recipes.map(r => {
     var info = document.createElement("div");
     info.className = "mt-item-info";
 
+    var found = lookupItem(it);
     var strong = document.createElement("strong");
-    strong.textContent = getName(it);
+    if (found && found.slug && (it.type === "food" || it.type === "recipe")) {
+      var link = document.createElement("a");
+      link.href = (it.type === "food" ? "/thuc-pham/" : "/mon-an/") + found.slug;
+      link.textContent = getName(it);
+      link.style.color = "var(--ink)";
+      link.style.textDecoration = "underline";
+      strong.appendChild(link);
+    } else {
+      strong.textContent = getName(it);
+    }
 
     var tag = document.createElement("span");
     tag.className = "mt-item-tag";
@@ -849,10 +931,11 @@ const recipeData = recipes.map(r => {
   }
 
   function deleteItem(slotId, idx) {
-    if (!confirm("Xóa mục này khỏi nhật ký?")) return;
     ensureDayLog(ds())[slotId].splice(idx, 1);
     save();
     render();
+    renderWeekTab();
+    showStatus("Đã xóa mục khỏi nhật ký.");
   }
 
   function copyFromYesterday() {
@@ -860,7 +943,7 @@ const recipeData = recipes.map(r => {
     y.setDate(y.getDate() - 1);
     var yl = log[fmt(y)];
     if (!yl) {
-      alert("Không có dữ liệu hôm qua");
+      showStatus("Không có dữ liệu hôm qua để sao chép.", true);
       return;
     }
     var target = ensureDayLog(ds());
@@ -871,18 +954,35 @@ const recipeData = recipes.map(r => {
     });
     save();
     render();
-    alert("✅ Đã sao chép từ " + dayLabel(y));
+    renderWeekTab();
+    showStatus("Đã sao chép thực đơn từ " + dayLabel(y) + ".");
   }
 
+  var clearArmed = false;
+  var clearTimer = null;
   function clearAllData() {
-    if (!confirm("Xóa toàn bộ nhật ký đang lưu trên thiết bị này?")) return;
+    var btn = document.getElementById("mt-clear-data");
+    if (!clearArmed) {
+      clearArmed = true;
+      if (btn) btn.textContent = "Nhấn lần nữa để xóa";
+      showStatus("Nhấn 'Nhấn lần nữa để xóa' trong 5 giây để xác nhận xóa toàn bộ nhật ký.", true);
+      clearTimer = setTimeout(function() {
+        clearArmed = false;
+        if (btn) btn.textContent = "Xóa nhật ký";
+      }, 5000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    if (btn) btn.textContent = "Xóa nhật ký";
     log = {};
     try {
       localStorage.removeItem(SK);
     } catch (e) {}
     render();
+    renderWeekTab();
     updateCopyBtn();
-    alert("✅ Đã xóa dữ liệu nhật ký lưu trên thiết bị.");
+    showStatus("Đã xóa toàn bộ dữ liệu nhật ký lưu trên thiết bị.");
   }
 
   function exportCSV() {
@@ -910,7 +1010,7 @@ const recipeData = recipes.map(r => {
       });
     });
     if (allData.length === 0) {
-      alert("Chưa có dữ liệu nhật ký");
+      showStatus("Chưa có dữ liệu nhật ký để xuất CSV.", true);
       return;
     }
     allData.sort(function(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
@@ -957,7 +1057,7 @@ const recipeData = recipes.map(r => {
 
     var win = window.open('', '_blank', 'width=700,height=600,scrollbars=yes');
     if (!win) {
-      alert('Trình duyệt chặn popup. Cho phép popup để xuất PDF.');
+      showStatus('Trình duyệt đang chặn cửa sổ bật lên (popup). Hãy cho phép popup để xuất PDF.', true);
       return;
     }
     win.document.write(h);
@@ -1011,11 +1111,136 @@ const recipeData = recipes.map(r => {
     if (document.getElementById("mt-overlay").style.display === "flex") return hideAddDialog();
   });
 
+  function renderWeekTab() {
+    var dates = [];
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date();
+      d.setDate(d.getDate() - i);
+      dates.push(d);
+    }
+    var stats = dates.map(function(d) {
+      var iso = fmt(d);
+      var dl = log[iso];
+      var has = hasEntries(dl);
+      var t = has ? sumDay(dl) : { kcal: 0, protein: 0, carb: 0, fat: 0 };
+      return {
+        iso: iso,
+        label: d.getDate() + "/" + (d.getMonth() + 1),
+        kcal: t.kcal || 0,
+        protein: t.protein || 0,
+        carb: t.carb || 0,
+        fat: t.fat || 0,
+        hasEntry: has,
+      };
+    });
+    var withData = stats.filter(function(s) { return s.hasEntry; });
+    var div = withData.length || 1;
+    var totalK = stats.reduce(function(a, s) { return a + s.kcal; }, 0);
+    var maxK = stats.reduce(function(a, s) { return Math.max(a, s.kcal); }, 0);
+    var avgP = withData.length ? Math.round(stats.reduce(function(a, s) { return a + s.protein; }, 0) / div) : 0;
+    var avgC = withData.length ? Math.round(stats.reduce(function(a, s) { return a + s.carb; }, 0) / div) : 0;
+    var avgF = withData.length ? Math.round(stats.reduce(function(a, s) { return a + s.fat; }, 0) / div) : 0;
+
+    var avgEl = document.getElementById("wk-avg-calo");
+    var maxEl = document.getElementById("wk-max-calo");
+    var macroEl = document.getElementById("wk-avg-macros");
+    var daysEl = document.getElementById("wk-logged-days");
+    if (avgEl) avgEl.textContent = (withData.length ? Math.round(totalK / div) : 0) + " kcal";
+    if (maxEl) maxEl.textContent = maxK + " kcal";
+    if (macroEl) macroEl.textContent = avgP + "g P · " + avgC + "g C · " + avgF + "g F";
+    if (daysEl) daysEl.textContent = withData.length + " / 7 ngày";
+
+    var emptyEl = document.getElementById("mt-week-empty");
+    var chartCard = document.getElementById("wk-chart-card");
+    var tableCard = document.getElementById("wk-table-card");
+    var hasAny = withData.length > 0;
+    if (emptyEl) emptyEl.hidden = hasAny;
+    if (chartCard) chartCard.hidden = !hasAny;
+    if (tableCard) tableCard.hidden = !hasAny;
+
+    var targetKcal = targetFor("kcal");
+    var statusTxt = document.getElementById("wk-target-status");
+    if (statusTxt) {
+      statusTxt.textContent = targetKcal
+        ? "Đường nét đứt là mục tiêu đã lưu (" + targetKcal + " kcal/ngày)."
+        : "Chưa đặt mục tiêu năng lượng.";
+    }
+
+    if (!hasAny) return;
+
+    var chartEl = document.getElementById("wk-calo-chart");
+    if (chartEl) {
+      var W = 680, H = 220, padL = 50, padR = 16, padT = 20, padB = 36;
+      var plotW = W - padL - padR, plotH = H - padT - padB;
+      var maxVal = Math.max(targetKcal || 0, maxK, 2000);
+      var yMax = Math.ceil((maxVal * 1.15) / 100) * 100 || 100;
+      var grid = [0, 0.25, 0.5, 0.75, 1].map(function(t) {
+        var val = Math.round(yMax * t);
+        var y = padT + plotH - t * plotH;
+        return '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="var(--line)" stroke-width="1" />' +
+               '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--ink-secondary)">' + val + '</text>';
+      }).join("");
+      var colW = plotW / stats.length;
+      var barW = Math.min(44, colW * 0.56);
+      var bars = stats.map(function(item, idx) {
+        var barH = Math.max(0, (item.kcal / yMax) * plotH);
+        var x = padL + idx * colW + (colW - barW) / 2;
+        var y = padT + plotH - barH;
+        var cx = padL + idx * colW + colW / 2;
+        return '<g><rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + barH + '" rx="6" fill="var(--brand)" opacity="' + (item.kcal > 0 ? "0.9" : "0.2") + '" />' +
+               '<text x="' + cx + '" y="' + Math.max(12, y - 6) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">' + (item.kcal > 0 ? item.kcal : "") + '</text>' +
+               '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">' + item.label + '</text></g>';
+      }).join("");
+      var targetLine = "";
+      if (targetKcal && targetKcal <= yMax) {
+        var ty = padT + plotH - (targetKcal / yMax) * plotH;
+        targetLine = '<line x1="' + padL + '" y1="' + ty + '" x2="' + (W - padR) + '" y2="' + ty + '" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" />';
+      }
+      chartEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="presentation">' + grid + bars + targetLine + '</svg>';
+    }
+
+    var tbody = document.getElementById("wk-daily-tbody");
+    if (tbody) {
+      tbody.innerHTML = stats.map(function(s) {
+        return "<tr><td><strong>" + s.label + "</strong></td><td>" + s.kcal + " kcal</td><td>" + s.protein + " g</td><td>" + s.carb + " g</td><td>" + s.fat + " g</td></tr>";
+      }).join("");
+    }
+  }
+
+  function setDiaryTab(tab, syncUrl) {
+    var target = tab === "week" ? "week" : "day";
+    document.querySelectorAll(".mt-tab").forEach(function(btn) {
+      var active = btn.getAttribute("data-tab") === target;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    var dayPanel = document.getElementById("mt-panel-day");
+    var weekPanel = document.getElementById("mt-panel-week");
+    if (dayPanel) dayPanel.hidden = target !== "day";
+    if (weekPanel) weekPanel.hidden = target !== "week";
+    if (target === "week") renderWeekTab();
+    if (syncUrl) {
+      var url = new URL(window.location.href);
+      if (target === "day") url.searchParams.delete("tab");
+      else url.searchParams.set("tab", target);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+
+  document.querySelectorAll(".mt-tab").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      setDiaryTab(btn.getAttribute("data-tab") || "day", true);
+    });
+  });
+
   document.addEventListener("DOMContentLoaded", function() {
     load();
     loadTargets();
     document.getElementById("mt-date").value = ds();
     render();
+    renderWeekTab();
+    var tabParam = new URLSearchParams(window.location.search).get("tab");
+    setDiaryTab(tabParam || "day", false);
   });
 })();
 </script>
@@ -1134,4 +1359,34 @@ const recipeData = recipes.map(r => {
     .mt-item { flex-wrap: wrap; }
     .mt-item-nutri { width: 100%; padding-left: 0; }
   }
+
+  .mt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .mt-tab {
+    min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--ink-secondary); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  }
+  .mt-tab.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #ffffff); }
+  .mt-status {
+    margin-bottom: 14px; padding: 10px 14px; border-radius: var(--radius);
+    border: 1px solid var(--brand); background: var(--bg-soft); color: var(--ink); font-size: 0.9rem;
+  }
+  .mt-status.is-warn { border-color: var(--amber, #d97706); }
+  .mt-empty-banner {
+    padding: 20px; border: 1px dashed var(--line); border-radius: 12px;
+    background: var(--bg-soft); text-align: center; margin-bottom: 16px;
+  }
+  .mt-week-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .mt-week-stat {
+    padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .mt-week-stat strong { font-size: 1.1rem; color: var(--brand); }
+  .mt-week-chart-card {
+    padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-bottom: 16px;
+  }
+  .mt-week-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .mt-week-chart-head h2, .mt-week-chart-card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  .mt-svg-chart-wrap svg { width: 100%; height: auto; display: block; }
+  .mt-daily-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .mt-daily-table th, .mt-daily-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
 </style>

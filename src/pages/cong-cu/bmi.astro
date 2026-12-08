@@ -1,32 +1,39 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "BMI & Tỷ lệ vòng eo" },
+];
 ---
 
 <BaseLayout
-  title="BMI tham khảo - Dinh dưỡng Việt"
-  description="Tính BMI tham khảo theo chiều cao và cân nặng, kèm lưu ý khi cần đánh giá thêm vòng eo, thành phần cơ thể và bối cảnh lâm sàng."
+  title="BMI & Tỷ lệ vòng eo/chiều cao - Dinh dưỡng Việt"
+  description="Tính BMI tham khảo theo chuẩn châu Á và chỉ số vòng eo/chiều cao (#vong-eo), kèm lưu ý khi cần đánh giá thành phần cơ thể."
   canonical="/cong-cu/bmi"
+  suppressBreadcrumbSchema={true}
 >
-  <section>
-    <span class="badge">📊 Công cụ</span>
-    <h1>Tính BMI tham khảo</h1>
-    <p class="lead">
-      Nhập chiều cao và cân nặng để tính BMI tham khảo. Đây là công cụ sàng lọc
-      nhanh cho người lớn, dùng để đọc cùng vòng eo, thành phần cơ thể và bối
-      cảnh sức khỏe, không thay thế đánh giá lâm sàng hoặc tư vấn cá thể.
-    </p>
-  </section>
+  <PageHeader
+    variant="tool"
+    eyebrow="Hồ sơ & mục tiêu"
+    title="Tính BMI &amp; Tỷ lệ vòng eo/chiều cao"
+    description="Sàng lọc nhanh cho người lớn theo cân nặng, chiều cao và vòng eo. Kết quả chỉ mang tính tham khảo, không thay thế đánh giá lâm sàng."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  />
 
-  <div class="disclaimer">
-    ⚠️ <strong>Lưu ý:</strong> BMI chỉ là chỉ số tham khảo. Kết quả cần được
-    hiểu cùng tuổi, giới, vòng eo, thành phần cơ thể và bối cảnh sức khỏe.
-  </div>
+  <Callout variant="warning" title="Lưu ý phạm vi">
+    BMI và tỷ lệ vòng eo/chiều cao là chỉ số sàng lọc tham khảo. Không tự điều chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị chỉ dựa trên các chỉ số này.
+  </Callout>
 
-  <section class="section card">
-    <h2>Nhập số liệu</h2>
+  <section class="section card" style="margin-top: 16px;">
+    <h2>1. Tính BMI tham khảo</h2>
     <p class="muted">
-      Công thức dùng trong công cụ này: <strong>BMI = cân nặng (kg) / (chiều
-      cao (m))²</strong>.
+      Công thức: <strong>BMI = cân nặng (kg) / (chiều cao (m))²</strong>.
     </p>
 
     <div class="grid two form-grid">
@@ -60,15 +67,22 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       Hỗ trợ nhập số thập phân bằng dấu chấm hoặc dấu phẩy.
     </p>
 
-    <button type="button" id="calc-btn" class="cc-btn full-width-button">
-      Tính BMI tham khảo
-    </button>
+    <div class="bmi-actions">
+      <button type="button" id="calc-btn" class="cc-btn">
+        Tính BMI tham khảo
+      </button>
+      <button type="button" id="save-bmi-profile" class="bmi-save-btn">
+        <Icon name="check-circle" size={18} />
+        <span>Lưu vào hồ sơ</span>
+      </button>
+    </div>
 
     <p id="form-message" class="form-message" role="alert" hidden></p>
+    <p id="profile-save-status" class="bmi-save-status" role="status" aria-live="polite" hidden></p>
   </section>
 
   <section id="result-section" class="section card animate-result result-card" tabindex="-1" aria-live="polite" style="display:none;">
-    <h2>Kết quả tham khảo</h2>
+    <h2>Kết quả BMI tham khảo</h2>
     <div class="grid two">
       <div class="stat">
         <span class="muted">BMI tham khảo</span>
@@ -83,26 +97,59 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     <p id="bmi-note" class="result-note"></p>
   </section>
 
+  <section id="vong-eo" class="section card">
+    <h2>2. Chỉ số vòng eo / chiều cao (WHtR)</h2>
+    <p class="muted">
+      Công thức: <strong>vòng eo (cm) ÷ chiều cao (cm)</strong>. Đây là tham chiếu sàng lọc dựa trên chu vi cơ thể; công cụ chủ động không ước tính % mỡ cơ thể từ vòng eo hay cân điện trở vì sai số lớn ở người cao tuổi, thai kỳ, trẻ em hoặc người có phù.
+    </p>
+
+    <form id="whtr-form" class="grid two form-grid">
+      <div>
+        <label for="whtr-waist">Vòng eo (cm)</label>
+        <input id="whtr-waist" class="cc-input" type="number" min="30" max="250" step="0.1" value="80" inputmode="decimal" />
+      </div>
+      <div>
+        <label for="whtr-height">Chiều cao (cm)</label>
+        <input id="whtr-height" class="cc-input" type="number" min="100" max="250" step="0.1" value="165" inputmode="decimal" />
+      </div>
+      <div class="bmi-actions" style="grid-column: 1 / -1;">
+        <button type="submit" class="cc-btn">Tính tỷ lệ vòng eo/chiều cao</button>
+        <button type="button" id="save-waist-profile" class="bmi-save-btn">
+          <Icon name="check-circle" size={18} />
+          <span>Lưu vòng eo vào hồ sơ</span>
+        </button>
+      </div>
+    </form>
+
+    <div id="whtr-result" class="result-note" aria-live="polite" style="margin-top: 14px;">
+      <strong id="whtr-value" style="font-size: 1.35rem; color: var(--brand);">-</strong>
+      <p id="whtr-formula" class="muted" style="margin: 6px 0 0;"></p>
+      <p id="whtr-note" style="margin: 6px 0 0;"></p>
+    </div>
+    <p id="waist-save-status" class="bmi-save-status" role="status" aria-live="polite" hidden></p>
+  </section>
+
   <section class="section card">
-    <h2>Giới hạn của BMI</h2>
+    <h2>Giới hạn của BMI &amp; ước tính mỡ cơ thể</h2>
     <ul class="safe-list">
-      <li>BMI không phản ánh trực tiếp mỡ, cơ, phù hoặc phân bố mỡ cơ thể.</li>
+      <li>BMI không phản ánh trực tiếp tỷ lệ mỡ, khối cơ, tình trạng phù hay phân bố mỡ nội tạng.</li>
       <li>Kết quả có thể kém phù hợp với vận động viên, người cao tuổi, thai kỳ và trẻ em.</li>
-      <li>BMI chỉ là bước sàng lọc ban đầu, không phải chẩn đoán bệnh hoặc mục tiêu điều trị.</li>
+      <li>Các phương pháp ước tính % mỡ (cân điện trở, kẹp mỡ, công thức chu vi) chịu ảnh hưởng bởi lượng nước cơ thể và kỹ thuật đo; khi cần đánh giá chuyên sâu, nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.</li>
     </ul>
   </section>
 
   <section class="section card">
-    <h2>Khi nào nên hỏi nhân viên y tế</h2>
-    <p class="muted">
-      Nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng nếu bạn có bệnh nền, đang dùng
-      thuốc, thay đổi cân nặng nhanh, đang mang thai, là trẻ em, có rối loạn ăn
-      uống hoặc cần mục tiêu điều trị cá nhân.
-    </p>
-    <p class="muted">
-      Không tự điều chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị chỉ dựa
-      trên BMI.
-    </p>
+    <h2>Bước tiếp theo</h2>
+    <div class="bmi-next-links">
+      <a class="bmi-next-link" href="/cong-cu/muc-tieu-dinh-duong">
+        <strong>Mục tiêu dinh dưỡng</strong>
+        <span>Đặt mục tiêu năng lượng và macro từ chiều cao, cân nặng vừa nhập</span>
+      </a>
+      <a class="bmi-next-link" href="/cong-cu/tinh-nhu-cau-dam">
+        <strong>Tính nhu cầu đạm</strong>
+        <span>Ước tính lượng đạm tham khảo theo cân nặng và bối cảnh</span>
+      </a>
+    </div>
   </section>
 </BaseLayout>
 
@@ -112,8 +159,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     font-weight: 600;
     margin-bottom: 4px;
   }
-
-  /* Removed old input and btn styles since they are in BaseLayout */
 
   .stat {
     margin-bottom: 8px;
@@ -127,9 +172,43 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     margin-top: 10px;
   }
 
-  .full-width-button {
-    width: 100%;
+  .bmi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 16px;
+  }
+
+  .bmi-actions .cc-btn {
+    flex: 1 1 200px;
+    min-height: 44px;
+  }
+
+  .bmi-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex: 1 1 180px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid var(--brand);
+    border-radius: 8px;
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.94rem;
+    cursor: pointer;
+  }
+
+  .bmi-save-status {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--brand);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-size: 0.88rem;
   }
 
   .result-card {
@@ -150,8 +229,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     margin-top: 12px;
     padding: 10px 12px;
     border-radius: var(--radius);
-    background: #fff7ed;
-    color: #9a3412;
+    background: var(--bg-soft);
+    border: 1px solid var(--red, #dc2626);
+    color: var(--ink);
   }
 
   .result-note {
@@ -172,7 +252,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     margin-top: 8px;
   }
 
-  /* Status badge for Asian BMI */
   .status-badge {
     display: inline-block;
     padding: 4px 12px;
@@ -181,39 +260,78 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     font-weight: 700;
     color: white !important;
   }
-  .status-blue { background: #3b82f6; }
-  .status-green { background: #10b981; }
-  .status-orange { background: #f59e0b; }
-  .status-red { background: #ef4444; }
+  .status-blue { background: #2563eb; }
+  .status-green { background: #047857; }
+  .status-orange { background: #b45309; }
+  .status-red { background: #b91c1c; }
   .bmi-footnote {
     font-size: 0.82rem;
+  }
+
+  .bmi-next-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .bmi-next-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .bmi-next-link:hover {
+    border-color: var(--brand);
+  }
+
+  .bmi-next-link span {
+    color: var(--ink-secondary);
+    font-size: 0.84rem;
   }
 </style>
 
 <script>
-  const weightInput = document.getElementById("weight");
-  const heightInput = document.getElementById("height");
+  import { calculateWaistToHeightRatio } from "../../lib/waist-to-height";
+  import { readProfile, writeProfile } from "../../lib/user-store";
+
+  const weightInput = document.getElementById("weight") as HTMLInputElement | null;
+  const heightInput = document.getElementById("height") as HTMLInputElement | null;
   const calcButton = document.getElementById("calc-btn");
+  const saveBmiBtn = document.getElementById("save-bmi-profile");
+  const profileSaveStatus = document.getElementById("profile-save-status");
   const resultSection = document.getElementById("result-section");
   const bmiValue = document.getElementById("bmi-value");
   const bmiMeaning = document.getElementById("bmi-meaning");
   const bmiNote = document.getElementById("bmi-note");
   const formMessage = document.getElementById("form-message");
 
-  function normalizeNumber(rawValue) {
-    if (typeof rawValue !== "string") {
-      return Number.NaN;
-    }
+  // Waist-to-height elements
+  const whtrForm = document.getElementById("whtr-form");
+  const whtrWaist = document.getElementById("whtr-waist") as HTMLInputElement | null;
+  const whtrHeight = document.getElementById("whtr-height") as HTMLInputElement | null;
+  const whtrValue = document.getElementById("whtr-value");
+  const whtrFormula = document.getElementById("whtr-formula");
+  const whtrNote = document.getElementById("whtr-note");
+  const saveWaistBtn = document.getElementById("save-waist-profile");
+  const waistSaveStatus = document.getElementById("waist-save-status");
 
+  function normalizeNumber(rawValue: string) {
+    if (typeof rawValue !== "string") return Number.NaN;
     const normalized = rawValue.trim().replace(",", ".");
-    if (!normalized) {
-      return Number.NaN;
-    }
-
+    if (!normalized) return Number.NaN;
     return Number.parseFloat(normalized);
   }
 
-  function setMessage(message) {
+  function setMessage(message: string) {
+    if (!formMessage) return;
     formMessage.textContent = message;
     formMessage.hidden = !message;
     [weightInput, heightInput].forEach((input) => {
@@ -222,13 +340,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   }
 
   function clearResult() {
-    resultSection.style.display = "none";
-    bmiValue.textContent = "—";
-    bmiMeaning.textContent = "—";
-    bmiNote.textContent = "";
+    if (resultSection) resultSection.style.display = "none";
+    if (bmiValue) bmiValue.textContent = "—";
+    if (bmiMeaning) bmiMeaning.textContent = "—";
+    if (bmiNote) bmiNote.textContent = "";
   }
 
-  calcButton?.addEventListener("click", () => {
+  function runBmi(scrollToResult = true) {
     setMessage("");
     clearResult();
 
@@ -294,15 +412,100 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       description = "Cân nặng của bạn nằm trong phạm vi béo phì, có thể tăng nguy cơ mắc các bệnh mạn tính như tim mạch, đái tháo đường và mỡ máu. Hãy tham khảo ý kiến bác sĩ hoặc chuyên khoa dinh dưỡng để nhận hướng dẫn giảm cân khoa học.";
     }
 
-    bmiValue.textContent = `${bmi.toFixed(1)}`;
-    bmiMeaning.textContent = classification;
-    bmiMeaning.className = `status-badge ${alertClass}`;
-    bmiNote.innerHTML = `<strong>Lời khuyên y khoa:</strong> ${description}<br><br><span class="muted bmi-footnote">*Tiêu chuẩn phân loại theo Hiệp hội Đái tháo đường Tây Thái Bình Dương (IDI/WPRO) dành cho người trưởng thành châu Á.</span>`;
-    resultSection.style.display = "block";
-    window.scrollTo({
-      top: resultSection.offsetTop - 20,
-      behavior: "smooth",
-    });
-    resultSection.focus({ preventScroll: true });
+    if (bmiValue) bmiValue.textContent = `${bmi.toFixed(1)}`;
+    if (bmiMeaning) {
+      bmiMeaning.textContent = classification;
+      bmiMeaning.className = `status-badge ${alertClass}`;
+    }
+    if (bmiNote) {
+      bmiNote.innerHTML = `<strong>Lời khuyên y khoa:</strong> ${description}<br><br><span class="muted bmi-footnote">*Tiêu chuẩn phân loại theo Hiệp hội Đái tháo đường Tây Thái Bình Dương (IDI/WPRO) dành cho người trưởng thành châu Á.</span>`;
+    }
+    if (resultSection) {
+      resultSection.style.display = "block";
+      if (scrollToResult) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+          top: resultSection.offsetTop - 20,
+          behavior: reduced ? "auto" : "smooth",
+        });
+        resultSection.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  calcButton?.addEventListener("click", () => runBmi(true));
+
+  saveBmiBtn?.addEventListener("click", () => {
+    const weight = normalizeNumber(weightInput?.value ?? "");
+    const height = normalizeNumber(heightInput?.value ?? "");
+    if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(height) || height < 50) {
+      if (profileSaveStatus) {
+        profileSaveStatus.hidden = false;
+        profileSaveStatus.textContent = "Vui lòng nhập cân nặng và chiều cao (cm) hợp lệ trước khi lưu.";
+      }
+      return;
+    }
+    writeProfile({ weightKg: weight, heightCm: height });
+    if (whtrHeight) whtrHeight.value = String(height);
+    renderWhtr();
+    if (profileSaveStatus) {
+      profileSaveStatus.hidden = false;
+      profileSaveStatus.textContent = `Đã lưu chiều cao ${height} cm và cân nặng ${weight} kg vào hồ sơ trình duyệt.`;
+    }
   });
+
+  function renderWhtr() {
+    if (!whtrWaist || !whtrHeight || !whtrValue || !whtrFormula || !whtrNote) return;
+    const waist = Number.parseFloat(whtrWaist.value);
+    const height = Number.parseFloat(whtrHeight.value);
+    const result = calculateWaistToHeightRatio(waist, height);
+    if (!result.ok) {
+      whtrValue.textContent = "-";
+      whtrFormula.textContent = result.error ?? "";
+      whtrNote.textContent = result.interpretation;
+      return;
+    }
+    whtrValue.textContent = `Tỷ lệ: ${result.ratio?.toFixed(2)}`;
+    whtrFormula.textContent = `Phép tính: ${result.formula}`;
+    whtrNote.textContent = result.interpretation;
+  }
+
+  whtrForm?.addEventListener("input", renderWhtr);
+  whtrForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    renderWhtr();
+  });
+
+  saveWaistBtn?.addEventListener("click", () => {
+    const waist = Number.parseFloat(whtrWaist?.value ?? "");
+    const height = Number.parseFloat(whtrHeight?.value ?? "");
+    const result = calculateWaistToHeightRatio(waist, height);
+    if (!result.ok) {
+      if (waistSaveStatus) {
+        waistSaveStatus.hidden = false;
+        waistSaveStatus.textContent = result.error ?? "Số đo chưa hợp lệ.";
+      }
+      return;
+    }
+    writeProfile({ waistCm: waist, heightCm: height });
+    if (waistSaveStatus) {
+      waistSaveStatus.hidden = false;
+      waistSaveStatus.textContent = `Đã lưu vòng eo ${waist} cm và chiều cao ${height} cm vào hồ sơ trình duyệt.`;
+    }
+  });
+
+  // Prefill from user-store
+  const profile = readProfile();
+  if (profile) {
+    if (profile.weightKg && weightInput) weightInput.value = String(profile.weightKg);
+    if (profile.heightCm) {
+      if (heightInput) heightInput.value = String(profile.heightCm);
+      if (whtrHeight) whtrHeight.value = String(profile.heightCm);
+    }
+    if (profile.waistCm && whtrWaist) whtrWaist.value = String(profile.waistCm);
+    if (profile.weightKg && profile.heightCm) {
+      runBmi(false);
+    }
+  }
+  renderWhtr();
 </script>

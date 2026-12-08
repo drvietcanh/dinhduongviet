@@ -1,9 +1,29 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
 
 const title = "Tương tác thuốc - thực phẩm | Dinh dưỡng Việt";
 const description =
-  "Tra cứu một số cặp thuốc - thực phẩm thường gặp, nguồn tham khảo và lưu ý cần hỏi bác sĩ hoặc dược sĩ.";
+  "Tra cứu các cặp thuốc - thực phẩm thường gặp, checklist an toàn khi dùng thuốc và lưu ý cần hỏi bác sĩ hoặc dược sĩ.";
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Tương tác thuốc - thực phẩm" },
+];
+
+const situations = [
+  ["general", "Chỉ muốn đọc lưu ý chung"],
+  ["prescription", "Đang dùng thuốc theo toa"],
+  ["many", "Dùng nhiều thuốc cùng lúc"],
+  ["blood", "Thuốc chống đông hoặc thuốc tim mạch"],
+  ["diabetes", "Thuốc đái tháo đường hoặc đường huyết"],
+  ["pressure", "Thuốc huyết áp hoặc thuốc lợi tiểu"],
+  ["thyroid", "Thuốc tuyến giáp"],
+  ["antibiotic", "Thuốc kháng sinh"],
+  ["pain", "Thuốc giảm đau hoặc kháng viêm"],
+  ["pregnancy", "Mang thai, cho con bú, trẻ em hoặc người cao tuổi"],
+  ["symptom", "Có triệu chứng bất thường sau khi dùng thuốc"],
+];
 
 const riskGroups = [
   "Đang dùng thuốc theo toa hoặc thuốc dùng dài ngày cho bệnh mạn tính",
@@ -134,17 +154,16 @@ const interactionCards = [
 ] as const;
 ---
 
-<BaseLayout title={title} description={description} canonical="/cong-cu/tuong-tac-thuoc-thuc-pham" robots="noindex,follow">
+<BaseLayout title={title} description={description} canonical="/cong-cu/tuong-tac-thuoc-thuc-pham" suppressBreadcrumbSchema={true}>
+  <PageHeader
+    variant="tool"
+    eyebrow="An toàn & sàng lọc"
+    title="Tương tác thuốc – thực phẩm"
+    description="Tra nhanh các cặp thuốc - thực phẩm thường gặp ở người bệnh mạn tính Việt Nam và chuẩn bị checklist câu hỏi trước khi gặp bác sĩ hoặc dược sĩ."
+    breadcrumbs={breadcrumbs}
+    emitBreadcrumbSchema={true}
+  />
   <main class="drug-food-page">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Bảng tra cứu có nguồn</p>
-      <h1 id="page-title">Tương tác thuốc - thực phẩm</h1>
-      <p class="lead">
-        Tra nhanh các cặp thuốc - thực phẩm thường gặp ở người bệnh mạn tính Việt Nam.
-        Nội dung giúp bạn chuẩn bị câu hỏi, không chấm nguy cơ cá nhân và không thay thế
-        tờ hướng dẫn thuốc, bác sĩ hoặc dược sĩ.
-      </p>
-    </section>
 
     <section class="warning-band" aria-label="Lưu ý quan trọng">
       <h2>Khi nào cần hỏi chuyên môn?</h2>
@@ -250,6 +269,23 @@ const interactionCards = [
       </p>
     </section>
 
+    <section id="an-toan-dung-thuoc" class="tool-panel" aria-labelledby="situation-title">
+      <div class="panel-copy">
+        <p class="eyebrow">Checklist an toàn dùng thuốc</p>
+        <h2 id="situation-title">Chọn tình huống gần nhất</h2>
+        <p>Chọn bối cảnh dùng thuốc để xem gợi ý thông tin cần chuẩn bị trước khi trao đổi với bác sĩ hoặc dược sĩ.</p>
+      </div>
+      <div class="safety-form">
+        <label for="situation">Tình huống hiện tại</label>
+        <select id="situation" name="situation" style="min-height: 44px; padding: 8px 12px; border: 1px solid var(--card-border); border-radius: var(--radius); background: var(--bg); color: var(--ink); font-size: 1rem;">
+          {situations.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+        <div id="situation-note" class="result-panel" aria-live="polite" style="margin-top: 8px;">
+          <p style="margin:0;">Không tự thay đổi cách dùng thuốc hoặc liều dùng dựa trên trang này. Mang danh sách thuốc và thực phẩm bổ sung khi đi khám.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="prep-section" aria-labelledby="prep-title">
       <div>
         <p class="eyebrow">Chuẩn bị khi đi hỏi</p>
@@ -301,6 +337,34 @@ const interactionCards = [
         applyFilter();
         search.focus();
       });
+
+      const qParam = new URLSearchParams(window.location.search).get("q");
+      if (qParam) {
+        search.value = qParam;
+        applyFilter();
+      }
+
+      const situationSel = document.getElementById("situation");
+      const situationNote = document.getElementById("situation-note");
+      const situationMessages = {
+        general: "Mang danh sách thuốc, thực phẩm bổ sung và đồ uống thường dùng để hỏi bác sĩ hoặc dược sĩ.",
+        prescription: "Kiểm tra nhãn thuốc xem cần uống lúc đói hay sau ăn; không tự ngưng thuốc khi chưa hỏi người kê đơn.",
+        many: "Dùng nhiều thuốc làm tăng nguy cơ trùng thành phần hoặc tương tác hấp thu; nên rà soát toàn bộ toa cùng dược sĩ.",
+        blood: "Với thuốc chống đông hoặc tim mạch, giữ lượng rau lá xanh ổn định và hỏi bác sĩ trước khi dùng thêm thảo dược/vitamin K.",
+        diabetes: "Tránh uống rượu bia lúc đói hoặc bỏ bữa khi đang dùng insulin/thuốc hạ đường huyết.",
+        pressure: "Hỏi bác sĩ về muối thay thế chứa kali và lượng nước/natri phù hợp với thuốc huyết áp hoặc lợi tiểu.",
+        thyroid: "Thuốc tuyến giáp thường cần uống lúc đói và cách xa viên canxi, sắt hoặc cà phê theo hướng dẫn dược sĩ.",
+        antibiotic: "Một số kháng sinh giảm hấp thu khi uống cùng sữa, canxi, sắt hoặc kẽm; kiểm tra khoảng cách giờ uống trên nhãn.",
+        pain: "Hỏi bác sĩ nếu dùng thuốc giảm đau kháng viêm dài ngày hoặc kèm bệnh dạ dày, thận, tim mạch.",
+        pregnancy: "Thai kỳ, trẻ nhỏ và người cao tuổi cần xác nhận liều và tương tác trực tiếp với bác sĩ.",
+        symptom: "Nếu có triệu chứng bất thường (chóng mặt, phát ban, tụt đường huyết, bầm tím lạ), liên hệ cơ sở y tế ngay."
+      };
+      if (situationSel instanceof HTMLSelectElement && situationNote) {
+        situationSel.addEventListener("change", () => {
+          const msg = situationMessages[situationSel.value] || situationMessages.general;
+          situationNote.innerHTML = `<p style="margin:0;">${msg}</p>`;
+        });
+      }
     })();
   </script>
 

@@ -24,16 +24,16 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       "BMI là chỉ số sàng lọc cho người lớn, dùng để đọc cùng vòng eo, thành phần cơ thể và bối cảnh lâm sàng, không dùng như chẩn đoán độc lập.",
     formulas: [
       {
-        label: "Công thức",
+        label: "Công thức BMI",
         value: "BMI = cân nặng (kg) / [chiều cao (m)]²",
       },
       {
-        label: "Ngưỡng đang dùng (IDI/WPRO châu Á)",
+        label: "Ngưỡng BMI châu Á (IDI/WPRO)",
         value: "<18.5 gầy, 18.5–22.9 bình thường, 23–24.9 thừa cân, 25–29.9 béo phì độ I, >=30 béo phì độ II",
       },
       {
-        label: "Đối chiếu WHO toàn cầu",
-        value: "Ngưỡng quốc tế phổ biến dùng >=25 thừa cân và >=30 béo phì",
+        label: "Tỷ lệ vòng eo/chiều cao (#vong-eo)",
+        value: "WHtR = vòng eo (cm) ÷ chiều cao (cm); chỉ số sàng lọc chu vi cơ thể, không quy đổi % mỡ",
       },
     ],
     guidance: [
@@ -72,46 +72,23 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "NIDDK - Eating, Diet, & Nutrition for Diabetes", url: "https://www.niddk.nih.gov/health-information/diabetes/overview/eating-diet-nutrition" },
     ],
   },
-  "tinh-carb": {
-    slug: "tinh-carb",
-    status: "Tính carbohydrate · có nguồn",
-    summary:
-      "Trang này cộng carbohydrate theo thực phẩm/món ăn từ dữ liệu hiện có để hỗ trợ học đếm carb. Nó không đổi thành chế độ điều trị và không dùng như mốc bắt buộc cho mọi bữa ăn.",
-    formulas: [
-      {
-        label: "Quy đổi cốt lõi",
-        value: "carb món = carb/100g x khối lượng ăn vào / 100",
-      },
-      {
-        label: "Số phần carb",
-        value: "số phần carb ≈ tổng carb / 15 g",
-      },
-    ],
-    guidance: [
-      "Cùng một món nhưng khẩu phần khác nhau có thể cho tổng carb rất khác.",
-      "Mốc 15 g/phần carb là quy ước giáo dục, không phải mục tiêu bắt buộc cho mọi người.",
-    ],
-    notFor: [
-      "Không dùng số carb này để tự chỉnh insulin hoặc thuốc hạ đường huyết mà chưa được hướng dẫn.",
-    ],
-    sources: [
-      { label: "CDC - Carb Counting", url: "https://www.cdc.gov/diabetes/managing/eat-well/carb-counting.html" },
-      { label: "ADA - Carbohydrate Counting", url: "https://diabetes.org/food-nutrition/understanding-carbs/carb-counting" },
-    ],
-  },
   "tinh-gl-bua-an": {
     slug: "tinh-gl-bua-an",
-    status: "Công thức tham khảo",
+    status: "Công thức tham khảo (GL & Carb)",
     summary:
-      "Công cụ ước tính tải lượng đường huyết từ GI và carbohydrate khả dụng trong khẩu phần. Kết quả dùng để đọc và so sánh tương đối, không dự báo đường huyết cá nhân.",
+      "Công cụ ước tính tải lượng đường huyết (GL) từ GI và carbohydrate khả dụng, đồng thời hỗ trợ đếm phần carb (15g/phần) cho bữa ăn.",
     formulas: [
       {
-        label: "Công thức",
+        label: "Công thức GL",
         value: "GL = GI × carbohydrate khả dụng trong khẩu phần (g) ÷ 100",
       },
       {
-        label: "Phân loại giáo dục",
+        label: "Phân loại GL giáo dục",
         value: "GL thấp ≤ 10, trung bình > 10 đến < 20, cao ≥ 20",
+      },
+      {
+        label: "Đếm Carb (?tab=carb)",
+        value: "carb món = carb/100g × khối lượng (g) ÷ 100; 1 phần carb ≈ 15 g",
       },
     ],
     guidance: [
@@ -199,65 +176,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
     ],
   },
-  "tinh-nang-luong": {
-    slug: "tinh-nang-luong",
-    status: "Ước tính năng lượng · có công thức",
-    summary:
-      "Trang ước tính năng lượng nghỉ theo Mifflin-St Jeor rồi nhân hệ số hoạt động để tham khảo tổng tiêu hao mỗi ngày; đây không phải phép đo chuyển hóa.",
-    formulas: [
-      {
-        label: "Năng lượng nghỉ nam",
-        value: "10 x cân nặng (kg) + 6.25 x chiều cao (cm) - 5 x tuổi + 5",
-      },
-      {
-        label: "Năng lượng nghỉ nữ",
-        value: "10 x cân nặng (kg) + 6.25 x chiều cao (cm) - 5 x tuổi - 161",
-      },
-      {
-        label: "TDEE",
-        value: "Năng lượng nghỉ ước tính × hệ số hoạt động",
-      },
-    ],
-    guidance: [
-      "Dùng như mốc mở đầu cho người trưởng thành tương đối ổn định về sức khỏe.",
-      "Khi mục tiêu là thay đổi cân nặng, nên theo dõi lại sau 2-4 tuần thay vì cố giữ cứng một con số.",
-    ],
-    notFor: [
-      "Không dùng để tự kê mức ăn điều trị cho thai kỳ, bệnh cấp, ICU, rối loạn ăn uống, suy dinh dưỡng nặng hoặc vận động viên chuyên biệt.",
-    ],
-    sources: [
-      { label: "Mifflin et al. - Phương trình ước tính năng lượng nghỉ", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
-      { label: "NIDDK - Body Weight Planner (phạm vi người lớn)", url: "https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" },
-      { label: "Dietary Guidelines for Americans 2020-2025", url: "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf" },
-    ],
-  },
-  "tinh-macro": {
-    slug: "tinh-macro",
-    status: "Tính macro · có công thức",
-    summary:
-      "Macro ở đây là bước quy đổi giáo dục từ tổng kcal sang gram đạm, tinh bột và béo theo các preset phổ thông, không phải toa điều trị cá nhân.",
-    formulas: [
-      {
-        label: "Quy đổi năng lượng",
-        value: "1 g đạm = 4 kcal, 1 g carb = 4 kcal, 1 g béo = 9 kcal",
-      },
-      {
-        label: "Cách tính gram",
-        value: "gram = (tổng kcal x tỷ lệ %) / hệ số kcal mỗi gram",
-      },
-    ],
-    guidance: [
-      "Các preset hiện giữ trong vùng phổ thông để dễ học cách phân bổ khẩu phần.",
-      "Đạm thực phẩm và gram thịt/cơm là hai khái niệm khác nhau; cần quy đổi qua bảng thành phần.",
-    ],
-    notFor: [
-      "Không dùng preset này thay cho chỉ định macro trong bệnh thận, đái tháo đường phức tạp, nuôi ăn y học hoặc chế độ ăn điều trị chuyên biệt.",
-    ],
-    sources: [
-      { label: "NIH/NCBI - Dietary Reference Intakes", url: "https://www.ncbi.nlm.nih.gov/books/NBK610333/" },
-      { label: "Dietary Guidelines for Americans 2020-2025", url: "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf" },
-    ],
-  },
   "tinh-calo-tieu-thu": {
     slug: "tinh-calo-tieu-thu",
     status: "Ước tính calo vận động · có công thức",
@@ -314,79 +232,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     sources: [
       { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
       { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
-    ],
-  },
-  "so-sanh-bua-an": {
-    slug: "so-sanh-bua-an",
-    status: "So sánh thành phần bữa ăn",
-    summary:
-      "Trang này so các bữa ăn/món ăn theo khẩu phần đã chọn để nhìn nhanh khác biệt về năng lượng và macro. Nó hỗ trợ lựa chọn thực đơn, không thay thế tư vấn dinh dưỡng cá thể.",
-    formulas: [
-      {
-        label: "Tổng dưỡng chất món",
-        value: "dưỡng chất món = Σ (dưỡng chất nguyên liệu/100 g × khối lượng nguyên liệu g)",
-      },
-      {
-        label: "Đọc chênh lệch",
-        value: "chênh lệch = giá trị món A − giá trị món B, trên cùng dữ liệu khẩu phần",
-      },
-    ],
-    guidance: [
-      "Cùng một món nhưng khẩu phần khác nhau có thể đảo thứ tự so sánh, nên cần xem cả gram thật.",
-      "Nếu một bữa có nhiều nước chấm, topping hoặc món phụ, giá trị hiển thị vẫn chỉ là ước tính theo dữ liệu đầu vào.",
-    ],
-    notFor: [
-      "Không dùng để tự đổi thuốc, tự tính bù năng lượng hay áp cho người bệnh cần thực đơn điều trị chuyên biệt.",
-    ],
-    sources: [
-      { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
-      { label: "NIH/NCBI - Dietary Reference Intakes", url: "https://www.ncbi.nlm.nih.gov/books/NBK610333/" },
-    ],
-  },
-  "khau-phan-don-gian": {
-    slug: "khau-phan-don-gian",
-    status: "Khẩu phần tham khảo",
-    summary:
-      "Trang này chỉ minh họa cách gọi khẩu phần bằng chén, muỗng, lát, miếng hoặc ly để người đọc hình dung nhanh. Nó không phải bảng khẩu phần điều trị và không đủ để cá thể hóa.",
-    formulas: [
-      {
-        label: "Logic quy đổi",
-        value: "Một đơn vị gia dụng chỉ là mô tả hình dung; khi tính dinh dưỡng phải dùng khối lượng gram thực tế của khẩu phần.",
-      },
-    ],
-    guidance: [
-      "Cùng một tên khẩu phần có thể khác nhau giữa gia đình, quán ăn và nhãn sản phẩm.",
-      "Các ví dụ nên được đọc như ngôn ngữ giao tiếp nhanh, không phải mốc tuyệt đối.",
-    ],
-    notFor: [
-      "Không dùng để tự chốt lượng ăn cho bệnh thận, tim mạch, đái tháo đường, thai kỳ hoặc trẻ em.",
-    ],
-    sources: [
-      { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
-      { label: "CDC - Carb Counting", url: "https://www.cdc.gov/diabetes/managing/eat-well/carb-counting.html" },
-    ],
-  },
-  "khau-phan-viet-clinical": {
-    slug: "khau-phan-viet-clinical",
-    status: "Đánh giá khẩu phần",
-    summary:
-      "Trang này so khẩu phần món Việt theo dữ liệu có sẵn để xem năng lượng và macro ở mức giáo dục. Nó vẫn cần đọc cùng cờ an toàn vì không thay thế đánh giá lâm sàng.",
-    formulas: [
-      {
-        label: "Quy đổi lõi",
-        value: "chỉ số khẩu phần = dữ liệu/100g x gram thực ăn / 100",
-      },
-    ],
-    guidance: [
-      "Giá trị hiển thị phụ thuộc dữ liệu món, công thức và khối lượng đã nhập.",
-      "Nên xem cùng cờ cần cá thể hóa, nhất là khi có bệnh nền hoặc thuốc đang dùng.",
-    ],
-    notFor: [
-      "Không dùng để tự ra phác đồ ăn điều trị hoặc tự chỉnh thuốc, insulin hay lợi tiểu.",
-    ],
-    sources: [
-      { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
-      { label: "NIH/NCBI - Dietary Reference Intakes", url: "https://www.ncbi.nlm.nih.gov/books/NBK610333/" },
     ],
   },
   "nhat-ky": {
@@ -466,64 +311,16 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "USDA FoodKeeper", url: "https://www.foodkeeperapp.com/" },
     ],
   },
-  "ti-le-mo-co-the": {
-    slug: "ti-le-mo-co-the",
-    status: "Chỉ số vòng eo/chiều cao có nguồn",
-    summary:
-      "Trang tính vòng eo ÷ chiều cao như một chỉ số sàng lọc đơn giản, đồng thời giải thích vì sao không suy diễn chỉ số này thành % mỡ cơ thể.",
-    formulas: [
-      { label: "Vòng eo/chiều cao", value: "Vòng eo (cm) ÷ chiều cao (cm)" },
-    ],
-    guidance: [
-      "Chỉ số vòng eo/chiều cao không phải % mỡ và không được dùng để chẩn đoán.",
-      "Các phương pháp chu vi cơ thể, cân điện trở sinh học và kẹp mỡ đều có sai số và phụ thuộc cách đo.",
-      "Nếu cần theo dõi thay đổi theo thời gian, nên giữ cùng một phương pháp và điều kiện đo thay vì so chéo quá nhiều thiết bị.",
-    ],
-    notFor: [
-      "Không dùng riêng % mỡ ước tính để tự chẩn đoán, tự đặt mục tiêu điều trị hoặc đánh giá thai kỳ, trẻ em, vận động viên và người có phù.",
-    ],
-    sources: [
-      { label: "NIH/NCBI - Body Composition In The Military Services", url: "https://www.ncbi.nlm.nih.gov/books/NBK235939/" },
-      { label: "PMC - Circumference-Based Predictions of Body Fat Revisited", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9008774/" },
-      { label: "Health.mil - Body Composition Testing", url: "https://www.health.mil/Reference-Center/Reports/2023/08/24/Body-Composition-Testing" },
-    ],
-  },
-  "muc-tieu-can-nang": {
-    slug: "muc-tieu-can-nang",
-    status: "Bộ lọc an toàn và ước tính tham khảo",
-    summary:
-      "Công cụ phân tầng an toàn, sau đó hiện năng lượng nghỉ/mức duy trì và khoảng carbohydrate/chất béo theo AMDR cho người lớn tương đối khỏe; không tự tạo mức thâm hụt hoặc dư năng lượng.",
-    formulas: [
-      { label: "REE Mifflin-St Jeor nam", value: "10 × kg + 6,25 × cm − 5 × tuổi + 5" },
-      { label: "REE Mifflin-St Jeor nữ", value: "10 × kg + 6,25 × cm − 5 × tuổi − 161" },
-      { label: "Mức duy trì", value: "REE × hệ số hoạt động (thấp 1,20; vừa 1,55)" },
-      { label: "Carbohydrate AMDR", value: "45–65% năng lượng ÷ 4 kcal/g" },
-      { label: "Chất béo AMDR", value: "20–35% năng lượng ÷ 9 kcal/g" },
-    ],
-    guidance: [
-      "BMI và các cờ lâm sàng chỉ dùng để sàng lọc xem có nên dừng tự dùng công cụ hay không.",
-      "Chỉ người lớn không có cờ nguy cơ và không có mục tiêu giảm/tăng cân mới nhận năng lượng nghỉ, mức duy trì và AMDR; khoảng đạm vẫn là khoảng giáo dục.",
-    ],
-    notFor: [
-      "Không dùng tool này để tự đặt tốc độ giảm cân, tự chỉnh thuốc hoặc tự xây chế độ điều trị cho bệnh nền phức tạp.",
-    ],
-    sources: [
-      { label: "CDC - Adult BMI Categories", url: "https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html" },
-      { label: "Mifflin et al. - Phương trình ước tính năng lượng nghỉ", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
-      { label: "NIDDK - Body Weight Planner (phạm vi người lớn)", url: "https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" },
-      { label: "NIH/NCBI - Dietary Reference Intakes", url: "https://www.ncbi.nlm.nih.gov/books/NBK610333/" },
-    ],
-  },
   "muc-tieu-dinh-duong": {
     slug: "muc-tieu-dinh-duong",
-    status: "Bộ lọc an toàn và ước tính tham khảo",
+    status: "Bộ lọc an toàn, BMR/TDEE & Macro",
     summary:
-      "Công cụ ưu tiên phân tầng an toàn, rồi hiện năng lượng nghỉ/mức duy trì và khoảng carbohydrate/chất béo AMDR chỉ trong bối cảnh người lớn tương đối khỏe.",
+      "Công cụ ưu tiên phân tầng an toàn, ước tính năng lượng nghỉ (Mifflin-St Jeor), TDEE và quy đổi khoảng carbohydrate/chất béo/đạm theo AMDR và preset phổ thông.",
     formulas: [
       { label: "REE Mifflin-St Jeor nam", value: "10 × kg + 6,25 × cm − 5 × tuổi + 5" },
       { label: "REE Mifflin-St Jeor nữ", value: "10 × kg + 6,25 × cm − 5 × tuổi − 161" },
-      { label: "Mức duy trì", value: "REE × hệ số hoạt động (thấp 1,20; vừa 1,55)" },
-      { label: "Carbohydrate/chất béo", value: "AMDR: 45–65% và 20–35% năng lượng" },
+      { label: "Mức duy trì (TDEE)", value: "REE × hệ số hoạt động (1,20 đến 1,90)" },
+      { label: "Quy đổi Macro (Atwater)", value: "1 g protein = 4 kcal; 1 g carb = 4 kcal; 1 g fat = 9 kcal (AMDR Carb 45–65%, Fat 20–35%)" },
     ],
     guidance: [
       "Mục tiêu hiện tại là chặn bớt các tình huống dễ bị hiểu quá tay, nhất là khi có CKD, lọc máu, thai kỳ, sụt cân nhanh hoặc thuốc phức tạp.",
@@ -564,13 +361,17 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
   },
   "duong-do-uong": {
     slug: "duong-do-uong",
-    status: "Tra cứu đồ uống · có nguồn",
+    status: "Tra cứu đồ uống & Đường tự do WHO",
     summary:
-      "Trang này dùng dữ liệu khẩu phần hiển thị để giúp đọc nhãn và so sánh gram đường trong đồ uống phổ biến. Không phải mọi gram đường ở đây đều là added sugar chính xác theo từng hãng.",
+      "Trang kết hợp tra cứu gram đường trong đồ uống phổ biến và quy đổi tỷ lệ đường tự do theo khuyến nghị WHO (<10% và <5% năng lượng/ngày).",
     formulas: [
       {
-        label: "Logic tra cứu",
-        value: "Tra cứu trực tiếp số gram đường theo khẩu phần tham khảo cố định của 26 đồ uống phổ biến; không tự nhân chia theo ml người dùng nhập.",
+        label: "Tra cứu đồ uống",
+        value: "Tra cứu trực tiếp số gram đường theo khẩu phần tham khảo cố định của 26 đồ uống phổ biến.",
+      },
+      {
+        label: "Tỷ lệ đường tự do WHO (#duong-tu-do)",
+        value: "Năng lượng đường (kcal) = đường tự do (g) × 4; Tỷ lệ (%) = (năng lượng đường / kcal ngày) × 100 (mốc WHO <10%, <5%)",
       },
     ],
     guidance: [
@@ -687,29 +488,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "NIDDK - Diabetes Tests and Diagnosis", url: "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis" },
     ],
   },
-  "tuong-tac-thuoc": {
-    slug: "tuong-tac-thuoc",
-    status: "Hướng dẫn an toàn · có nguồn",
-    summary:
-      "Trang giúp chuẩn bị câu hỏi cần trao đổi với bác sĩ hoặc dược sĩ; không chấm mức độ tương tác cho một đơn thuốc cá nhân.",
-    formulas: [
-      {
-        label: "Logic an toàn",
-        value: "Tra cứu theo cặp thuốc–thực phẩm và mức cảnh báo đã biên tập; không suy diễn tương tác cho tên thuốc chưa khớp.",
-      },
-    ],
-    guidance: [
-      "Ưu tiên mang đủ tên thuốc, hàm lượng, giờ uống, thực phẩm bổ sung và bệnh nền khi cần kiểm tra tương tác.",
-      "Nếu có chóng mặt, chảy máu, khó thở, mẩn nặng hoặc lơ mơ sau khi dùng thuốc, cần liên hệ y tế ngay.",
-    ],
-    notFor: [
-      "Không dùng trang này để tự phối hợp thuốc mới, tự ngừng thuốc hoặc tự đổi liều.",
-    ],
-    sources: [
-      { label: "MedlinePlus - Drug Reactions and Interactions", url: "https://medlineplus.gov/drugreactions.html" },
-      { label: "DailyMed - Official Drug Labels", url: "https://dailymed.nlm.nih.gov/dailymed/" },
-    ],
-  },
   "tuong-tac-thuoc-thuc-pham": {
     slug: "tuong-tac-thuoc-thuc-pham",
     status: "Bảng tra cứu có nguồn, không cá thể hóa",
@@ -741,39 +519,27 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "FDA - Potassium chloride food labeling", url: "https://www.fda.gov/food/hfp-constituent-updates/fda-issues-final-guidance-potassium-chloride-food-labeling" },
     ],
   },
-  "bang-xep-hang": {
-    slug: "bang-xep-hang",
-    status: "Tra cứu và sắp xếp dữ liệu",
-    summary: "Trang sắp xếp các thực phẩm theo một dưỡng chất trên mỗi 100 g; không tính ra chỉ số sức khỏe hay khuyến nghị lượng ăn.",
+  "danh-gia-bua-an": {
+    slug: "danh-gia-bua-an",
+    status: "Đánh giá khẩu phần Việt",
+    summary:
+      "Trang này cộng năng lượng và đa lượng của bữa ăn Việt theo khối lượng gram nhập vào, đồng thời áp dụng bộ lọc cờ lâm sàng để nhận diện trường hợp cần cá thể hóa.",
     formulas: [
       {
-        label: "Thứ hạng",
-        value: "xếp hạng = sắp xếp giá trị dưỡng chất/100 g theo chiều tăng hoặc giảm được chọn; giá trị bằng nhau giữ đồng hạng",
+        label: "Quy đổi lõi",
+        value: "chỉ số khẩu phần = dữ liệu/100g × gram thực ăn ÷ 100",
       },
     ],
     guidance: [
-      "Thứ hạng chỉ có ý nghĩa trong cùng một dưỡng chất, cùng đơn vị 100 g và cùng phạm vi dữ liệu đang hiển thị.",
-      "Thực phẩm đứng đầu một dưỡng chất không tự động phù hợp với mọi chế độ ăn hoặc bệnh nền.",
+      "Giá trị hiển thị phụ thuộc dữ liệu món, công thức và khối lượng đã nhập.",
+      "Nên xem cùng cờ cần cá thể hóa, nhất là khi có bệnh nền hoặc thuốc đang dùng.",
     ],
-    notFor: ["Không dùng thứ hạng thay cho khẩu phần cá thể, chẩn đoán hoặc thực đơn điều trị."],
+    notFor: [
+      "Không dùng để tự ra phác đồ ăn điều trị hoặc tự chỉnh thuốc, insulin hay lợi tiểu.",
+    ],
     sources: [
-      { label: "Viện Dinh dưỡng - Giá trị dinh dưỡng thực phẩm", url: "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham" },
-    ],
-  },
-  "danh-gia-bua-an": {
-    slug: "danh-gia-bua-an",
-    status: "Trang chọn công cụ",
-    summary: "Đây là hub dẫn tới công cụ tính carb, GL, đạm, nước và đánh giá khẩu phần; bản thân trang không tính chỉ số dinh dưỡng.",
-    formulas: [
-      {
-        label: "Logic điều hướng",
-        value: "Trang chỉ chuyển lựa chọn của người dùng sang công cụ chuyên biệt; không tự cộng hoặc xếp hạng dữ liệu tại hub.",
-      },
-    ],
-    guidance: ["Mỗi công cụ con có công thức, nguồn và giới hạn riêng; cần đọc đúng phạm vi của công cụ đã chọn."],
-    notFor: ["Không xem hub như một máy tính tổng hợp hay khuyến nghị điều trị."],
-    sources: [
-      { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+      { label: "USDA FoodData Central", url: "https://fdc.nal.usda.gov/" },
+      { label: "NIH/NCBI - Dietary Reference Intakes", url: "https://www.ncbi.nlm.nih.gov/books/NBK610333/" },
     ],
   },
   "danh-sach-di-cho": {
@@ -808,28 +574,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
       { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
     ],
   },
-  "ke-hoach-bua-an": {
-    slug: "ke-hoach-bua-an",
-    status: "Gợi ý kế hoạch bữa ăn",
-    summary: "Trang gợi ý ba món theo thời điểm ăn từ thư viện công thức; năng lượng và đa lượng được cộng từ dữ liệu của từng món mẫu, không đặt mục tiêu cá nhân.",
-    formulas: [
-      {
-        label: "Tổng dinh dưỡng hiển thị",
-        value: "Tổng mỗi chất = tổng giá trị của ba khẩu phần món mẫu được gợi ý",
-      },
-    ],
-    guidance: [
-      "Lựa chọn bệnh nền chỉ bật lời nhắc an toàn; công cụ không cá thể hóa món theo chẩn đoán hoặc thuốc.",
-      "Giá trị bữa ăn lấy từ thư viện công thức và thay đổi theo khẩu phần, nguyên liệu, nước dùng, gia vị và cách chế biến thực tế.",
-      "Tùy chọn món chay dựa trên nhãn phân loại của công thức; vẫn cần kiểm tra nguyên liệu thực tế.",
-    ],
-    notFor: ["Không dùng kế hoạch này thay cho thực đơn cá thể hóa cho bệnh nền hoặc điều trị."],
-    sources: [
-      { label: "Viện Dinh dưỡng - Tra cứu giá trị dinh dưỡng thực phẩm", url: "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham" },
-      { label: "Bảng thành phần thực phẩm Việt Nam 2007", url: "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/VTN_FCT_2007.pdf" },
-      { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
-    ],
-  },
   "lap-thuc-don-tuan": {
     slug: "lap-thuc-don-tuan",
     status: "Gợi ý thực đơn tuần",
@@ -848,16 +592,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     notFor: ["Không dùng thực đơn tuần như phác đồ giảm cân hay dinh dưỡng điều trị."],
     sources: [
       { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
-    ],
-  },
-  "so-sanh": {
-    slug: "so-sanh",
-    status: "Trang chọn công cụ so sánh",
-    summary: "Đây là hub dẫn tới so sánh thực phẩm hoặc bữa ăn; bản thân trang không thực hiện phép tính hoặc xếp hạng sức khỏe.",
-    guidance: ["Kết quả ở các công cụ con phải được đọc cùng đơn vị, khối lượng và trạng thái chế biến."],
-    notFor: ["Không dùng hub để kết luận thực phẩm phù hợp bệnh lý."],
-    sources: [
-      { label: "Viện Dinh dưỡng - Giá trị dinh dưỡng thực phẩm", url: "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham" },
     ],
   },
   "them-thuc-pham-dong-goi": {
@@ -920,33 +654,6 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     ],
     sources: [
       { label: "WHO - Carbohydrate intake for adults and children", url: "https://www.who.int/publications/i/item/9789240073593" },
-      { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
-    ],
-  },
-  "tinh-duong-tu-do": {
-    slug: "tinh-duong-tu-do",
-    status: "Ước tính đường tự do · có nguồn",
-    summary:
-      "Công cụ quy đổi lượng đường tự do nhập vào thành tỷ lệ phần trăm trên tổng năng lượng mỗi ngày và đối chiếu với ngưỡng khuyến nghị của WHO, không phải mục tiêu điều trị cá nhân.",
-    formulas: [
-      {
-        label: "Quy đổi năng lượng từ đường",
-        value: "Năng lượng từ đường (kcal) = đường tự do (g) × 4; tỷ lệ (%) = (năng lượng từ đường / tổng năng lượng ngày) × 100",
-      },
-      {
-        label: "Ngưỡng tham khảo WHO",
-        value: "Dưới 10% tổng năng lượng/ngày; giảm xuống dưới 5% có thể đem lại thêm lợi ích sức khỏe",
-      },
-    ],
-    guidance: [
-      "Đường tự do gồm đường thêm vào thực phẩm/đồ uống và đường tự nhiên trong mật ong, si-rô, nước ép trái cây và nước ép cô đặc.",
-      "Không cộng toàn bộ đường nội tại trong trái cây nguyên quả tươi hoặc sữa chưa thêm đường.",
-    ],
-    notFor: [
-      "Không dùng thay thế kế hoạch ăn uống cá nhân cho người bệnh đái tháo đường, trẻ nhỏ, người suy dinh dưỡng hoặc đang điều trị bệnh lý chuyển hóa.",
-    ],
-    sources: [
-      { label: "WHO - Sugars intake for adults and children", url: "https://www.who.int/publications/i/item/9789241549028" },
       { label: "WHO - Healthy Diet", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
     ],
   },

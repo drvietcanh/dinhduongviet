@@ -61,11 +61,16 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
 
   <script is:inline id="fiber-data" type="application/json" set:html={data}></script>
   <script>
+    import { readTargets } from "../../lib/user-store";
     const foods = JSON.parse(document.getElementById("fiber-data")?.textContent || "[]");
     const selected = [];
     const list = document.getElementById("food-list");
     const search = document.getElementById("food-search");
-    const target = document.getElementById("target-input");
+    const target = document.getElementById("target-input") as HTMLInputElement | null;
+    const savedTargets = readTargets();
+    if (savedTargets?.fiberG && target) {
+      target.value = String(savedTargets.fiberG);
+    }
     const total = document.getElementById("total-fiber");
     const fill = document.getElementById("progress-fill");
     const note = document.getElementById("progress-note");

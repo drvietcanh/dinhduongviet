@@ -223,6 +223,19 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       WATER_GLOBAL_SAFETY_NOTE,
       WATER_ACUTE_SAFETY_NOTE,
     } from "../../lib/water-intake-calculator";
+    import { readProfile } from "../../lib/user-store";
+
+    const savedProfile = readProfile();
+    if (savedProfile?.weightKg) {
+      const wEl = document.getElementById("weight") as HTMLInputElement | null;
+      if (wEl) wEl.value = String(savedProfile.weightKg);
+    }
+    if (savedProfile?.activity) {
+      const aEl = document.getElementById("activity") as HTMLSelectElement | null;
+      if (aEl && ["low", "moderate", "high"].includes(savedProfile.activity)) {
+        aEl.value = savedProfile.activity;
+      }
+    }
 
     const redFlagIds = [
       "heartFailure",

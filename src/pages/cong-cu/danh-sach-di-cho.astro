@@ -255,6 +255,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       recipes = r.filter(rec => rec.ingredients && rec.ingredients.length > 0);
       foods = f;
       maybeLoadWeekPlan();
+      const addParam = new URLSearchParams(window.location.search).get("add");
+      if (addParam) {
+        addParam.split(",").forEach((raw) => {
+          const slug = raw.trim().replace(/^recipe:/, "");
+          const match = recipes.find((rec) => rec.slug === slug);
+          if (match) {
+            selectedCounts[match.slug] = (selectedCounts[match.slug] || 0) + 1;
+            showStatus(`Đã thêm "${match.name}" vào danh sách đi chợ.`);
+          }
+        });
+      }
       renderRecipes();
       updateList();
     }).catch(() => {

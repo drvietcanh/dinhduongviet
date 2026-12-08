@@ -144,6 +144,16 @@ const desc = "Ước tính kcal tiêu hao từ cân nặng, thời gian và ho�
 
   <script is:inline>
   (function() {
+    try {
+      var rawProf = localStorage.getItem('ddv_profile_v1');
+      if (rawProf) {
+        var prof = JSON.parse(rawProf);
+        if (prof && prof.weightKg) {
+          var wInput = document.getElementById('weight');
+          if (wInput && !wInput.value) wInput.value = String(prof.weightKg);
+        }
+      }
+    } catch (e) {}
     var METS = {
       'walk-slow': 2.8, 'walk-moderate': 3.8, 'walk-fast': 5.0,
       'jog': 7.0, 'run': 9.8, 'sprint': 11.5,

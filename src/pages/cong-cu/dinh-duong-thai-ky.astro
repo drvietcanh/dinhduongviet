@@ -119,9 +119,16 @@ const prepItems = [
 
   <script>
     import { calculatePregnancyNutrition } from "../../lib/pregnancy-nutrition";
+    import { readProfile } from "../../lib/user-store";
 
     const get = (id) => document.getElementById(id);
     const ageEl = get("pregnancy-age"); const heightEl = get("pregnancy-height"); const preWeightEl = get("pregnancy-pre-weight"); const weekEl = get("pregnancy-week"); const typeEl = get("pregnancy-type"); const currentWeightEl = get("pregnancy-current-weight"); const riskEl = get("pregnancy-risk"); const errorEl = get("pregnancy-input-error"); const resultEl = get("pregnancy-result"); const modeEl = get("pregnancy-mode"); const bodyEl = get("pregnancy-result-body");
+    const savedProfile = readProfile();
+    if (savedProfile) {
+      if (savedProfile.age && ageEl) (ageEl as HTMLInputElement).value = String(Math.min(50, Math.max(14, savedProfile.age)));
+      if (savedProfile.heightCm && heightEl) (heightEl as HTMLInputElement).value = String(savedProfile.heightCm);
+      if (savedProfile.weightKg && preWeightEl) (preWeightEl as HTMLInputElement).value = String(savedProfile.weightKg);
+    }
     const fmt = (value, digits = 1) => Number(value).toLocaleString("vi-VN", { maximumFractionDigits: digits });
     const range = (item) => item ? `${fmt(item.min)}–${fmt(item.max)} ${item.unit}` : "Chưa hiển thị";
     const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
