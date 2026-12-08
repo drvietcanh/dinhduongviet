@@ -197,6 +197,7 @@ const EXTRA_SITEMAP_EXCLUDED_PATHS = [
   "/cong-cu/nhat-ky",
   "/cong-cu/them-thuc-pham-dong-goi",
   "/du-lieu-cua-toi",
+  "/offline",
 ];
 
 const THIN_ARTICLE_PATHS = [

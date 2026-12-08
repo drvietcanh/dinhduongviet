@@ -59,6 +59,12 @@ for idx, m in enumerate(matches):
     )
     raw_title = (t_match.group(1) if t_match.group(1) is not None else t_match.group(2)) if t_match else slug
     title = unescape_js_string(raw_title)
+    d_match = re.search(
+        r"""(?:"description"|'description'|description)\s*:\s*(?:"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)')""",
+        ctx,
+    )
+    raw_desc = (d_match.group(1) if d_match.group(1) is not None else d_match.group(2)) if d_match else ''
+    desc = unescape_js_string(raw_desc)
     s_match = re.search(r"""(?:"series"|'series'|series)\s*:\s*["']([^"']+)["']""", ctx)
     series = s_match.group(1) if s_match else ''
     url = f'/dung-tin-ngay/{slug}/' if series == 'dung-tin-ngay' else f'/kien-thuc-dinh-duong/{slug}/'
@@ -67,6 +73,7 @@ for idx, m in enumerate(matches):
         'slug': slug,
         'url': url,
         'name': title,
+        'description': desc,
         'category': 'Bài viết'
     }
     if series:
