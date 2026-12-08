@@ -1,6 +1,31 @@
 import fs from "node:fs";
+import { registerHooks } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+
+let tsHooksRegistered = false;
+function ensureExtensionlessTsResolution() {
+  if (tsHooksRegistered) return;
+  tsHooksRegistered = true;
+  registerHooks({
+    resolve(specifier, context, nextResolve) {
+      if (
+        (specifier.startsWith("./") || specifier.startsWith("../")) &&
+        !path.extname(specifier) &&
+        context.parentURL?.startsWith("file:")
+      ) {
+        const parentPath = fileURLToPath(context.parentURL);
+        for (const ext of [".ts", ".mts", ".mjs", ".js"]) {
+          const candidate = path.resolve(path.dirname(parentPath), `${specifier}${ext}`);
+          if (fs.existsSync(candidate)) {
+            return nextResolve(pathToFileURL(candidate).href, context);
+          }
+        }
+      }
+      return nextResolve(specifier, context);
+    },
+  });
+}
 
 const root = process.cwd();
 
@@ -136,6 +161,7 @@ function countTemplateParts(article, qa, bodyHtmlOrSrc, bodyText, sources) {
 }
 
 export async function runContentChecks({ strict = false, slugs = null, silent = false } = {}) {
+  ensureExtensionlessTsResolution();
   const articlesMod = await import(pathToFileURL(path.join(root, "src", "data", "articles.ts")).href);
   const practicalQaMod = await import(pathToFileURL(path.join(root, "src", "data", "practical-qa.ts")).href);
   const articles = articlesMod.articles || [];
