@@ -128,7 +128,7 @@ const dataValues = Object.fromEntries(
     gap: 8px;
   }
   .dri-footnote {
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
     color: var(--ink-tertiary);
     margin-top: 8px;
   }
@@ -138,22 +138,28 @@ const dataValues = Object.fromEntries(
     font-weight: 500; cursor: pointer; transition: all var(--transition);
   }
   .dri-gen-btn:hover { border-color: var(--brand); }
-  .dri-gen-btn.active { background: var(--brand); border-color: var(--brand); color: white; }
+  .dri-gen-btn.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #ffffff); }
+  [data-theme="dark"] .dri-gen-btn.active { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #052e1f); }
   .dri-row { display: flex; align-items: center; gap: 8px; }
-  .dri-label { min-width: 120px; font-size: 0.82rem; display: flex; justify-content: space-between; gap: 6px; }
+  .dri-label { min-width: 120px; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 6px; }
   .dri-label span:first-child { color: var(--ink); font-weight: 500; }
   .dri-label span:last-child { color: var(--ink-tertiary); }
   .dri-bar-bg { flex: 1; height: 12px; background: var(--line-light); border-radius: 999px; overflow: hidden; }
   .dri-bar { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
-  .dri-pct { min-width: 40px; text-align: right; font-size: 0.82rem; font-weight: 600; color: var(--ink-secondary); }
+  .dri-pct { min-width: 40px; text-align: right; font-size: 0.85rem; font-weight: 600; color: var(--ink-secondary); }
   [data-theme="dark"] .dri-bar-bg { background: #242a23; }
+  @media (max-width: 768px) {
+    .dri-gen-btn {
+      min-height: 44px;
+    }
+  }
   @media (max-width: 640px) {
     .dri-gender-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
     }
     .dri-gen-btn {
-      min-height: 40px;
+      min-height: 44px;
       width: 100%;
       text-align: center;
     }
@@ -166,14 +172,14 @@ const dataValues = Object.fromEntries(
     .dri-label {
       min-width: 0;
       grid-column: 1 / -1;
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
     }
     .dri-bar-bg {
       min-width: 0;
     }
     .dri-pct {
       min-width: 34px;
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
     }
   }
 </style>

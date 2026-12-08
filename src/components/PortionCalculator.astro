@@ -6,16 +6,29 @@ const {
   nutrients,
   baseAmountG,
   defaultAmountG,
-  title = "Đổi khẩu phần"
+  title = "Đổi khẩu phần",
+  foodId,
+  servingWeightG,
+  servingLabel,
 } = Astro.props as {
   nutrients: NutrientValues;
   baseAmountG: number;
   defaultAmountG: number;
   title?: string;
+  foodId?: string;
+  servingWeightG?: number;
+  servingLabel?: string;
 };
 
+const hasQuickServing = typeof servingWeightG === "number" && Number.isFinite(servingWeightG) && servingWeightG > 0;
+const quickServingText = hasQuickServing
+  ? (servingLabel
+      ? (servingLabel.includes(String(servingWeightG)) ? servingLabel : `${servingLabel} (${servingWeightG}g)`)
+      : `1 phần (${servingWeightG}g)`)
+  : "";
+
 const id = `portion-${Math.random().toString(36).slice(2)}`;
-const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detailNutrients, baseAmountG });
+const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detailNutrients, baseAmountG, foodId: foodId || "" });
 ---
 
 <div class="card portion-calculator" id={id}>
@@ -24,7 +37,18 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
   <div class="search-row">
     <input type="number" min="1" step="1" value={defaultAmountG} aria-label="Khối lượng gram" data-portion-input />
     <button class="button secondary" type="button" data-reset>Đặt lại</button>
+    {foodId && (
+      <button class="button portion-diary-btn" type="button" data-add-diary>Thêm vào nhật ký</button>
+    )}
   </div>
+  {hasQuickServing && (
+    <div class="portion-presets">
+      <button type="button" class="portion-preset-btn" data-serving-grams={servingWeightG}>
+        Chọn nhanh: {quickServingText}
+      </button>
+    </div>
+  )}
+  <p class="portion-diary-status" data-diary-status hidden aria-live="polite"></p>
   <p class="muted portion-current">Đang tính cho <strong data-current-amount>{defaultAmountG}</strong>g.</p>
   <table class="table portion-table">
     <thead>
@@ -50,12 +74,28 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
     const payloadEl = root.querySelector("[data-portion-payload]");
     const input = root.querySelector("[data-portion-input]");
     const reset = root.querySelector("[data-reset]");
+    const addDiaryBtn = root.querySelector("[data-add-diary]");
+    const diaryStatus = root.querySelector("[data-diary-status]");
+    const presetBtns = root.querySelectorAll("[data-serving-grams]");
     const current = root.querySelector("[data-current-amount]");
     const body = root.querySelector("[data-portion-body]");
     if (!payloadEl || !input || !reset || !current || !body) return;
 
     const payload = JSON.parse(payloadEl.textContent || "{}");
     const defaultValue = Number(input.value) || payload.baseAmountG || 100;
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function defaultSlotForHour() {
+      const h = new Date().getHours();
+      if (h < 11) return "sang";
+      if (h < 14) return "trua";
+      if (h < 18) return "chieu";
+      return "toi";
+    }
 
     function emitPortionChange(grams) {
       window.dispatchEvent(new CustomEvent("ddv:portion-change", { detail: { grams } }));
@@ -79,6 +119,43 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
       input.value = String(defaultValue);
       render(true);
     });
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const g = Number(btn.getAttribute("data-serving-grams"));
+        if (Number.isFinite(g) && g > 0) {
+          input.value = String(g);
+          render(true);
+        }
+      });
+    });
+    if (addDiaryBtn && payload.foodId) {
+      addDiaryBtn.addEventListener("click", () => {
+        const amount = Math.max(1, Number(input.value) || defaultValue);
+        const SK = "mt-diary-v2";
+        let log = {};
+        try {
+          const raw = localStorage.getItem(SK);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) log = parsed;
+          }
+        } catch {}
+        const key = todayKey();
+        if (!log[key] || typeof log[key] !== "object") {
+          log[key] = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
+        }
+        const slot = defaultSlotForHour();
+        if (!Array.isArray(log[key][slot])) log[key][slot] = [];
+        log[key][slot].push({ type: "food", id: payload.foodId, amount });
+        try {
+          localStorage.setItem(SK, JSON.stringify(log));
+        } catch {}
+        if (diaryStatus) {
+          diaryStatus.innerHTML = `Đã lưu <strong>${amount.toLocaleString("vi-VN")}g</strong> vào nhật ký hôm nay. <a href="/cong-cu/nhat-ky">Xem nhật ký →</a>`;
+          diaryStatus.hidden = false;
+        }
+      });
+    }
     render(false);
   });
 </script>
@@ -94,5 +171,57 @@ const payload = JSON.stringify({ nutrients, labels: nutrientLabels, keys: detail
 
   .portion-table {
     margin-top: 12px;
+  }
+
+  .portion-diary-btn {
+    min-height: 44px;
+  }
+
+  .portion-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .portion-preset-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-light2, #d1fae5);
+    border-radius: 999px;
+    background: var(--brand-light, #ecfdf5);
+    color: var(--brand-dark, #065f46);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  :global([data-theme="dark"]) .portion-preset-btn {
+    background: #064e3b;
+    color: #6ee7b7;
+    border-color: #34d399;
+  }
+
+  .portion-diary-status {
+    margin: 10px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--brand-light, #ecfdf5);
+    color: var(--brand-dark, #065f46);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .portion-diary-status a {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+
+  :global([data-theme="dark"]) .portion-diary-status {
+    background: #064e3b;
+    color: #6ee7b7;
   }
 </style>
