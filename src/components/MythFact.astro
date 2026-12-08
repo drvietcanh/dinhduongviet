@@ -1,0 +1,116 @@
+---
+import Icon from "./ui/Icon.astro";
+
+export interface Props {
+  myth: string;
+  truth: string;
+  evidence?: string;
+}
+
+const { myth, truth, evidence } = Astro.props;
+---
+
+<article class="myth-fact-card">
+  <div class="mf-block mf-block--myth">
+    <div class="mf-label">
+      <Icon name="x-circle" size={18} />
+      <span>Hiểu lầm</span>
+    </div>
+    <p class="mf-text">{myth}</p>
+  </div>
+
+  <div class="mf-block mf-block--truth">
+    <div class="mf-label">
+      <Icon name="check-circle" size={18} />
+      <span>Sự thật</span>
+    </div>
+    <p class="mf-text">{truth}</p>
+  </div>
+
+  {evidence && (
+    <div class="mf-evidence">
+      <Icon name="info" size={16} />
+      <span><strong>Căn cứ:</strong> {evidence}</span>
+    </div>
+  )}
+</article>
+
+<style>
+  .myth-fact-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md, 16px);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mf-block {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mf-block--myth {
+    background: color-mix(in srgb, var(--danger, #dc2626) 6%, var(--card));
+    border-right: 1px solid var(--line);
+  }
+
+  .mf-block--truth {
+    background: color-mix(in srgb, var(--brand) 6%, var(--card));
+  }
+
+  .mf-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .mf-block--myth .mf-label {
+    color: var(--text-danger, #991b1b);
+  }
+
+  .mf-block--truth .mf-label {
+    color: var(--brand-dark, #065f46);
+  }
+
+  .mf-text {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .mf-evidence {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .mf-evidence :global(svg) {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--brand);
+  }
+
+  @media (max-width: 640px) {
+    .myth-fact-card {
+      grid-template-columns: 1fr;
+    }
+
+    .mf-block--myth {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>

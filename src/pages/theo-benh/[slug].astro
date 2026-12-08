@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import NavCard from "../../components/ui/NavCard.astro";
+import ContentCard from "../../components/ui/ContentCard.astro";
+import Button from "../../components/ui/Button.astro";
+import Icon from "../../components/ui/Icon.astro";
 import { diseaseHubs, diseaseHubBySlug, getHubSections } from "../../data/disease-hubs";
+import { SPECIALTIES, type ArticleMeta } from "../../data/articles";
 
 export function getStaticPaths() {
   return diseaseHubs.map((hub) => ({
@@ -19,361 +25,453 @@ if (!currentHub) {
 const { foundation, menus, myths, more } = getHubSections(currentHub);
 const title = `${currentHub.name} | Dinh dưỡng Việt`;
 const desc = currentHub.description;
-const sectionLinks = [
-  foundation.length > 0 ? { href: "#bai-nen-tang", label: "Đọc trước", count: foundation.length } : null,
-  myths.length > 0 ? { href: "#hieu-dung", label: currentHub.mythTitle ?? "Hiểu đúng", count: myths.length } : null,
-  menus.length > 0 ? { href: "#thuc-don", label: "Thực đơn", count: menus.length } : null,
-  { href: "#cong-cu", label: "Công cụ", count: currentHub.toolLinks.length },
-].filter(Boolean);
+const specialtyName = SPECIALTIES[currentHub.specialty]?.name ?? currentHub.specialty;
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Theo bệnh", href: "/theo-benh" },
+  { label: currentHub.name },
+];
+
+const getArticlePath = (item: ArticleMeta) =>
+  item.series === "dung-tin-ngay"
+    ? `/dung-tin-ngay/${item.slug}`
+    : `/kien-thuc-dinh-duong/${item.slug}`;
+
+const monAnProfileLabels: Record<NonNullable<typeof currentHub.monAnProfile>, string> = {
+  diabetes: "Xem món ăn phù hợp cho người đái tháo đường",
+  hypertension: "Xem món ăn ít muối phù hợp tăng huyết áp",
+  weight: "Xem món ăn hỗ trợ kiểm soát cân nặng",
+};
+
+const monAnHref = currentHub.monAnProfile
+  ? `/mon-an?profile=${currentHub.monAnProfile}`
+  : "/mon-an";
+const monAnLabel = currentHub.monAnProfile
+  ? monAnProfileLabels[currentHub.monAnProfile]
+  : "Khám phá thư viện món ăn Việt phù hợp";
 ---
 
-<BaseLayout title={title} description={desc} canonical={`/theo-benh/${currentHub.id}`}>
-  <div class="hub-page">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Trang chủ</a> <span class="breadcrumb-sep">/</span>
-      <a href="/theo-benh">Theo bệnh</a> <span class="breadcrumb-sep">/</span>
-      <span class="breadcrumb-current">{currentHub.emoji} {currentHub.name}</span>
-    </nav>
-
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Lối vào ưu tiên</p>
-        <h1>{currentHub.emoji} {currentHub.name}</h1>
-        <p class="desc">{currentHub.intro}</p>
-        <div class="quick-list">
-          {currentHub.heroPoints.map((point) => <span>{point}</span>)}
-        </div>
-        <div class="section-pills" aria-label="Đi nhanh tới từng phần">
-          {sectionLinks.map((item) => (
-            <a href={item.href} class="section-pill">
-              <span>{item.label}</span>
-              <strong>{item.count}</strong>
-            </a>
-          ))}
-        </div>
+<BaseLayout title={title} description={desc} canonical={`/theo-benh/${currentHub.id}`} suppressBreadcrumbSchema={true}>
+  <div class="hub-detail-page">
+    <PageHeader
+      variant="detail"
+      eyebrow={`Lộ trình ${specialtyName}`}
+      title={currentHub.name}
+      description={currentHub.intro}
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    >
+      <div slot="meta" class="hub-hero-points">
+        {currentHub.heroPoints.map((point) => (
+          <span class="hero-point">
+            <Icon name="check" size={14} />
+            <span>{point}</span>
+          </span>
+        ))}
       </div>
-      <aside class="hero-panel">
-        <h2>Bắt đầu từ đây</h2>
-        <ol>
-          <li>Đọc bài nền tảng để hiểu nguyên tắc chung.</li>
-          <li>Xem mục hiểu đúng để tránh kiêng sai.</li>
-          <li>Chọn thực đơn hoặc công cụ phù hợp với sinh hoạt hằng ngày.</li>
+      <aside slot="aside" class="hub-aside">
+        <h2 class="hub-aside-title">Thứ tự nên xem</h2>
+        <ol class="hub-aside-list">
+          <li>Đọc tóm tắt nhanh và các bài nền tảng.</li>
+          <li>Chọn món ăn hoặc thực đơn phù hợp sinh hoạt.</li>
+          <li>Dùng công cụ tính toán để áp dụng vào bữa ăn thật.</li>
         </ol>
       </aside>
-    </section>
+    </PageHeader>
 
+    {/* 1) TL;DR */}
+    {currentHub.tldr && (
+      <section class="hub-section" id="tom-tat">
+        <Callout variant="tip" title="Tóm tắt nhanh (TL;DR)" icon="check-circle">
+          <p>{currentHub.tldr}</p>
+        </Callout>
+      </section>
+    )}
+
+    {/* 2) Bài nền tảng */}
     {foundation.length > 0 && (
       <section class="hub-section" id="bai-nen-tang">
         <div class="section-head">
           <h2>Bài nền tảng</h2>
-          <p>Đây là những bài nên đọc đầu tiên trước khi đi sâu vào món ăn, thực đơn hay mẹo ngắn.</p>
+          <p>Những bài nên đọc đầu tiên để nắm nguyên tắc cốt lõi trước khi đi vào thực đơn hay mẹo ngắn.</p>
         </div>
-        <div class="article-grid">
+        <div class="cards-grid">
           {foundation.map((article) => (
-            <ArticleCard title={article.title} slug={article.slug} emoji={article.emoji} description={article.description} readTime={article.readTime} date={article.date} audience={article.audience} tags={article.tags} series={article.series} specialty={article.specialty} />
+            <ContentCard
+              href={getArticlePath(article)}
+              title={article.title}
+              description={article.description}
+              eyebrow={article.categoryName}
+              meta={`${article.readTime} phút đọc`}
+              badge={SPECIALTIES[article.specialty]?.name}
+            />
           ))}
         </div>
       </section>
     )}
 
-    <div class="two-col">
-      {menus.length > 0 && (
-        <section class="hub-section surface" id="thuc-don">
-          <div class="section-head">
-            <h2>Thực đơn nên xem</h2>
-            <p>Chọn phiên bản phù hợp với bối cảnh sống thay vì cố áp một mẫu duy nhất cho tất cả mọi người.</p>
-          </div>
-          <div class="article-grid compact">
-            {menus.map((article) => (
-              <ArticleCard title={article.title} slug={article.slug} emoji={article.emoji} description={article.description} readTime={article.readTime} date={article.date} audience={article.audience} tags={article.tags} series={article.series} specialty={article.specialty} />
-            ))}
-          </div>
-        </section>
-      )}
+    {/* 3) Món ăn phù hợp */}
+    <section class="hub-section" id="mon-an-phu-hop">
+      <div class="section-head">
+        <h2>Món ăn phù hợp</h2>
+        <p>Tra cứu món ăn Việt kèm ước lượng khẩu phần, năng lượng và lưu ý chế biến.</p>
+      </div>
+      <div class="cards-grid single-row">
+        <NavCard
+          href={monAnHref}
+          icon="utensils"
+          title={monAnLabel}
+          description="Lọc món ăn theo nhóm bệnh, nguyên liệu sẵn có và xem bảng dinh dưỡng chi tiết."
+          badge={currentHub.monAnProfile ? "Đã lọc sẵn theo nhóm bệnh" : "Thư viện món ăn"}
+        />
+        <NavCard
+          href="/cong-cu/tim-mon-tu-nguyen-lieu"
+          icon="bowl"
+          title="Tìm món từ nguyên liệu sẵn có"
+          description="Nhập nguyên liệu đang có trong tủ bếp để gợi ý món nấu nhanh phù hợp."
+        />
+      </div>
+    </section>
 
-      <section class="hub-section surface" id="cong-cu">
+    {/* 4) Thực đơn mẫu */}
+    {menus.length > 0 && (
+      <section class="hub-section" id="thuc-don">
         <div class="section-head">
-          <h2>Công cụ áp dụng ngay</h2>
-          <p>Những công cụ này giúp chuyển nội dung bài viết thành việc làm hằng ngày.</p>
+          <h2>Thực đơn mẫu</h2>
+          <p>Chọn phiên bản phù hợp với bối cảnh sống thay vì cố áp một mẫu duy nhất cho mọi người.</p>
         </div>
-        <div class="tool-list">
-          {currentHub.toolLinks.map((tool) => (
-            <a href={tool.href} class="tool-card">{tool.label}</a>
+        <div class="cards-grid">
+          {menus.map((article) => (
+            <ContentCard
+              href={getArticlePath(article)}
+              title={article.title}
+              description={article.description}
+              eyebrow="Thực đơn"
+              meta={`${article.readTime} phút đọc`}
+            />
           ))}
         </div>
       </section>
-    </div>
+    )}
 
+    {/* 5) Công cụ hỗ trợ */}
+    {currentHub.toolLinks.length > 0 && (
+      <section class="hub-section" id="cong-cu">
+        <div class="section-head">
+          <h2>Công cụ hỗ trợ</h2>
+          <p>Chuyển kiến thức thành khẩu phần, chỉ số và kế hoạch bữa ăn hằng ngày.</p>
+        </div>
+        <div class="cards-grid compact">
+          {currentHub.toolLinks.map((tool) => (
+            <NavCard
+              href={tool.href}
+              icon="calculator"
+              title={tool.label}
+              description="Mở công cụ tính toán và theo dõi trực tiếp trên trình duyệt."
+            />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {/* 6) Hỏi nhanh đáp gọn */}
+    <section class="hub-section" id="hoi-nhanh-dap-gon">
+      <div class="section-head">
+        <h2>Hỏi nhanh đáp gọn</h2>
+        <p>Giải đáp ngắn gọn các thắc mắc phổ biến nhất trong nhóm {currentHub.shortName.toLowerCase()}.</p>
+      </div>
+      {currentHub.faqItems && currentHub.faqItems.length > 0 && (
+        <div class="faq-list">
+          {currentHub.faqItems.map((item) => (
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>{item.q}</span>
+                <Icon name="chevron-down" size={18} class="faq-chevron" />
+              </summary>
+              <div class="faq-a">
+                <p>{item.a}</p>
+                {item.href && (
+                  <a href={item.href} class="faq-more">
+                    <span>Xem chi tiết</span>
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+      <div class="faq-footer-link">
+        <Button href="/hoi-dap" variant="secondary" size="sm">
+          <span>Xem toàn bộ Hỏi nhanh - Đáp gọn</span>
+          <Icon name="arrow-right" size={16} />
+        </Button>
+      </div>
+    </section>
+
+    {/* 7) Đừng tin ngay cùng chủ đề */}
     {myths.length > 0 && (
       <section class="hub-section" id="hieu-dung">
         <div class="section-head">
-          <h2>{currentHub.mythTitle ?? "Hiểu đúng trước khi kiêng"}</h2>
-          <p>{currentHub.mythDescription ?? "Phần này đặc biệt hữu ích khi người bệnh đang nghe nhiều lời khuyên trái chiều trên mạng hoặc từ người quen."}</p>
+          <h2>{currentHub.mythTitle ?? "Đừng tin ngay cùng chủ đề"}</h2>
+          <p>{currentHub.mythDescription ?? "Kiểm chứng các lời khuyên truyền miệng trước khi áp dụng để tránh kiêng sai hoặc bỏ sót điều trị."}</p>
         </div>
-        <div class="article-grid">
+        <div class="cards-grid">
           {myths.map((article) => (
-            <ArticleCard title={article.title} slug={article.slug} emoji={article.emoji} description={article.description} readTime={article.readTime} date={article.date} audience={article.audience} tags={article.tags} series={article.series} specialty={article.specialty} />
+            <ContentCard
+              href={getArticlePath(article)}
+              title={article.title}
+              description={article.description}
+              eyebrow={article.series === "dung-tin-ngay" ? "Đừng tin ngay" : "Hiểu đúng"}
+              meta={`${article.readTime} phút đọc`}
+              badge={article.series === "dung-tin-ngay" ? "Kiểm chứng" : undefined}
+              badgeVariant={article.series === "dung-tin-ngay" ? "warning" : "neutral"}
+            />
           ))}
         </div>
       </section>
     )}
 
+    {/* 8) Đọc thêm */}
     {more.length > 0 && (
       <section class="hub-section" id="doc-them">
         <div class="section-head">
-          <h2>Đọc thêm trong cùng mạch</h2>
-          <p>Các bài dưới đây ưu tiên đúng bệnh cảnh và đối tượng liên quan trước, rồi mới mở rộng sang nội dung gần nhất khi cần.</p>
+          <h2>Đọc thêm</h2>
+          <p>Các bài viết liên quan khác trong cùng bệnh cảnh hoặc chuyên khoa.</p>
         </div>
-        <div class="article-grid">
+        <div class="cards-grid">
           {more.map((article) => (
-            <ArticleCard title={article.title} slug={article.slug} emoji={article.emoji} description={article.description} readTime={article.readTime} date={article.date} audience={article.audience} tags={article.tags} series={article.series} specialty={article.specialty} />
+            <ContentCard
+              href={getArticlePath(article)}
+              title={article.title}
+              description={article.description}
+              eyebrow={article.categoryName}
+              meta={`${article.readTime} phút đọc`}
+            />
           ))}
         </div>
       </section>
     )}
 
-    <section class="hub-footer surface">
+    <section class="hub-bottom-cta">
       <div>
-        <h2>Cần xem rộng hơn?</h2>
-        <p>Nếu vấn đề giao giữa nhiều bệnh lý hoặc chưa chắc thuộc nhóm nào, bạn có thể mở danh mục bệnh đầy đủ để tìm đúng chuyên khoa.</p>
+        <h2>Cần tìm nhóm bệnh khác?</h2>
+        <p>Xem toàn bộ 40 nhóm bệnh theo chuyên khoa hoặc mở mục hỏi đáp nhanh.</p>
       </div>
-      <div class="hero-actions">
-        <a href="/ban-do-benh" class="cta-btn">🗺️ Mở danh mục bệnh đầy đủ</a>
-        <a href="/hoi-dap" class="cta-alt-btn">❓ Hỏi nhanh - đáp gọn</a>
+      <div class="bottom-actions">
+        <Button href="/theo-benh#tat-ca" variant="primary">
+          <span>Tất cả nhóm bệnh</span>
+          <Icon name="arrow-right" size={16} />
+        </Button>
+        <Button href="/hoi-dap" variant="secondary">
+          <span>Hỏi nhanh đáp gọn</span>
+        </Button>
       </div>
     </section>
   </div>
-
-  <style>
-    .hub-page { max-width: 1080px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .hero-copy, .hero-panel, .surface {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-    .hero-copy, .hero-panel, .surface { padding: 20px; }
-    .hero-panel { background: var(--bg-soft); }
-    .eyebrow {
-      margin: 0 0 8px;
-      font-size: 0.78rem;
-      color: var(--brand);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    h1 { margin: 0 0 10px; font-size: 2rem; }
-    .desc { margin: 0; color: var(--ink-secondary); line-height: 1.68; }
-    .quick-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .quick-list span {
-      display: inline-flex;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      color: var(--ink-secondary);
-      font-size: 0.78rem;
-    }
-    .section-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 6px 12px;
-      border: 1px solid var(--card-border);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--ink-secondary);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .section-pill strong {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: var(--brand-light);
-      color: var(--brand-dark);
-      font-size: 0.74rem;
-    }
-    .section-pill:hover {
-      border-color: var(--brand-light2);
-      color: var(--brand-dark);
-      text-decoration: none;
-    }
-    .hero-panel h2, .section-head h2, .hub-footer h2 { margin: 0 0 6px; font-size: 1.08rem; }
-    .hero-panel ol {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--ink-secondary);
-      line-height: 1.7;
-    }
-    .hub-section { margin-bottom: 18px; }
-    .section-head { margin-bottom: 12px; }
-    .section-head p, .hub-footer p {
-      margin: 0;
-      color: var(--ink-secondary);
-      line-height: 1.62;
-    }
-    .article-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-    }
-    .compact { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.9fr);
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-    .tool-list {
-      display: grid;
-      gap: 8px;
-    }
-    .tool-card {
-      display: block;
-      padding: 12px 14px;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      background: var(--bg-soft);
-      color: var(--ink);
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-    .tool-card:hover { transform: translateY(-1px); border-color: var(--brand-light2); }
-    .hub-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .cta-btn, .cta-alt-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .cta-btn { background: var(--brand); color: #fff; }
-    .cta-alt-btn { border: 1px solid var(--card-border); color: var(--ink); }
-    @media (max-width: 860px) {
-      .hero, .two-col, .hub-footer { grid-template-columns: 1fr; display: grid; }
-      .hub-footer { display: block; }
-      .hero-actions { margin-top: 12px; }
-    }
-    @media (max-width: 640px) {
-      .hub-page {
-        padding: 1rem 0.9rem 2rem;
-      }
-      .hero-copy, .hero-panel, .surface {
-        padding: 16px;
-        border-radius: 14px;
-      }
-      .hero {
-        gap: 12px;
-        margin-bottom: 18px;
-      }
-      h1 {
-        font-size: 1.55rem;
-        line-height: 1.25;
-        margin-bottom: 8px;
-      }
-      .desc,
-      .section-head p,
-      .hub-footer p,
-      .hero-panel ol {
-        font-size: 0.9rem;
-        line-height: 1.55;
-      }
-      .quick-list {
-        gap: 6px;
-        margin-top: 12px;
-      }
-      .quick-list span {
-        padding: 5px 9px;
-        font-size: 0.74rem;
-      }
-      .section-pills {
-        gap: 6px;
-        margin-top: 14px;
-      }
-      .section-pill {
-        min-height: 34px;
-        padding: 5px 10px;
-        font-size: 0.76rem;
-      }
-      .section-pill strong {
-        min-width: 20px;
-        height: 20px;
-        font-size: 0.7rem;
-      }
-      .hero-panel h2,
-      .section-head h2,
-      .hub-footer h2 {
-        font-size: 1rem;
-        margin-bottom: 4px;
-      }
-      .hub-section {
-        margin-bottom: 14px;
-      }
-      .section-head {
-        margin-bottom: 10px;
-      }
-      .article-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .two-col {
-        gap: 14px;
-        margin-bottom: 14px;
-      }
-      .tool-list {
-        gap: 7px;
-      }
-      .tool-card {
-        padding: 10px 12px;
-        border-radius: 10px;
-        font-size: 0.92rem;
-      }
-      .hub-footer {
-        margin-top: 18px;
-      }
-      .hero-actions {
-        display: grid;
-        gap: 8px;
-      }
-      .cta-btn,
-      .cta-alt-btn {
-        width: 100%;
-        padding: 10px 14px;
-        font-size: 0.92rem;
-      }
-    }
-  </style>
 </BaseLayout>
+
+<style>
+  .hub-detail-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3.5rem;
+  }
+
+  .hub-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-point {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-secondary);
+    font-size: 0.8rem;
+  }
+
+  .hero-point :global(svg) {
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .hub-aside {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md, 16px);
+    padding: 18px;
+  }
+
+  .hub-aside-title {
+    margin: 0 0 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hub-aside-list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    display: grid;
+    gap: 6px;
+  }
+
+  .hub-section {
+    margin-bottom: 32px;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    margin: 0 0 4px;
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .cards-grid.compact {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .cards-grid.single-row {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--ink-tertiary);
+    transition: transform 0.18s ease;
+  }
+
+  .faq-a {
+    padding: 0 16px 14px;
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-a p {
+    margin: 10px 0 8px;
+  }
+
+  .faq-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--brand);
+    text-decoration: none;
+  }
+
+  .faq-more:hover {
+    text-decoration: underline;
+  }
+
+  .faq-footer-link {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .hub-bottom-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    margin-top: 12px;
+  }
+
+  .hub-bottom-cta h2 {
+    margin: 0 0 4px;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .hub-bottom-cta p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .bottom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .hub-detail-page {
+      padding-inline: 1rem;
+    }
+    .cards-grid,
+    .cards-grid.compact,
+    .cards-grid.single-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
