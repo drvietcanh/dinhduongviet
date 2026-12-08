@@ -1,43 +1,80 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const article = articleBySlug["dinh-duong-ung-thu-vu"];
-if (!article) throw new Error("Article not found: dinh-duong-ung-thu-vu");
+
+const art = articleBySlug["dinh-duong-ung-thu-vu"];
+if (!art) throw new Error("Article not found: dinh-duong-ung-thu-vu");
 ---
 
-<ArticleLayout article={article}>
+<ArticleLayout article={art}>
 <section class="section card">
-    <p>Dinh dưỡng khi ung thư vú phụ thuộc vào giai đoạn bệnh, phẫu thuật/hóa trị/xạ trị/nội tiết, triệu chứng và tình trạng dinh dưỡng. Trong điều trị, ưu tiên thường là ăn uống an toàn, đủ năng lượng và duy trì cơ thể; sau điều trị, có thể hướng tới kiểu ăn lành mạnh lâu dài. Không có món ăn nào thay thế thuốc, phẫu thuật hay điều trị ung thư.</p>
-  </section>
-  <section class="section card">
-    <h2>Trong quá trình điều trị</h2>
-    <ul>
-      <li>Nhu cầu protein và năng lượng thay đổi theo từng người; không áp một con số g/kg cho tất cả người đang hóa trị/xạ trị.</li>
-      <li>Nếu sụt cân, ăn kém, buồn nôn, tiêu chảy, táo bón, loét miệng hoặc khó nuốt, báo nhóm ung bướu sớm; bác sĩ/dinh dưỡng viên có thể điều chỉnh thức ăn hoặc hỗ trợ triệu chứng.</li>
-      <li>Không tự nhịn ăn, theo chế độ keto/“chống ung thư”, cắt toàn bộ đường/tinh bột hoặc dùng sản phẩm “tăng miễn dịch” để cải thiện đáp ứng điều trị.</li>
-      <li>Không cần kiêng rau quả tươi một cách thường quy chỉ vì đang hóa trị; tuân thủ hướng dẫn vệ sinh an toàn thực phẩm và chỉ dẫn riêng của nhóm điều trị nếu miễn dịch suy giảm hoặc có tình trạng đặc biệt.</li>
-      <li>Không tự dùng vitamin/chất chống oxy hóa liều cao, thảo dược hoặc thực phẩm bổ sung khi chưa rà soát với bác sĩ/dược sĩ ung bướu vì nguy cơ tương tác.</li>
-    </ul>
-  </section>
-  <section class="section grid two">
-    <div class="card">
-      <h2>Đậu nành và tamoxifen</h2>
-      <p>Đậu phụ, sữa đậu nành và các món đậu nành nguyên thực phẩm thường không cần kiêng chỉ vì đã chẩn đoán ung thư vú hoặc đang dùng tamoxifen. Dữ liệu quan sát ở người sống sau ung thư vú không cho thấy thực phẩm đậu nành làm tăng tái phát; tuy nhiên, điều đó không chứng minh đậu nành điều trị ung thư.</p>
-      <p>Viên isoflavone/chiết xuất đậu nành đậm đặc khác với thức ăn và chưa rõ lợi ích-an toàn; nên hỏi nhóm ung bướu trước khi dùng. Không ngừng hoặc đổi tamoxifen theo lời khuyên trên mạng.</p>
-    </div>
-    <div class="card">
-      <h2>Ăn uống sau điều trị</h2>
-      <ul>
-        <li>Ưu tiên cách ăn đa dạng với rau, trái cây, đậu, ngũ cốc phù hợp, cá và các nguồn đạm khác; điều chỉnh theo sở thích, bệnh nền và khả năng duy trì.</li>
-        <li>Hạn chế đồ uống có cồn và trao đổi với bác sĩ về ảnh hưởng tới nguy cơ sức khỏe, thuốc đang dùng và bệnh gan; nếu không uống thì không nên bắt đầu vì lợi ích sức khỏe.</li>
-        <li>Nếu muốn quản lý cân nặng sau điều trị, chọn mục tiêu thực tế, tránh giảm cân khi còn suy dinh dưỡng hoặc đang có tác dụng phụ; có thể xin tư vấn chuyên môn.</li>
-        <li>Không cần loại bỏ hoàn toàn đậu nành, đường, thịt hoặc một nhóm thực phẩm duy nhất để ngăn tái phát. Bằng chứng về chế độ ăn đặc hiệu giúp ngăn ung thư vú tái phát còn hạn chế.</li>
-      </ul>
-    </div>
-  </section>
-  <section class="section card">
-    <h2>Khi nào cần được hỗ trợ dinh dưỡng?</h2>
-    <p>Hãy đề nghị đánh giá dinh dưỡng nếu cân nặng giảm ngoài ý muốn, ăn/uống không đủ, mất cơ hoặc triệu chứng làm cản trở ăn uống. Người bị ung thư tiến triển và chán ăn/sụt cân cần được tư vấn thực tế, thay vì chạy theo chế độ cực đoan. Đi khám khẩn theo hướng dẫn của đội điều trị nếu sốt, mất nước, nôn kéo dài hoặc có tác dụng phụ nặng.</p>
-    <p><strong>Thông điệp chính:</strong> thực phẩm hỗ trợ sức khỏe và khả năng dung nạp điều trị; không có “siêu thực phẩm” hay thực đơn chung chữa được ung thư vú.</p>
-  </section>
+  <h2>Tình huống thường gặp</h2>
+  <p>Sau ca mổ ung thư vú và bắt đầu uống thuốc nội tiết tamoxifen, chị Lan rất lo lắng. Nghe người quen dặn phải kiêng tuyệt đối đậu phụ, sữa đậu nành, thịt đỏ và đường vì sợ khối u tái phát, chị ăn uống kham khổ đến mức mệt mỏi, chóng mặt và mất ngủ kéo dài.</p>
+</section>
+
+<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+  <h2>Câu trả lời ngắn</h2>
+  <p style="margin:0;"><strong>Bạn không cần kiêng thực phẩm đậu nành tự nhiên hay nhịn ăn cực đoan khi điều trị ung thư vú.</strong> Trong lúc hóa trị hoặc xạ trị, hãy ưu tiên ăn đủ năng lượng và đạm để giữ sức; sau điều trị, duy trì bữa ăn đa dạng, cân bằng và giữ cân nặng hợp lý.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Nhiều người sợ isoflavone (hợp chất thực vật trong đậu nành) làm tăng nội tiết tố nữ. Tuy nhiên, các nghiên cứu lớn cho thấy đậu phụ và sữa đậu nành ở mức ăn uống thông thường không làm tăng nguy cơ tái phát ung thư vú, ngay cả khi bạn đang dùng tamoxifen.</p>
+  <p>Ngược lại, việc tự cắt bỏ tinh bột, đạm hoặc theo chế độ "bỏ đói khối u" không giúp thuốc hiệu quả hơn mà chỉ khiến bạn mất cơ, thiếu máu và mệt mỏi.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Đậu nành nguyên thực phẩm:</strong> <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> không đường, <a href="/thuc-pham/dau-nanh">đậu nành</a> luộc ở mức 1-2 khẩu phần mỗi ngày là an toàn.</li>
+    <li><strong>Đạm nạc đa dạng:</strong> <a href="/thuc-pham/ca-hoi">cá hồi</a>, cá thu, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, thịt heo nạc giúp phục hồi vết mổ và giữ khối cơ.</li>
+    <li><strong>Rau xanh và trái cây tươi:</strong> <a href="/thuc-pham/bong-cai-xanh">bông cải xanh</a>, cải bó xôi, cà rốt, cam, bưởi cung cấp chất xơ và vitamin tự nhiên.</li>
+    <li><strong>Ngũ cốc và tinh bột vừa phải:</strong> cơm, khoai lang, yến mạch giúp bạn đủ sức làm việc và vận động nhẹ.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Rượu bia:</strong> làm tăng nguy cơ tái phát và có thể ảnh hưởng đến gan khi dùng thuốc. Nếu chưa uống thì không nên bắt đầu.</li>
+    <li><strong>Viên uống isoflavone đậm đặc và thảo dược:</strong> khác với đậu phụ, viên chiết xuất nồng độ cao chưa rõ an toàn và có thể tương tác thuốc nội tiết. Cần hỏi bác sĩ trước khi dùng.</li>
+    <li><strong>Thịt chế biến sẵn và đồ ngọt nhiều đường:</strong> <a href="/thuc-pham/xuc-xich">xúc xích</a>, thịt xông khói, bánh kẹo, nước ngọt dễ gây tăng cân quá mức sau điều trị.</li>
+    <li><strong>Giảm cân cấp tốc khi đang hóa trị:</strong> không cố ăn kiêng giảm cân trong lúc cơ thể đang cần sức hồi phục.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <p>Sau giai đoạn điều trị tích cực, một số người dễ tăng cân do thuốc nội tiết hoặc ít vận động. Bạn có thể giữ khẩu phần cân đối:</p>
+  <ul>
+    <li><strong>Đạm mỗi bữa chính:</strong> 1 phần cá, ức gà hoặc đậu phụ bằng lòng bàn tay. Tính cụ thể hơn tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</li>
+    <li><strong>Rau và trái cây:</strong> ít nhất 2 nắm tay rau chín và 1-2 phần trái cây cỡ nắm tay mỗi ngày.</li>
+    <li><strong>Tinh bột:</strong> khoảng 1 bát con cơm mỗi bữa, điều chỉnh theo cân nặng thực tế qua <a href="/cong-cu/bmi">công cụ tính BMI</a>.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý thực đơn 1 ngày</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 bát cháo yến mạch với 1 quả trứng gà luộc</td><td>Nhẹ bụng, giàu chất xơ</td></tr>
+      <tr><td>Phụ sáng</td><td>1 ly sữa đậu nành ít đường (200 ml)</td><td>An toàn ở mức khẩu phần ăn</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm, ức gà áp chảo ít dầu, bông cải xanh luộc</td><td>Cân bằng đạm và rau</td></tr>
+      <tr><td>Phụ chiều</td><td>1 hộp sữa chua không đường và 1 quả chuối</td><td>Hỗ trợ tiêu hóa</td></tr>
+      <tr><td>Tối</td><td>1 bát cơm vừa, cá hồi hấp, canh cải ngọt nấu đậu phụ</td><td>Dễ tiêu, giàu omega-3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Không cần kiêng rau quả tươi một cách máy móc khi hóa trị, chỉ cần rửa sạch, gọt vỏ và tuân thủ vệ sinh thực phẩm nếu bác sĩ báo bạch cầu đang thấp.</li>
+    <li>Kết hợp vận động nhẹ như đi bộ 20-30 phút mỗi ngày để giữ cơ và kiểm soát cân nặng; có thể theo dõi bữa ăn qua <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</li>
+    <li><strong>Dấu hiệu cần đi khám ngay:</strong> sụt cân nhanh ngoài ý muốn, sốt cao, buồn nôn kéo dài không ăn uống được, phù tay bên phẫu thuật hoặc mệt lả bất thường.</li>
+  </ul>
+</section>
 </ArticleLayout>

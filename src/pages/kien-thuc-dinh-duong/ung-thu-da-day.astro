@@ -1,33 +1,81 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const art = articleBySlug["ung-thu-da-day"];
 if (!art) throw new Error("Article not found: ung-thu-da-day");
 ---
 
 <ArticleLayout article={art}>
 <section class="section card">
-    <p>Ung thư dạ dày và phẫu thuật cắt một phần/toàn bộ dạ dày có thể làm người bệnh nhanh no, sụt cân, thiếu sắt, B12, folate, canxi-vitamin D và gặp hội chứng dumping sau ăn.</p>
-  </section>
-  <section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
-    <p><strong>Mục tiêu:</strong> ăn ít nhưng giàu dinh dưỡng, chia bữa nhỏ, tăng đạm, theo dõi thiếu vi chất và tránh uống nhiều nước ngay trong bữa nếu bị dumping.</p>
-  </section>
-  <section class="section card">
-    <h2>Sau mổ nên ăn thế nào?</h2>
-    <ul>
-      <li>Chia 6-8 bữa nhỏ; mỗi bữa ăn chậm, nhai kỹ.</li>
-      <li>Ưu tiên đạm trước: trứng, cá, thịt mềm, đậu hũ, sữa chua, sữa giàu đạm nếu dung nạp.</li>
-      <li>Hạn chế đồ ngọt lỏng như nước ngọt, chè, nước trái cây vì dễ gây dumping ở một số người.</li>
-      <li>Uống nước giữa các bữa; nếu bác sĩ dặn khác thì làm theo hướng dẫn cá thể.</li>
-      <li>Theo dõi thiếu B12, sắt, canxi-vitamin D theo lịch tái khám.</li>
-    </ul>
-  </section>
-  <section class="section card">
-    <h2>Khi đang hóa trị</h2>
-    <p>Nếu buồn nôn hoặc thay đổi vị giác, thử món ít mùi, nguội bớt, mềm và hơi chua nhẹ nếu không đau dạ dày. Không cố ăn món nhiều dầu hoặc mùi nặng khi đang buồn nôn.</p>
-  </section>
-  <section class="section card">
-    <h2>Cần hỏi đội điều trị khi</h2>
-    <p>Sụt cân nhanh, nôn ói kéo dài, tiêu chảy sau ăn, chóng mặt/vã mồ hôi sau bữa, thiếu máu, tê bì tay chân hoặc ăn dưới một nửa khẩu phần bình thường.</p>
-  </section>
+  <h2>Tình huống thường gặp</h2>
+  <p>Sau ca phẫu thuật cắt bán phần dạ dày, bác Hùng chỉ ăn được vài thìa cơm là thấy tức bụng, no ngang. Nhiều hôm vừa ăn xong bát chè ngọt, bác lại vã mồ hôi, tim đập nhanh và choáng váng. Bác sợ hãi không dám ăn gì thêm nên cân nặng tụt rất nhanh.</p>
+</section>
+
+<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+  <h2>Câu trả lời ngắn</h2>
+  <p style="margin:0;"><strong>Sau mổ dạ dày hoặc khi đang hóa trị, bạn cần ăn 6-8 bữa nhỏ mỗi ngày, ưu tiên đạm mềm dễ tiêu và nhai thật kỹ.</strong> Tránh đồ ngọt lỏng ngay trong bữa để ngừa hội chứng dumping, uống nước cách bữa ăn và theo dõi thiếu sắt, vitamin B12 định kỳ.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Khi dạ dày bị cắt một phần hoặc toàn bộ, túi chứa thức ăn nhỏ lại hẳn nên bạn rất nhanh no. Dạ dày cũng giảm tiết axit và yếu tố giúp hấp thu sắt, vitamin B12 và canxi.</p>
+  <p>Nếu bạn ăn nhiều đồ ngọt hoặc uống nhiều nước cùng lúc, thức ăn trôi tuột quá nhanh xuống ruột non. Tình trạng này gọi là hội chứng dumping, gây choáng váng, vã mồ hôi, tim đập nhanh hoặc tiêu chảy sau ăn.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Đạm mềm, dễ tiêu hóa:</strong> <a href="/thuc-pham/trung-ga">trứng gà</a> hấp, <a href="/thuc-pham/ca-hoi">cá hồi</a> hoặc cá trắng hấp, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, thịt nạc băm nhuyễn giúp giữ khối cơ và làm chậm rỗng dạ dày.</li>
+    <li><strong>Tinh bột nấu chín kỹ, mềm:</strong> <a href="/thuc-pham/com-trang">cơm trắng</a> nấu nát, cháo đặc, súp <a href="/thuc-pham/khoai-lang">khoai lang</a> nghiền, bún phở cắt ngắn.</li>
+    <li><strong>Rau củ nấu mềm, ít xơ cứng:</strong> bí đỏ, cà rốt, mồng tơi nấu nhừ; trái cây mềm như <a href="/thuc-pham/chuoi">chuối</a> chín hoặc đu đủ chín.</li>
+    <li><strong>Sữa phù hợp tiêu hóa:</strong> sữa chua, sữa giàu đạm hoặc sữa ít đường lactose nếu bạn hay đầy bụng khi uống sữa bò thường.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Đồ ngọt lỏng và đường hấp thu nhanh:</strong> nước ngọt, chè, mật ong, nước ép trái cây đậm đặc vì dễ gây choáng váng sau ăn. Thay bằng trái cây chín mềm ăn cả xác với lượng nhỏ.</li>
+    <li><strong>Món quá cứng, dai hoặc nhiều xơ thô:</strong> măng, rau sống già, gân thịt, đồ chiên giòn dễ gây nghẹn hoặc đầy bụng. Thay bằng rau luộc nhừ và thịt xay.</li>
+    <li><strong>Uống nhiều nước ngay trong bữa ăn:</strong> làm loãng và đẩy thức ăn xuống ruột quá nhanh. Hãy uống nước trước hoặc sau bữa ăn 30-45 phút.</li>
+    <li><strong>Rượu bia, cà phê đặc, đồ chua cay:</strong> dễ kích ứng niêm mạc dạ dày còn lại.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <p>Mỗi bữa bạn chỉ cần ăn lượng nhỏ nhưng đều đặn 6-8 lần mỗi ngày để tổng năng lượng cả ngày không bị thiếu:</p>
+  <ul>
+    <li><strong>Mỗi bữa nhỏ:</strong> nửa bát con cháo đặc hoặc cơm nát, kèm 1 quả trứng hoặc 1 miếng cá/đậu phụ bằng nửa lòng bàn tay.</li>
+    <li><strong>Tốc độ ăn:</strong> mỗi bữa kéo dài 20-30 phút, nhai kỹ trước khi nuốt; ăn phần đạm trước rồi mới đến tinh bột.</li>
+    <li><strong>Theo dõi dinh dưỡng:</strong> kiểm tra nhu cầu đạm tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và tầm soát thiếu hụt qua <a href="/cong-cu/sang-loc-suy-dinh-duong">công cụ sàng lọc suy dinh dưỡng</a>.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý thực đơn 1 ngày</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>7h (Sáng)</td><td>Nửa bát cháo thịt nạc băm nấu nhừ + 1/2 quả trứng hấp</td><td>Ăn chậm, không chan thêm nhiều nước</td></tr>
+      <tr><td>9h30 (Phụ)</td><td>1 hộp sữa chua ít đường hoặc 1/2 quả chuối chín</td><td>Uống nước cách bữa 30 phút</td></tr>
+      <tr><td>12h (Trưa)</td><td>Nửa bát cơm nát, cá hấp mềm, 2 thìa bí đỏ nghiền</td><td>Ưu tiên ăn cá trước cơm</td></tr>
+      <tr><td>15h (Phụ)</td><td>1 ly nhỏ sữa dinh dưỡng giàu đạm (100-150 ml)</td><td>Nhấp từng ngụm chậm</td></tr>
+      <tr><td>18h (Tối)</td><td>Nửa bát <a href="/mon-an/pho-bo">phở bò</a> thịt băm mềm, ít nước dùng</td><td>Để nguội bớt trước khi ăn</td></tr>
+      <tr><td>20h30 (Phụ tối)</td><td>1 miếng đậu phụ non hấp hoặc cháo yến mạch loãng vừa</td><td>Giảm đói và mất cơ ban đêm</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Nghỉ ngơi tư thế nửa nằm nửa ngồi khoảng 15-30 phút sau bữa ăn nếu bạn hay bị choáng váng (hội chứng dumping).</li>
+    <li>Nhắc bác sĩ kiểm tra định kỳ sắt, vitamin B12, canxi và vitamin D; không tự mua viên bổ sung liều cao khi đang hóa trị. Theo dõi cân nặng đều đặn với <a href="/cong-cu/bmi">công cụ tính BMI</a>.</li>
+    <li><strong>Dấu hiệu cần đi khám ngay:</strong> nôn ói kéo dài không giữ được thức ăn, phân đen hoặc nôn ra máu, đau bụng dữ dội, vã mồ hôi ngất xỉu sau ăn, tê bì tay chân hoặc sụt cân nhanh liên tục.</li>
+  </ul>
+</section>
 </ArticleLayout>

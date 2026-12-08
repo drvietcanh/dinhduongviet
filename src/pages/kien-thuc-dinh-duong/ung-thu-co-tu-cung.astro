@@ -1,33 +1,80 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const art = articleBySlug["ung-thu-co-tu-cung"];
 if (!art) throw new Error("Article not found: ung-thu-co-tu-cung");
 ---
 
 <ArticleLayout article={art}>
 <section class="section card">
-    <p>Ung thư cổ tử cung thường được điều trị bằng phẫu thuật, xạ trị vùng chậu, hóa trị hoặc phối hợp. Dinh dưỡng cần tập trung giữ sức, phòng thiếu máu, xử trí tiêu chảy/táo bón và ăn an toàn khi sức đề kháng giảm.</p>
-  </section>
-  <section class="section card">
-    <h2>Khi xạ trị vùng chậu gây rối loạn tiêu hóa</h2>
-    <table class="table"><tbody>
-      <tr><td>Tiêu chảy</td><td>Ăn mềm, ít dầu, tạm giảm sữa thường nếu không dung nạp; bù nước điện giải theo hướng dẫn.</td></tr>
-      <tr><td>Đầy hơi</td><td>Giảm tạm rau sống, đậu nguyên hạt, nước có gas; chuyển sang rau nấu mềm.</td></tr>
-      <tr><td>Táo bón</td><td>Tăng nước, chất xơ hòa tan, đi bộ nhẹ; báo bác sĩ nếu đang dùng thuốc giảm đau opioid.</td></tr>
-      <tr><td>Thiếu máu/mệt</td><td>Đủ đạm; dùng thực phẩm giàu sắt, folate, B12; xét nghiệm để bổ sung đúng.</td></tr>
-    </tbody></table>
-  </section>
-  <section class="section card">
-    <h2>Không nên</h2>
-    <ul>
-      <li>Không tự nhịn ăn trước/xuyên suốt xạ trị nếu không được dặn.</li>
-      <li>Không uống viên chống oxy hóa liều cao với mục tiêu “bảo vệ tế bào” khi đang xạ trị mà chưa hỏi bác sĩ.</li>
-      <li>Không dùng thuốc nam đặt/uống thay điều trị.</li>
-    </ul>
-  </section>
-  <section class="section card">
-    <h2>Gợi ý bữa nhẹ</h2>
-    <p>Cháo thịt bằm, súp gà khoai tây, cơm nát cá hấp, trứng hấp, sữa chua nếu dung nạp, chuối chín hoặc đu đủ chín. Khi tiêu chảy nhiều, cần cá thể hóa chất xơ và sữa.</p>
-  </section>
+  <h2>Tình huống thường gặp</h2>
+  <p>Chị Mai đang xạ trị vùng chậu kết hợp hóa trị điều trị ung thư cổ tử cung. Đến tuần thứ ba, chị bị tiêu chảy 4-5 lần mỗi ngày, bụng hay sôi và đầy hơi, đồng thời thấy chóng mặt, da xanh xao do thiếu máu. Chị lo sợ nên chỉ dám ăn cơm trắng với muối vừng.</p>
+</section>
+
+<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+  <h2>Câu trả lời ngắn</h2>
+  <p style="margin:0;"><strong>Khi điều trị ung thư cổ tử cung, dinh dưỡng tập trung vào giữ sức, phòng thiếu máu và điều chỉnh món ăn linh hoạt theo tiêu chảy hoặc táo bón do xạ trị vùng chậu.</strong> Bạn cần ăn đủ đạm dễ tiêu, bù đủ nước điện giải và không tự nhịn ăn hay uống thuốc nam thay phác đồ.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Tia xạ vào vùng chậu đi qua phần ruột nằm gần tử cung, làm niêm mạc ruột tạm thời bị kích thích. Điều này khiến bạn dễ bị tiêu chảy, đau quặn bụng hoặc đầy hơi sau ăn.</p>
+  <p>Ngoài ra, hóa trị và tình trạng ra máu trước đó có thể làm bạn thiếu sắt, thiếu máu và mệt mỏi. Nếu bạn chỉ ăn cơm với muối mà bỏ thịt cá, cơ thể sẽ thiếu đạm để phục hồi niêm mạc ruột và tạo máu.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Đạm mềm, dễ hấp thu:</strong> <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp, cá hấp, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> băm để giữ sức và hỗ trợ tạo máu.</li>
+    <li><strong>Tinh bột dịu cho ruột khi tiêu chảy:</strong> <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, cháo trắng thịt bằm, khoai tây nghiền, bánh mì trắng.</li>
+    <li><strong>Trái cây và rau nấu chín mềm:</strong> <a href="/thuc-pham/chuoi">chuối</a> chín (bổ sung kali khi tiêu chảy), cà rốt, bí đỏ nấu nhừ.</li>
+    <li><strong>Nước và điện giải:</strong> nước lọc, nước canh, oresol pha đúng hướng dẫn nếu đi ngoài lỏng nhiều lần.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Đồ chiên rán nhiều dầu mỡ và gia vị cay:</strong> gà rán, đồ xào ngập dầu, ớt tiêu vì làm tăng co bóp ruột và nặng thêm tiêu chảy. Thay bằng món luộc, hấp.</li>
+    <li><strong>Rau sống, đậu nguyên hạt, nước ngọt có gas khi đang đầy hơi hoặc tiêu chảy:</strong> tạm thời giảm rau sống cứng, bắp cải sống; chuyển sang rau củ nấu mềm.</li>
+    <li><strong>Sữa bò thường nếu gây sôi bụng:</strong> khi ruột đang nhạy cảm do xạ trị, bạn có thể tạm chuyển sang sữa chua hoặc sữa không lactose.</li>
+    <li><strong>Viên chống oxy hóa liều cao hoặc thuốc nam đặt/uống:</strong> không tự dùng khi đang xạ trị vì có thể ảnh hưởng hiệu quả điều trị.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <p>Hãy chia nhỏ 5-6 bữa mỗi ngày để ruột hấp thu nhẹ nhàng và không bị quá tải:</p>
+  <ul>
+    <li><strong>Chất đạm:</strong> mỗi bữa chính 1 miếng thịt nạc, cá hoặc đậu phụ bằng lòng bàn tay; kiểm tra nhu cầu cụ thể qua <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</li>
+    <li><strong>Tinh bột:</strong> 1 bát con cơm mềm hoặc cháo đặc mỗi bữa chính.</li>
+    <li><strong>Nước uống:</strong> 1,5-2 lít mỗi ngày, uống từng ngụm nhỏ; nếu tiêu chảy nhiều cần bù thêm theo hướng dẫn tại <a href="/cong-cu/nuoc-uong">công cụ tính nhu cầu nước</a>.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý thực đơn 1 ngày</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 bát cháo thịt heo nạc bằm cà rốt</td><td>Ấm, ít dầu mỡ</td></tr>
+      <tr><td>Phụ sáng</td><td>1 quả chuối chín và 1 hộp sữa chua (nếu dung nạp tốt)</td><td>Bù kali nhẹ nhàng</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm trắng, ức gà áp chảo ít dầu, bí đỏ luộc mềm</td><td>Dễ tiêu khi ruột nhạy cảm</td></tr>
+      <tr><td>Phụ chiều</td><td>1 quả trứng gà luộc hoặc chưng mềm</td><td>Tăng đạm gọn nhẹ</td></tr>
+      <tr><td>Tối</td><td>1 bát <a href="/mon-an/pho-bo">phở bò</a> nấu chín mềm, ít hành ớt</td><td>Ăn chậm, nhai kỹ</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Nếu bị táo bón do thuốc giảm đau, hãy tăng dần nước ấm, rau nấu chín, đi bộ nhẹ và báo bác sĩ.</li>
+    <li>Khi hóa trị làm giảm bạch cầu, cần ăn chín uống sôi, gọt vỏ trái cây và tránh đồ sống. Theo dõi tình trạng ăn uống tại <a href="/cong-cu/sang-loc-suy-dinh-duong">công cụ sàng lọc suy dinh dưỡng</a>.</li>
+    <li><strong>Dấu hiệu cần đi khám ngay:</strong> tiêu chảy trên 6 lần/ngày hoặc kèm sốt, phân có máu, đau bụng dữ dội, chóng mặt lả người do mất nước, sốt từ 38 độ C trở lên hoặc ra máu âm đạo nhiều.</li>
+  </ul>
+</section>
 </ArticleLayout>

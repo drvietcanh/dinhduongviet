@@ -1,98 +1,104 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["thieu-mau"];
-if (!art) throw new Error("Article not found: thieu-mau");
+const article = articleBySlug["thieu-mau"];
+if (!article) throw new Error("Article not found: thieu-mau");
 ---
 
-<ArticleLayout article={art}>
+<ArticleLayout article={article}>
 <section class="section card">
-  <p>Chị Hoa, 28 tuổi, hay mệt mỏi, hoa mắt, da xanh xao, móng tay dễ gãy, thỉnh thoảng khó thở. Tưởng do làm việc quá sức. Một lần đi hiến máu mới biết: Hb chỉ 85 g/L — thiếu máu thiếu sắt nặng.</p>
-  <p>Thiếu máu là vấn đề sức khỏe rất phổ biến, đặc biệt ở phụ nữ mang thai, trẻ em, người ăn chay hoặc người có mất máu kéo dài. Thiếu sắt là một nguyên nhân thường gặp, nhưng cần xét nghiệm để xác định nguyên nhân và mức độ; dinh dưỡng hỗ trợ tốt nhưng không thay thế điều trị khi thiếu máu nặng.</p>
-</section>
-
-<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
-  <p style="font-size:1.05rem;margin:0;">
-    <strong>👉 Phòng thiếu máu = <u>ăn thực phẩm giàu sắt</u> (thịt bò, gan, trứng, rau ngót), 
-    <u>kết hợp vitamin C</u> (cam, chanh, ổi) để tăng hấp thu sắt, 
-    <u>tránh uống trà/cà phê ngay sau ăn</u> vì có thể làm giảm hấp thu sắt.</strong>
-  </p>
+  <h2>Tình huống thường gặp</h2>
+  <p>Chị Hoa 28 tuổi, gần đây hay mệt mỏi, hoa mắt khi đứng lên, da xanh và móng tay dễ gãy. Chị cứ nghĩ do làm việc căng thẳng cho đến khi đi xét nghiệm máu mới biết chỉ số huyết sắc tố (Hb) xuống thấp vì thiếu máu thiếu sắt.</p>
+  <p>Thiếu máu rất hay gặp ở phụ nữ, trẻ nhỏ và người ăn kiêng kéo dài. Ăn đúng cách giúp cải thiện tốt, nhưng bạn cần xét nghiệm để biết đúng nguyên nhân trước khi tự uống thuốc bổ.</p>
 </section>
 
 <section class="section card">
-  <h2>Vì sao thiếu máu?</h2>
-  <p>Thiếu máu là thiếu hồng cầu khỏe mạnh để mang oxy đi khắp cơ thể. Có 3 loại chính: (1) thiếu sắt — không đủ nguyên liệu tạo hồng cầu, (2) thiếu B12/folate — ảnh hưởng quá trình tạo máu, (3) bệnh mạn tính — viêm nhiễm kéo dài cản trở sử dụng sắt. Cần xét nghiệm máu (Hb, MCV, ferritin) để biết loại thiếu máu.</p>
-</section>
-
-<section class="section grid two">
-  <div class="card">
-    <h2>Thực phẩm nên ăn</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>Thịt bò, thịt heo nạc — sắt heme thường hấp thu tốt hơn sắt từ thực vật</li>
-      <li>Lòng đỏ trứng, gan heo (ăn 1 lần/tuần, không quá 100g)</li>
-      <li>Hải sản: hàu, nghêu, sò — giàu sắt + B12</li>
-      <li>Rau xanh đậm: rau ngót, mồng tơi, cải xanh</li>
-      <li>Đậu đỗ: đậu xanh, đậu phụ, đậu lăng</li>
-      <li>Vitamin C: cam, chanh, ổi, cà chua, rau ngót</li>
-      <li>B12 & folate: cá, trứng, sữa, bơ, chuối</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h2>Lưu ý khi ăn</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>⛔ Trà/cà phê ngay sau ăn — tanin có thể làm giảm hấp thu sắt</li>
-      <li>⛔ Sữa trong bữa ăn giàu sắt — canxi cạnh tranh hấp thu</li>
-      <li>⛔ Ngũ cốc thô chưa ngâm — phytate ức chế hấp thu sắt</li>
-      <li>💡 Ngâm/ủ mầm đậu trước nấu giúp giảm phytate</li>
-      <li>💡 Nấu nồi gang — sắt thấm vào thức ăn, tăng sắt tự nhiên</li>
-    </ul>
-  </div>
+  <h2>Câu trả lời ngắn</h2>
+  <p><strong>Để hỗ trợ cải thiện thiếu máu, bạn cần ăn thực phẩm giàu sắt, folate và vitamin B12 như thịt đỏ, cá, trứng, rau xanh đậm, kết hợp trái cây giàu vitamin C.</strong> Đồng thời tránh uống trà hoặc cà phê ngay sau bữa ăn.</p>
 </section>
 
 <section class="section card">
-  <h2>Nhu cầu và cách kết hợp</h2>
-  <table class="table"><thead><tr><th>Đối tượng</th><th>Nhu cầu sắt/ngày</th><th>Thực phẩm gợi ý</th></tr></thead><tbody>
-    <tr><td>Nam</td><td>8–11 mg</td><td>Thịt bò + rau ngót + cam</td></tr>
-    <tr><td>Nữ có kinh nguyệt</td><td>15–18 mg</td><td>Thịt bò + lòng đỏ trứng + cà chua</td></tr>
-    <tr><td>Mang thai</td><td>27 mg</td><td>Cá + trứng + rau ngót + bổ sung sắt theo chỉ định</td></tr>
-    <tr><td>Ăn chay</td><td>Gấp rưỡi (vì sắt non-heme hấp thu kém)</td><td>Đậu + hạt + rau xanh + cam chanh (uống kèm)</td></tr>
-  </tbody></table>
-  <p class="muted" style="margin-top:8px;">💡 Sắt heme trong thịt, cá thường hấp thu tốt hơn sắt non-heme từ thực vật. Vitamin C từ trái cây và rau quả giúp cải thiện hấp thu sắt non-heme.</p>
+  <h2>Vì sao lại thế?</h2>
+  <p>Cơ thể cần sắt, folate (vitamin B9) và vitamin B12 để tạo ra hồng cầu khỏe mạnh mang oxy đi nuôi các cơ quan. Sắt từ thịt, cá hấp thu khá dễ, còn sắt từ rau và đậu hấp thu kém hơn nên rất cần vitamin C đi kèm để tăng hiệu quả hấp thu.</p>
 </section>
 
 <section class="section card">
-  <h2>Thực đơn gợi ý 1 ngày</h2>
-  <table class="table"><thead><tr><th>Bữa</th><th>Món</th></tr></thead><tbody>
-    <tr><td>🌅 Sáng</td><td>Bánh mì + trứng ốp + 1 ly nước cam (vitamin C giúp hấp thu sắt trứng)</td></tr>
-    <tr><td>🌞 Phụ</td><td>1 quả ổi hoặc đu đủ chín</td></tr>
-    <tr><td>🌞 Trưa</td><td>Cơm + cá nục kho + canh rau ngót thịt băm</td></tr>
-    <tr><td>🌆 Phụ</td><td>1 quả cam</td></tr>
-    <tr><td>🌙 Tối</td><td>Cơm + thịt bò xào rau cải + cà chua</td></tr>
-  </tbody></table>
-  <p class="muted" style="margin-top:8px;">💡 Trà/cà phê uống cách xa bữa ăn 1–2 giờ, không uống ngay sau ăn.</p>
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Thịt và đạm động vật giàu sắt:</strong> Thịt bò, thịt heo nạc, <a href="/thuc-pham/trung-ga">trứng gà</a> (nhất là lòng đỏ), <a href="/thuc-pham/ca-hoi">cá hồi</a>, cá nục, nghêu sò nấu chín kỹ.</li>
+    <li><strong>Gan động vật lượng vừa phải:</strong> Gan heo hoặc gan gà rất giàu sắt và B12, nhưng chỉ nên ăn khoảng 1 lần mỗi tuần (dưới 100g).</li>
+    <li><strong>Rau xanh đậm giàu folate:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, rau ngót, mồng tơi, cải bó xôi, bông cải xanh.</li>
+    <li><strong>Trái cây giàu vitamin C:</strong> Cam, bưởi, ổi, cà chua, chanh ăn kèm trong hoặc ngay sau bữa để giúp cơ thể hút sắt tốt hơn.</li>
+  </ul>
 </section>
 
 <section class="section card">
-  <h2>Mẹo & Khi nào cần khám</h2>
-  <div class="grid two" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div>
-      <h4>✅ Mẹo</h4>
-      <ul style="line-height:1.8;padding-left:18px;">
-        <li>Xét nghiệm máu (Hb, MCV, ferritin) trước khi tự bổ sung sắt.</li>
-        <li>Uống viên sắt lúc đói, kèm nước cam — tránh uống với canxi.</li>
-        <li>Không tự uống sắt nếu không có chỉ định — thừa sắt gây hại gan, tim.</li>
-        <li>Người ăn chay cần xét nghiệm B12 và sắt định kỳ.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>🚨 Khám ngay</h4>
-      <ul style="line-height:1.8;padding-left:18px;">
-        <li>Hb &lt;80 g/L (thiếu máu nặng) — cần truyền máu/sắt tĩnh mạch.</li>
-        <li>Khó thở khi nằm, tim đập nhanh.</li>
-        <li>Da xanh, lưỡi đỏ đau (thiếu B12), tê bì tay chân.</li>
-        <li>Phân đen — chảy máu tiêu hóa.</li>
-      </ul>
-    </div>
-  </div>
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Trà đặc và cà phê ngay sau ăn:</strong> Chất tanin và polyphenol trong trà, cà phê có thể làm giảm mạnh khả năng hấp thu sắt từ thức ăn.</li>
+    <li><strong>Uống nhiều sữa cùng lúc với viên sắt hoặc bữa ăn giàu sắt:</strong> Canxi cạnh tranh hấp thu với sắt tại ruột.</li>
+    <li><strong>Tự ý mua viên sắt liều cao uống kéo dài:</strong> Nếu không thiếu sắt mà tự uống, lượng sắt thừa có thể tích tụ gây hại gan và tim.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <ul>
+    <li><strong>Thịt, cá, trứng:</strong> Mỗi bữa chính ăn khoảng 1 miếng cỡ lòng bàn tay (80–100g) thịt nạc hoặc cá, xen kẽ 3–4 quả trứng mỗi tuần.</li>
+    <li><strong>Rau xanh đậm:</strong> Khoảng 1–2 nắm tay rau (150–200g) mỗi bữa.</li>
+    <li><strong>Trái cây vitamin C:</strong> 1 quả cam hoặc nửa quả ổi cỡ nắm tay sau bữa trưa và tối.</li>
+    <li><strong>Cơm và tinh bột:</strong> 1–1,5 bát con <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc cơm gạo lứt mỗi bữa để đủ năng lượng.</li>
+  </ul>
+  <p>Bạn có thể ước lượng lượng đạm phù hợp mỗi ngày bằng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</p>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bữa</th>
+        <th>Món gợi ý</th>
+        <th>Ghi chú hấp thu sắt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng</td>
+        <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> nạc hoặc bánh mì + 1 trứng ốp la + 1 ly nước cam</td>
+        <td>Vitamin C trong cam giúp tăng hấp thu sắt từ trứng và thịt</td>
+      </tr>
+      <tr>
+        <td>Trưa</td>
+        <td>Cơm + cá nục kho nhạt + canh rau ngót thịt băm + 1/2 quả ổi</td>
+        <td>1 bát con cơm, 100g cá, nhiều rau xanh</td>
+      </tr>
+      <tr>
+        <td>Phụ chiều</td>
+        <td>1 hộp sữa chua hoặc 1 quả chuối</td>
+        <td>Tách biệt với bữa ăn chính giàu sắt</td>
+      </tr>
+      <tr>
+        <td>Tối</td>
+        <td>Cơm + thịt bò xào cải ngọt và cà chua + đậu phụ hấp</td>
+        <td>Thịt bò giàu sắt heme, cà chua giàu vitamin C</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Nếu bạn thích uống trà hoặc cà phê, hãy dời sang cách bữa ăn từ 1 đến 2 giờ.</li>
+    <li>Người ăn chay trường nên xét nghiệm định kỳ vitamin B12 và ferritin, vì thực vật tự nhiên hầu như không cung cấp đủ B12.</li>
+    <li>Kiểm tra nhanh cân đối bữa ăn hằng ngày với <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</li>
+  </ul>
+  <p><strong>Khi nào cần đi khám ngay:</strong> Nếu bạn khó thở khi đi lại nhẹ, tim đập nhanh, chóng mặt ngất xỉu, da niêm mạc nhợt nhạt nhiều, đi ngoài phân đen hoặc rong kinh kéo dài, hoặc kết quả xét nghiệm huyết sắc tố dưới 80 g/L.</p>
+</section>
+
+<section class="section card">
+  <h2>Nguồn tham khảo</h2>
+  <p>Nội dung được biên soạn theo khuyến cáo về phòng chống thiếu máu của Tổ chức Y tế Thế giới (WHO), Viện Dinh dưỡng Quốc gia và MedlinePlus.</p>
 </section>
 </ArticleLayout>

@@ -1,49 +1,81 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-
 const art = articleBySlug["dinh-duong-chay-than-nhan-tao"];
 if (!art) throw new Error("Article not found: dinh-duong-chay-than-nhan-tao");
 ---
 
 <ArticleLayout article={art}>
-<!-- 1️⃣ Tình huống -->
 <section class="section card">
-  <p>Chú Tư (60 tuổi) đang chạy thận nhân tạo định kỳ và đã tự cắt gần hết nguồn đạm vì nghĩ người bệnh thận phải kiêng đạm. Gần đây chú sụt cân, yếu cơ và albumin máu giảm. Albumin thấp không tự nó chẩn đoán suy dinh dưỡng—viêm, mất protein và nhiều yếu tố khác cũng ảnh hưởng—nên nhóm lọc máu cần đánh giá toàn diện và điều chỉnh dinh dưỡng.</p>
+  <p>Chú Tư, 60 tuổi, đang chạy thận nhân tạo định kỳ ba buổi mỗi tuần. Nghe nói người bệnh thận phải kiêng đạm, chú bỏ hẳn thịt cá và chỉ ăn cơm với rau. Sau ba tháng, chú sụt cân, teo cơ và chỉ số đạm máu giảm thấp.</p>
+  <p>Nếu bạn đang lọc máu, chế độ ăn của bạn hoàn toàn khác với giai đoạn chưa chạy thận. Ăn quá kiêng khem lúc này rất dễ gây suy kiệt.</p>
 </section>
 
-<!-- 2️⃣ TL;DR -->
-<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
-  <p style="font-size:1.05rem;margin:0;color:var(--ink);">
-    <strong>👉 Sai lầm thường gặp là đánh đồng chế độ ăn bệnh thận mạn chưa lọc máu với giai đoạn đã chạy thận. Khi chạy thận nhân tạo, người bệnh thường cần protein cao hơn trước đó để hạn chế suy dinh dưỡng, nhưng lượng cụ thể phải dựa vào cân nặng, albumin, loại lọc máu và xét nghiệm kali/phốt pho. Vì vậy hãy <u>ăn đủ đạm chất lượng cao theo chỉ định</u>, không tự kiêng hoặc tự tăng quá mức.</strong>
+<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
+  <p style="font-size:1.05rem;margin:0;">
+    <strong>Câu trả lời ngắn:</strong> Khi đã chạy thận nhân tạo, bạn cần ăn nhiều đạm hơn trước để bù lượng đạm mất qua màng lọc. Đồng thời, bạn cần giữ muối dưới 5 g/ngày (dưới 2.000 mg natri) và kiểm soát nước uống, kali, phốt pho theo xét nghiệm.
   </p>
 </section>
 
-<!-- 3️⃣ Cơ chế -->
 <section class="section card">
-  <h2>Vì sao chạy thận vẫn cần đủ đạm?</h2>
-  <p>Thận nhân tạo giúp lọc ure, kali dư thừa và phần dịch khi thận thật không còn đảm nhiệm tốt vai trò này. Tuy vậy, trong quá trình lọc máu, một phần axit amin và protein cũng có thể bị mất đi.</p>
-  <p>Nếu ăn quá thiếu đạm trong thời gian dài, cơ thể dễ mất cơ, giảm albumin, mệt mỏi và tăng nguy cơ nhiễm trùng. Đây là lý do chế độ ăn của người đã lọc máu thường khác với người bệnh thận mạn chưa lọc máu.</p>
-  <p>Điểm quan trọng là phải cân bằng: đủ đạm để duy trì cơ và miễn dịch, đồng thời kiểm soát phốt pho, kali, muối và lượng dịch theo xét nghiệm định kỳ.</p>
+  <h2>Vì sao lại thế?</h2>
+  <p>Máy chạy thận giúp lọc chất độc và nước dư thay thận thật, nhưng quá trình này cũng làm thất thoát một lượng axit amin (thành phần tạo nên đạm). Ngoài ra, giữa hai buổi lọc, kali, phốt pho và nước rất dễ tích tụ nếu bạn ít đi tiểu.</p>
+  <p>Vì vậy, bạn cần nạp đủ đạm chất lượng cao để giữ sức cơ và miễn dịch. Ngược lại, bạn phải chú ý lượng dịch và muối để tránh tăng cân quá mức giữa các lần lọc máu.</p>
 </section>
 
-<!-- 4️⃣ Giải pháp -->
-<section class="section grid two">
-  <div class="card">
-    <h2>3 nguyên tắc cần cá nhân hóa</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Đạm chất lượng cao theo chỉ định:</strong> Lòng trắng trứng, thịt nạc, cá tươi có thể là lựa chọn phù hợp vì giàu protein. Khẩu phần cần được tính theo cân nặng khô, albumin và tình trạng dinh dưỡng.</li>
-      <li><strong>Giới hạn dịch theo tình trạng thực tế:</strong> Lượng nước uống phụ thuộc vào lượng nước tiểu còn lại, mức phù, huyết áp và lịch lọc máu. Công thức thường dùng chỉ là điểm khởi đầu và cần được đội ngũ điều trị điều chỉnh.</li>
-      <li><strong>Kiểm soát kali theo xét nghiệm:</strong> Khẩu phần rau củ được điều chỉnh theo kali máu, thuốc, lượng nước tiểu còn lại và lịch lọc. Nếu được hướng dẫn, ngâm/luộc có thể làm giảm một phần kali ở một số rau củ nhưng không làm mọi món phù hợp tự động.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Ăn gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Đạm chất lượng cao:</strong> <a href="/thuc-pham/trung-ga">Trứng gà</a> (nhất là lòng trắng ít phốt pho), <a href="/thuc-pham/uc-ga">ức gà</a>, thịt nạc, cá tươi.</li>
+    <li><strong>Tinh bột đủ năng lượng:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a>, bún, phở xào ít nước, miến giúp giữ cân nặng ổn định.</li>
+    <li><strong>Rau củ phù hợp xét nghiệm:</strong> Nếu kali máu bình thường, bạn ăn rau đa dạng. Nếu kali cao, ưu tiên bầu, bí xanh, cải thảo, mướp theo hướng dẫn bác sĩ.</li>
+    <li><strong>Chất béo tốt:</strong> Dầu thực vật giúp tăng năng lượng mà không làm tăng kali hay phốt pho.</li>
+  </ul>
+</section>
 
-  <div class="card">
-    <h2>Cảnh báo cần theo dõi: Phốt pho</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Phốt pho có thể vẫn tăng dù đã lọc máu:</strong> Phốt pho máu cao kéo dài liên quan đến ngứa, rối loạn xương-khoáng và biến chứng tim mạch. Người bệnh cần theo dõi xét nghiệm và dùng thuốc gắn phốt pho nếu được kê.</li>
-      <li><strong>Chọn nguồn đạm ít phốt pho hơn:</strong> Hạn chế nội tạng, xương hầm, đồ đóng hộp, phô mai và các sản phẩm có phụ gia phosphate. Ưu tiên nguồn đạm tươi, khẩu phần rõ ràng và hỏi chuyên gia dinh dưỡng thận nhân tạo khi muốn đổi món.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Muối và thực phẩm mặn:</strong> Nước mắm, đồ kho mặn, dưa cà, mì gói làm bạn khát nước và dễ tăng huyết áp.</li>
+    <li><strong>Đồ uống và món nhiều nước:</strong> Nước ngọt, trà đá, canh nhiều nước, cháo loãng dễ gây quá tải dịch nếu bạn tiểu ít.</li>
+    <li><strong>Thực phẩm giàu phốt pho ẩn:</strong> Đồ hộp, xúc xích, phô mai, nước ngọt màu sẫm, nội tạng và nước hầm xương.</li>
+    <li><strong>Thực phẩm giàu kali nếu kali máu tăng:</strong> Chỉ hạn chế chuối, cam, nước dừa, rau dền khi bác sĩ báo kali máu cao.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Đạm:</strong> Người lọc máu thường cần khoảng 1,0–1,2 g/kg cân nặng khô mỗi ngày, cao hơn người chưa lọc máu. Bạn có thể ước lượng qua <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và xác nhận với bác sĩ lọc máu.</li>
+    <li><strong>Muối và natri:</strong> Dưới 5 g muối/ngày (dưới 2.000 mg natri). Tham khảo <a href="/cong-cu/nuoc-muoi-mon-an">công cụ ước lượng muối</a>.</li>
+    <li><strong>Lượng dịch:</strong> Phụ thuộc lượng nước tiểu còn lại, mức phù và cân nặng tăng giữa hai buổi chạy thận. Dùng <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a> như điểm tham khảo và tuân theo mức bác sĩ kê.</li>
+    <li><strong>Kali và phốt pho:</strong> Điều chỉnh linh hoạt dựa trên kết quả xét nghiệm máu hàng tháng và thuốc gắn phốt pho.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <p>Mẫu bữa ăn cho người chạy thận nhân tạo không kèm tiểu đường, ưu tiên món khô để dễ kiểm soát lượng nước.</p>
+  <table class="table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>Bánh mì ốp la 2 lòng trắng + 1 lòng đỏ trứng gà</td><td>Không chấm thêm nước tương mặn</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm trắng, 100 g ức gà áp chảo, bầu luộc</td><td>Bỏ nước luộc rau nếu cần giảm kali</td></tr>
+      <tr><td>Phụ chiều</td><td>1 hộp sữa chua ít đường hoặc bánh quy lạt</td><td>Tính phần sữa vào tổng dịch trong ngày</td></tr>
+      <tr><td>Tối</td><td>1 bát cơm trắng, 100 g cá lóc kho nhạt, cải thảo xào tỏi</td><td>Ăn ít nước kho, uống thuốc gắn phốt pho ngay trong bữa nếu có chỉ định</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li>Dùng bình có vạch chia ml để đong tổng lượng nước, canh, sữa uống mỗi ngày.</li>
+    <li>Khi khát, ngậm một viên đá nhỏ hoặc lát chanh thay vì uống một cốc nước đầy.</li>
+    <li>Ăn nhạt là cách tốt nhất để giảm cơn khát giữa hai buổi chạy thận.</li>
+    <li><strong>Khi nào cần đi khám ngay:</strong> Khó thở khi nằm, phù mặt hoặc chân tăng nhanh, tăng cân vượt mức bác sĩ dặn giữa hai buổi lọc, hồi hộp hoặc yếu liệt tay chân.</li>
+  </ul>
 </section>
 </ArticleLayout>
