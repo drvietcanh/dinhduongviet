@@ -906,3 +906,7 @@ console.log(JSON.stringify(report.counts, null, 2));
 if (duplicateSlugs.length > 0) {
   console.log("Duplicate slugs:", duplicateSlugs.map((item) => `${item.slug}(${item.count})`).join(", "));
 }
+if ((issuesBySeverity.error || 0) > 0) {
+  console.error(`Food data QA failed with ${issuesBySeverity.error} error(s).`);
+  process.exit(1);
+}

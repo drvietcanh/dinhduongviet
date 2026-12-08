@@ -40,6 +40,7 @@ def copy_fallback() -> None:
     nutrients_list = json.loads(FALLBACK_NUTRIENTS.read_text(encoding="utf-8"))
     foods_list, excluded = sanitize_food_rows(foods_list)
     FALLBACK_FOODS.write_text(json.dumps(foods_list, ensure_ascii=False, indent=1), encoding="utf-8")
+    FALLBACK_NUTRIENTS.write_text(json.dumps(nutrients_list, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("[export_vietnam_json] sqlite3 unavailable, reused checked-in JSON exports.")
     print(f"  Foods: {len(foods_list)}")
     print(f"  Excluded malformed/duplicate rows: {len(excluded)}")
@@ -93,7 +94,7 @@ for r in rows:
     nutrients_list.append(d)
 
 (OUT_DIR / "vietnam-nutrients.json").write_text(
-    json.dumps(nutrients_list, ensure_ascii=False, indent=1),
+    json.dumps(nutrients_list, ensure_ascii=False, separators=(",", ":")),
     encoding="utf-8",
 )
 print(f"  {len(nutrients_list)} nutrient records written.")

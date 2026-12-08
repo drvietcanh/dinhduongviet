@@ -1,16 +1,21 @@
-import os, re, json
+import re
+from pathlib import Path
 
-OG_DIR = r'D:\openclaw\apps\dinh-duong-viet\public\og'
-os.makedirs(OG_DIR, exist_ok=True)
+ROOT = Path(__file__).resolve().parent.parent
+OG_DIR = ROOT / 'public' / 'og'
+OG_DIR.mkdir(parents=True, exist_ok=True)
 
-articles_path = r'D:\openclaw\apps\dinh-duong-viet\src\data\articles.ts'
-with open(articles_path, encoding='utf-8') as f:
-    content = f.read()
+articles_path = ROOT / 'src' / 'data' / 'articles.ts'
+content = articles_path.read_text(encoding='utf-8')
 
 # Parse articles
 articles = []
+seen = set()
 for m in re.finditer(r"slug:\s*['\"]([^'\"]+)['\"]", content):
     slug = m.group(1)
+    if slug in seen:
+        continue
+    seen.add(slug)
     endpos = m.end()
     ctx = content[endpos:endpos + 500]
     t_match = re.search(r"title:\s*['\"]([^'\"]+)['\"]", ctx)
@@ -30,7 +35,7 @@ def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 def wrap(text, max_chars):
-    words = text.split(' ')
+    words = str(text or '').split(' ')
     lines = []
     line = ''
     for w in words:
@@ -49,63 +54,61 @@ def wrap(text, max_chars):
 
 generated = 0
 for a in articles:
-    title_lines = wrap(a['title'], 28)
-    desc_text = wrap(a['desc'], 36)[:2]
-    short_desc = ' — '.join(desc_text)
-    font_size = 56 if len(title_lines) <= 2 else 48
-    emoji_size = 72 if len(title_lines) <= 2 else 56
+    title_lines = wrap(a['title'], 28)[:3]
+    desc_text = wrap(a['desc'], 54)[:2]
+    short_desc = ' '.join(desc_text)
+    font_size = 54 if len(title_lines) <= 2 else 46
+    emoji_size = 64 if len(title_lines) <= 2 else 54
 
-    cat_w = max(80, len(esc(a['cat'])) * 16 + 32)
+    cat_w = max(110, len(a['cat']) * 13 + 36)
 
     title_svg = ''
     for i, line in enumerate(title_lines):
-        title_svg += f'    <text x="60" y="{270 + i * (font_size + 8)}" font-size="{font_size}" fill="white" font-family="system-ui, -apple-system, sans-serif" font-weight="700">{esc(line)}</text>\n'
+        title_svg += f'    <text x="72" y="{276 + i * (font_size + 10)}" font-size="{font_size}" fill="#f8fafc" font-family="Be Vietnam Pro, system-ui, -apple-system, sans-serif" font-weight="700">{esc(line)}</text>\n'
 
+    desc_y = 276 + len(title_lines) * (font_size + 10) + 28
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1b5e20"/>
-      <stop offset="50%" stop-color="#2e7d32"/>
-      <stop offset="100%" stop-color="#388e3c"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#66bb6a"/>
-      <stop offset="100%" stop-color="#a5d6a7"/>
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#065f46"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)" rx="0"/>
-  <g opacity="0.06">
-    <circle cx="100" cy="100" r="200" fill="white"/>
-    <circle cx="1100" cy="500" r="300" fill="white"/>
-    <circle cx="600" cy="-100" r="250" fill="white"/>
-  </g>
-  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
-  <text x="60" y="140" font-size="{emoji_size}" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">{a['emoji']}</text>
-  <rect x="60" y="170" width="{cat_w}" height="38" rx="19" fill="rgba(255,255,255,0.15)"/>
-  <text x="76" y="195" font-size="18" fill="rgba(255,255,255,0.9)" font-family="system-ui, sans-serif" font-weight="600">{esc(a['cat'])}</text>
-{title_svg}  <text x="60" y="{270 + len(title_lines) * (font_size + 8) + 40}" font-size="24" fill="rgba(255,255,255,0.7)" font-family="system-ui, sans-serif">{esc(short_desc)}</text>
-  <rect x="60" y="540" width="1080" height="2" fill="rgba(255,255,255,0.2)"/>
-  <text x="60" y="585" font-size="28" fill="white" font-family="system-ui, sans-serif" font-weight="700">🌿 Dinh dưỡng Việt</text>
-  <text x="60" y="610" font-size="16" fill="rgba(255,255,255,0.5)" font-family="system-ui, sans-serif">dinh-duong-viet.pages.dev</text>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="32" y="32" width="1136" height="566" rx="16" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#10b981"/>
+  <text x="72" y="132" font-size="{emoji_size}" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">{esc(a['emoji'])}</text>
+  <rect x="72" y="164" width="{cat_w}" height="36" rx="18" fill="#059669" fill-opacity="0.35" stroke="#34d399" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="90" y="188" font-size="18" fill="#ecfdf5" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="600">{esc(a['cat'])}</text>
+{title_svg}  <text x="72" y="{desc_y}" font-size="24" fill="#d1fae5" fill-opacity="0.88" font-family="Be Vietnam Pro, system-ui, sans-serif">{esc(short_desc)}</text>
+  <rect x="72" y="528" width="1056" height="1" fill="#34d399" fill-opacity="0.25"/>
+  <text x="72" y="566" font-size="26" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700">🌿 Dinh dưỡng Việt</text>
+  <text x="1128" y="566" font-size="18" fill="#a7f3d0" text-anchor="end" font-family="Be Vietnam Pro, system-ui, sans-serif">dinh-duong-viet.pages.dev</text>
 </svg>'''
 
-    fpath = os.path.join(OG_DIR, a['slug'] + '.svg')
-    with open(fpath, 'w', encoding='utf-8') as f:
-        f.write(svg)
+    fpath = OG_DIR / f"{a['slug']}.svg"
+    fpath.write_text(svg, encoding='utf-8')
     generated += 1
 
 print(f'Generated {generated} OG SVG files in {OG_DIR}')
 
 # Create default fallback
-default_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b5e20"/><stop offset="50%" stop-color="#2e7d32"/><stop offset="100%" stop-color="#388e3c"/></linearGradient></defs>
+default_svg = '''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <text x="60" y="200" font-size="80" fill="white" font-family="Apple Color Emoji, Segoe UI Emoji" text-anchor="start">🥗</text>
-  <text x="60" y="320" font-size="64" fill="white" font-family="system-ui, sans-serif" font-weight="700">Dinh dưỡng Việt</text>
-  <text x="60" y="380" font-size="28" fill="rgba(255,255,255,0.7)" font-family="system-ui, sans-serif">Tra cứu dinh dưỡng thực phẩm và món ăn Việt Nam</text>
-  <text x="60" y="585" font-size="22" fill="rgba(255,255,255,0.5)" font-family="system-ui, sans-serif">dinh-duong-viet.pages.dev</text>
+  <rect x="32" y="32" width="1136" height="566" rx="16" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#10b981"/>
+  <text x="72" y="196" font-size="76" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif">🥗</text>
+  <text x="72" y="312" font-size="62" fill="#ffffff" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700">Dinh dưỡng Việt</text>
+  <text x="72" y="372" font-size="28" fill="#d1fae5" font-family="Be Vietnam Pro, system-ui, sans-serif">Tra cứu dinh dưỡng thực phẩm và món ăn Việt Nam</text>
+  <rect x="72" y="528" width="1056" height="1" fill="#34d399" fill-opacity="0.25"/>
+  <text x="1128" y="566" font-size="18" fill="#a7f3d0" text-anchor="end" font-family="Be Vietnam Pro, system-ui, sans-serif">dinh-duong-viet.pages.dev</text>
 </svg>'''
-with open(os.path.join(OG_DIR, 'default.svg'), 'w', encoding='utf-8') as f:
-    f.write(default_svg)
+(OG_DIR / 'default.svg').write_text(default_svg, encoding='utf-8')
 
 print('Created default OG SVG')

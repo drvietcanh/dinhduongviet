@@ -10,6 +10,8 @@ const apiFiles = [
   "search-index.json",
   "vietnam-foods.json",
   "vietnam-nutrients.json",
+  "vietnamese-nutrition-needs-2026.json",
+  "vn-crossref.json",
 ];
 
 function hashFile(filePath) {

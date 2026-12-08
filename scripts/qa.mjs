@@ -244,7 +244,7 @@ function checkSitemapFoodAliases() {
 
   const aliasesText = fs.readFileSync(aliasesPath, "utf8");
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
-  const aliases = [...aliasesText.matchAll(/\["([^"]+)",\s*"([^"]+)"\]/g)].map((match) => ({
+  const aliases = [...aliasesText.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((match) => ({
     from: match[1],
     to: match[2],
   }));

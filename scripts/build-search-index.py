@@ -27,7 +27,7 @@ for item in recipe_api:
         'name': name,
         'aliases': item.get('aliases', []),
         'description': description,
-        'category': 'Mon an'
+        'category': 'Món ăn'
     })
 print(f'Recipes: {len(all_recipes)}')
 
@@ -56,7 +56,7 @@ for m in re.finditer(r"slug:\s*['\"]([^'\"]+)['\"]", content):
         'name': title,
         'aliases': [],
         'description': desc,
-        'category': 'Bai viet'
+        'category': 'Bài viết'
     })
 print(f'Articles: {len(articles)}')
 
@@ -148,19 +148,16 @@ for item in food_slim:
         excluded_review_foods.append(item.get('slug', ''))
         continue
     slug = item['slug']
+    basis = (item.get('basis') or '100g').strip()
     food = {
         'type': 'food',
         'slug': slug,
         'name': item['name'],
         'aliases': item.get('aliases', []) + xref.get(slug, {}).get('aliases', []),
-        'description': f"Tra cứu {item['name']}: khoảng {round(item['kcal'])} kcal/100g, nhóm {item['category']}.",
+        'description': f"Tra cứu {item['name']}: khoảng {round(item['kcal'])} kcal / {basis}, nhóm {item['category']}.",
         'category': item['category'],
         'kcal': item['kcal'],
     }
-    if item.get('protein'):
-        food['protein'] = item['protein']
-    if item.get('fiber'):
-        food['fiber'] = item['fiber']
     foods.append(food)
 print(f'Foods: {len(foods)} (excluded pending review: {len(excluded_review_foods)})')
 

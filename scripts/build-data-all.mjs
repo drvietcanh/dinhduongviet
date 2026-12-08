@@ -1,23 +1,25 @@
 import { spawnSync } from "node:child_process";
 
 const steps = [
-  ["data:vietnam", "Export Vietnam nutrition API files"],
-  ["build:astro", "Generate dist/api-foods.json from Astro sources"],
-  ["data:foods-slim", "Build public/api/foods-slim.json from dist/api-foods.json"],
-  ["data:foods-full", "Build public/api/foods-full.json from dist/api-foods.json"],
-  ["data:search", "Build public/api/search-index.json from current public API data"],
-  ["build:astro", "Copy regenerated public API files into dist"],
+  { cmd: "npm", args: ["run", "data:vietnam"], label: "Export Vietnam nutrition API files" },
+  { cmd: "npm", args: ["run", "build:astro"], label: "Generate dist/api-foods.json from Astro sources" },
+  { cmd: "npm", args: ["run", "data:foods-slim"], label: "Build public/api/foods-slim.json from dist/api-foods.json" },
+  { cmd: "npm", args: ["run", "data:foods-full"], label: "Build public/api/foods-full.json from dist/api-foods.json" },
+  { cmd: "node", args: ["scripts/build-ingredient-map.mjs"], label: "Build public/ingredient-map.json from dist API data" },
+  { cmd: "npm", args: ["run", "data:search"], label: "Build public/api/search-index.json from current public API data" },
+  { cmd: "npm", args: ["run", "build:astro"], label: "Copy regenerated public API files into dist" },
 ];
 
-for (const [script, label] of steps) {
-  console.log(`\n[data:all] ${label}`);
-  const result = process.platform === "win32"
-    ? spawnSync(`npm run ${script}`, { shell: true, stdio: "inherit" })
-    : spawnSync("npm", ["run", script], { stdio: "inherit" });
+for (const step of steps) {
+  console.log(`\n[data:all] ${step.label}`);
+  const useShell = process.platform === "win32" && step.cmd === "npm";
+  const result = useShell
+    ? spawnSync(`${step.cmd} ${step.args.join(" ")}`, { shell: true, stdio: "inherit" })
+    : spawnSync(step.cmd, step.args, { stdio: "inherit" });
 
   if (result.status !== 0) {
     if (result.error) console.error(`[data:all] ${result.error.message}`);
-    console.error(`[data:all] Failed at npm run ${script}`);
+    console.error(`[data:all] Failed at ${step.cmd} ${step.args.join(" ")}`);
     process.exit(result.status || 1);
   }
 }

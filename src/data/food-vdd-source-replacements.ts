@@ -1476,30 +1476,6 @@ export const vddSourceReplacements: Record<string, VddSourceReplacement> = {
       folateUg: 16
     }
   },
-  "bong-cai-xanh": {
-    sourceName: "Súp lơ xanh, tươi",
-    sourceCode: "4100",
-    sourceNote: "Nguồn Viện Dinh dưỡng khớp bông cải xanh/súp lơ xanh tươi; payload dùng để đối chiếu không có dòng năng lượng nên giữ kcal hiện có.",
-    sourceConfidence: "medium",
-    hasCompleteCoreMacros: false,
-    nutrients: {
-      proteinG: 2.95,
-      fatG: 0.3,
-      carbG: 6.08,
-      fiberG: 3.2,
-      sugarG: 3.03,
-      calciumMg: 33,
-      ironMg: 0.73,
-      sodiumMg: 23,
-      potassiumMg: 300,
-      zincMg: 0.64,
-      magnesiumMg: 20,
-      phosphorusMg: 62,
-      seleniumMcg: 0.6,
-      vitaminCMg: 88.1,
-      folateUg: 57
-    }
-  },
   "thit-heo-nac": {
     sourceName: "Thịt lợn, nạc, tươi",
     sourceCode: "7017",
@@ -2057,28 +2033,6 @@ export const vddSourceReplacements: Record<string, VddSourceReplacement> = {
       phosphorusMg: 514,
       vitaminCMg: 3,
       folateUg: 394
-    }
-  },
-  "dau-phong-song": {
-    sourceName: "Lạc hạt, khô",
-    sourceCode: "3017",
-    sourceNote: "Nguồn Viện Dinh dưỡng khớp lạc/đậu phộng hạt khô; không áp dụng cho lạc rang muối, bơ đậu phộng hoặc lạc chao dầu.",
-    sourceConfidence: "medium",
-    hasCompleteCoreMacros: false,
-    nutrients: {
-      proteinG: 27.5,
-      fatG: 44.5,
-      carbG: 18,
-      fiberG: 2.5,
-      calciumMg: 68,
-      ironMg: 2.2,
-      sodiumMg: 4,
-      potassiumMg: 421,
-      zincMg: 1.9,
-      magnesiumMg: 185,
-      phosphorusMg: 420,
-      vitaminCMg: 0.8,
-      folateUg: 240
     }
   },
   "me-vung": {
@@ -3390,29 +3344,6 @@ export const vddSourceReplacements: Record<string, VddSourceReplacement> = {
       phosphorusMg: 105,
       seleniumMcg: 2.2,
       folateUg: 48
-    }
-  },
-  "nam-meo": {
-    sourceName: "Mộc nhĩ, khô",
-    sourceCode: "4125",
-    sourceNote: "Nguồn Viện Dinh dưỡng khớp nấm mèo/mộc nhĩ khô; khi ngâm nở, giá trị trên 100g thành phẩm sẽ giảm do hút nước.",
-    sourceConfidence: "medium",
-    hasCompleteCoreMacros: false,
-    nutrients: {
-      proteinG: 10.6,
-      fatG: 0.2,
-      carbG: 72,
-      calciumMg: 357,
-      ironMg: 56.1,
-      sodiumMg: 70,
-      potassiumMg: 708,
-      zincMg: 7.52,
-      magnesiumMg: 146,
-      phosphorusMg: 201,
-      seleniumMcg: 133.1,
-      vitaminAUg: 1.67,
-      vitaminCMg: 1.4,
-      folateUg: 160
     }
   },
   "ca-dieu-hong": {

@@ -2,6 +2,8 @@ import { defineConfig } from "astro/config";
 import sitemap from '@astrojs/sitemap';
 
 const canonicalOnlyFoodAliases = new Set([
+  '/thuc-pham/cai-bap-do-tuoi-vdd/',
+  '/thuc-pham/khoai-lang-nghe-tuoi-vdd/',
   '/thuc-pham/ca-pha/',
   '/thuc-pham/ca-pha-sua-da/',
   '/thuc-pham/tom-sudo/',
@@ -9,6 +11,14 @@ const canonicalOnlyFoodAliases = new Set([
   '/thuc-pham/gao-nep/',
   '/thuc-pham/gao-lut-do/',
   '/thuc-pham/gao-lut-den/',
+]);
+
+const mergedArticleRedirects = new Set([
+  '/kien-thuc-dinh-duong/chon-dau-an-lanh-manh',
+  '/kien-thuc-dinh-duong/dau-da-day-nen-an-gi',
+  '/kien-thuc-dinh-duong/dinh-duong-benh-phoi-copd',
+  '/kien-thuc-dinh-duong/dinh-duong-benh-vay-nen-psoriasis',
+  '/kien-thuc-dinh-duong/dinh-duong-lupus-ban-do',
 ]);
 
 export default defineConfig({
@@ -27,7 +37,8 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname;
         return !path.includes('/kien-thuc-dinh-duong/dung-tin-ngay-')
-          && !canonicalOnlyFoodAliases.has(path);
+          && !canonicalOnlyFoodAliases.has(path)
+          && !mergedArticleRedirects.has(path.replace(/\/+$/, ''));
       },
     }),
   ],

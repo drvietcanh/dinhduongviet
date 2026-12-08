@@ -586,9 +586,6 @@ function commonAliasesFor(name: string) {
   if (lower.includes("nước hầm")) {
     aliases.push(name.replace(/nước hầm/gi, "nước dùng"), normalize(name.replace(/nước hầm/gi, "nước dùng")));
   }
-  if (lower.includes("phô mai")) {
-    aliases.push(normalized.replace(/pho mai/g, "pho mai"));
-  }
 
   return aliases;
 }
