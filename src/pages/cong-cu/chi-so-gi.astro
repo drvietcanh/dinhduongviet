@@ -255,7 +255,7 @@ const relatedLinks = [
         const matchCat = activeCategory === "all" || row.dataset.category === activeCategory;
         const matchSearch = !q || (row.dataset.search || "").includes(q);
         const show = matchCat && matchSearch;
-        row.hidden = !show;
+        (row as HTMLElement).hidden = !show;
         if (show) visible += 1;
       }
       if (countEl) {

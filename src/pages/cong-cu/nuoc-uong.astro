@@ -368,9 +368,9 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
     function calculate() {
       const result = calculateWaterIntake({
         weightKg: Number(weightEl.value),
-        activity: activityEl.value,
-        heatSweat: heatSweatEl.value,
-        pregnancyLactation: pregnancyLactationEl.value,
+        activity: activityEl.value as any,
+        heatSweat: heatSweatEl.value as any,
+        pregnancyLactation: pregnancyLactationEl.value as any,
         redFlags: collectRedFlags(),
       });
 
@@ -471,7 +471,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
         questions.forEach((q) => {
           const li = document.createElement("li");
           li.textContent = q;
-          ul.appendChild(li);
+          ul.append(li as unknown as Node);
         });
         s2.append(t2, links2, qTitle, ul);
 

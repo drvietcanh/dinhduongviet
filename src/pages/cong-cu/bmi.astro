@@ -357,7 +357,7 @@ const breadcrumbs = [
     const result = calculateBmi(weight, heightCm);
 
     if (!result.ok) {
-      setMessage(result.error);
+      setMessage((result as { error: string }).error);
       return;
     }
 

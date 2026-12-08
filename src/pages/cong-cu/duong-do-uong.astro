@@ -297,7 +297,7 @@ const breadcrumbs = [
       const sugar = Number(fsSugar.value);
       const result = calculateFreeSugarPercentage(energy, sugar);
       if (!result.ok) {
-        fsStatus.textContent = result.error;
+        fsStatus.textContent = (result as { error: string }).error;
         fsMetrics.textContent = "";
         fsNote.textContent = "";
         return;

@@ -529,7 +529,7 @@ const breadcrumbs = [
       items.forEach((item) => {
         const li = document.createElement("li");
         li.textContent = item;
-        reasonList.appendChild(li);
+        reasonList.append(li as unknown as Node);
       });
     }
 
@@ -611,7 +611,7 @@ const breadcrumbs = [
       (result.sourceLabels ?? []).forEach((item) => {
         const li = document.createElement("li");
         li.textContent = item;
-        sourceLockList.appendChild(li);
+        sourceLockList.append(li as unknown as Node);
       });
     }
 
@@ -923,7 +923,7 @@ const breadcrumbs = [
       state.questions.slice(0, 3).forEach((q) => {
         const li = document.createElement("li");
         li.textContent = q;
-        qList.appendChild(li);
+        qList.append(li as unknown as Node);
       });
       p2.append(h2, actionRow, qTitle, qList);
 

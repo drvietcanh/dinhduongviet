@@ -81,7 +81,7 @@ const desc = "Công cụ giáo dục giúp nhận diện khi nào người lớn
       result.hidden = false;
       if (!assessment.ok) {
         result.className = "result-card result-watch";
-        result.innerHTML = `<h2>Số liệu chưa hợp lệ</h2><p>${assessment.error}</p>`;
+        result.innerHTML = `<h2>Số liệu chưa hợp lệ</h2><p>${(assessment as { error: string }).error}</p>`;
         return;
       }
 

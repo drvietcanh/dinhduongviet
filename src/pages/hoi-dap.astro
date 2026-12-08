@@ -554,7 +554,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
         question.setAttribute("aria-expanded", String(answer.classList.contains("open")));
       }
       question.addEventListener("click", function() { toggleFaq(question); });
-      question.addEventListener("keydown", function(event) {
+      question.addEventListener("keydown", function(event: KeyboardEvent) {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           toggleFaq(question);
@@ -568,7 +568,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
       items.forEach(function(item) {
         var searchable = normalize((item.getAttribute("data-q") || "") + " " + item.textContent);
         var match = !query || searchable.indexOf(query) !== -1;
-        item.hidden = !match;
+        (item as HTMLElement).hidden = !match;
         if (match) visible += 1;
       });
       if (clear) clear.hidden = !query;

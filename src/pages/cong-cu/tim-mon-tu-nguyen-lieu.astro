@@ -57,7 +57,7 @@ const catData = [
   fetch('/ingredient-map.json')
     .then(r => r.json())
     .then(data => {
-      window.recipeData = data;
+      (window as any).recipeData = data;
       initApp();
     })
     .catch(() => {
@@ -85,7 +85,7 @@ const catData = [
     });
 
   function initApp() {
-    const data = window.recipeData;
+    const data = (window as any).recipeData;
     const grid = document.getElementById('ing-grid');
     const results = document.getElementById('recipe-results');
     const count = document.getElementById('results-count');
