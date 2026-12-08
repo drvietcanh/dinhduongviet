@@ -8,44 +8,105 @@
     ]
   },
   "sources": {
-    "tokens": [],
-    "components": [],
-    "assets": [],
+    "tokens": [
+      "src/layouts/BaseLayout.astro"
+    ],
+    "components": [
+      "src/components/ui/Icon.astro",
+      "src/components/ui/Badge.astro",
+      "src/components/ui/Button.astro",
+      "src/components/ui/Callout.astro",
+      "src/components/ui/Breadcrumbs.astro",
+      "src/components/ui/PageHeader.astro",
+      "src/components/ui/NavCard.astro",
+      "src/components/ui/ContentCard.astro",
+      "src/components/ui/DataRow.astro"
+    ],
+    "assets": [
+      "public/manifest.json"
+    ],
     "instructions": []
   },
   "design": {
     "colorMode": "light and dark",
     "colors": {
-      "primary": "existing --brand green tokens",
-      "surface": "existing --card and --bg-soft tokens",
-      "semantic": "restrained health status colors with text labels"
+      "primary": "WCAG AA brand green: light --brand #047857 (5.5:1 on #ffffff), --brand-dark/--brand-strong/--brand-hover #065f46, --on-brand #ffffff; dark --brand #34d399, --brand-dark/--brand-strong/--brand-hover #10b981, --on-brand #052e1f",
+      "surface": "flat token-driven surfaces: --bg (#ffffff / #0f172a), --bg-soft (#f8fafc / #1e293b), --card (#ffffff / #1e293b), --line (#e2e8f0 / #334155)",
+      "ink": "light --ink #1e293b, --ink-secondary #475569, --ink-tertiary #64748b (4.7:1 on #ffffff); dark --ink #f8fafc, --ink-secondary #94a3b8, --ink-tertiary #94a3b8",
+      "semantic": "restrained health status colors with text labels; flat tinted surfaces with 3px left semantic border for Callout",
+      "focusRing": "3px solid color-mix(in srgb, var(--brand) 38%, transparent) with 3px offset"
     },
     "typography": {
-      "family": "existing self-hosted sans-serif",
+      "family": "self-hosted Inter and Noto Sans with full Vietnamese diacritic support",
+      "fontFloor": "13px (0.8125rem) minimum across badges, metadata, and UI labels",
+      "scale": {
+        "xs": "0.8125rem (13px)",
+        "sm": "0.875rem (14px)",
+        "base": "1rem (16px)",
+        "article": "1.0625rem (17px)",
+        "h1DetailTool": "32px desktop / 26px mobile",
+        "h1Landing": "40px desktop / 30px mobile"
+      },
       "bodyMinimum": "16px on mobile"
     },
+    "layout": {
+      "containerMax": "1200px (--container-max)",
+      "readingMax": "720px (--reading-max)"
+    },
     "spacing": { "system": "4px and 8px rhythm" },
-    "radius": { "system": "12px controls, 18-22px sections" },
-    "shadows": { "system": "existing subtle project shadow tokens" },
-    "motion": { "system": "functional 180-250ms transitions with reduced-motion support" },
+    "radius": {
+      "sm": "12px (--radius-sm)",
+      "md": "16px (--radius-md)",
+      "lg": "20px (--radius-lg)",
+      "pill": "999px (--radius-pill)"
+    },
+    "shadows": { "system": "flat surfaces by default, subtle shadow tokens for elevated interactive states" },
+    "motion": { "system": "functional 180-250ms transitions with prefers-reduced-motion support" },
     "density": "comfortable"
   },
   "components": {
-    "installed": [],
-    "preferredPrimitives": [],
-    "patterns": []
+    "installed": [
+      "src/components/ui/Icon.astro",
+      "src/components/ui/Badge.astro",
+      "src/components/ui/Button.astro",
+      "src/components/ui/Callout.astro",
+      "src/components/ui/Breadcrumbs.astro",
+      "src/components/ui/PageHeader.astro",
+      "src/components/ui/NavCard.astro",
+      "src/components/ui/ContentCard.astro",
+      "src/components/ui/DataRow.astro"
+    ],
+    "preferredPrimitives": [
+      "Icon (stroke SVG, currentColor, stroke-width 1.8)",
+      "Badge (neutral, brand, info, warning, danger; pill or tag; >=13px)",
+      "Button (primary, secondary, ghost; md or sm; >=44px touch target)",
+      "Callout (info, warning, danger, tip; flat tinted surface + 3px left semantic rule)",
+      "Breadcrumbs (accessible nav + BreadcrumbList JSON-LD)",
+      "PageHeader (landing, detail, tool variants with meta/actions/aside slots)",
+      "NavCard (compact navigation card with icon, meta, badge)",
+      "ContentCard (flat article/content card without colored top border)",
+      "DataRow (structured food/nutrition row with metrics and badge)"
+    ],
+    "patterns": [
+      "Flat surfaces with 1px --line borders instead of heavy shadows or colored top borders",
+      "Left-rule semantic callouts (3px solid semantic border + flat tinted background)",
+      "Unified stroke SVG icon system replacing structural emojis"
+    ]
   },
   "constraints": {
     "must": [
-      "Use existing Astro components and semantic design tokens",
+      "Use src/components/ui/* primitives and semantic design tokens from BaseLayout.astro",
+      "Maintain WCAG AA contrast in both light and dark modes (--on-brand on solid brand buttons)",
+      "Enforce >= 13px (0.8125rem) font floor and >= 44px touch targets",
       "Keep health guidance calm, explicit, and non-diagnostic",
-      "Maintain visible keyboard focus and 44px touch targets",
-      "Support 360px through large desktop without horizontal overflow"
+      "Maintain visible keyboard focus and support 360px through large desktop without horizontal overflow"
     ],
     "avoid": [
       "Decorative glassmorphism and excessive gradients",
       "Emoji as primary structural icons",
+      "Colored top borders on content cards",
       "Dense walls of equal-priority cards",
+      "Third-party tracking badges in the footer",
       "Medical claims inferred from a single locally stored measurement"
     ]
   },
@@ -64,6 +125,11 @@
       "date": "2026-09-27",
       "scope": "global navigation, homepage and tool library",
       "choice": "Use a flat editorial shell: full-width sticky header with a constrained inner row, opaque menu surfaces, restrained borders and shadows, and no decorative gradients, glass blur, scale-on-hover or floating-pill navigation."
+    },
+    {
+      "date": "2026-12-08",
+      "scope": "design tokens, AA contrast, and src/components/ui/* foundation kit",
+      "choice": "Standardize WCAG AA palette (--brand #047857 / #34d399 with --on-brand #ffffff / #052e1f, --ink-tertiary #64748b / #94a3b8), 13px font floor, 1200px/720px layout tokens, flat surfaces + 3px left-rule semantic callouts, and 9 pure Astro UI primitives in src/components/ui/*."
     }
   ],
   "evidence": [
@@ -72,5 +138,5 @@
       "source": "package.json"
     }
   ],
-  "generatedAt": "2026-09-24T12:40:14.821Z"
+  "generatedAt": "2026-12-08T10:35:00.000Z"
 }

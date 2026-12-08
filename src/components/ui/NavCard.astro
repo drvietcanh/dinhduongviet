@@ -1,0 +1,128 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+import Badge from "./Badge.astro";
+
+export interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  icon?: IconName;
+  meta?: string;
+  badge?: string;
+}
+
+const { href, title, description, icon, meta, badge } = Astro.props;
+---
+
+<a class="ui-nav-card" href={href}>
+  <div class="ui-nav-card__top">
+    {icon && (
+      <span class="ui-nav-card__icon" aria-hidden="true">
+        <Icon name={icon} size={20} />
+      </span>
+    )}
+    <div class="ui-nav-card__heading">
+      <h3 class="ui-nav-card__title">{title}</h3>
+      {badge && <Badge variant="brand" shape="pill">{badge}</Badge>}
+    </div>
+    <span class="ui-nav-card__arrow" aria-hidden="true">
+      <Icon name="arrow-right" size={18} />
+    </span>
+  </div>
+
+  {description && <p class="ui-nav-card__desc">{description}</p>}
+  {meta && <p class="ui-nav-card__meta">{meta}</p>}
+</a>
+
+<style>
+  .ui-nav-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 44px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md, 16px);
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .ui-nav-card:hover {
+    border-color: var(--brand);
+    background: var(--card-hover);
+    text-decoration: none;
+  }
+
+  .ui-nav-card__top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ui-nav-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--brand-light);
+    color: var(--brand);
+    flex: 0 0 auto;
+  }
+
+  .ui-nav-card__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ui-nav-card__title {
+    margin: 0;
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .ui-nav-card__arrow {
+    color: var(--ink-tertiary);
+    flex: 0 0 auto;
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+
+  .ui-nav-card:hover .ui-nav-card__arrow {
+    color: var(--brand);
+    transform: translateX(2px);
+  }
+
+  .ui-nav-card__desc {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .ui-nav-card__meta {
+    margin: 2px 0 0;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 500;
+    color: var(--ink-tertiary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-nav-card,
+    .ui-nav-card__arrow {
+      transition: none;
+    }
+
+    .ui-nav-card:hover .ui-nav-card__arrow {
+      transform: none;
+    }
+  }
+</style>

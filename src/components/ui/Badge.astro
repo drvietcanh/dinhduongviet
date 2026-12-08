@@ -1,0 +1,94 @@
+---
+export interface Props {
+  variant?: "neutral" | "brand" | "info" | "warning" | "danger";
+  shape?: "pill" | "tag";
+  class?: string;
+}
+
+const {
+  variant = "neutral",
+  shape = "pill",
+  class: className = "",
+} = Astro.props;
+---
+
+<span class:list={["ui-badge", `ui-badge--${variant}`, `ui-badge--${shape}`, className]}>
+  <slot />
+</span>
+
+<style>
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  .ui-badge--pill {
+    border-radius: var(--radius-pill, 999px);
+  }
+
+  .ui-badge--tag {
+    border-radius: 8px;
+  }
+
+  .ui-badge--neutral {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink-secondary);
+  }
+
+  .ui-badge--brand {
+    background: var(--brand-light);
+    border-color: var(--brand-light2);
+    color: var(--brand-strong, #065f46);
+  }
+
+  .ui-badge--info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+  }
+
+  .ui-badge--warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+  }
+
+  .ui-badge--danger {
+    background: var(--surface-danger, #fdedec);
+    border-color: var(--border-danger, #e98b82);
+    color: var(--text-danger, #5c1d18);
+  }
+
+  :global([data-theme="dark"]) .ui-badge--brand {
+    background: var(--brand-light, #064e3b);
+    border-color: var(--brand-light2, #065f46);
+    color: #a7f3d0;
+  }
+
+  :global([data-theme="dark"]) .ui-badge--info {
+    background: #0c4a6e;
+    border-color: #0369a1;
+    color: #bae6fd;
+  }
+
+  :global([data-theme="dark"]) .ui-badge--warning {
+    background: #451a03;
+    border-color: #92400e;
+    color: #fde68a;
+  }
+
+  :global([data-theme="dark"]) .ui-badge--danger {
+    background: var(--surface-danger, #451a1a);
+    border-color: var(--border-danger, #8f3f3f);
+    color: var(--text-danger, #fee2e2);
+  }
+</style>

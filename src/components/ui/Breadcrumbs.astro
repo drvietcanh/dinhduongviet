@@ -1,0 +1,147 @@
+---
+import Icon from "./Icon.astro";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  items: Array<BreadcrumbItem>;
+  emitSchema?: boolean;
+}
+
+const { items = [], emitSchema = true } = Astro.props;
+
+const siteOrigin = "https://dinh-duong-viet.pages.dev";
+
+const schema =
+  emitSchema && items.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: items.map((item, idx) => {
+          const entry: Record<string, unknown> = {
+            "@type": "ListItem",
+            position: idx + 1,
+            name: item.label,
+          };
+          if (item.href) {
+            entry.item = item.href.startsWith("http")
+              ? item.href
+              : `${siteOrigin}${item.href.startsWith("/") ? item.href : `/${item.href}`}`;
+          }
+          return entry;
+        }),
+      }
+    : null;
+---
+
+{items.length > 0 && (
+  <nav class="ui-breadcrumbs" aria-label="Breadcrumb">
+    <ol class="ui-breadcrumbs__list">
+      {items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="ui-breadcrumbs__item">
+            {index > 0 && (
+              <span class="ui-breadcrumbs__sep" aria-hidden="true">
+                <Icon name="chevron-right" size={14} />
+              </span>
+            )}
+            {item.href && !isLast ? (
+              <a class="ui-breadcrumbs__link" href={item.href}>
+                {item.label}
+              </a>
+            ) : (
+              <span
+                class="ui-breadcrumbs__current"
+                aria-current={isLast ? "page" : undefined}
+              >
+                {item.label}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
+
+{schema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}
+
+<style>
+  .ui-breadcrumbs {
+    margin-bottom: 12px;
+  }
+
+  .ui-breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.4;
+    color: var(--ink-secondary);
+  }
+
+  .ui-breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .ui-breadcrumbs__sep {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink-tertiary);
+    flex: 0 0 auto;
+  }
+
+  .ui-breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .ui-breadcrumbs__link:hover {
+    color: var(--brand);
+    background: var(--bg-soft);
+    text-decoration: none;
+  }
+
+  .ui-breadcrumbs__current {
+    color: var(--ink);
+    font-weight: 600;
+    padding: 2px 4px;
+  }
+
+  @media (max-width: 768px) {
+    .ui-breadcrumbs__link {
+      min-height: 44px;
+      padding: 6px 8px;
+    }
+
+    .ui-breadcrumbs__current {
+      padding: 6px 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-breadcrumbs__link {
+      transition: none;
+    }
+  }
+</style>

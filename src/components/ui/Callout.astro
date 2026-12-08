@@ -1,0 +1,149 @@
+---
+import Icon, { type IconName } from "./Icon.astro";
+
+export interface Props {
+  variant?: "info" | "warning" | "danger" | "tip";
+  title?: string;
+  icon?: IconName;
+  class?: string;
+}
+
+const {
+  variant = "info",
+  title,
+  icon,
+  class: className = "",
+} = Astro.props;
+
+const defaultIcons: Record<NonNullable<Props["variant"]>, IconName> = {
+  info: "info",
+  warning: "alert-triangle",
+  danger: "x-circle",
+  tip: "check-circle",
+};
+
+const resolvedIcon = icon ?? defaultIcons[variant];
+---
+
+<aside class:list={["ui-callout", `ui-callout--${variant}`, className]}>
+  <div class="ui-callout__icon" aria-hidden="true">
+    <Icon name={resolvedIcon} size={20} />
+  </div>
+  <div class="ui-callout__body">
+    {title && <p class="ui-callout__title">{title}</p>}
+    <div class="ui-callout__content">
+      <slot />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .ui-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid var(--line);
+    border-left-width: 3px;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.6;
+  }
+
+  .ui-callout__icon {
+    flex: 0 0 auto;
+    margin-top: 2px;
+  }
+
+  .ui-callout__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ui-callout__title {
+    margin: 0 0 4px;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .ui-callout__content {
+    color: var(--ink-secondary);
+  }
+
+  .ui-callout__content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .ui-callout--info {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+    border-left-color: #0284c7;
+  }
+  .ui-callout--info .ui-callout__icon {
+    color: #0369a1;
+  }
+
+  .ui-callout--tip {
+    background: var(--brand-subtle, #f0fdf4);
+    border-color: var(--brand-light2, #d1fae5);
+    border-left-color: var(--brand, #047857);
+  }
+  .ui-callout--tip .ui-callout__icon {
+    color: var(--brand, #047857);
+  }
+
+  .ui-callout--warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+  }
+  .ui-callout--warning .ui-callout__icon {
+    color: #b45309;
+  }
+
+  .ui-callout--danger {
+    background: var(--surface-danger, #fdedec);
+    border-color: var(--border-danger, #e98b82);
+    border-left-color: #dc2626;
+  }
+  .ui-callout--danger .ui-callout__icon {
+    color: var(--text-danger, #5c1d18);
+  }
+
+  :global([data-theme="dark"]) .ui-callout--info {
+    background: #0c2d48;
+    border-color: #075985;
+    border-left-color: #38bdf8;
+  }
+  :global([data-theme="dark"]) .ui-callout--info .ui-callout__icon {
+    color: #38bdf8;
+  }
+
+  :global([data-theme="dark"]) .ui-callout--tip {
+    background: var(--surface-info, #123b2c);
+    border-color: var(--border-info, #2f7a59);
+    border-left-color: var(--brand, #34d399);
+  }
+  :global([data-theme="dark"]) .ui-callout--tip .ui-callout__icon {
+    color: var(--brand, #34d399);
+  }
+
+  :global([data-theme="dark"]) .ui-callout--warning {
+    background: #3b2506;
+    border-color: #92400e;
+    border-left-color: #f59e0b;
+  }
+  :global([data-theme="dark"]) .ui-callout--warning .ui-callout__icon {
+    color: #fbbf24;
+  }
+
+  :global([data-theme="dark"]) .ui-callout--danger {
+    background: var(--surface-danger, #451a1a);
+    border-color: var(--border-danger, #8f3f3f);
+    border-left-color: #f87171;
+  }
+  :global([data-theme="dark"]) .ui-callout--danger .ui-callout__icon {
+    color: #fca5a5;
+  }
+</style>

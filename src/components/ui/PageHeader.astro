@@ -1,0 +1,155 @@
+---
+import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs.astro";
+
+export interface Props {
+  variant?: "landing" | "detail" | "tool";
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  breadcrumbs?: Array<BreadcrumbItem>;
+  emitBreadcrumbSchema?: boolean;
+}
+
+const {
+  variant = "detail",
+  eyebrow,
+  title,
+  description,
+  breadcrumbs,
+  emitBreadcrumbSchema = true,
+} = Astro.props;
+
+const hasAside = Astro.slots.has("aside");
+const hasMeta = Astro.slots.has("meta");
+const hasActions = Astro.slots.has("actions");
+---
+
+<header class:list={["ui-page-header", `ui-page-header--${variant}`, { "has-aside": hasAside }]}>
+  {breadcrumbs && breadcrumbs.length > 0 && (
+    <Breadcrumbs items={breadcrumbs} emitSchema={emitBreadcrumbSchema} />
+  )}
+
+  <div class="ui-page-header__grid">
+    <div class="ui-page-header__main">
+      {eyebrow && <p class="ui-page-header__eyebrow">{eyebrow}</p>}
+      <h1 class="ui-page-header__title">{title}</h1>
+      {description && <p class="ui-page-header__desc">{description}</p>}
+
+      {hasMeta && (
+        <div class="ui-page-header__meta">
+          <slot name="meta" />
+        </div>
+      )}
+
+      {hasActions && (
+        <div class="ui-page-header__actions">
+          <slot name="actions" />
+        </div>
+      )}
+    </div>
+
+    {hasAside && (
+      <div class="ui-page-header__aside">
+        <slot name="aside" />
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .ui-page-header {
+    padding: 24px 0 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+
+  .ui-page-header__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  .ui-page-header.has-aside .ui-page-header__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+  }
+
+  .ui-page-header__eyebrow {
+    margin: 0 0 8px;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--brand);
+  }
+
+  .ui-page-header__title {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .ui-page-header--landing .ui-page-header__title {
+    font-size: 2.5rem;
+  }
+
+  .ui-page-header--detail .ui-page-header__title,
+  .ui-page-header--tool .ui-page-header__title {
+    font-size: 2rem;
+  }
+
+  .ui-page-header__desc {
+    margin: 10px 0 0;
+    max-width: 68ch;
+    font-size: var(--text-base, 1rem);
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
+  }
+
+  .ui-page-header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: var(--text-sm, 0.875rem);
+    color: var(--ink-secondary);
+  }
+
+  .ui-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .ui-page-header__aside {
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .ui-page-header.has-aside .ui-page-header__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ui-page-header {
+      padding: 18px 0 16px;
+      margin-bottom: 20px;
+    }
+
+    .ui-page-header--landing .ui-page-header__title {
+      font-size: 1.875rem;
+    }
+
+    .ui-page-header--detail .ui-page-header__title,
+    .ui-page-header--tool .ui-page-header__title {
+      font-size: 1.625rem;
+    }
+  }
+</style>

@@ -1,0 +1,153 @@
+---
+import Badge from "./Badge.astro";
+
+export interface DataMetric {
+  label: string;
+  value: string;
+}
+
+export interface Props {
+  href?: string;
+  title: string;
+  subtitle?: string;
+  metrics?: Array<DataMetric>;
+  badge?: string;
+}
+
+const { href, title, subtitle, metrics = [], badge } = Astro.props;
+---
+
+{href ? (
+  <a class="ui-data-row ui-data-row--link" href={href}>
+    <div class="ui-data-row__lead">
+      <div class="ui-data-row__title-wrap">
+        <span class="ui-data-row__title">{title}</span>
+        {badge && <Badge variant="neutral" shape="tag">{badge}</Badge>}
+      </div>
+      {subtitle && <span class="ui-data-row__subtitle">{subtitle}</span>}
+    </div>
+
+    {metrics.length > 0 && (
+      <dl class="ui-data-row__metrics">
+        {metrics.map((m) => (
+          <div class="ui-data-row__metric">
+            <dt class="ui-data-row__label">{m.label}</dt>
+            <dd class="ui-data-row__value">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </a>
+) : (
+  <div class="ui-data-row">
+    <div class="ui-data-row__lead">
+      <div class="ui-data-row__title-wrap">
+        <span class="ui-data-row__title">{title}</span>
+        {badge && <Badge variant="neutral" shape="tag">{badge}</Badge>}
+      </div>
+      {subtitle && <span class="ui-data-row__subtitle">{subtitle}</span>}
+    </div>
+
+    {metrics.length > 0 && (
+      <dl class="ui-data-row__metrics">
+        {metrics.map((m) => (
+          <div class="ui-data-row__metric">
+            <dt class="ui-data-row__label">{m.label}</dt>
+            <dd class="ui-data-row__value">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </div>
+)}
+
+<style>
+  .ui-data-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    min-height: 44px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm, 12px);
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .ui-data-row--link {
+    text-decoration: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .ui-data-row--link:hover {
+    border-color: var(--brand);
+    background: var(--card-hover);
+    text-decoration: none;
+  }
+
+  .ui-data-row__lead {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .ui-data-row__title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ui-data-row__title {
+    font-size: var(--text-base, 1rem);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .ui-data-row__subtitle {
+    font-size: var(--text-xs, 0.8125rem);
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .ui-data-row__metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin: 0;
+  }
+
+  .ui-data-row__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 56px;
+  }
+
+  .ui-data-row__label {
+    font-size: var(--text-xs, 0.8125rem);
+    color: var(--ink-tertiary);
+    line-height: 1.3;
+  }
+
+  .ui-data-row__value {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-data-row--link {
+      transition: none;
+    }
+  }
+</style>

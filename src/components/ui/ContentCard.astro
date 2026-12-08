@@ -1,0 +1,103 @@
+---
+import Badge from "./Badge.astro";
+
+export interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  meta?: string;
+  badge?: string;
+  badgeVariant?: "neutral" | "brand" | "info" | "warning" | "danger";
+}
+
+const {
+  href,
+  title,
+  description,
+  eyebrow,
+  meta,
+  badge,
+  badgeVariant = "neutral",
+} = Astro.props;
+---
+
+<a class="ui-content-card" href={href}>
+  {(eyebrow || badge) && (
+    <div class="ui-content-card__header">
+      {eyebrow && <span class="ui-content-card__eyebrow">{eyebrow}</span>}
+      {badge && <Badge variant={badgeVariant} shape="tag">{badge}</Badge>}
+    </div>
+  )}
+
+  <h3 class="ui-content-card__title">{title}</h3>
+
+  {description && <p class="ui-content-card__desc">{description}</p>}
+
+  {meta && <p class="ui-content-card__meta">{meta}</p>}
+</a>
+
+<style>
+  .ui-content-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 44px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md, 16px);
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .ui-content-card:hover {
+    border-color: var(--brand);
+    background: var(--card-hover);
+    text-decoration: none;
+  }
+
+  .ui-content-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .ui-content-card__eyebrow {
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .ui-content-card__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  .ui-content-card__desc {
+    margin: 0;
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.58;
+    color: var(--ink-secondary);
+  }
+
+  .ui-content-card__meta {
+    margin: auto 0 0;
+    padding-top: 6px;
+    font-size: var(--text-xs, 0.8125rem);
+    font-weight: 500;
+    color: var(--ink-tertiary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-content-card {
+      transition: none;
+    }
+  }
+</style>
