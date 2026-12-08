@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import NutritionChart from "../../components/NutritionChart.astro";
 import PortionCalculator from "../../components/PortionCalculator.astro";
 import HealthAlert from "../../components/HealthAlert.astro";
@@ -21,9 +22,15 @@ const source = sourceFor(recipe.sourceId);
 const sourceHref = source?.url ?? "/phuong-phap";
 const reviewMailto = `mailto:drvietcanh@gmail.com?subject=${encodeURIComponent(`Rà soát dữ liệu món ăn: ${recipe.name}`)}`;
 const nextRecipeLinks = [
-  { href: "/cong-cu/danh-gia-bua-an", label: "Đánh giá bữa ăn", note: "Đặt món này vào cả bữa để đọc tổng thể hơn." },
-  { href: "#doi-khau-phan", label: "Đổi khẩu phần", note: "Tăng hoặc giảm theo tô, đĩa hay phần ăn thực tế." },
-  { href: "/thuc-pham", label: "Xem thực phẩm thành phần", note: "Đi tiếp sang từng nguyên liệu nếu cần so kỹ." },
+  { href: `/cong-cu/so-sanh-thuc-pham?tab=meals&left=${recipe.slug}`, label: "So sánh món ăn", note: "Đặt cạnh món khác để so sánh calo, đạm, carb và natri." },
+  { href: `/cong-cu/danh-gia-bua-an?add=recipe:${recipe.slug}:${recipe.servingWeightG}`, label: "Đánh giá bữa ăn", note: "Đặt món này vào cả bữa để đọc tổng thể hơn." },
+  { href: `/cong-cu/lap-thuc-don-tuan?add=recipe:${recipe.slug}`, label: "Thêm vào thực đơn tuần", note: "Đưa món này vào kế hoạch bữa ăn 7 ngày." },
+  { href: `/cong-cu/danh-sach-di-cho?add=${recipe.slug}`, label: "Thêm vào danh sách đi chợ", note: "Tạo danh sách nguyên liệu cần mua cho món này." },
+];
+const recipeBreadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Món ăn", href: "/mon-an" },
+  { label: recipe.name },
 ];
 const pageDescription = `Tra cứu ${recipe.servingName} ${recipe.name}: khoảng ${Math.round(nutrients.energyKcal ?? 0)} kcal, ${Math.round(nutrients.proteinG ?? 0)}g đạm, ${Math.round(nutrients.carbG ?? 0)}g carb và ${Math.round(nutrients.fatG ?? 0)}g chất béo mỗi khẩu phần.`;
 const heroMetrics = [
@@ -85,9 +92,11 @@ const recipeSchema = {
   title={`${recipe.servingName} ${recipe.name} bao nhiêu calo? - Dinh dưỡng Việt`}
   description={pageDescription}
   canonical={`/mon-an/${recipe.slug}`}
+  suppressBreadcrumbSchema={true}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(recipeSchema)}></script>
   <section class="detail-hero">
+    <Breadcrumbs items={recipeBreadcrumbs} emitSchema={true} />
     <div class="detail-topline">
       <a href="/mon-an" class="back-link">Danh sách món ăn</a>
       <div class="quality-cluster" aria-label="Chất lượng dữ liệu">
@@ -247,7 +256,7 @@ const recipeSchema = {
     <div class="source-facts">
       <div class="source-fact">
         <span>Nguồn</span>
-        <strong>{source?.name ?? recipe.sourceId}</strong>
+        <strong>{source?.name ?? "Ước tính từ công thức chuẩn"}</strong>
       </div>
       <div class="source-fact">
         <span>Loại dữ liệu</span>

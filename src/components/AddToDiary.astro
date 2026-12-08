@@ -52,7 +52,21 @@ const safeAmount = Number.isFinite(defaultAmount) && defaultAmount > 0 ? default
 
     const form = root.querySelector<HTMLFormElement>(".diary-add-form");
     const status = root.querySelector<HTMLElement>(".diary-add-status");
+    const amountField = form?.elements.namedItem("amount") as HTMLInputElement | null;
     if (!form || !status) return;
+
+    let userEditedAmount = false;
+    amountField?.addEventListener("input", () => {
+      userEditedAmount = true;
+    });
+
+    window.addEventListener("ddv:portion-change", (event) => {
+      if (userEditedAmount || !amountField) return;
+      const grams = (event as CustomEvent<{ grams?: number }>).detail?.grams;
+      if (typeof grams === "number" && Number.isFinite(grams) && grams > 0) {
+        amountField.value = String(Math.round(grams));
+      }
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();

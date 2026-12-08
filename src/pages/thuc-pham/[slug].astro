@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import PortionCalculator from "../../components/PortionCalculator.astro";
 import MacroPie from "../../components/MacroPie.astro";
 import NutritionBars from "../../components/NutritionBars.astro";
@@ -59,8 +60,14 @@ const reviewMailto = `mailto:drvietcanh@gmail.com?subject=${encodeURIComponent(`
 const pageDescription = `Tra cứu 100g ${food.name}: khoảng ${Math.round(food.nutrients.energyKcal ?? 0)} kcal, ${Math.round(food.nutrients.proteinG ?? 0)}g đạm, ${Math.round(food.nutrients.carbG ?? 0)}g carb và ${Math.round(food.nutrients.fatG ?? 0)}g chất béo.`;
 const nextFoodLinks = [
   { href: `/cong-cu/so-sanh-thuc-pham?left=${food.slug}`, label: "So sánh thực phẩm", note: "Đặt cạnh món khác để nhìn khác biệt nhanh." },
-  { href: "/cong-cu/ke-hoach-bua-an", label: "Đưa vào bữa ăn", note: "Xem thực phẩm này hợp với khung bữa nào." },
-  { href: "/mon-an", label: "Xem món liên quan", note: "Đi tiếp sang các món thường dùng thực phẩm này." },
+  { href: `/cong-cu/danh-gia-bua-an?add=food:${food.id}:100`, label: "Đánh giá bữa ăn", note: "Thêm 100g thực phẩm này vào bữa ăn để tính tổng thể." },
+  { href: `/cong-cu/tinh-gl-bua-an?add=food:${food.id}:100`, label: "Tính tải lượng đường huyết (GL)", note: "Kiểm tra GL khi kết hợp với các món khác trong bữa." },
+];
+const foodBreadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Thực phẩm", href: "/thuc-pham" },
+  { label: food.category },
+  { label: food.name },
 ];
 const heroMetrics = [
   { label: "Năng lượng", value: `${Math.round(food.nutrients.energyKcal ?? 0)} kcal` },
@@ -108,7 +115,7 @@ const missingPreview = missingDetailKeys
   .join(", ");
 const detailMeta = [
   { label: "Quy đổi", value: food.basis },
-  { label: "Nguồn", value: source?.name ?? food.sourceId },
+  { label: "Nguồn", value: source?.name ?? "Bảng thành phần thực phẩm" },
   { label: "Độ tin cậy", value: confidenceLabel(food.confidence) },
   { label: "Độ phủ", value: `${presentDetailKeys.length}/${detailNutrients.length} chỉ số` },
 ];
@@ -142,9 +149,11 @@ var foodSchema = {
   title={`100g ${food.name} bao nhiêu calo? - Dinh dưỡng Việt`}
   description={pageDescription}
   canonical={`/thuc-pham/${canonicalSlug}`}
+  suppressBreadcrumbSchema={true}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(foodSchema)}></script>
   <section class="detail-hero">
+    <Breadcrumbs items={foodBreadcrumbs} emitSchema={true} />
     <div class="detail-topline">
       <a href="/thuc-pham" class="back-link">Danh sách thực phẩm</a>
       <span class={`badge quality-badge ${qualityTone}`}>{food.category} · {qualityBadge}</span>
@@ -263,7 +272,7 @@ var foodSchema = {
       <div class="source-facts">
         <div class="source-fact">
           <span>Nguồn</span>
-          <strong>{source?.name ?? food.sourceId}</strong>
+          <strong>{source?.name ?? "Bảng thành phần thực phẩm"}</strong>
         </div>
         <div class="source-fact">
           <span>Mức tin cậy</span>
