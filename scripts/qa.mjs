@@ -400,7 +400,7 @@ function checkHighRiskRecipeNotes() {
 function checkDiseaseHubReferences() {
   const articlesText = fs.readFileSync(path.join(root, "src", "data", "articles.ts"), "utf8");
   const hubsText = fs.readFileSync(path.join(root, "src", "data", "disease-hubs.ts"), "utf8");
-  const articleSlugs = new Set([...articlesText.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]));
+  const articleSlugs = new Set([...articlesText.matchAll(/"?slug"?\s*:\s*"([^"]+)"/g)].map((match) => match[1]));
   const arrayPattern = /(?:foundationSlugs|menuSlugs|mythSlugs):\s*\[([^\]]*)\]/g;
   for (const arrayMatch of hubsText.matchAll(arrayPattern)) {
     for (const slugMatch of arrayMatch[1].matchAll(/"([^"]+)"/g)) {
@@ -492,8 +492,9 @@ function checkNavigationIntegrity() {
   if (fs.existsSync(hubsPath) && fs.existsSync(indexHtmlPath)) {
     const hubsText = fs.readFileSync(hubsPath, "utf8");
     const indexHtml = fs.readFileSync(indexHtmlPath, "utf8");
-    const headerMatch = indexHtml.match(/<header\b[\s\S]*?<\/header>/i);
-    const headerHtml = headerMatch ? headerMatch[0] : "";
+    const navMatch = indexHtml.match(/<nav\b[^>]*class="[^"]*\btop-bar\b[^"]*"[\s\S]*?<\/nav>/i)
+      || indexHtml.match(/<nav\b[\s\S]*?<\/nav>/i);
+    const navHtml = navMatch ? navMatch[0] : "";
 
     const arrayStart = hubsText.indexOf("export const diseaseHubs");
     const hubSection = arrayStart >= 0 ? hubsText.slice(arrayStart) : hubsText;
@@ -505,7 +506,7 @@ function checkNavigationIntegrity() {
       if (!fs.existsSync(hubDistFile)) {
         fail(`Disease hub page missing in dist/: ${hubPath}`);
       }
-      if (!headerHtml.includes(`href="${hubPath}"`) && !headerHtml.includes(`href="${hubPath}/"`)) {
+      if (!navHtml.includes(`href="${hubPath}"`) && !navHtml.includes(`href="${hubPath}/"`)) {
         fail(`Disease hub ${hubPath} is missing from dist/index.html header nav`);
       }
     }
