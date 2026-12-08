@@ -1,14 +1,12 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-const article = { slug: "banh-mi-goc-nhin-dinh-duong", title: "Bánh mì sáng: Tiện nhưng cần thêm gì để đủ chất?", description: "Phân tích dinh dưỡng bánh mì Việt Nam, cách chọn bánh mì lành mạnh, thêm gì để thành bữa sáng đủ chất.", emoji: "🥖", category: "education", categoryName: "Bài viết giáo dục", date: "2026-06-02", readTime: 7, featured: false };
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["banh-mi-goc-nhin-dinh-duong"];
 ---
 
 <ArticleLayout article={article as any}>
-
-Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon — nhưng nếu ăn sai cách, bánh mì có thể là bữa sáng mất cân bằng.
-
-## 🥖 Bánh mì thường có gì?
-
+<p>Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon — nhưng nếu ăn sai cách, bánh mì có thể là bữa sáng mất cân bằng.</p>
+<h2>Bánh mì thường có gì?</h2>
 <table>
 <thead>
 <tr>
@@ -50,15 +48,14 @@ Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon �
 </tr>
 </tbody>
 </table>
-## ✅ Điểm tốt của bánh mì
-
-- **Tiện lợi:** Mua và ăn ngay, không cần chuẩn bị
-- **Năng lượng nhanh:** Cung cấp tinh bột cho buổi sáng
-- **Có đạm:** Thịt, trứng, chả — tùy loại
-- **Giá rẻ:** 10-25k là có một bữa
-
-## ❌ Điểm chưa tốt
-
+<h2>Điểm tốt của bánh mì</h2>
+<ul>
+<li><strong>Tiện lợi:</strong> Mua và ăn ngay, không cần chuẩn bị</li>
+<li><strong>Năng lượng nhanh:</strong> Cung cấp tinh bột cho buổi sáng</li>
+<li><strong>Có đạm:</strong> Thịt, trứng, chả — tùy loại</li>
+<li><strong>Giá rẻ:</strong> 10-25k là có một bữa</li>
+</ul>
+<h2>Điểm chưa tốt</h2>
 <table>
 <thead>
 <tr>
@@ -68,31 +65,29 @@ Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon �
 </thead>
 <tbody>
 <tr>
-<td>**Ít chất xơ**</td>
+<td><strong>Ít chất xơ</strong></td>
 <td>Bánh mì trắng gần như không có xơ → no nhanh, đói nhanh</td>
 </tr>
 <tr>
-<td>**Nhiều muối**</td>
+<td><strong>Nhiều muối</strong></td>
 <td>Pate, xúc xích, ruốc, nước sốt đều mặn</td>
 </tr>
 <tr>
-<td>**Nhiều chất béo bão hòa**</td>
+<td><strong>Nhiều chất béo bão hòa</strong></td>
 <td>Pate, mỡ hành, mayonnaise</td>
 </tr>
 <tr>
-<td>**Thiếu rau**</td>
+<td><strong>Thiếu rau</strong></td>
 <td>Ổ bánh mì thường chỉ có vài lát dưa leo, đồ chua</td>
 </tr>
 <tr>
-<td>**Chất lượng đạm**</td>
+<td><strong>Chất lượng đạm</strong></td>
 <td>Xúc xích, chả lụa là thịt chế biến sẵn — không tốt bằng thịt tươi</td>
 </tr>
 </tbody>
 </table>
-## 🥗 Cách ăn bánh mì lành mạnh
-
-### 1. Chọn loại bánh mì
-
+<h2>Cách ăn bánh mì lành mạnh</h2>
+<h3>1. Chọn loại bánh mì</h3>
 <table>
 <thead>
 <tr>
@@ -115,8 +110,7 @@ Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon �
 </tr>
 </tbody>
 </table>
-### 2. Chọn nhân
-
+<h3>2. Chọn nhân</h3>
 <table>
 <thead>
 <tr>
@@ -143,10 +137,8 @@ Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon �
 </tr>
 </tbody>
 </table>
-### 3. Thêm rau!
-
-Đây là điều quan trọng nhất. Bánh mì thiếu rau trầm trọng.
-
+<h3>3. Thêm rau!</h3>
+<p>Đây là điều quan trọng nhất. Bánh mì thiếu rau trầm trọng.</p>
 <table>
 <thead>
 <tr>
@@ -177,17 +169,14 @@ Bánh mì là bữa sáng quốc dân của người Việt. Nhanh, rẻ, ngon �
 </tr>
 </tbody>
 </table>
-### 4. Kiểm soát nước chấm/sốt
-
-- Nước sốt bánh mì thường chứa nhiều đường + dầu
-- Nếu có nước chấm riêng: chỉ chấm nhẹ, không chan
-
-### 5. Kết hợp thêm
-
-Bánh mì + 1 ly sữa không đường + 1 quả chuối = bữa sáng cân bằng hơn.
-
-## 🥗 Ví dụ: 3 cấp độ bánh mì sáng
-
+<h3>4. Kiểm soát nước chấm/sốt</h3>
+<ul>
+<li>Nước sốt bánh mì thường chứa nhiều đường + dầu</li>
+<li>Nếu có nước chấm riêng: chỉ chấm nhẹ, không chan</li>
+</ul>
+<h3>5. Kết hợp thêm</h3>
+<p>Bánh mì + 1 ly sữa không đường + 1 quả chuối = bữa sáng cân bằng hơn.</p>
+<h2>Ví dụ: 3 cấp độ bánh mì sáng</h2>
 <table>
 <thead>
 <tr>
@@ -222,6 +211,7 @@ Bánh mì + 1 ly sữa không đường + 1 quả chuối = bữa sáng cân b�
 </tr>
 </tbody>
 </table>
-> **Kết luận:** Bánh mì không xấu — chỉ là cần biết chọn. Thêm rau (dưa leo, xà lách), chọn nhân nạc (trứng, thịt nạc), hạn chế pate và xúc xích. Uống kèm sữa không đường hoặc sữa chua. Và nhớ: 1 ổ bánh mì vừa là đủ — không cần ổ đặc biệt.
-
+<blockquote>
+<p><strong>Kết luận:</strong> Bánh mì không xấu — chỉ là cần biết chọn. Thêm rau (dưa leo, xà lách), chọn nhân nạc (trứng, thịt nạc), hạn chế pate và xúc xích. Uống kèm sữa không đường hoặc sữa chua. Và nhớ: 1 ổ bánh mì vừa là đủ — không cần ổ đặc biệt.</p>
+</blockquote>
 </ArticleLayout>

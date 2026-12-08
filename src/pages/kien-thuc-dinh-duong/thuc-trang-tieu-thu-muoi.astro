@@ -1,22 +1,12 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 
-const article = {
-  slug: "thuc-trang-tieu-thu-muoi",
-  title: "Khủng hoảng tiêu thụ muối ở Việt Nam: Cảnh báo đỏ cho sức khỏe",
-  description: "Người Việt đang tiêu thụ muối gấp rưỡi khuyến cáo của WHO. Hiểu rõ tác hại và cách cắt giảm muối hiệu quả.",
-  emoji: "🧂",
-  category: "disease",
-  categoryName: "Bệnh lý & Sức khỏe",
-  date: "2026-07-08",
-  readTime: 5,
-  featured: false,
-  tags: ["Tim mạch", "Huyết áp", "Sức khỏe cộng đồng"]
-};
+import { articleBySlug } from "../../data/articles";
+const article = articleBySlug["thuc-trang-tieu-thu-muoi"];
 ---
 
 <ArticleLayout article={article as any}>
-  <div class="prose">
+<div class="prose">
     <p class="lead">
       Bạn có biết, lượng muối trung bình một người Việt Nam trưởng thành tiêu thụ mỗi ngày khoảng <strong>8.5 gram</strong>? Con số này cao hơn mức khuyến cáo của Tổ chức Y tế Thế giới (WHO) là dưới <strong>5 gram/ngày</strong>, và là một yếu tố nguy cơ quan trọng đối với sức khỏe cộng đồng.
     </p>
