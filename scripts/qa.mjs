@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { runContentChecks } from "./check-content.mjs";
 
 const root = process.cwd();
 const failures = [];
@@ -408,6 +410,108 @@ function checkDiseaseHubReferences() {
   }
 }
 
+function resolveDistTarget(distDir, routePath) {
+  const clean = routePath.split(/[?#]/)[0].replace(/^\/+/, "");
+  if (!clean) return path.join(distDir, "index.html");
+  return path.extname(clean)
+    ? path.join(distDir, clean)
+    : path.join(distDir, clean, "index.html");
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+async function checkRedirectsAndSitemap() {
+  const redirectsDataPath = path.join(root, "src", "data", "redirects.mjs");
+  const publicRedirectsPath = path.join(root, "public", "_redirects");
+  if (!fs.existsSync(redirectsDataPath)) {
+    fail("src/data/redirects.mjs is missing.");
+    return;
+  }
+  const { REDIRECT_RULES } = await import(pathToFileURL(redirectsDataPath).href);
+
+  if (!fs.existsSync(publicRedirectsPath)) {
+    fail("public/_redirects is missing. Run node scripts/build-redirects.mjs.");
+  } else {
+    const lines = fs
+      .readFileSync(publicRedirectsPath, "utf8")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#"));
+    const ruleSet = new Set(lines);
+    for (const rule of REDIRECT_RULES) {
+      const expected = `${rule.from} ${rule.to} ${rule.status}`;
+      if (!ruleSet.has(expected)) {
+        fail(`public/_redirects is missing rule: ${expected}`);
+      }
+    }
+  }
+
+  const distDir = path.join(root, "dist");
+  if (!fs.existsSync(distDir)) return;
+
+  for (const rule of REDIRECT_RULES) {
+    const targetFile = resolveDistTarget(distDir, rule.to);
+    if (!fs.existsSync(targetFile)) {
+      fail(`Redirect target does not exist in dist/ for ${rule.from} -> ${rule.to}`);
+    }
+  }
+
+  const sitemapPath = path.join(distDir, "sitemap-0.xml");
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, "utf8");
+    for (const rule of REDIRECT_RULES) {
+      const cleanFrom = rule.from.replace(/\/+$/, "") || "/";
+      const locPattern = new RegExp(`<loc>https?://[^<]+${escapeRegExp(cleanFrom)}/?</loc>`, "i");
+      if (locPattern.test(sitemap)) {
+        fail(`Redirect source path leaked into dist/sitemap-0.xml: ${rule.from}`);
+      }
+    }
+  }
+}
+
+function checkNavigationIntegrity() {
+  const distDir = path.join(root, "dist");
+  if (!fs.existsSync(distDir)) return;
+
+  const navPath = path.join(root, "src", "data", "navigation.ts");
+  if (fs.existsSync(navPath)) {
+    const navText = fs.readFileSync(navPath, "utf8");
+    for (const match of navText.matchAll(/href:\s*"(\/[^"]*)"/g)) {
+      const href = match[1];
+      const targetFile = resolveDistTarget(distDir, href);
+      if (!fs.existsSync(targetFile)) {
+        fail(`Navigation link ${href} in src/data/navigation.ts does not exist in dist/`);
+      }
+    }
+  }
+
+  const hubsPath = path.join(root, "src", "data", "disease-hubs.ts");
+  const indexHtmlPath = path.join(distDir, "index.html");
+  if (fs.existsSync(hubsPath) && fs.existsSync(indexHtmlPath)) {
+    const hubsText = fs.readFileSync(hubsPath, "utf8");
+    const indexHtml = fs.readFileSync(indexHtmlPath, "utf8");
+    const headerMatch = indexHtml.match(/<header\b[\s\S]*?<\/header>/i);
+    const headerHtml = headerMatch ? headerMatch[0] : "";
+
+    const arrayStart = hubsText.indexOf("export const diseaseHubs");
+    const hubSection = arrayStart >= 0 ? hubsText.slice(arrayStart) : hubsText;
+    const hubIds = [...hubSection.matchAll(/^\s{2,4}id:\s*"([^"]+)"/gm)].map((m) => m[1]);
+
+    for (const hubId of hubIds) {
+      const hubPath = `/theo-benh/${hubId}`;
+      const hubDistFile = resolveDistTarget(distDir, hubPath);
+      if (!fs.existsSync(hubDistFile)) {
+        fail(`Disease hub page missing in dist/: ${hubPath}`);
+      }
+      if (!headerHtml.includes(`href="${hubPath}"`) && !headerHtml.includes(`href="${hubPath}/"`)) {
+        fail(`Disease hub ${hubPath} is missing from dist/index.html header nav`);
+      }
+    }
+  }
+}
+
 checkBrandConsistency();
 checkDuplicateDataKeys();
 checkPlaceholders();
@@ -418,6 +522,13 @@ checkRecipeContentQuality();
 checkFoodContentQuality();
 checkHighRiskRecipeNotes();
 checkDiseaseHubReferences();
+await checkRedirectsAndSitemap();
+checkNavigationIntegrity();
+
+const contentResult = await runContentChecks({ silent: false });
+for (const message of contentResult.hardFailures) {
+  fail(message);
+}
 
 if (failures.length > 0) {
   console.error("QA failed:");
