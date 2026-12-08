@@ -44,6 +44,7 @@ const desc = "Công cụ giáo dục giúp nhận diện khi nào người lớn
   </main>
 
   <script>
+    import { evaluateMalnutritionScreening } from "../../lib/malnutrition-screening";
     import { readProfile } from "../../lib/user-store";
     const form = document.getElementById("screening-form");
     const result = document.getElementById("result");
@@ -58,25 +59,38 @@ const desc = "Công cụ giáo dục giúp nhận diện khi nào người lớn
     }
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      const age = Number(document.getElementById("age")?.value);
-      const height = Number(document.getElementById("height")?.value) / 100;
-      const current = Number(document.getElementById("current-weight")?.value);
-      const previous = Number(document.getElementById("previous-weight")?.value);
-      const bmi = current / (height * height);
-      const loss = previous > 0 ? ((previous - current) / previous) * 100 : 0;
-      const lowBmi = age >= 70 ? bmi < 20 : bmi < 18.5;
-      const weightLoss = loss > 5;
-      const etiologic = [...document.querySelectorAll('input[name="intake"]:checked, input[name="inflammation"]:checked')].length > 0;
-      const phenotypic = lowBmi || weightLoss;
-      const needsReview = phenotypic && etiologic;
-      const possibleRisk = phenotypic || etiologic;
+      if (!result) return;
+      const age = Number((document.getElementById("age") as HTMLInputElement | null)?.value);
+      const heightCm = Number((document.getElementById("height") as HTMLInputElement | null)?.value);
+      const currentWeightKg = Number((document.getElementById("current-weight") as HTMLInputElement | null)?.value);
+      const previousWeightKg = Number((document.getElementById("previous-weight") as HTMLInputElement | null)?.value);
+      const hasIntakeOrAbsorptionIssue =
+        document.querySelectorAll('input[name="intake"]:checked').length > 0;
+      const hasInflammation =
+        document.querySelectorAll('input[name="inflammation"]:checked').length > 0;
+
+      const assessment = evaluateMalnutritionScreening({
+        age,
+        heightCm,
+        currentWeightKg,
+        previousWeightKg,
+        hasIntakeOrAbsorptionIssue,
+        hasInflammation,
+      });
+
       result.hidden = false;
-      result.className = `result-card ${needsReview ? "result-high" : possibleRisk ? "result-watch" : "result-low"}`;
+      if (!assessment.ok) {
+        result.className = "result-card result-watch";
+        result.innerHTML = `<h2>Số liệu chưa hợp lệ</h2><p>${assessment.error}</p>`;
+        return;
+      }
+
+      result.className = `result-card ${assessment.resultClass}`;
       result.innerHTML = `
-        <h2>${needsReview ? "Nên được đánh giá dinh dưỡng sớm" : possibleRisk ? "Có dấu hiệu cần theo dõi" : "Chưa thấy dấu hiệu sàng lọc rõ"}</h2>
-        <div class="metrics"><span>BMI: <strong>${bmi.toFixed(1)}</strong></span><span>Sụt cân: <strong>${Math.max(0, loss).toFixed(1)}%</strong></span></div>
-        <p>${needsReview ? "Bạn có cả dấu hiệu hình thái và yếu tố nguyên nhân. Hãy mang kết quả này đến bác sĩ/chuyên gia dinh dưỡng; không tự dùng sản phẩm bổ sung thay thế đánh giá." : possibleRisk ? "Một số dấu hiệu đang hiện diện. Theo dõi cân nặng, lượng ăn và triệu chứng; nên trao đổi chuyên môn nếu kéo dài hoặc nặng lên." : "Kết quả này không loại trừ suy dinh dưỡng. Nếu bạn vẫn sụt cân, yếu cơ hoặc ăn kém, hãy đi đánh giá trực tiếp."}</p>
-        <small>Đây là sàng lọc tham khảo, không phải chẩn đoán GLIM hoàn chỉnh.</small>`;
+        <h2>${assessment.title}</h2>
+        <div class="metrics"><span>BMI: <strong>${assessment.bmiFormatted}</strong></span><span>Sụt cân: <strong>${assessment.weightLossFormatted}%</strong></span></div>
+        <p>${assessment.summary}</p>
+        <small>${assessment.disclaimer}</small>`;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       result.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     });
