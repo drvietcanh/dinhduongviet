@@ -19,8 +19,15 @@ const sodium = nutrients.sodiumMg;
 const potassium = nutrients.potassiumMg;
 const calcium = nutrients.calciumMg;
 const iron = nutrients.ironMg;
+const phosphorus = nutrients.phosphorusMg;
 const saturatedFat = nutrients.saturatedFatG;
 const gi = nutrients.glycemicIndex;
+
+const hasUnfavorableProfile =
+  (sodium != null && sodium > 600) ||
+  (saturatedFat != null && saturatedFat > 5) ||
+  (phosphorus != null && phosphorus > 250) ||
+  (sugar != null && sugar > 15);
 
 // Định nghĩa các ngưỡng cảnh báo
 const warnings: { icon: string; title: string; advice: string; severity: "high" | "medium" | "info" }[] = [];
@@ -30,12 +37,21 @@ const warnings: { icon: string; title: string; advice: string; severity: "high" 
 
 // 1. Đái tháo đường — GI, GL, carb, sugar
 if (gi != null) {
-  if (gi > 70) {
+  const carbVal = carb ?? 0;
+  const gl = carb != null ? (gi * carb) / 100 : null;
+  if ((gi >= 70 && carbVal >= 10) || (gl != null && gl >= 20)) {
     warnings.push({
       icon: "🩸",
       title: "Cảnh báo Đái tháo đường",
-      advice: `GI=${gi} thuộc nhóm cao theo thang phân loại. GI không dự đoán chính xác đường huyết cá nhân; khẩu phần, cách chế biến và món ăn kèm cũng ảnh hưởng kết quả.`,
+      advice: `GI=${gi}${gl != null ? `, tải lượng đường huyết ước tính GL≈${gl.toFixed(1)}/100g` : ""} thuộc nhóm cao theo thang phân loại. Khẩu phần, cách chế biến và món ăn kèm đều ảnh hưởng đường huyết thực tế.`,
       severity: "high",
+    });
+  } else if (gi >= 70 && carbVal < 10) {
+    warnings.push({
+      icon: "🩸",
+      title: "Lưu ý Đái tháo đường (GI cao, ít carb)",
+      advice: `GI=${gi} nhưng lượng carb thấp (${carbVal.toFixed(1)}g/100g${gl != null ? `, GL≈${gl.toFixed(1)}/100g` : ""}); tác động đường huyết phụ thuộc vào khẩu phần ăn thực tế.`,
+      severity: "info",
     });
   } else if (gi >= 56) {
     warnings.push({
@@ -116,6 +132,22 @@ if (potassium != null && protein != null && protein >= 20 && potassium > 300) {
   });
 }
 
+if (phosphorus != null && phosphorus >= 300) {
+  warnings.push({
+    icon: "🫘",
+    title: "Cảnh báo Bệnh thận mạn (Phốt-pho cao)",
+    advice: `Phốt-pho cao (${phosphorus.toFixed(0)}mg/100g). Người bệnh thận mạn cần hạn chế hoặc tránh theo hướng dẫn bác sĩ/dinh dưỡng viên.`,
+    severity: "high",
+  });
+} else if (phosphorus != null && phosphorus >= 200) {
+  warnings.push({
+    icon: "🫘",
+    title: "Lưu ý Bệnh thận mạn (Phốt-pho trung bình-cao)",
+    advice: `Phốt-pho ở mức ${phosphorus.toFixed(0)}mg/100g. Nếu bạn bị bệnh thận mạn, nên kiểm soát khẩu phần thực phẩm giàu phốt-pho.`,
+    severity: "medium",
+  });
+}
+
 // 5. Gan nhiễm mỡ — chất béo + đường
 if (fat != null && sugar != null && fat > 20 && sugar > 5) {
   warnings.push({
@@ -138,7 +170,7 @@ if (fat != null && sugar != null && fat > 20 && sugar > 5) {
 
 // 6. Loãng xương — canxi thấp + kết nối
 if (calcium != null) {
-  if (calcium >= 200) {
+  if (calcium >= 200 && !hasUnfavorableProfile) {
     warnings.push({
       icon: "🦴",
       title: "Tốt cho xương",
@@ -182,7 +214,7 @@ if (energy != null && energy > 300) {
     advice: `Năng lượng ở mức trung bình-cao (${energy.toFixed(0)} kcal/100g). Nên ăn lượng vừa phải.`,
     severity: "medium",
   });
-} else if (energy != null && fiber != null && energy <= 40 && fiber >= 2) {
+} else if (energy != null && fiber != null && energy <= 40 && fiber >= 2 && !hasUnfavorableProfile) {
   warnings.push({
     icon: "⚖️",
     title: "Thân thiện giảm cân",
@@ -198,7 +230,10 @@ if (significantWarnings.length === 0 && warnings.length <= 1) return;
 
 {warnings.length > 0 && (
   <section class="section">
-    <h2 style="margin-bottom: 12px;">⚠️ Cảnh báo dinh dưỡng</h2>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+      <h2 style="margin: 0;">⚠️ Cảnh báo dinh dưỡng</h2>
+      <span class="alert-scope-badge">Tham khảo chung · Không thay thế chỉ định bác sĩ</span>
+    </div>
     <p class="muted" style="margin-bottom: 12px;">
       Đối chiếu tự động với một số bệnh cảnh thường gặp để nhắc điểm cần thận
       trọng khi đọc số liệu. Đây là lớp cảnh báo theo bệnh lý, không phải kết
@@ -259,6 +294,16 @@ if (significantWarnings.length === 0 && warnings.length <= 1) return;
     color: var(--ink-secondary);
   }
   section.section h2 { font-size: 1.25rem; }
+  .alert-scope-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.35));
+    color: var(--ink-secondary);
+    background: var(--bg-card, var(--card));
+  }
   @media (max-width: 640px) {
     .health-alerts {
       gap: 7px;

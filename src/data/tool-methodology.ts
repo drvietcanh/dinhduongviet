@@ -319,8 +319,8 @@ export const TOOL_METHODOLOGY_BY_SLUG: Record<string, ToolMethodology> = {
     formulas: [
       { label: "REE Mifflin-St Jeor nam", value: "10 × kg + 6,25 × cm − 5 × tuổi + 5" },
       { label: "REE Mifflin-St Jeor nữ", value: "10 × kg + 6,25 × cm − 5 × tuổi − 161" },
-      { label: "Mức duy trì (TDEE)", value: "REE × hệ số hoạt động (1,20 đến 1,90)" },
-      { label: "Quy đổi Macro (Atwater)", value: "1 g protein = 4 kcal; 1 g carb = 4 kcal; 1 g fat = 9 kcal (AMDR Carb 45–65%, Fat 20–35%)" },
+      { label: "Mức duy trì (TDEE)", value: "REE × hệ số hoạt động (thấp 1,20; vừa 1,55; cao 1,725)" },
+      { label: "Quy đổi Macro (Atwater)", value: "1 g protein = 4 kcal; 1 g carb = 4 kcal; 1 g fat = 9 kcal (AMDR Carb 45–65% năng lượng, Fat 20–35% năng lượng)" },
     ],
     guidance: [
       "Mục tiêu hiện tại là chặn bớt các tình huống dễ bị hiểu quá tay, nhất là khi có CKD, lọc máu, thai kỳ, sụt cân nhanh hoặc thuốc phức tạp.",
