@@ -3,7 +3,37 @@ import path from "node:path";
 
 const root = process.cwd();
 const inputPath = path.join(root, "dist", "api-recipes.json");
+const foodsInputPath = path.join(root, "dist", "api-foods.json");
 const outputPath = path.join(root, "public", "api", "recipes-slim.json");
+
+function availableCarbOfFood(food) {
+  const carb = food?.nutrients?.carbG;
+  if (!Number.isFinite(carb) || carb < 0) return null;
+  if (carb === 0) return 0;
+  const source = String(food?.source || "");
+  if (source === "vn-fct-2007") return carb;
+  if (source.startsWith("usda-fdc-")) {
+    const fiber = food?.nutrients?.fiberG;
+    if (!Number.isFinite(fiber) || fiber < 0 || fiber > carb) return null;
+    return Math.max(0, carb - fiber);
+  }
+  return null;
+}
+
+function recipeAvailableCarbPer100g(recipe, foodAvailMap) {
+  const servingWeightG = recipe.servingWeightG;
+  if (!Number.isFinite(servingWeightG) || servingWeightG <= 0) return null;
+  const items = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+  if (items.length === 0) return null;
+  let total = 0;
+  for (const item of items) {
+    if (!foodAvailMap.has(item.foodId)) return null;
+    const avail = foodAvailMap.get(item.foodId);
+    if (avail == null) return null;
+    total += (avail * item.amountG) / 100;
+  }
+  return Number(((total * 100) / servingWeightG).toFixed(1));
+}
 
 function normalizeAlias(value) {
   return String(value || "")
@@ -60,6 +90,14 @@ function computeNutrientTags(n = {}) {
   return tags;
 }
 
+const foodAvailMap = new Map();
+try {
+  const rawFoods = JSON.parse(await readFile(foodsInputPath, "utf8"));
+  for (const f of rawFoods) {
+    foodAvailMap.set(f.id, availableCarbOfFood(f));
+  }
+} catch {}
+
 const recipes = JSON.parse(await readFile(inputPath, "utf8"));
 const slim = recipes.map((r) => {
   const n = r.nutrients || {};
@@ -69,6 +107,10 @@ const slim = recipes.map((r) => {
   const fat = Number.isFinite(n.fatG) ? Number(n.fatG.toFixed(1)) : 0;
   const fiber = Number.isFinite(n.fiberG) ? Number(n.fiberG.toFixed(1)) : 0;
   const sodium = Number.isFinite(n.sodiumMg) ? Math.round(n.sodiumMg) : null;
+  const sugar = Number.isFinite(n.sugarG) ? Number(n.sugarG.toFixed(1)) : null;
+  const satFat = Number.isFinite(n.saturatedFatG) ? Number(n.saturatedFatG.toFixed(1)) : null;
+  const cholesterol = Number.isFinite(n.cholesterolMg) ? Math.round(n.cholesterolMg) : null;
+  const availableCarbPer100g = recipeAvailableCarbPer100g(r, foodAvailMap);
 
   const baseTags = Array.isArray(r.tags) ? r.tags : [];
   const tags = [...new Set([...baseTags, ...computeNutrientTags(n)])];
@@ -99,6 +141,11 @@ const slim = recipes.map((r) => {
     fat,
     fiber,
     sodium,
+    sugar,
+    satFat,
+    cholesterol,
+    availableCarbPer100g,
+    source: r.source || "",
     tags,
     confidence,
     clinicallyReviewed,

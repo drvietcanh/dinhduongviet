@@ -2,8 +2,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Callout from "../../components/ui/Callout.astro";
-import { foods, recipes } from "../../data/nutrition";
-import { calculateRecipe } from "../../lib/nutrition";
 import {
   MEAL_ASSESSMENT_GLOBAL_SAFETY_NOTE,
   MEAL_ASSESSMENT_MEDICATION_SAFETY_NOTE,
@@ -18,144 +16,6 @@ const breadcrumbs = [
   { label: "Công cụ", href: "/cong-cu" },
   { label: "Đánh giá bữa ăn" },
 ];
-
-function groupFor(category: string, name: string) {
-  const text = `${category} ${name}`.toLowerCase();
-  if (
-    text.includes("đồ uống") ||
-    text.includes("sữa") ||
-    text.includes("trà") ||
-    text.includes("cà phê") ||
-    text.includes("bia")
-  )
-    return "do-uong";
-  if (text.includes("trái cây") || text.includes("quả")) return "trai-cay";
-  if (text.includes("rau") || text.includes("củ")) return "rau-cu";
-  if (
-    text.includes("thịt") ||
-    text.includes("cá") ||
-    text.includes("trứng") ||
-    text.includes("đậu") ||
-    text.includes("hải sản")
-  )
-    return "dam";
-  if (
-    text.includes("gạo") ||
-    text.includes("cơm") ||
-    text.includes("bún") ||
-    text.includes("phở") ||
-    text.includes("miến") ||
-    text.includes("khoai") ||
-    text.includes("bánh")
-  )
-    return "tinh-bot";
-  return "khac";
-}
-
-function tagLabelFor(group: string, type: "food" | "recipe") {
-  if (type === "recipe") return "Món";
-  if (group === "tinh-bot") return "Tinh bột";
-  if (group === "dam") return "Đạm";
-  if (group === "rau-cu") return "Rau/củ";
-  if (group === "trai-cay") return "Trái cây";
-  if (group === "do-uong") return "Đồ uống";
-  return "Khác";
-}
-
-const foodOptions = foods.map((food) => {
-  const group = groupFor(food.category, food.name);
-  const n = food.nutrients;
-  return {
-    id: food.id,
-    slug: food.slug,
-    type: "food" as const,
-    name: food.name,
-    aliases: food.aliases,
-    category: food.category,
-    group,
-    tagLabel: tagLabelFor(group, "food"),
-    defaultGrams: 100,
-    defaultLabel: "100 g",
-    basis: food.basis,
-    edibleNote: food.edibleNote,
-    energyKcalPer100g: n.energyKcal,
-    carbGPer100g: n.carbG,
-    proteinGPer100g: n.proteinG,
-    fatGPer100g: n.fatG,
-    fiberGPer100g: n.fiberG ?? null,
-    sodiumMgPer100g: n.sodiumMg ?? null,
-    sugarGPer100g: n.sugarG ?? null,
-    sourceId: food.sourceId,
-    confidence: food.confidence,
-    dataQuality: food.dataQuality,
-    sourceReviewStatus: food.sourceReviewStatus,
-    needsExternalSource: food.needsExternalSource,
-    needsDietitianReview: food.needsDietitianReview,
-  };
-});
-
-const recipeOptions = recipes.map((recipe) => {
-  const n = calculateRecipe(recipe);
-  const servingWeight = recipe.servingWeightG || 100;
-  const per100 = (value: number | undefined) =>
-    value == null ? null : (value / servingWeight) * 100;
-  const group = groupFor("Món ăn", recipe.name);
-  return {
-    id: `recipe:${recipe.slug}`,
-    slug: recipe.slug,
-    type: "recipe" as const,
-    name: recipe.name,
-    aliases: recipe.aliases,
-    category: "Món ăn",
-    group,
-    tagLabel: tagLabelFor(group, "recipe"),
-    defaultGrams: servingWeight,
-    defaultLabel: recipe.servingName
-      ? `${recipe.servingName} (${servingWeight} g)`
-      : `${servingWeight} g`,
-    basis: `1 khẩu phần mẫu ${servingWeight} g`,
-    edibleNote: recipe.portionNote ?? "",
-    energyKcalPer100g: per100(n.energyKcal),
-    carbGPer100g: per100(n.carbG),
-    proteinGPer100g: per100(n.proteinG),
-    fatGPer100g: per100(n.fatG),
-    fiberGPer100g: per100(n.fiberG),
-    sodiumMgPer100g: per100(n.sodiumMg),
-    sugarGPer100g: per100(n.sugarG),
-    sourceId: recipe.sourceId,
-    confidence: recipe.confidence,
-    dataQuality:
-      recipe.sourceId === "recipe-estimate-v1" ? "recipe_estimate" : undefined,
-    sourceReviewStatus: undefined,
-    needsExternalSource: false,
-    needsDietitianReview: false,
-  };
-});
-
-const assessmentItems = [...foodOptions, ...recipeOptions].sort((a, b) => {
-  const order = ["tinh-bot", "dam", "rau-cu", "trai-cay", "do-uong", "khac"];
-  const diff = order.indexOf(a.group) - order.indexOf(b.group);
-  return diff !== 0 ? diff : a.name.localeCompare(b.name, "vi");
-});
-
-const quickSlugs = [
-  "com-trang",
-  "pho-bo",
-  "bun-bo-hue",
-  "uc-ga",
-  "dau-phu",
-  "rau-muong",
-  "chuoi",
-  "sua-tuoi",
-];
-const quickRefs = quickSlugs
-  .map((slug) =>
-    assessmentItems.find((item) => item.slug === slug || item.id === slug)
-  )
-  .filter(Boolean)
-  .slice(0, 8);
-const itemJson = JSON.stringify(assessmentItems).replace(/</g, "\\u003c");
-const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout
@@ -262,7 +122,9 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
           <button type="button" class="chip" data-group="trai-cay">Trái cây</button>
           <button type="button" class="chip" data-group="do-uong">Đồ uống</button>
         </div>
-        <div id="item-list" class="item-list"></div>
+        <div id="item-list" class="item-list">
+          <div class="empty-msg" role="status" aria-live="polite">Đang tải danh sách món ăn và thực phẩm...</div>
+        </div>
       </div>
 
       <section id="result" class="panel result-panel" aria-live="polite">
@@ -311,9 +173,6 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
       </div>
     </section>
   </main>
-
-  <script is:inline id="meal-item-data" type="application/json" set:html={itemJson}></script>
-  <script is:inline id="meal-quick-data" type="application/json" set:html={quickJson}></script>
 
   <style>
     .sr-only {
@@ -392,10 +251,130 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
     import { calculateVietnameseMealAssessment } from "../../lib/vietnamese-meal-assessment";
     import { readProfile } from "../../lib/user-store";
 
-    const itemData: any[] = JSON.parse(document.getElementById("meal-item-data")?.textContent || "[]");
-    const quickData: any[] = JSON.parse(document.getElementById("meal-quick-data")?.textContent || "[]");
+    let itemData: any[] = [];
+    let quickData: any[] = [];
+    let isLoading = true;
+    let loadError = false;
     const selected: any[] = [];
     let activeGroup = "all";
+
+    function groupFor(category: string, name: string) {
+      const text = `${category} ${name}`.toLowerCase();
+      if (
+        text.includes("đồ uống") ||
+        text.includes("sữa") ||
+        text.includes("trà") ||
+        text.includes("cà phê") ||
+        text.includes("bia")
+      )
+        return "do-uong";
+      if (text.includes("trái cây") || text.includes("quả")) return "trai-cay";
+      if (text.includes("rau") || text.includes("củ")) return "rau-cu";
+      if (
+        text.includes("thịt") ||
+        text.includes("cá") ||
+        text.includes("trứng") ||
+        text.includes("đậu") ||
+        text.includes("hải sản")
+      )
+        return "dam";
+      if (
+        text.includes("gạo") ||
+        text.includes("cơm") ||
+        text.includes("bún") ||
+        text.includes("phở") ||
+        text.includes("miến") ||
+        text.includes("khoai") ||
+        text.includes("bánh")
+      )
+        return "tinh-bot";
+      return "khac";
+    }
+
+    function tagLabelFor(group: string, type: "food" | "recipe") {
+      if (type === "recipe") return "Món";
+      if (group === "tinh-bot") return "Tinh bột";
+      if (group === "dam") return "Đạm";
+      if (group === "rau-cu") return "Rau/củ";
+      if (group === "trai-cay") return "Trái cây";
+      if (group === "do-uong") return "Đồ uống";
+      return "Khác";
+    }
+
+    function buildAssessmentItems(rawFoods: any[], rawRecipes: any[]) {
+      const foodOptions = (Array.isArray(rawFoods) ? rawFoods : []).map((food) => {
+        const group = groupFor(food.category || "", food.name || "");
+        return {
+          id: food.id || food.slug,
+          slug: food.slug,
+          type: "food" as const,
+          name: food.name,
+          aliases: food.aliases || [],
+          category: food.category || "",
+          group,
+          tagLabel: tagLabelFor(group, "food"),
+          defaultGrams: 100,
+          defaultLabel: "100 g",
+          basis: food.basis || "",
+          edibleNote: food.edibleNote || "",
+          energyKcalPer100g: food.kcal ?? 0,
+          carbGPer100g: food.carb ?? 0,
+          proteinGPer100g: food.protein ?? 0,
+          fatGPer100g: food.fat ?? 0,
+          fiberGPer100g: food.fiber ?? null,
+          sodiumMgPer100g: food.sodium ?? null,
+          sugarGPer100g: food.sugar ?? null,
+          sourceId: food.source || "",
+          confidence: food.confidence || "",
+          dataQuality: food.dataQuality || undefined,
+          sourceReviewStatus: food.sourceReviewStatus || undefined,
+          needsExternalSource: Boolean(food.needsExternalSource),
+          needsDietitianReview: Boolean(food.needsDietitianReview),
+        };
+      });
+
+      const recipeOptions = (Array.isArray(rawRecipes) ? rawRecipes : []).map((recipe) => {
+        const servingWeight = recipe.servingWeightG || 100;
+        const per100 = (value: number | null | undefined) =>
+          value == null ? null : (value / servingWeight) * 100;
+        const group = groupFor("Món ăn", recipe.name || "");
+        return {
+          id: `recipe:${recipe.slug}`,
+          slug: recipe.slug,
+          type: "recipe" as const,
+          name: recipe.name,
+          aliases: recipe.aliases || [],
+          category: "Món ăn",
+          group,
+          tagLabel: tagLabelFor(group, "recipe"),
+          defaultGrams: servingWeight,
+          defaultLabel: recipe.servingName
+            ? `${recipe.servingName} (${servingWeight} g)`
+            : `${servingWeight} g`,
+          basis: `1 khẩu phần mẫu ${servingWeight} g`,
+          edibleNote: recipe.portionNote || "",
+          energyKcalPer100g: per100(recipe.kcal),
+          carbGPer100g: per100(recipe.carb),
+          proteinGPer100g: per100(recipe.protein),
+          fatGPer100g: per100(recipe.fat),
+          fiberGPer100g: per100(recipe.fiber),
+          sodiumMgPer100g: per100(recipe.sodium),
+          sugarGPer100g: per100(recipe.sugar),
+          sourceId: recipe.source || "",
+          confidence: recipe.confidence || "",
+          dataQuality: recipe.source === "recipe-estimate-v1" ? "recipe_estimate" : undefined,
+          sourceReviewStatus: undefined,
+          needsExternalSource: false,
+          needsDietitianReview: false,
+        };
+      });
+
+      return [...foodOptions, ...recipeOptions].sort((a, b) => {
+        const order = ["tinh-bot", "dam", "rau-cu", "trai-cay", "do-uong", "khac"];
+        const diff = order.indexOf(a.group) - order.indexOf(b.group);
+        return diff !== 0 ? diff : a.name.localeCompare(b.name, "vi");
+      });
+    }
     const flagIds = [
       "diabetesMedicationRisk", "chronicKidneyDisease", "dialysis", "heartFailureFluidRestriction",
       "hypertension", "medicallyPrescribedLowSalt", "goutHistory", "goutAcuteOrSevere",
@@ -448,6 +427,15 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
     }
 
     function renderItems() {
+      if (isLoading) {
+        $("item-list").innerHTML = `<div class="empty-msg" role="status" aria-live="polite">Đang tải danh sách món ăn và thực phẩm...</div>`;
+        return;
+      }
+      if (loadError) {
+        $("item-list").innerHTML = `<div class="empty-msg" role="status" aria-live="polite"><p style="margin:0 0 8px;">Không thể tải dữ liệu thực phẩm. Vui lòng kiểm tra kết nối mạng.</p><button type="button" class="ghost-btn" id="meal-retry-btn">Thử tải lại</button></div>`;
+        $("meal-retry-btn")?.addEventListener("click", () => loadData());
+        return;
+      }
       const rawQ = rawSearch($("item-search").value).trim();
       const q = normalizeSearch($("item-search").value).trim();
       const list = itemData
@@ -601,9 +589,9 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
       }
     }
 
-    // URL prefill: ?add=food:<id>:<g>,recipe:<slug>:<g>
-    const addParam = new URLSearchParams(window.location.search).get("add");
-    if (addParam) {
+    function applyUrlPrefill() {
+      const addParam = new URLSearchParams(window.location.search).get("add");
+      if (!addParam) return;
       addParam.split(",").forEach((token) => {
         const parts = token.trim().split(":");
         if (parts.length < 2) return;
@@ -621,6 +609,50 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
           selected.push({ ...match, grams });
         }
       });
+    }
+
+    function renderQuickRefs() {
+      $("quick-ref-body").innerHTML = quickData
+        .map(
+          (item) => `
+        <div class="quick-card">
+          <strong>${escapeHtml(item.name)}</strong><br />
+          ${fmt(item.energyKcalPer100g, "kcal", 0)} / 100g · carb ${fmt(item.carbGPer100g, "g", 1)}<br />
+          <span>${escapeHtml(compactSource(item))}</span>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    async function loadData() {
+      isLoading = true;
+      loadError = false;
+      renderItems();
+      try {
+        const [fRes, rRes] = await Promise.all([
+          fetch("/api/foods-slim.json"),
+          fetch("/api/recipes-slim.json"),
+        ]);
+        if (!fRes.ok || !rRes.ok) throw new Error("Failed to fetch meal data");
+        const [rawFoods, rawRecipes] = await Promise.all([fRes.json(), rRes.json()]);
+        itemData = buildAssessmentItems(rawFoods, rawRecipes);
+        const quickSlugs = ["com-trang", "pho-bo", "bun-bo-hue", "uc-ga", "dau-phu", "rau-muong", "chuoi", "sua-tuoi"];
+        quickData = quickSlugs
+          .map((slug) => itemData.find((item) => item.slug === slug || item.id === slug))
+          .filter(Boolean)
+          .slice(0, 8);
+        isLoading = false;
+        applyUrlPrefill();
+        renderQuickRefs();
+        renderItems();
+        renderSelected();
+        calculate();
+      } catch {
+        isLoading = false;
+        loadError = true;
+        renderItems();
+      }
     }
 
     $("chips")?.addEventListener("click", (event: Event) => {
@@ -642,20 +674,8 @@ const quickJson = JSON.stringify(quickRefs).replace(/</g, "\\u003c");
       calculate();
     });
 
-    $("quick-ref-body").innerHTML = quickData
-      .map(
-        (item) => `
-      <div class="quick-card">
-        <strong>${escapeHtml(item.name)}</strong><br />
-        ${fmt(item.energyKcalPer100g, "kcal", 0)} / 100g · carb ${fmt(item.carbGPer100g, "g", 1)}<br />
-        <span>${escapeHtml(compactSource(item))}</span>
-      </div>
-    `
-      )
-      .join("");
-
-    renderItems();
     renderSelected();
     calculate();
+    loadData();
   </script>
 </BaseLayout>

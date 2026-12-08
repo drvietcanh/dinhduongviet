@@ -249,8 +249,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
     let loading = false;
     let loadPromise = null;
-    let nutrientsLoaded = false;
-    let nutrientsPromise = null;
+    const loadedShards = {};
+    const shardPromises = {};
 
     async function load() {
       if (loadPromise) return loadPromise;
@@ -298,26 +298,38 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       return loadPromise;
     }
 
-    async function loadNutrients() {
-      if (nutrientsLoaded) return;
-      if (nutrientsPromise) return nutrientsPromise;
-      nutrientsPromise = fetch("/api/vietnam-nutrients.json")
+    function shardPrefixOf(code) {
+      const s = String(code || "");
+      return s.length >= 2 ? s.slice(0, 2) : (s || "misc");
+    }
+
+    async function loadNutrientShard(code) {
+      const prefix = shardPrefixOf(code);
+      if (loadedShards[prefix]) return;
+      if (shardPromises[prefix]) return shardPromises[prefix];
+      shardPromises[prefix] = fetch(`/api/vietnam-nutrients/${encodeURIComponent(prefix)}.json`)
         .then((r) => {
-          if (!r.ok) throw new Error("Failed to load nutrients");
+          if (!r.ok) throw new Error(`Failed to load nutrient shard ${prefix}`);
           return r.json();
         })
-        .then((n) => {
-          for (const rec of n) {
-            if (!nutrientsMap[rec.code]) nutrientsMap[rec.code] = [];
-            nutrientsMap[rec.code].push(rec);
+        .then((shard) => {
+          if (shard && typeof shard === "object" && !Array.isArray(shard)) {
+            for (const [itemCode, records] of Object.entries(shard)) {
+              nutrientsMap[itemCode] = Array.isArray(records) ? records : [];
+            }
+          } else if (Array.isArray(shard)) {
+            for (const rec of shard) {
+              if (!nutrientsMap[rec.code]) nutrientsMap[rec.code] = [];
+              nutrientsMap[rec.code].push(rec);
+            }
           }
-          nutrientsLoaded = true;
+          loadedShards[prefix] = true;
         })
         .catch((err) => {
-          nutrientsPromise = null;
+          delete shardPromises[prefix];
           throw err;
         });
-      return nutrientsPromise;
+      return shardPromises[prefix];
     }
 
     // Lazy load: trigger on first interaction
@@ -528,7 +540,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       const tbody = document.getElementById("detail-tbody");
       clearNode(tbody);
 
-      if (!nutrientsLoaded) {
+      const prefix = shardPrefixOf(code);
+      if (!loadedShards[prefix]) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.colSpan = 4;
@@ -537,7 +550,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         cell.textContent = "Đang tải dữ liệu vi chất chi tiết...";
         row.appendChild(cell);
         tbody.appendChild(row);
-        loadNutrients()
+        loadNutrientShard(code)
           .then(() => {
             if (selectedCode === code) renderFullNutrients(code);
           })

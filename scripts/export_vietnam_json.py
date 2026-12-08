@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "public" / "api"
+SHARD_DIR = OUT_DIR / "vietnam-nutrients"
 DB_PATH = ROOT / "data" / "nutrition" / "nutrition_final_with_core.sqlite"
 FALLBACK_FOODS = OUT_DIR / "vietnam-foods.json"
 FALLBACK_NUTRIENTS = OUT_DIR / "vietnam-nutrients.json"
@@ -32,6 +33,29 @@ def sanitize_food_rows(rows):
     return cleaned, excluded
 
 
+def write_nutrient_shards(nutrients_list) -> None:
+    SHARD_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in SHARD_DIR.glob("*.json"):
+        stale.unlink()
+
+    shards = {}
+    for rec in nutrients_list:
+        code = str(rec.get("code") or "")
+        prefix = code[:2] if len(code) >= 2 else (code or "misc")
+        if prefix not in shards:
+            shards[prefix] = {}
+        if code not in shards[prefix]:
+            shards[prefix][code] = []
+        shards[prefix][code].append(rec)
+
+    for prefix, grouped in sorted(shards.items()):
+        (SHARD_DIR / f"{prefix}.json").write_text(
+            json.dumps(grouped, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+    print(f"  {len(shards)} nutrient shards written to {SHARD_DIR.relative_to(ROOT)}.")
+
+
 def copy_fallback() -> None:
     if not FALLBACK_FOODS.exists() or not FALLBACK_NUTRIENTS.exists():
         raise FileNotFoundError("Fallback Vietnam JSON files are missing from public/api.")
@@ -41,6 +65,7 @@ def copy_fallback() -> None:
     foods_list, excluded = sanitize_food_rows(foods_list)
     FALLBACK_FOODS.write_text(json.dumps(foods_list, ensure_ascii=False, indent=1), encoding="utf-8")
     FALLBACK_NUTRIENTS.write_text(json.dumps(nutrients_list, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_nutrient_shards(nutrients_list)
     print("[export_vietnam_json] sqlite3 unavailable, reused checked-in JSON exports.")
     print(f"  Foods: {len(foods_list)}")
     print(f"  Excluded malformed/duplicate rows: {len(excluded)}")
@@ -98,6 +123,7 @@ for r in rows:
     encoding="utf-8",
 )
 print(f"  {len(nutrients_list)} nutrient records written.")
+write_nutrient_shards(nutrients_list)
 
 print("\nDone.")
 db.close()

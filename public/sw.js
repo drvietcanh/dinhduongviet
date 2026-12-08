@@ -1,39 +1,54 @@
-// Dinh dưỡng Việt - Service Worker v5
-const CACHE = "ddv-v5";
-const FALLBACK = "/404.html";
+// Service Worker v6
+const CACHE = "ddv-v6";
+const FALLBACK = "/offline/";
 
 // Core pages cached on install; other pages are cached after a successful visit.
 const PRECACHE_PAGES = [
   "/",
-  "/thuc-pham",
-  "/mon-an",
-  "/kien-thuc-dinh-duong",
-  "/cong-cu",
-  "/cong-cu/nhat-ky",
-  "/cong-cu/theo-doi-suc-khoe",
-  "/cong-cu/tuong-tac-thuoc-thuc-pham",
-  "/cong-cu/danh-gia-bua-an",
-  "/cong-cu/muc-tieu-dinh-duong",
+  "/thuc-pham/",
+  "/mon-an/",
+  "/kien-thuc-dinh-duong/",
+  "/cong-cu/",
+  "/cong-cu/nhat-ky/",
+  "/cong-cu/theo-doi-suc-khoe/",
+  "/cong-cu/tuong-tac-thuoc-thuc-pham/",
+  "/cong-cu/danh-gia-bua-an/",
+  "/cong-cu/muc-tieu-dinh-duong/",
+  "/offline/",
 ];
 
 // Small shared assets and offline search/fallback data.
 const PRECACHE = [
   ...PRECACHE_PAGES,
-  "/manifest.json",
-  "/404.html",
-  "/api-foods.json",
-  "/api-recipes.json",
-  "/ingredient-map.json",
-  "/api/foods-full.json",
+  "/api/foods-slim.json",
+  "/api/recipes-slim.json",
   "/api/search-index.json",
+  "/manifest.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
 ];
 
+function normalizePageKey(pathname) {
+  if (!pathname || pathname === "/") return "/";
+  if (pathname.endsWith("/") || /\.[a-z0-9]+$/i.test(pathname)) return pathname;
+  return pathname + "/";
+}
+
+async function cacheAllSettled(cache, urls) {
+  await Promise.allSettled(
+    urls.map(async function(url) {
+      var response = await fetch(url, { cache: "reload" });
+      if (response.ok) {
+        await cache.put(url, response);
+      }
+    })
+  );
+}
+
 self.addEventListener("install", function(event) {
   event.waitUntil(
     caches.open(CACHE).then(async function(cache) {
-      await cache.addAll(PRECACHE);
+      await cacheAllSettled(cache, PRECACHE);
 
       // The Astro build hashes CSS/JS paths. Read the cached core pages to discover
       // their current assets so the offline shell stays complete across deployments.
@@ -46,7 +61,7 @@ self.addEventListener("install", function(event) {
         for (const match of html.matchAll(assetPattern)) assets.add(match[1]);
       }
 
-      if (assets.size) await cache.addAll([...assets]);
+      if (assets.size) await cacheAllSettled(cache, [...assets]);
     }).then(function() {
       return self.skipWaiting();
     })
@@ -107,18 +122,19 @@ self.addEventListener("fetch", function(event) {
     return;
   }
 
-  // HTML pages - network first, fallback to cache, fallback to 404
+  // HTML pages - network first, fallback to cache, fallback to offline page
   if (!isStaticAsset && (event.request.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname === "/" || url.pathname.match(/^\/[a-z]/i))) {
+    var pageKey = normalizePageKey(url.pathname);
     event.respondWith(
       fetch(event.request).then(function(response) {
         // Cache successful responses
         if (response.status === 200) {
           var copy = response.clone();
-          caches.open(CACHE).then(function(cache) { cache.put(url.pathname, copy); });
+          caches.open(CACHE).then(function(cache) { cache.put(pageKey, copy); });
         }
         return response;
       }).catch(function() {
-        return caches.match(url.pathname).then(function(cached) {
+        return caches.match(pageKey).then(function(cached) {
           return cached || caches.match(FALLBACK) || new Response("Offline", { status: 503 });
         });
       })

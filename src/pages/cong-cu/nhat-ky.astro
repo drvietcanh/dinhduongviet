@@ -1,34 +1,12 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
-import { foods, recipes } from "../../data/nutrition";
-import { calculateRecipe } from "../../lib/nutrition";
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
   { label: "Công cụ", href: "/cong-cu" },
   { label: "Nhật ký & Thống kê 7 ngày" },
 ];
-
-const foodData = foods.map(f => ({
-  id: f.id, slug: f.slug, name: f.name, category: f.category,
-  kcal: f.nutrients.energyKcal || 0, protein: f.nutrients.proteinG || 0,
-  fat: f.nutrients.fatG || 0, carb: f.nutrients.carbG || 0,
-  fiber: f.nutrients.fiberG ?? null, sodium: f.nutrients.sodiumMg ?? null,
-  cholesterol: f.nutrients.cholesterolMg ?? null, satFat: f.nutrients.saturatedFatG ?? null,
-  sugar: f.nutrients.sugarG ?? null, calcium: f.nutrients.calciumMg ?? null,
-  iron: f.nutrients.ironMg ?? null, potassium: f.nutrients.potassiumMg ?? null,
-}));
-
-const recipeData = recipes.map(r => {
-  const n = calculateRecipe(r);
-  return {
-    slug: r.slug, name: r.name, servingName: r.servingName || "", servingWeightG: r.servingWeightG || 0,
-    kcal: n.energyKcal || 0, protein: n.proteinG || 0, fat: n.fatG || 0,
-    carb: n.carbG || 0, fiber: n.fiberG ?? null, sodium: n.sodiumMg ?? null,
-    sugar: n.sugarG ?? null, satFat: n.saturatedFatG ?? null, cholesterol: n.cholesterolMg ?? null,
-  };
-});
 ---
 <BaseLayout title="Nhật ký ăn uống & Thống kê 7 ngày | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày, tổng hợp dữ liệu dinh dưỡng và xem biểu đồ 7 ngày trên thiết bị." canonical="/cong-cu/nhat-ky" robots="noindex,follow" suppressBreadcrumbSchema={true}>
   <PageHeader
@@ -144,13 +122,12 @@ const recipeData = recipes.map(r => {
     </div>
   </div>
 
-  <script is:inline id="mt-foods" type="application/json" set:html={JSON.stringify(foodData)}></script>
-  <script is:inline id="mt-recipes" type="application/json" set:html={JSON.stringify(recipeData)}></script>
-
   <script is:inline>
 (function() {
-  const FOODS = JSON.parse(document.getElementById("mt-foods").textContent);
-  const RECIPES = JSON.parse(document.getElementById("mt-recipes").textContent);
+  let FOODS = [];
+  let RECIPES = [];
+  let dataLoading = true;
+  let dataError = false;
   const SK = "mt-diary-v2";
   const TARGET_SK = "mt-target-v2";
   const MEAL_SLOTS = [
@@ -872,6 +849,14 @@ const recipeData = recipes.map(r => {
   }
 
   function search(q) {
+    if (dataLoading) {
+      renderHint("Đang tải danh mục thực phẩm...");
+      return;
+    }
+    if (dataError) {
+      renderHint("Không thể tải danh mục thực phẩm. Vui lòng kiểm tra kết nối mạng.");
+      return;
+    }
     var query = q.toLowerCase().trim();
     if (!query) {
       renderHint("Gõ tên để tìm kiếm...");
@@ -1233,6 +1218,59 @@ const recipeData = recipes.map(r => {
     });
   });
 
+  function setDataStatus(msg, isWarn, withRetry) {
+    var statusEl = document.getElementById("mt-status");
+    if (!statusEl) return;
+    if (!msg) {
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+      statusEl.classList.remove("is-warn");
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.classList.toggle("is-warn", Boolean(isWarn));
+    statusEl.innerHTML = "";
+    var span = document.createElement("span");
+    span.textContent = msg;
+    statusEl.appendChild(span);
+    if (withRetry) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mt-btn";
+      btn.style.marginLeft = "10px";
+      btn.textContent = "Thử tải lại";
+      btn.addEventListener("click", loadFoodData);
+      statusEl.appendChild(btn);
+    }
+  }
+
+  function loadFoodData() {
+    dataLoading = true;
+    dataError = false;
+    setDataStatus("Đang tải danh mục thực phẩm và món ăn...", false, false);
+    Promise.all([
+      fetch("/api/foods-slim.json").then(function(r) {
+        if (!r.ok) throw new Error("foods-slim failed");
+        return r.json();
+      }),
+      fetch("/api/recipes-slim.json").then(function(r) {
+        if (!r.ok) throw new Error("recipes-slim failed");
+        return r.json();
+      }),
+    ]).then(function(results) {
+      FOODS = Array.isArray(results[0]) ? results[0] : [];
+      RECIPES = Array.isArray(results[1]) ? results[1] : [];
+      dataLoading = false;
+      setDataStatus("", false, false);
+      render();
+      renderWeekTab();
+    }).catch(function() {
+      dataLoading = false;
+      dataError = true;
+      setDataStatus("Không thể tải danh mục thực phẩm khi mất mạng.", true, true);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function() {
     load();
     loadTargets();
@@ -1241,6 +1279,7 @@ const recipeData = recipes.map(r => {
     renderWeekTab();
     var tabParam = new URLSearchParams(window.location.search).get("tab");
     setDiaryTab(tabParam || "day", false);
+    loadFoodData();
   });
 })();
 </script>
@@ -1261,7 +1300,8 @@ const recipeData = recipes.map(r => {
   .mt-btn-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--ink-tertiary); transition: color var(--transition); }
   .mt-btn-close:hover { color: #ef4444; }
   .mt-btn-secondary { background: transparent; }
-  .mt-add-btn { width: 100%; padding: 12px; background: var(--brand); color: white; border: none; border-radius: var(--radius); font-size: 1rem; cursor: pointer; font-weight: 700; transition: all var(--transition); }
+  .mt-add-btn { width: 100%; padding: 12px; background: var(--brand); color: var(--on-brand, #ffffff); border: none; border-radius: var(--radius); font-size: 1rem; cursor: pointer; font-weight: 700; transition: all var(--transition); }
+  [data-theme="dark"] .mt-add-btn { color: var(--on-brand, #052e1f); }
   .mt-add-btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
   .mt-add-btn:active { transform: translateY(0); }
   .mt-summary { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
