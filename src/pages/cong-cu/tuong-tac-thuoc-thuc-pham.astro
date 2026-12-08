@@ -362,7 +362,10 @@ const interactionCards = [
       if (situationSel instanceof HTMLSelectElement && situationNote) {
         situationSel.addEventListener("change", () => {
           const msg = situationMessages[situationSel.value] || situationMessages.general;
-          situationNote.innerHTML = `<p style="margin:0;">${msg}</p>`;
+          const p = document.createElement("p");
+          p.style.margin = "0";
+          p.textContent = msg;
+          situationNote.replaceChildren(p);
         });
       }
     })();
