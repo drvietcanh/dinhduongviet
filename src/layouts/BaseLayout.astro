@@ -30,14 +30,31 @@ const {
   suppressArticleSchema = false,
   suppressBreadcrumbSchema = false,
 } = Astro.props;
-const defaultImage = "https://dinh-duong-viet.pages.dev/og-default.png";
-const imageUrl = image || defaultImage;
+const SITE_ORIGIN = "https://dinh-duong-viet.pages.dev";
+const defaultImage = `${SITE_ORIGIN}/og-default.png`;
+const rawImage = image || defaultImage;
+const imageUrl = rawImage.startsWith("http")
+  ? rawImage
+  : `${SITE_ORIGIN}${rawImage.startsWith("/") ? rawImage : `/${rawImage}`}`;
+
+function normalizeCanonicalUrl(raw?: string | null): string | null {
+  if (!raw) return null;
+  const full = raw.startsWith("http")
+    ? raw
+    : `${SITE_ORIGIN}${raw.startsWith("/") ? raw : `/${raw}`}`;
+  try {
+    const u = new URL(full);
+    if (u.pathname !== "/" && !u.pathname.endsWith("/") && !/\.[a-z0-9]{1,5}$/i.test(u.pathname)) {
+      u.pathname = `${u.pathname}/`;
+    }
+    return u.toString();
+  } catch {
+    return full;
+  }
+}
+
 const canonicalPath = canonical ?? Astro.url.pathname;
-const canonicalUrl = canonicalPath
-  ? (canonicalPath.startsWith("http")
-    ? canonicalPath
-    : `https://dinh-duong-viet.pages.dev${canonicalPath}`)
-  : null;
+const canonicalUrl = normalizeCanonicalUrl(canonicalPath);
 
 const pathname = Astro.url.pathname;
 const toolMethodology = getToolMethodology(pathname);
@@ -62,7 +79,7 @@ for (var i = 0; i < pathParts.length; i++) {
     "@type": "ListItem",
     "position": i + 2,
     "name": name,
-    "item": "https://dinh-duong-viet.pages.dev" + accumulated
+    "item": normalizeCanonicalUrl(accumulated) || `${SITE_ORIGIN}${accumulated}/`
   });
 }
 if (breadcrumbItems.length > 1 && pathParts.length > 0) {
@@ -102,7 +119,7 @@ var orgSchema = {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://dinh-duong-viet.pages.dev/tim-kiem?q={search_term_string}"
+          "urlTemplate": "https://dinh-duong-viet.pages.dev/tim-kiem/?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }
@@ -125,7 +142,7 @@ if (isArticle && !suppressArticleSchema) {
     "dateModified": "2026-06-02",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://dinh-duong-viet.pages.dev" + pathname
+      "@id": normalizeCanonicalUrl(pathname) || `${SITE_ORIGIN}${pathname}`
     }
   };
 }
@@ -154,7 +171,7 @@ if (isArticle && !suppressArticleSchema) {
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content="Dinh dưỡng Việt" />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:url" content={canonicalUrl ? canonicalUrl : "https://dinh-duong-viet.pages.dev"} />
+    <meta property="og:url" content={canonicalUrl ? canonicalUrl : "https://dinh-duong-viet.pages.dev/"} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -325,6 +342,7 @@ if (isArticle && !suppressArticleSchema) {
         --brand-strong: #10b981;
         --brand-hover: #10b981;
         --on-brand: #052e1f;
+        --on-primary: #052e1f;
         --brand-light: #064e3b;
         --brand-light2: #065f46;
         --brand-subtle: #022c22;
@@ -900,7 +918,7 @@ if (isArticle && !suppressArticleSchema) {
           grid-row: 1;
           min-width: 0;
           font-size: 0.98rem;
-          min-height: 36px;
+          min-height: 44px;
           gap: 7px;
         }
         .theme-toggle {
@@ -1118,7 +1136,7 @@ if (isArticle && !suppressArticleSchema) {
         }
         .footer-site-disclaimer {
           padding: 11px 12px;
-          font-size: 0.8rem;
+          font-size: 13px;
           line-height: 1.48;
         }
         .footer-data-badge-inner {
