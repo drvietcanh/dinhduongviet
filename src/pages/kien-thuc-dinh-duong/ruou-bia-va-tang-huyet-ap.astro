@@ -1,0 +1,138 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["ruou-bia-va-tang-huyet-ap"] ?? {
+  slug: "ruou-bia-va-tang-huyet-ap",
+  title: "Rượu bia và tăng huyết áp: Vì sao nên giảm hoặc kiêng hẳn?",
+  description: "Giải thích tác động của rượu bia lên huyết áp, tương tác với thuốc hạ áp và cách chọn đồ uống thay thế an toàn hơn.",
+  emoji: "🍷",
+  category: "disease",
+  categoryName: "Tim mạch, huyết áp",
+  displayCategory: "bai-viet",
+  specialty: "tim-mach",
+  audience: ["cardio", "hypertension"],
+  date: "2026-12-08",
+  readTime: 4,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "WHO", title: "Hypertension — Fact sheet", url: "https://www.who.int/news-room/fact-sheets/detail/hypertension" },
+    { name: "AHA", title: "Limiting Alcohol to Manage High Blood Pressure", url: "https://www.heart.org/en/health-topics/high-blood-pressure/changes-you-can-make-to-manage-high-blood-pressure/limiting-alcohol-to-manage-high-blood-pressure" },
+    { name: "ESC", title: "2024 ESC Guidelines for the management of elevated blood pressure and hypertension", url: "https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Elevated-Blood-Pressure-and-Hypertension" }
+  ],
+  keywords: ["rượu bia", "tăng huyết áp", "thuốc hạ áp", "hạ huyết áp tư thế", "tim mạch"],
+  relatedFoods: ["bia", "ruou", "nuoc-suoi", "tra-xanh", "chuoi", "rau-muong"],
+  relatedTools: ["nuoc-muoi-mon-an", "bmi", "tuong-tac-thuoc-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Cuối tuần nào anh Minh (48 tuổi, đang uống thuốc hạ huyết áp mỗi sáng) cũng ngồi lai rai vài lon bia với bạn bè. Anh nghĩ: <em>"Uống chút bia cho dễ ngủ, sáng hôm sau vẫn uống thuốc đều thì chắc không sao."</em> Thế nhưng mấy tháng gần đây, huyết áp buổi sáng của anh cứ dao động thất thường, có hôm còn choáng váng khi đứng dậy đột ngột.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Rượu bia làm huyết áp tăng cao, khiến thuốc hạ áp kém hiệu quả và dễ gây tụt huyết áp tư thế hoặc rối loạn nhịp tim. Nếu bạn đang bị tăng huyết áp, tốt nhất nên kiêng hẳn rượu bia hoặc giảm xuống mức thấp nhất có thể theo tư vấn của bác sĩ.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao rượu bia làm rối loạn huyết áp?</h2>
+    <p>Cồn (ethanol) kích thích hệ thần kinh giao cảm làm mạch máu co lại và tim đập nhanh hơn, khiến huyết áp tăng vọt sau khi uống hoặc vào sáng hôm sau. Uống lặp lại nhiều ngày còn làm cơ thể giữ muối nước, tăng cân và dễ dẫn đến tăng huyết áp kháng trị.</p>
+    <p>Ngoài ra, <a href="/thuc-pham/bia">bia</a> và <a href="/thuc-pham/ruou">rượu trắng</a> khi đi cùng thuốc hạ áp có thể làm giãn mạch quá mức trong vài giờ đầu, gây choáng váng, ngất khi đứng lên đột ngột. Bạn có thể kiểm tra thêm các tương tác tại công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">tương tác thuốc và thực phẩm</a>.</p>
+  </section>
+
+  <!-- 4. Ăn gì? / Uống gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nên chọn đồ uống và món gì thay thế?</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><a href="/thuc-pham/nuoc-suoi">Nước lọc</a> hoặc nước khoáng không natri — bù nước trực tiếp, không làm tăng áp lực mạch máu.</li>
+        <li><a href="/thuc-pham/tra-xanh">Trà xanh</a> nhạt, trà thảo mộc không đường (tránh cam thảo) — tạo cảm giác tỉnh táo, thư giãn thay cho cồn.</li>
+        <li><a href="/thuc-pham/nuoc-chanh">Nước chanh</a> pha loãng ít đường hoặc nước ép rau củ tươi — thanh mát khi dự tiệc.</li>
+        <li>Bữa ăn nhiều <a href="/thuc-pham/rau-muong">rau xanh</a>, <a href="/thuc-pham/chuoi">chuối</a> (nếu thận bình thường) và cá hấp — hỗ trợ ổn định huyết áp lâu dài.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Nên hạn chế hoặc tránh gì?</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Bia, rượu vang, rượu mạnh:</strong> Không có ngưỡng cồn nào thực sự có lợi cho người tăng huyết áp; uống dồn một lần (binge drinking) càng nguy hiểm.</li>
+        <li><strong>Mồi nhậu mặn, nhiều dầu mỡ:</strong> Khô mực, đậu phộng rang muối, lòng lợn, xúc xích làm cộng hưởng tăng natri và mỡ máu.</li>
+        <li><strong>Nước ngọt có gas, nước tăng lực:</strong> Nhiều đường và caffeine dễ làm tim đập nhanh, tăng cân.</li>
+        <li><strong>Tự ý bỏ thuốc hạ áp để đi nhậu:</strong> Rất dễ gây tăng huyết áp kịch phát và đột quỵ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Giới hạn cần nhớ nếu chưa thể bỏ hẳn ngay</h2>
+    <p>Các hiệp hội tim mạch như AHA và ESC khuyến cáo người tăng huyết áp lý tưởng nhất là <strong>không uống rượu bia</strong>. Nếu chưa thể ngưng ngay trong các dịp xã giao, không nên vượt quá giới hạn tối đa:</p>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Nam giới:</strong> Tối đa 2 đơn vị cồn/ngày (khoảng 1 lon bia 330 ml độ cồn 5% chỉ tính gần 1,3 đơn vị; không uống dồn cuối tuần).</li>
+      <li><strong>Nữ giới và người nhẹ cân:</strong> Tối đa 1 đơn vị cồn/ngày (khoảng 1 ly rượu vang nhỏ 100 ml hoặc chưa tới 1 lon bia 330 ml).</li>
+      <li><strong>Muối ẩn trong mồi nhậu:</strong> Giữ tổng muối cả ngày dưới 5 g (khoảng 1 thìa cà phê gạt), kiểm tra thêm bằng công cụ <a href="/cong-cu/nuoc-muoi-mon-an">lượng muối trong món ăn</a>.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ổn định huyết áp</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn / Đồ uống gợi ý</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Cháo yến mạch hoặc bún thịt nạc ít nước mắm + 1 ly trà xanh nhạt</td>
+          <td>Uống thuốc huyết áp đúng giờ theo đơn</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm 1 bát vừa + cá hấp gừng hành + rau muống luộc + canh bí đao</td>
+          <td>Chấm nước mắm pha loãng với chanh tỏi</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 quả chuối chín hoặc 1 hộp sữa chua không đường</td>
+          <td>Hỏi bác sĩ nếu bạn có bệnh thận mạn</td>
+        </tr>
+        <tr>
+          <td>Tối (nếu có tiệc)</td>
+          <td>Gỏi cuốn tôm thịt ít chấm + lẩu nấm rau tươi + nước lọc/nước chanh loãng</td>
+          <td>Từ chối bia rượu khéo léo, không uống khi bụng đói</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo thực tế và dấu hiệu cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Khi đi tiệc, cầm sẵn một ly nước chanh có đá hoặc trà đá để giảm lời mời ép uống.</li>
+      <li>Đo huyết áp tại nhà trước khi đi ngủ và sáng hôm sau nếu lỡ uống rượu bia để theo dõi biến động; kiểm tra cân nặng bằng <a href="/cong-cu/bmi">công cụ BMI</a>.</li>
+      <li>Nếu đang dùng thuốc hạ áp kèm thuốc tiểu đường, thuốc chống đông hoặc thuốc ngủ, tuyệt đối không uống rượu bia.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Gọi cấp cứu 115 hoặc đi viện ngay nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Đau thắt ngực, khó thở, đau đầu dữ dội đột ngột, nói khó, yếu liệt tay chân, nhìn mờ, chóng mặt ngất xỉu hoặc huyết áp đo được tăng vọt từ 180/120 mmHg trở lên.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

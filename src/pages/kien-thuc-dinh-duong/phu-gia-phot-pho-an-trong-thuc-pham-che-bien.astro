@@ -1,0 +1,138 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["phu-gia-phot-pho-an-trong-thuc-pham-che-bien"] ?? {
+  slug: "phu-gia-phot-pho-an-trong-thuc-pham-che-bien",
+  title: "Phụ gia phốt pho ẩn trong thực phẩm chế biến sẵn: Cách đọc nhãn tránh hại thận",
+  description: "Phân biệt phốt pho hữu cơ tự nhiên và phốt pho vô cơ từ phụ gia công nghiệp, kèm cách nhận diện mã phụ gia trên nhãn bao bì.",
+  emoji: "🏷️",
+  category: "disease",
+  categoryName: "Thận, tiết niệu",
+  displayCategory: "bai-viet",
+  specialty: "than-tiet-nieu",
+  audience: ["kidney"],
+  date: "2026-12-08",
+  readTime: 4,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "KDIGO", title: "KDIGO CKD-MBD Guideline Update", url: "https://kdigo.org/guidelines/ckd-mbd/" },
+    { name: "NKF / KDOQI", title: "Phosphorus and Your Kidney Diet", url: "https://www.kidney.org/atoz/content/phosphorus" },
+    { name: "WHO / FAO Codex", title: "General Standard for Food Additives (Phosphates)", url: "https://www.fao.org/gsfaonline/index.html" }
+  ],
+  keywords: ["phốt pho ẩn", "phụ gia thực phẩm", "bệnh thận mạn", "đọc nhãn dinh dưỡng", "tăng phốt pho máu"],
+  relatedFoods: ["xuc-xich", "cha-lua", "nuoc-ngot-coca", "pho-mai-cheddar", "thit-heo-nac", "dau-phu"],
+  relatedTools: ["them-thuc-pham-dong-goi", "loc-thuc-pham", "tra-cuu-thuc-pham-viet"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bác Hùng (62 tuổi, bệnh thận mạn giai đoạn 4) đã kiêng kỹ lòng đỏ trứng, đậu hạt và sữa theo lời dặn. Vậy mà lần tái khám nào chỉ số phốt pho máu của bác vẫn cao vọt. Hỏi kỹ mới biết ngày nào bác cũng ăn sáng bằng bánh mì kẹp xúc xích, trưa thêm miếng thịt nguội và chiều uống nửa lon nước ngọt có màu sẫm.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Phốt pho nguy hiểm nhất với người bệnh thận không nằm ở cơm rau tự nhiên, mà nằm ở phụ gia phốt pho vô cơ trong thực phẩm chế biến sẵn (hấp thu tới 90–100%). Hãy đọc kỹ bảng thành phần để tránh chữ "PHOS" hoặc các mã E338–E343, E450–E452.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Phốt pho tự nhiên và phụ gia phốt pho khác nhau thế nào?</h2>
+    <p>Phốt pho hữu cơ trong thực phẩm tự nhiên như đậu hạt, thịt cá tươi được cơ thể hấp thu khoảng 40–60% (từ thực vật chỉ khoảng 20–40%). Ngược lại, phốt pho vô cơ dùng làm chất giữ ẩm, tạo dai, điều vị trong đồ công nghiệp không gắn với protein nên ruột hấp thu gần như hoàn toàn (90–100%).</p>
+    <p>Khi thận yếu không đào thải kịp, phốt pho máu tăng cao kéo canxi ra khỏi xương, gây ngứa ngáy toàn thân, đau xương và vôi hóa mạch máu tim.</p>
+  </section>
+
+  <!-- 4. Ăn gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nên chọn thực phẩm tươi nào thay thế?</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><a href="/thuc-pham/thit-heo-nac">Thịt heo nạc</a> tươi hoặc ức gà tươi tự luộc/áp chảo — không chứa phụ gia giữ nước gốc phốt phát.</li>
+        <li><a href="/thuc-pham/dau-phu">Đậu phụ</a> tươi không đóng gói chất bảo quản — nguồn đạm thực vật ít hấp thu phốt pho hơn đồ hộp.</li>
+        <li>Cá đồng tươi, lòng trắng trứng — vừa dễ tiêu vừa kiểm soát tốt phốt pho.</li>
+        <li>Nước lọc, trà nhạt, nước chanh loãng tự pha — thay thế đồ uống đóng chai công nghiệp.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Nhóm thực phẩm hay giấu phụ gia phốt pho</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Thịt chế biến sẵn:</strong> <a href="/thuc-pham/xuc-xich">Xúc xích</a>, lạp xưởng, thịt nguội, chả công nghiệp, cá viên chiên đông lạnh.</li>
+        <li><strong>Nước giải khát đóng chai:</strong> <a href="/thuc-pham/nuoc-ngot-coca">Nước ngọt có gas</a> màu nâu/đen (thường dùng axit photphoric E338), trà đóng chai có chất ổn định.</li>
+        <li><strong>Phô mai và đồ nướng công nghiệp:</strong> <a href="/thuc-pham/pho-mai-cheddar">Phô mai</a> lát chế biến, bánh bông lan đóng gói, bột làm bánh có chất nở gốc phốt phát.</li>
+        <li><strong>Gia vị gói và mì ăn liền:</strong> Gói súp, hạt nêm công nghiệp dễ chứa chất điều vị và chống vón gốc phốt phát.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Cách đọc nhãn và giới hạn an toàn hằng ngày</h2>
+    <p>Ở người bệnh thận mạn có phốt pho máu cao, mục tiêu thường cần giữ tổng phốt pho ăn vào dưới 800–1.000 mg/ngày (theo chỉ định bác sĩ) và ưu tiên cắt tối đa phụ gia vô cơ:</p>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Soi 3 cụm từ trên nhãn:</strong> Tìm chữ có gốc <em>"phos"</em> (phosphoric acid, sodium phosphate, pyrophosphate, tripolyphosphate).</li>
+      <li><strong>Soi mã phụ gia quốc tế (INS/E):</strong> Cảnh giác với <strong>E338, E339, E340, E341, E343, E450, E451, E452</strong> (hoặc viết dạng INS 338, INS 450...).</li>
+      <li><strong>Kiểm tra sản phẩm đóng gói:</strong> Bạn có thể tra cứu thêm tại <a href="/cong-cu/them-thuc-pham-dong-goi">công cụ thực phẩm đóng gói</a> hoặc <a href="/cong-cu/loc-thuc-pham">lọc thực phẩm</a> trước khi mua.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thay thế 1 ngày không phụ gia phốt pho</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Thay vì món công nghiệp</th>
+          <th>Chọn món tươi an toàn hơn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Bánh mì kẹp xúc xích, thịt nguội</td>
+          <td>Bánh mì hoặc cháo với thịt heo nạc băm tự nấu + hành lá</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm + <a href="/thuc-pham/cha-lua">chả lụa</a> công nghiệp + canh gói</td>
+          <td>Cơm + cá rô phi kho nhạt + canh bầu nấu tôm tươi</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>Nước ngọt có gas màu đen + bánh quy đóng gói</td>
+          <td>1 cốc trà xanh nhạt hoặc nước lọc + vài miếng táo tươi</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Mì gói nấu cùng cá viên đông lạnh</td>
+          <td>Miến dong nấu ức gà xé tươi + rau cải thìa</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo đi chợ và khi nào cần báo bác sĩ</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Khi mua thịt cá đông lạnh, đọc nhãn xem có tẩm dung dịch giữ ẩm (sodium tripolyphosphate) hay không; ưu tiên thịt cá tươi rõ nguồn gốc.</li>
+      <li>Không tự ý bỏ hẳn thực phẩm tự nhiên giàu đạm như thịt cá tươi chỉ vì sợ phốt pho, tránh suy dinh dưỡng; tra cứu thêm tại <a href="/cong-cu/tra-cuu-thuc-pham-viet">tra cứu thực phẩm Việt</a>.</li>
+      <li>Nếu bác sĩ có kê thuốc gắn phốt pho (sevelamer, canxi...), phải uống ngay trong hoặc sát bữa ăn mới có tác dụng.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Khi nào cần đi khám sớm?</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Nếu bạn bị ngứa da kéo dài không rõ nguyên nhân, đau nhức xương khớp, chuột rút nhiều hoặc kết quả xét nghiệm phốt pho, PTH tăng cao liên tục, hãy tái khám chuyên khoa Thận để điều chỉnh thuốc và chế độ ăn.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>
