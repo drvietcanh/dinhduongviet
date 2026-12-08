@@ -204,11 +204,44 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         .trim();
     }
 
+    function findFoodBySlug(slug) {
+      const target = String(slug || "").trim();
+      if (!target) return null;
+      return foods.find((f) => f.slug === target || f.id === target) || null;
+    }
+
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const slugs = [];
+      const left = params.get("left");
+      const right = params.get("right");
+      const items = params.get("items");
+
+      if (left) slugs.push(left);
+      if (right) slugs.push(right);
+      if (items) {
+        items.split(",").forEach((part) => {
+          const trimmed = part.trim();
+          if (trimmed) slugs.push(trimmed);
+        });
+      }
+
+      for (const slug of slugs) {
+        if (selected.length >= MAX_SLOTS) break;
+        const match = findFoodBySlug(slug);
+        if (match && !selected.some((s) => s.id === match.id)) {
+          selected.push(match);
+        }
+      }
+    }
+
     async function loadData() {
       const res = await fetch("/api-foods.json");
       const raw = await res.json();
       foods = raw.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+      applyQueryParams();
       renderSlots();
+      renderComparison();
     }
 
     function getNut(food, key) {

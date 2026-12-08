@@ -127,6 +127,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       <button type="button" class="btn-outline" id="exportBtn" style="display:none;">📤 Xuất văn bản</button>
       <button type="button" class="btn-outline" id="shoppingBtn" style="display:none;">🛒 Tạo danh sách đi chợ</button>
     </div>
+    <div id="planStatus" class="plan-status" role="status" aria-live="polite" hidden></div>
   </section>
 
   <div id="loading" class="loading-state">🔄 Đang tính toán thực đơn...</div>
@@ -244,12 +245,13 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       mealPools.trua = mealPools.trua.concat(leftover);
 
       // Breakfast mode: adjust morning pool
+      var mealPct = Object.assign({}, MEAL_PCT);
       if (bfastMode === 'none') {
         mealPools.sang = [];
         // redistribute breakfast calories
-        MEAL_PCT.trua += 0.10;
-        MEAL_PCT.toi += 0.10;
-        MEAL_PCT.chieu += 0.05;
+        mealPct.trua += 0.10;
+        mealPct.toi += 0.10;
+        mealPct.chieu += 0.05;
       } else if (bfastMode === 'light') {
         mealPools.sang = mealPools.sang.filter(function(r){return r.kcal < 350;});
       } else if (bfastMode === 'heavy') {
@@ -265,7 +267,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         var dayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
 
         MEAL_KEYS.forEach(function(meal) {
-          var target = calTarget * (MEAL_PCT[meal] || 0);
+          var target = calTarget * (mealPct[meal] || 0);
           var mealPool = mealPools[meal] || [];
           var picked = [];
 
@@ -334,11 +336,19 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         createdAt: new Date().toISOString(),
         calTarget: calTarget,
         disease: disease,
+        bfastMode: bfastMode,
         dietMode: dietMode,
         days: plan.map(function(day, idx) {
           return {
             dayIndex: idx,
             dayName: DAY_NAMES[idx],
+            meals: day.meals.map(function(m) {
+              return {
+                meal: m.meal,
+                target: m.target,
+                slugs: (m.items || []).map(function(item) { return item.slug; })
+              };
+            }),
             recipeSlugs: day.meals.reduce(function(acc, meal) {
               (meal.items || []).forEach(function(item) { acc.push(item.slug); });
               return acc;
@@ -348,17 +358,18 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       };
       try { localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(currentPlan)); } catch(e) {}
 
-      renderPlan(plan, calTarget, disease);
+      renderPlan(plan, calTarget, disease, true);
       renderWeekSummary(weekTotals);
       renderTip(disease, dietMode);
 
       document.getElementById('exportBtn').style.display = 'inline-block';
       document.getElementById('shoppingBtn').style.display = 'inline-block';
       $loading.style.display = 'none';
+      showPlanStatus('Đã tạo và lưu thực đơn tuần.');
     }, 100);
   };
 
-  function renderPlan(plan, calTarget, disease) {
+  function renderPlan(plan, calTarget, disease, shouldScroll) {
     var container = document.getElementById('planContainer');
     var grid = document.createElement('div');
     grid.className = 'plan-grid';
@@ -439,7 +450,9 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     });
 
     container.replaceChildren(grid);
-    container.scrollIntoView({ behavior:'smooth', block:'start' });
+    if (shouldScroll) {
+      container.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
   }
 
   function renderWeekSummary(totals) {
@@ -538,6 +551,121 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     container.replaceChildren(empty);
   }
 
+  function showPlanStatus(message, isWarn) {
+    var statusEl = document.getElementById('planStatus');
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.toggle('is-warn', Boolean(isWarn));
+    statusEl.hidden = false;
+  }
+
+  function ensureCalTargetOption(kcalVal, labelText) {
+    var select = document.getElementById('calTarget');
+    if (!select || !Number.isFinite(kcalVal) || kcalVal <= 0) return;
+    var valStr = String(Math.round(kcalVal));
+    var existing = Array.from(select.options).find(function(opt) { return opt.value === valStr; });
+    if (!existing) {
+      var opt = document.createElement('option');
+      opt.value = valStr;
+      opt.textContent = valStr + ' kcal — ' + (labelText || 'Mục tiêu đã lưu');
+      select.insertBefore(opt, select.firstChild);
+    }
+  }
+
+  function applySavedTarget() {
+    try {
+      var raw = localStorage.getItem('mt-target-v2');
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      var kcal = Number(parsed && parsed.kcal);
+      if (!Number.isFinite(kcal) || kcal <= 0) return null;
+      var rounded = Math.round(kcal);
+      ensureCalTargetOption(rounded, 'Mục tiêu của bạn');
+      var select = document.getElementById('calTarget');
+      if (select) select.value = String(rounded);
+      return rounded;
+    } catch(e) {
+      return null;
+    }
+  }
+
+  function restoreSavedPlan() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null'); } catch(e) {}
+    if (!saved || !Array.isArray(saved.days) || saved.days.length === 0) return false;
+
+    var recipeBySlug = {};
+    RECIPES.forEach(function(r) { recipeBySlug[r.slug] = r; });
+
+    var weekTotals = { kcal:0, protein:0, fat:0, carb:0, fiber:0 };
+    var restoredPlan = saved.days.map(function(day) {
+      var dayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+      if (Array.isArray(day.meals) && day.meals.length > 0) {
+        day.meals.forEach(function(m) {
+          var items = (m.slugs || []).map(function(s) { return recipeBySlug[s]; }).filter(Boolean);
+          items.forEach(function(item) {
+            dayPlan.kcal += item.kcal || 0;
+            dayPlan.protein += item.protein || 0;
+            dayPlan.fat += item.fat || 0;
+            dayPlan.carb += item.carb || 0;
+            dayPlan.fiber += item.fiber || 0;
+          });
+          if (items.length > 0) {
+            dayPlan.meals.push({ meal: m.meal || 'phu', items: items, target: m.target || 0 });
+          }
+        });
+      } else if (Array.isArray(day.recipeSlugs) && day.recipeSlugs.length > 0) {
+        var items = day.recipeSlugs.map(function(s) { return recipeBySlug[s]; }).filter(Boolean);
+        items.forEach(function(item, idx) {
+          var mealKey = MEAL_KEYS[idx] || 'phu';
+          dayPlan.kcal += item.kcal || 0;
+          dayPlan.protein += item.protein || 0;
+          dayPlan.fat += item.fat || 0;
+          dayPlan.carb += item.carb || 0;
+          dayPlan.fiber += item.fiber || 0;
+          dayPlan.meals.push({ meal: mealKey, items: [item], target: 0 });
+        });
+      }
+
+      weekTotals.kcal += dayPlan.kcal;
+      weekTotals.protein += dayPlan.protein;
+      weekTotals.fat += dayPlan.fat;
+      weekTotals.carb += dayPlan.carb;
+      weekTotals.fiber += dayPlan.fiber;
+      return dayPlan;
+    });
+
+    if (restoredPlan.every(function(d) { return d.meals.length === 0; })) return false;
+
+    currentPlan = saved;
+    if (saved.calTarget) {
+      ensureCalTargetOption(Number(saved.calTarget), 'Mốc đã lưu');
+      var calEl = document.getElementById('calTarget');
+      if (calEl) calEl.value = String(Math.round(Number(saved.calTarget)));
+    }
+    if (saved.disease !== undefined) {
+      var disEl = document.getElementById('diseaseFilter');
+      if (disEl) disEl.value = saved.disease || '';
+    }
+    if (saved.bfastMode) {
+      var bfEl = document.getElementById('breakfastMode');
+      if (bfEl) bfEl.value = saved.bfastMode;
+    }
+    if (saved.dietMode !== undefined) {
+      var dietEl = document.getElementById('dietMode');
+      if (dietEl) dietEl.value = saved.dietMode || '';
+    }
+
+    renderPlan(restoredPlan, saved.calTarget || 2000, saved.disease || '', false);
+    renderWeekSummary(weekTotals);
+    renderTip(saved.disease || '', saved.dietMode || '');
+
+    document.getElementById('exportBtn').style.display = 'inline-block';
+    document.getElementById('shoppingBtn').style.display = 'inline-block';
+    showPlanStatus('Đã khôi phục thực đơn tuần đã lưu gần nhất.');
+    return true;
+  }
+
   window.exportPlan = function() {
     var text = '🗓️ THỰC ĐƠN TUẦN\n';
     text += 'Ngày: ' + new Date().toLocaleDateString('vi-VN') + '\n';
@@ -569,7 +697,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
     // Copy to clipboard
     navigator.clipboard.writeText(text).then(function() {
-      alert('✅ Đã sao chép thực đơn! Dán vào ghi chú hoặc chat.');
+      showPlanStatus('✅ Đã sao chép thực đơn! Dán vào ghi chú hoặc chat.');
     }).catch(function() {
       // Fallback: create temp textarea
       var ta = document.createElement('textarea');
@@ -578,7 +706,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      alert('✅ Đã sao chép thực đơn!');
+      showPlanStatus('✅ Đã sao chép thực đơn!');
     });
   };
 
@@ -587,7 +715,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       try { currentPlan = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null'); } catch(e) {}
     }
     if (!currentPlan) {
-      alert('Hãy tạo thực đơn tuần trước.');
+      showPlanStatus('Hãy tạo thực đơn tuần trước.', true);
       return;
     }
     window.location.href = '/cong-cu/danh-sach-di-cho?from=week-plan';
@@ -596,6 +724,9 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   document.getElementById('generatePlanBtn')?.addEventListener('click', window.generatePlan);
   document.getElementById('exportBtn')?.addEventListener('click', window.exportPlan);
   document.getElementById('shoppingBtn')?.addEventListener('click', window.openShoppingFromPlan);
+
+  applySavedTarget();
+  restoreSavedPlan();
 })();
 </script>
 
@@ -610,6 +741,8 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   .btn-gen { padding:11px 28px; background:var(--brand); color:white; border:none; border-radius:var(--radius); font-weight:700; font-size:0.95rem; cursor:pointer; transition:all var(--transition); }
   .btn-gen:hover { background:var(--brand-dark); transform:translateY(-1px); }
   .btn-gen:active { transform:translateY(0); }
+  .plan-status { margin-top:12px; padding:10px 14px; border-radius:var(--radius); background:var(--brand-light); border:1px solid var(--brand); color:var(--brand-dark); font-size:0.88rem; font-weight:600; }
+  .plan-status.is-warn { background:var(--bg-soft); border-color:var(--card-border); color:var(--ink-secondary); }
 
   .loading-state { text-align:center; padding:20px; color:var(--ink-tertiary); display:none; font-size:0.95rem; }
   .empty { text-align:center; padding:40px; font-size:1.1rem; color:var(--ink-tertiary); }

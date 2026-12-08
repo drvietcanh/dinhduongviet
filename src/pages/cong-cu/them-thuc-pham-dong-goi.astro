@@ -61,6 +61,12 @@ const domain = "dinhduongviet.vn";
   .count-bar { font-size: 0.85rem; color: #718096; margin-bottom: 8px; }
   .safety-shell { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #9a3412; margin-bottom: 16px; line-height: 1.6; }
   .data-shell { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #475569; margin-bottom: 16px; line-height: 1.6; }
+  .diary-quick-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  .diary-quick-title { font-size: 0.88rem; font-weight: 700; color: #166534; margin-bottom: 8px; }
+  .diary-quick-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .diary-quick-grid label { display: block; font-size: 0.75rem; font-weight: 600; color: #374151; margin-bottom: 3px; }
+  .diary-quick-grid select, .diary-quick-grid input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; box-sizing: border-box; background: #fff; }
+  @media (max-width: 600px) { .diary-quick-grid { grid-template-columns: 1fr; } }
  </style>
 
  <div class="main">
@@ -88,6 +94,33 @@ const domain = "dinhduongviet.vn";
     <h2>📋 Thực phẩm của tôi <span class="badge" id="foodCount">0</span></h2>
     <div class="search-bar">
      <input type="text" id="listSearch" placeholder="Tìm trong thực phẩm của tôi..." />
+    </div>
+    <div id="diaryQuickBox" class="diary-quick-box" hidden>
+     <div class="diary-quick-title" id="dqTitle">➕ Ghi vào nhật ký hôm nay</div>
+     <div class="diary-quick-grid">
+      <div>
+       <label for="dqMeal">Bữa ăn</label>
+       <select id="dqMeal">
+        <option value="sang">🌅 Bữa sáng</option>
+        <option value="trua">🌞 Bữa trưa</option>
+        <option value="chieu">🌆 Bữa chiều</option>
+        <option value="toi">🌙 Bữa tối</option>
+        <option value="phu" selected>🍿 Bữa phụ</option>
+       </select>
+      </div>
+      <div>
+       <label for="dqMultiplier">Hệ số khẩu phần</label>
+       <input type="number" id="dqMultiplier" min="0.25" step="0.25" value="1" />
+      </div>
+      <div>
+       <label for="dqGrams">Khối lượng (g)</label>
+       <input type="number" id="dqGrams" min="1" step="1" value="100" />
+      </div>
+     </div>
+     <div class="actions" style="margin-top:0;">
+      <button type="button" class="btn-primary" id="dqSaveBtn">✅ Ghi vào nhật ký</button>
+      <button type="button" class="btn-secondary" id="dqCancelBtn">Hủy</button>
+     </div>
     </div>
     <div id="foodListContainer" class="food-list">
      <div class="empty-state">Chưa có thực phẩm nào. Nhập bên phải để bắt đầu! 👉</div>
@@ -566,7 +599,7 @@ const domain = "dinhduongviet.vn";
    document.getElementById('fName').value = '';
    document.getElementById('fBrand').value = '';
    document.getElementById('fBarcode').value = '';
-   document.getElementById('fLabelDate').value = new Date().toISOString().slice(0, 10);
+   document.getElementById('fLabelDate').value = todayLocalISO();
    document.getElementById('fCategory').value = 'Mì, bún, phở ăn liền';
    document.getElementById('fSourceStatus').value = 'label-entered';
    document.getElementById('fServing').value = '100';
@@ -595,7 +628,7 @@ const domain = "dinhduongviet.vn";
    const url = URL.createObjectURL(blob);
    const a = document.createElement('a');
    a.href = url;
-   a.download = 'thuc-pham-dong-goi-' + new Date().toISOString().slice(0,10) + '.json';
+   a.download = 'thuc-pham-dong-goi-' + todayLocalISO() + '.json';
    a.click();
    URL.revokeObjectURL(url);
    showToast('📤 Đã xuất ' + foods.length + ' thực phẩm');
@@ -678,25 +711,78 @@ const domain = "dinhduongviet.vn";
 
   function todayLocalISO() {
    const d = new Date();
-   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-   return d.toISOString().slice(0, 10);
+   const y = d.getFullYear();
+   const m = String(d.getMonth() + 1).padStart(2, '0');
+   const day = String(d.getDate()).padStart(2, '0');
+   return y + '-' + m + '-' + day;
   }
+
+  let pendingDiaryFoodId = null;
 
   window.addPackagedToDiary = function(id) {
    const food = foods.find(f => f.id === id);
    if (!food) return;
-   const amount = Number(food.serving) > 0 ? Number(food.serving) : 100;
+   pendingDiaryFoodId = id;
+   const baseServing = Number(food.serving) > 0 ? Number(food.serving) : 100;
+   const box = document.getElementById('diaryQuickBox');
+   const title = document.getElementById('dqTitle');
+   const multEl = document.getElementById('dqMultiplier');
+   const gramsEl = document.getElementById('dqGrams');
+   if (title) title.textContent = '➕ Ghi vào nhật ký: ' + food.name + ' (1 khẩu phần = ' + baseServing + 'g)';
+   if (multEl) multEl.value = '1';
+   if (gramsEl) gramsEl.value = String(Math.round(baseServing));
+   if (box) {
+    box.hidden = false;
+    document.getElementById('dqMeal')?.focus();
+   }
+  };
+
+  document.getElementById('dqMultiplier')?.addEventListener('input', function() {
+   const food = foods.find(f => f.id === pendingDiaryFoodId);
+   const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
+   const mult = parseFloat(this.value);
+   if (Number.isFinite(mult) && mult > 0) {
+    document.getElementById('dqGrams').value = String(Math.round(baseServing * mult));
+   }
+  });
+
+  document.getElementById('dqGrams')?.addEventListener('input', function() {
+   const food = foods.find(f => f.id === pendingDiaryFoodId);
+   const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
+   const grams = parseFloat(this.value);
+   if (Number.isFinite(grams) && grams > 0) {
+    document.getElementById('dqMultiplier').value = String(Math.round((grams / baseServing) * 100) / 100);
+   }
+  });
+
+  document.getElementById('dqCancelBtn')?.addEventListener('click', function() {
+   pendingDiaryFoodId = null;
+   document.getElementById('diaryQuickBox').hidden = true;
+  });
+
+  document.getElementById('dqSaveBtn')?.addEventListener('click', function() {
+   const food = foods.find(f => f.id === pendingDiaryFoodId);
+   if (!food) return;
+   const mealSlotEl = document.getElementById('dqMeal');
+   const gramsEl = document.getElementById('dqGrams');
+   const allowedMeals = ['sang', 'trua', 'chieu', 'toi', 'phu'];
+   const mealSlot = allowedMeals.includes(mealSlotEl?.value) ? mealSlotEl.value : 'phu';
+   const amount = Math.max(1, Math.round(parseFloat(gramsEl?.value) || (Number(food.serving) > 0 ? Number(food.serving) : 100)));
 
    const diaryKey = 'mt-diary-v2';
    let diary = {};
    try { diary = JSON.parse(localStorage.getItem(diaryKey) || '{}') || {}; } catch(e) { diary = {}; }
    const dateKey = todayLocalISO();
    if (!diary[dateKey]) diary[dateKey] = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
-   if (!Array.isArray(diary[dateKey].phu)) diary[dateKey].phu = [];
-   diary[dateKey].phu.push({ type: 'packaged', id: food.id, amount, name: food.name, brand: food.brand || '', nutrients: { energyKcal: food.kcal, proteinG: food.protein, carbG: food.carb, fatG: food.fat, fiberG: food.fiber, sugarG: food.sugar, sodiumMg: food.sodium }, serving: food.serving || 100, sourceStatus: food.sourceStatus || 'label-entered', labelDate: food.labelDate || '' });
+   if (!Array.isArray(diary[dateKey][mealSlot])) diary[dateKey][mealSlot] = [];
+   diary[dateKey][mealSlot].push({ type: 'packaged', id: food.id, amount, name: food.name, brand: food.brand || '', nutrients: { energyKcal: food.kcal, proteinG: food.protein, carbG: food.carb, fatG: food.fat, fiberG: food.fiber, sugarG: food.sugar, sodiumMg: food.sodium }, serving: food.serving || 100, sourceStatus: food.sourceStatus || 'label-entered', labelDate: food.labelDate || '' });
    localStorage.setItem(diaryKey, JSON.stringify(diary));
-   showToast('✅ Đã ghi vào nhật ký hôm nay: ' + food.name);
-  };
+
+   const mealLabels = { sang: 'Bữa sáng', trua: 'Bữa trưa', chieu: 'Bữa chiều', toi: 'Bữa tối', phu: 'Bữa phụ' };
+   document.getElementById('diaryQuickBox').hidden = true;
+   pendingDiaryFoodId = null;
+   showToast('✅ Đã ghi ' + food.name + ' (' + amount + 'g) vào ' + mealLabels[mealSlot] + ' hôm nay');
+  });
 
   document.getElementById('exportAllBtn')?.addEventListener('click', window.exportAll);
   document.getElementById('importTriggerBtn')?.addEventListener('click', () => document.getElementById('importInput')?.click());
@@ -707,7 +793,7 @@ const domain = "dinhduongviet.vn";
   document.getElementById('listSearch')?.addEventListener('input', renderList);
 
   // Initial render
-  document.getElementById('fLabelDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('fLabelDate').value = todayLocalISO();
   renderList();
  })();
  </script>
