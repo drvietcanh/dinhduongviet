@@ -1,42 +1,81 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-
-const article = articleBySlug["benh-than-do-dai-thao-duong"];
+const art = articleBySlug["benh-than-do-dai-thao-duong"];
+if (!art) throw new Error("Article not found: benh-than-do-dai-thao-duong");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Bệnh thận do đái tháo đường là giao điểm giữa đường huyết, huyết áp, albumin niệu và chức năng thận. Ăn uống cần kiểm carb như người đái tháo đường, nhưng cũng phải cá nhân hóa đạm, natri, kali và phốt pho theo eGFR, ACR và xét nghiệm máu.</p>
-    <p>Không tự kiêng hết tinh bột hoặc hết đạm. Kiêng quá mức dễ sụt cân, mất cơ và khó kiểm soát đường huyết hơn.</p>
-  </section>
+<ArticleLayout article={art}>
+<section class="section card">
+  <p>Cô Lan, 57 tuổi, bị tiểu đường 12 năm và mới phát hiện có <strong>albumin niệu</strong> (đạm rò rỉ ra nước tiểu). Cô bối rối vì kiêng đường đã khó, nay lại nghe nói phải kiêng thêm đạm và rau. Kết quả là cô ăn rất ít, đường huyết tụt lên tụt xuống thất thường.</p>
+  <p>Nếu bạn mắc cả tiểu đường và bệnh thận, mục tiêu là giữ đường huyết ổn định mà vẫn bảo vệ thận và khối cơ.</p>
+</section>
 
-  <section class="article-section" data-section="principles">
-    <h2>Nguyên tắc ăn uống</h2>
-    <ul>
-      <li><strong>Carb có kế hoạch:</strong> Chia đều cơm/bún/phở/khoai theo bữa, ăn cùng rau và đạm để giảm tăng đường huyết sau ăn.</li>
-      <li><strong>Natri thấp hơn:</strong> Giảm nước mắm, bột nêm, đồ chế biến sẵn để hỗ trợ huyết áp và phù.</li>
-      <li><strong>Đạm vừa đủ:</strong> Lượng đạm phụ thuộc giai đoạn CKD, albumin niệu, chạy thận hay chưa; hỏi bác sĩ/chuyên gia dinh dưỡng.</li>
-      <li><strong>Kali/phốt pho theo xét nghiệm:</strong> Việc giảm rau trái, sữa hoặc thực phẩm giàu khoáng cần dựa trên kali, phốt pho máu, giai đoạn thận và chỉ định cá thể.</li>
-    </ul>
-  </section>
+<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
+  <p style="font-size:1.05rem;margin:0;">
+    <strong>Câu trả lời ngắn:</strong> Bạn không cần bỏ hết tinh bột hay đạm. Hãy ăn tinh bột ổn định theo bữa, giữ muối dưới 5 g/ngày (dưới 2.000 mg natri), ăn đạm vừa đủ theo giai đoạn thận và chỉ chỉnh kali, phốt pho khi xét nghiệm máu có bất thường.
+  </p>
+</section>
 
-  <section class="article-section" data-section="plate">
-    <h2>Gợi ý một đĩa cơm</h2>
-    <div class="food-table">
-      <div class="food-row"><span class="food-cat">Tinh bột</span><span>Cơm vừa lượng, ưu tiên phần cố định mỗi bữa; gạo lứt chỉ dùng nếu kali/phốt pho và tiêu hóa phù hợp.</span></div>
-      <div class="food-row"><span class="food-cat">Đạm</span><span>Cá, trứng, thịt nạc, đậu hũ ở khẩu phần được hướng dẫn; tránh tự thêm whey hoặc bột đạm.</span></div>
-      <div class="food-row"><span class="food-cat">Rau</span><span>Không cần tự bỏ rau. Nếu kali máu tăng và nhóm điều trị yêu cầu điều chỉnh, hãy hỏi về loại, khẩu phần và cách chế biến cụ thể.</span></div>
-    </div>
-  </section>
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Đường huyết cao và huyết áp cao kéo dài làm tổn thương các mạch máu nhỏ trong thận. Lúc đầu, thận để lọt chất đạm ra nước tiểu (gọi là <strong>albumin niệu</strong>, đo bằng chỉ số ACR), sau đó mức lọc cầu thận (<strong>eGFR</strong>) giảm dần.</p>
+  <p>Ăn quá mặn làm huyết áp tăng, gây áp lực lên cầu thận. Ngược lại, nếu bạn nhịn tinh bột hoặc cắt hết đạm, bạn dễ bị hạ đường huyết nguy hiểm và suy nhược cơ thể.</p>
+</section>
 
-  <section class="article-section" data-section="monitor">
-    <h2>Cần theo dõi</h2>
-    <ul>
-      <li>HbA1c, đường huyết sau ăn, huyết áp tại nhà.</li>
-      <li>eGFR, ACR/albumin niệu, kali, phốt pho, bicarbonate nếu bác sĩ chỉ định.</li>
-      <li>Phù, tiểu ít, sụt cân, chán ăn hoặc mệt tăng.</li>
-    </ul>
-  </section>
+<section class="section card">
+  <h2>Ăn gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Tinh bột hấp thu chậm hoặc vừa phải:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a> ăn kèm nhiều rau, bún tươi, miến, <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc chia đều các bữa.</li>
+    <li><strong>Đạm vừa phải, dễ tiêu:</strong> Cá, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> giúp giữ cơ mà không làm tăng vọt đường huyết.</li>
+    <li><strong>Rau xanh mỗi bữa:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, cải xanh, mướp, bí giúp làm chậm tăng đường sau ăn. Chỉ chọn lọc rau ít kali nếu kali máu tăng.</li>
+    <li><strong>Chất béo tốt:</strong> Dầu thực vật, một ít hạt không muối giúp no lâu và ổn định đường huyết.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Muối và thực phẩm chế biến:</strong> Nước mắm mặn, dưa muối, chả lụa, đồ hộp làm tăng huyết áp và phù.</li>
+    <li><strong>Đường đơn và đồ ngọt:</strong> Nước ngọt, bánh kẹo, chè, nước ép trái cây làm đường huyết tăng vọt.</li>
+    <li><strong>Phụ gia phốt pho:</strong> Thịt nguội, xúc xích, nước ngọt có gas chứa phốt pho nhân tạo không tốt cho thận.</li>
+    <li><strong>Bột đạm và chế độ ăn quá giàu đạm:</strong> Tránh tự ý uống thêm bột đạm nếu bạn chưa chạy thận.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Tinh bột:</strong> Mỗi bữa chính khoảng 1 bát con cơm (hoặc lượng bún/khoai tương đương), không bỏ bữa để tránh hạ đường huyết. Kiểm tra tải đường huyết bằng <a href="/cong-cu/tinh-gl-bua-an">công cụ tính GL bữa ăn</a>.</li>
+    <li><strong>Muối và natri:</strong> Dưới 5 g muối/ngày (tương đương dưới 2.000 mg natri).</li>
+    <li><strong>Đạm:</strong> Khi chưa lọc máu, mức tham khảo KDIGO là khoảng 0,8 g/kg cân nặng/ngày (khoảng 2 phần thịt cá cỡ lòng bàn tay nhỏ mỗi ngày). Nếu đã lọc máu, nhu cầu đạm tăng lên 1,0–1,2 g/kg/ngày. Xem <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</li>
+    <li><strong>Nước và kali, phốt pho:</strong> Uống nước theo mức độ phù và lượng nước tiểu; chỉ giới hạn kali, phốt pho khi xét nghiệm máu cao.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <p>Thực đơn tham khảo cho người tiểu đường kèm bệnh thận mạn giai đoạn 3 chưa cần hạn chế kali.</p>
+  <table class="table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 bát <a href="/mon-an/pho-bo">phở bò</a> ít bánh, nêm nhạt</td><td>Hạn chế uống hết nước dùng để giảm muối</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm trắng, 80 g cá basa kho nhạt, rau muống luộc</td><td>Ăn rau trước khi ăn cơm giúp ổn định đường huyết</td></tr>
+      <tr><td>Phụ chiều</td><td>1 quả ổi nhỏ hoặc 1 hộp sữa chua không đường</td><td>Ăn nguyên quả, không ép nước</td></tr>
+      <tr><td>Tối</td><td>1 bát cơm trắng, 2 bìa đậu phụ sốt cà chua nhạt, canh cải ngọt</td><td>Không ăn tối quá muộn để tránh tụt đường ban đêm</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li>Theo dõi cả đường huyết, huyết áp tại nhà và mang sổ ghi chép khi tái khám.</li>
+    <li>Dùng <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a> để cân đối giữa tinh bột, đạm và muối.</li>
+    <li>Hỏi bác sĩ trước khi dùng gạo lứt nếu bạn đã có phốt pho hoặc kali máu cao.</li>
+    <li><strong>Khi nào cần đi khám ngay:</strong> Hạ đường huyết (vã mồ hôi, run tay, choáng), tiểu ít, phù chân tăng nhanh, khó thở hoặc sụt cân bất thường.</li>
+  </ul>
+</section>
 </ArticleLayout>
