@@ -2,57 +2,78 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["dinh-duong-ung-thu-dai-trang"];
+const art = articleBySlug["dinh-duong-ung-thu-dai-trang"];
+if (!art) throw new Error("Article not found: dinh-duong-ung-thu-dai-trang");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    Ung thư đại trực tràng liên quan chặt chẽ đến chế độ ăn. Dinh dưỡng đúng giúp giảm nguy cơ, hỗ trợ điều trị (trước/sau mổ, hóa trị) và phòng tái phát.
+<ArticleLayout article={art}>
+<section class="section card">
+  <h2>Tình huống thường gặp</h2>
+  <p>Anh Tuấn vừa phẫu thuật cắt đoạn đại tràng và sắp bước vào đợt hóa trị. Vốn quen ăn nhiều rau sống, bún chả thịt nướng và uống vài lon bia cuối tuần, nay anh băn khoăn không biết sau mổ có phải kiêng chất xơ mãi mãi không và cần đổi bữa ăn thế nào để ruột mau lành.</p>
+</section>
 
-<p>Bài này bao gồm: (1) Phòng ngừa, (2) Trước mổ, (3) Sau mổ, (4) Sau hóa trị.</p>
-  </section>
+<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+  <h2>Câu trả lời ngắn</h2>
+  <p style="margin:0;"><strong>Chế độ ăn cho người ung thư đại tràng thay đổi theo từng giai đoạn:</strong> 2-4 tuần đầu sau mổ cần ăn mềm, ít chất xơ thô để ruột nghỉ ngơi; khi ruột ổn định và sau điều trị, hãy tăng dần chất xơ từ rau củ, đậu và ngũ cốc, đồng thời hạn chế thịt đỏ, bỏ thịt chế biến sẵn và rượu bia.</p>
+</section>
 
-  <section class="article-section" data-section="diet-principles">
-    <h2>Nguyên tắc dinh dưỡng</h2>
-    <ul>
-<li><strong>Xơ hòa tan & không hòa tan:</strong> 25–30g xơ/ngày giúp giảm nguy cơ ung thư đại tràng. Nguồn: yến mạch, đậu, rau, trái cây.</li>
-<li><strong>Canxi:</strong> Chế độ ăn giàu canxi (sữa, cá nhỏ, cải xoăn) giúp giảm nguy cơ polyp đại tràng.</li>
-<li><strong>Hạn chế thịt đỏ & thịt chế biến:</strong> IARC xếp thịt chế biến vào nhóm 1 (có bằng chứng gây ung thư ở người) và thịt đỏ nhóm 2A (có khả năng gây ung thư), nên dùng có chừng mực.</li>
-<li><strong>Tránh rượu & thuốc lá.</strong></li>
-<li><strong>Sau mổ: ăn mềm, ít xơ giai đoạn đầu, tăng dần.</strong></li>
-</ul>
-  </section>
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Ngay sau phẫu thuật, vết nối ở ruột đang lành và còn sưng nhẹ. Nếu ăn nhiều rau già, hạt cứng hoặc chất xơ không tan lúc này, phân đặc dễ gây cọ xát, đầy hơi hoặc tắc nghẽn.</p>
+  <p>Về lâu dài, chất xơ hòa tan, canxi và thực phẩm tươi giúp nuôi lợi khuẩn đường ruột và bảo vệ niêm mạc đại tràng. Ngược lại, thịt chế biến sẵn, thịt nướng cháy và rượu bia làm tăng nguy cơ tổn thương ruột và tái phát.</p>
+</section>
 
-  <section class="article-section" data-section="foods-to-eat">
-    <h2>Thực phẩm nên ăn</h2>
-    <div class="food-table">
-<div class="food-row"><span class="food-cat">🌾 Ngũ cốc nguyên hạt</span><span>Yến mạch, gạo lứt, bánh mì nguyên cám, quinoa</span></div>
-<div class="food-row"><span class="food-cat">🥬 Rau xanh</span><span>Cải bó xôi, cải xoăn, bông cải xanh, măng tây</span></div>
-<div class="food-row"><span class="food-cat">🫘 Đậu & hạt</span><span>Đậu lăng, đậu xanh, đậu gà, hạt óc chó, hạt chia</span></div>
-<div class="food-row"><span class="food-cat">🍎 Trái cây</span><span>Táo, lê, chuối, cam, việt quất, nho</span></div>
-<div class="food-row"><span class="food-cat">🥛 Canxi</span><span>Sữa chua, sữa tươi, cá mòi, cải xoăn, đậu hũ</span></div>
-</div>
-  </section>
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Giai đoạn mới mổ (2-4 tuần đầu):</strong> <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, cháo, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/uc-ga">ức gà</a> băm, cá hấp, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/chuoi">chuối</a> chín, bí đỏ nấu nhừ.</li>
+    <li><strong>Giai đoạn hồi phục và lâu dài:</strong> tăng dần rau xanh nấu chín như <a href="/thuc-pham/bong-cai-xanh">bông cải xanh</a>, rau mồng tơi, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> nấu mềm và các loại đậu.</li>
+    <li><strong>Nguồn canxi và đạm tốt:</strong> <a href="/thuc-pham/ca-hoi">cá hồi</a>, cá nhỏ ăn cả xương nếu nhai kỹ, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, sữa chua giúp hỗ trợ niêm mạc ruột.</li>
+  </ul>
+</section>
 
-  <section class="article-section" data-section="foods-to-limit">
-    <h2>Thực phẩm cần hạn chế</h2>
-    <ul>
-<li><strong>Thịt đỏ:</strong> Giới hạn &lt;500g/tuần (WHO khuyến nghị)</li>
-<li><strong>Thịt chế biến:</strong> Xúc xích, thịt xông khói, giăm bông — nên tránh hoàn toàn nếu có thể</li>
-<li><strong>Rượu bia:</strong> Tăng nguy cơ ung thư đại tràng kể cả ở mức thấp</li>
-<li><strong>Đồ ăn chiên rán, thức ăn nhanh</strong></li>
-</ul>
-  </section>
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Thịt chế biến sẵn:</strong> <a href="/thuc-pham/xuc-xich">xúc xích</a>, thịt xông khói, giăm bông, lạp xưởng nên tránh tối đa vì liên quan rõ đến nguy cơ ung thư đại tràng. Thay bằng cá, ức gà, đậu phụ.</li>
+    <li><strong>Thịt đỏ ăn quá nhiều:</strong> thịt bò, thịt lợn đỏ, thịt cừu nên giới hạn dưới 350-500 g thịt chín mỗi tuần, tránh nướng cháy khét.</li>
+    <li><strong>Rượu bia và đồ uống có cồn:</strong> làm tăng nguy cơ tái phát kể cả ở mức ít. Thay bằng nước lọc, trà nhạt.</li>
+    <li><strong>Rau sống cứng, hạt nguyên vỏ trong tháng đầu sau mổ:</strong> ngô, đậu nguyên vỏ, măng, rau sống dễ gây đầy hơi hoặc tắc nếu bạn có túi thông (hậu môn nhân tạo).</li>
+  </ul>
+</section>
 
-  <section class="article-section" data-section="faq">
-    <h2>Câu hỏi thường gặp</h2>
-    <details class="faq-item"><summary>Sau mổ đại tràng có cần kiêng xơ không?</summary><p>Giai đoạn 2-4 tuần đầu sau mổ, nên ăn ít xơ để ruột lành. Sau đó từ từ thêm xơ hòa tan (yến mạch, chuối chín). Sau 2-3 tháng, ăn xơ bình thường.</p></details>
-<details class="faq-item"><summary>Có cần uống bổ sung gì không?</summary><p>Người có túi thông (ostomy) cần bổ sung vitamin B12, kẽm và điện giải. Tham khảo bác sĩ. Không tự ý uống thuốc bổ.</p></details>
-  </section>
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <p>Khi ruột đã hồi phục hoàn toàn (thường sau 2-3 tháng và được bác sĩ đồng ý), bạn có thể hướng tới mức cân đối:</p>
+  <ul>
+    <li><strong>Chất xơ:</strong> tăng từ từ lên khoảng 25-30 g mỗi ngày (tương đương 2-3 nắm tay rau củ và 1-2 phần trái cây), theo dõi qua <a href="/cong-cu/tinh-chat-xo">công cụ tính chất xơ</a>.</li>
+    <li><strong>Chất đạm:</strong> mỗi bữa chính 1 miếng cá, thịt gà hoặc đậu phụ bằng lòng bàn tay; kiểm tra tổng mức tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</li>
+    <li><strong>Nước uống:</strong> 1,5-2 lít mỗi ngày để chất xơ hoạt động trơn tru, nhất là nếu bạn bị táo bón hoặc có túi thông mất nước.</li>
+  </ul>
+</section>
 
-  <section class="article-section" data-section="summary-reminder">
-    <h2>Nhớ chính</h2>
-    <div class="key-takeaway"><p><strong>3 việc quan trọng:</strong> (1) 25g xơ/ngày — giảm nguy cơ & tái phát, (2) Hạn chế thịt đỏ & bỏ thịt chế biến, (3) Khám tầm soát định kỳ — nội soi đại tràng sau 50 tuổi (hoặc sớm hơn nếu có yếu tố nguy cơ).</p></div>
-  </section>
+<section class="section card">
+  <h2>Gợi ý thực đơn 1 ngày (giai đoạn hồi phục)</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 bát cháo yến mạch với trứng gà luộc</td><td>Mềm, giàu xơ hòa tan dễ chịu</td></tr>
+      <tr><td>Phụ sáng</td><td>1 hộp sữa chua và 1 quả chuối chín</td><td>Hỗ trợ lợi khuẩn đường ruột</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm mềm, cá hồi hấp, bông cải xanh luộc chín mềm</td><td>Hạn chế dầu mỡ chiên rán</td></tr>
+      <tr><td>Phụ chiều</td><td>1 củ khoai lang luộc vừa</td><td>Bổ sung tinh bột và chất xơ dịu nhẹ</td></tr>
+      <tr><td>Tối</td><td>1 bát <a href="/mon-an/pho-bo">phở bò</a> hoặc phở gà nấu mềm, ít hành sống</td><td>Ăn chậm, nhai thật kỹ</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Nếu bạn có túi thông (ostomy), hãy thử từng món rau mới với lượng rất nhỏ để xem phân có bị lỏng hay sinh hơi nhiều không, và hỏi bác sĩ về việc theo dõi vitamin B12, điện giải.</li>
+    <li>Đánh giá lại khẩu phần hằng ngày qua <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a> và tái khám nội soi đúng lịch hẹn.</li>
+    <li><strong>Dấu hiệu cần đi khám ngay:</strong> đau bụng quặn từng cơn, bụng chướng căng không trung tiện được, nôn ói nhiều, tiêu chảy kéo dài gây mất nước, đi ngoài ra máu đỏ hoặc phân đen, sốt cao.</li>
+  </ul>
+</section>
 </ArticleLayout>
