@@ -159,7 +159,7 @@ export const NAV_SECTIONS: NavSection[] = [
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    id: "tra-cuu",
+    id: "footer-tra-cuu",
     title: "Tra cứu",
     items: [
       { href: "/thuc-pham", label: "Thực phẩm" },
@@ -171,7 +171,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    id: "theo-benh",
+    id: "footer-theo-benh",
     title: "Theo bệnh",
     items: [
       { href: "/theo-benh", label: "Lối vào theo bệnh" },
@@ -183,7 +183,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    id: "cong-cu",
+    id: "footer-cong-cu",
     title: "Công cụ",
     items: [
       { href: "/cong-cu", label: `Tất cả ${TOOL_COUNT} công cụ` },
@@ -196,7 +196,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    id: "ve-chung-toi",
+    id: "footer-ve-chung-toi",
     title: "Về chúng tôi",
     items: [
       { href: "/tac-gia", label: "Tác giả" },
@@ -209,10 +209,10 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 ];
 
 export const BOTTOM_BAR: BottomBarItem[] = [
-  { id: "tra-cuu", label: "Tra cứu", href: "/thuc-pham", icon: "search" },
-  { id: "theo-benh", label: "Theo bệnh", href: "/theo-benh", icon: "heart" },
-  { id: "nhat-ky", label: "Nhật ký", href: "/cong-cu/nhat-ky", icon: "journal" },
-  { id: "menu", label: "Menu", action: "menu", icon: "menu" },
+  { id: "bar-tra-cuu", label: "Tra cứu", href: "/thuc-pham", icon: "search" },
+  { id: "bar-theo-benh", label: "Theo bệnh", href: "/theo-benh", icon: "heart" },
+  { id: "bar-nhat-ky", label: "Nhật ký", href: "/cong-cu/nhat-ky", icon: "journal" },
+  { id: "bar-menu", label: "Menu", action: "menu", icon: "menu" },
 ];
 
 export const BREADCRUMB_LABELS: Record<string, string> = {
