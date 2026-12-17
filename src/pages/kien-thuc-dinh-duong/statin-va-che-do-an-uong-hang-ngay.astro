@@ -1,0 +1,137 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["statin-va-che-do-an-uong-hang-ngay"] ?? {
+  slug: "statin-va-che-do-an-uong-hang-ngay",
+  title: "Statin (thuốc hạ mỡ máu) và chế độ ăn uống hằng ngày: Tránh bưởi thế nào?",
+  description: "Giải thích tương tác CYP3A4 giữa một số statin với bưởi chùm/bưởi, thời điểm uống theo hoạt chất, vai trò ăn giảm mỡ bão hòa và dấu hiệu đau cơ cần khám.",
+  emoji: "💊",
+  category: "disease",
+  categoryName: "Tim mạch, huyết áp",
+  displayCategory: "bai-viet",
+  specialty: "tim-mach",
+  audience: ["cardio"],
+  date: "2026-12-08",
+  readTime: 4,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "AHA / ACC", title: "2018 Guideline on the Management of Blood Cholesterol", url: "https://www.heart.org/en/health-topics/cholesterol" },
+    { name: "U.S. FDA", title: "Grapefruit Juice and Some Drugs Don't Mix", url: "https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix" },
+    { name: "NHS", title: "Statins — Considerations and interactions", url: "https://www.nhs.uk/conditions/statins/considerations/" }
+  ],
+  keywords: ["statin", "thuốc hạ mỡ máu", "tương tác bưởi", "CYP3A4", "atorvastatin", "simvastatin", "đau cơ"],
+  relatedFoods: ["buoi", "cam", "ca-hoi", "ca-thu", "dau-o-liu", "com-gao-lut"],
+  relatedTools: ["tuong-tac-thuoc-thuc-pham", "danh-gia-bua-an", "so-sanh-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Chị Hạnh (54 tuổi) được bác sĩ kê thuốc statin uống buổi tối để hạ mỡ máu LDL. Nghe nói ăn bưởi giúp giảm cân và tiêu mỡ, ngày nào chị cũng ăn nửa quả bưởi sau bữa tối. Hai tuần sau, chị thấy bắp đùi mỏi nhừ bất thường và lo lắng định tự bỏ thuốc vì sợ "hại gan, đau cơ".</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Không tự ý ngừng thuốc statin khi chưa hỏi bác sĩ, vì thuốc giúp giảm nguy cơ nhồi máu cơ tim và đột quỵ. Nếu bạn đang dùng simvastatin, lovastatin hoặc atorvastatin, hãy tránh ăn nhiều bưởi chùm và thận trọng với bưởi nói chung do tương tác men CYP3A4; đồng thời duy trì bữa ăn ít mỡ bão hòa để thuốc đạt hiệu quả tốt nhất.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao bưởi tương tác với một số thuốc statin?</h2>
+    <p>Một số statin như <strong>simvastatin, lovastatin và atorvastatin</strong> được chuyển hóa ở ruột và gan nhờ men <strong>CYP3A4</strong>. Chất furanocoumarin trong bưởi chùm (và ở mức độ khác nhau trong một số giống <a href="/thuc-pham/buoi">bưởi</a>) ức chế men này kéo dài hơn 24 giờ, làm nồng độ thuốc trong máu tăng cao bất thường và tăng nguy cơ tác dụng phụ lên cơ, gan.</p>
+    <p>Ngược lại, <strong>rosuvastatin, pravastatin và fluvastatin</strong> ít hoặc không chuyển hóa qua CYP3A4 nên ít chịu ảnh hưởng của bưởi hơn. Để chắc chắn theo đúng tên thuốc trên đơn, bạn hãy tra thêm ở công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">tương tác thuốc và thực phẩm</a>.</p>
+  </section>
+
+  <!-- 4. Ăn gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ăn cùng lộ trình hạ mỡ máu</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Trái cây họ cam quýt không ức chế CYP3A4:</strong> <a href="/thuc-pham/cam">Cam</a>, quýt ngọt, ổi, táo — giàu vitamin và chất xơ hòa tan giúp hỗ trợ giảm cholesterol.</li>
+        <li><strong>Cá giàu omega-3:</strong> <a href="/thuc-pham/ca-hoi">Cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, cá trích (2–3 bữa/tuần) — giúp giảm triglyceride và bảo vệ mạch máu.</li>
+        <li><strong>Chất xơ hòa tan:</strong> Yến mạch, <a href="/thuc-pham/com-gao-lut">gạo lứt</a>, đậu xanh, đậu bắp — giúp kéo bớt cholesterol qua đường tiêu hóa.</li>
+        <li><strong>Chất béo không bão hòa:</strong> <a href="/thuc-pham/dau-o-liu">Dầu ô liu</a>, dầu đậu nành, hạt óc chó dùng lượng vừa phải thay mỡ động vật.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Thực phẩm và thói quen cần tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Bưởi chùm và nước ép bưởi:</strong> Tránh hẳn nếu bạn đang uống simvastatin hoặc lovastatin; hạn chế tối đa với atorvastatin (không ăn/uống lượng lớn).</li>
+        <li><strong>Mỡ bão hòa và chất béo chuyển hóa:</strong> Da gà, mỡ heo, nội tạng, đồ chiên ngập dầu dùng lại, bánh quy công nghiệp.</li>
+        <li><strong>Rượu bia uống nhiều:</strong> Làm tăng triglyceride và tăng gánh nặng cho gan khi đang dùng statin.</li>
+        <li><strong>Tự ý ngừng thuốc khi thấy chỉ số mỡ máu vừa giảm:</strong> Ngưng thuốc đột ngột làm mỡ máu tăng trở lại và mất tác dụng bảo vệ tim mạch.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Cách uống thuốc theo bữa ăn và định lượng khẩu phần</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Thời điểm uống theo hoạt chất:</strong> Simvastatin và pravastatin thường uống buổi tối (vì gan tổng hợp cholesterol mạnh về đêm); lovastatin nên uống cùng bữa tối để hấp thu tốt hơn; atorvastatin và rosuvastatin có thể uống bất kỳ lúc nào trong ngày, có hoặc không cùng thức ăn, miễn cố định một giờ.</li>
+      <li><strong>Dầu mỡ hằng ngày:</strong> Giới hạn khoảng 2–3 thìa cà phê dầu thực vật tốt/ngày, tránh đồ chiên rán nhiều lần.</li>
+      <li><strong>Rau và tinh bột:</strong> Mỗi bữa chính gồm nửa đĩa rau xanh, 1 phần đạm nạc bằng lòng bàn tay và 1 bát cơm vừa; kiểm tra cân bằng bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày thân thiện với người dùng statin</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Cháo yến mạch nấu thịt nạc băm + 1 quả cam tươi</td>
+          <td>Thay bưởi bằng cam hoặc táo để an toàn tương tác</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm gạo lứt 1 bát + cá thu hấp gừng + rau cải thìa xào tỏi ít dầu</td>
+          <td>Ưu tiên hấp, luộc thay chiên giòn</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hộp sữa chua ít đường + 1 nắm nhỏ hạt hạnh nhân không muối</td>
+          <td>Kiểm soát thêm bằng <a href="/cong-cu/so-sanh-thuc-pham">so sánh thực phẩm</a></td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Cơm 1 bát nhỏ + đậu phụ sốt cà chua + canh rau ngót</td>
+          <td>Uống statin đúng giờ theo đơn bác sĩ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo thực tế và dấu hiệu cảnh báo cần đi khám</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Tách giờ uống thuốc và thực phẩm bổ sung dạng xơ/men gạo đỏ: không tự uống thêm men gạo đỏ (red yeast rice) cùng statin vì dễ quá liều hoạt chất tương tự statin.</li>
+      <li>Nếu muốn ăn bưởi, hỏi bác sĩ xem loại statin bạn đang dùng có bị ảnh hưởng qua CYP3A4 hay không.</li>
+      <li>Dù có triệu chứng khó chịu, hãy liên hệ bác sĩ để đổi liều hoặc đổi sang statin khác thay vì tự ý bỏ thuốc hoàn toàn.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo an toàn — Đi khám sớm hoặc cấp cứu ngay nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Đau cơ, yếu cơ nặng lan tỏa hai bên (không rõ do tập luyện), nước tiểu sẫm màu như nước trà/xá xị, mệt mỏi kiệt sức, chán ăn buồn nôn nhiều hoặc vàng mắt, vàng da.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

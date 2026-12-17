@@ -1,0 +1,138 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-benh-than-man-5-giai-doan"] ?? {
+  slug: "dinh-duong-benh-than-man-5-giai-doan",
+  title: "Dinh dưỡng bệnh thận mạn theo đủ 5 giai đoạn: Ăn sao cho đúng?",
+  description: "Phân biệt rõ nhu cầu đạm, muối, kali, phốt pho và lượng nước từ giai đoạn 1 đến giai đoạn 5 (chưa lọc máu và đang lọc máu).",
+  emoji: "🫘",
+  category: "disease",
+  categoryName: "Thận, tiết niệu",
+  displayCategory: "bai-viet",
+  specialty: "than-tiet-nieu",
+  audience: ["kidney"],
+  date: "2026-12-08",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "KDIGO", title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/" },
+    { name: "NKF / KDOQI", title: "Clinical Practice Guideline for Nutrition in CKD: 2020 Update", url: "https://www.kidney.org/professionals/guidelines" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị một số bệnh về thận - tiết niệu", url: "https://moh.gov.vn" }
+  ],
+  keywords: ["bệnh thận mạn", "suy thận 5 giai đoạn", "chế độ ăn bệnh thận", "lọc máu", "kali", "phốt pho"],
+  relatedFoods: ["com-trang", "bap-cai", "trung-ga", "ca-loc", "nuoc-mam", "xuc-xich"],
+  relatedTools: ["tinh-nhu-cau-dam", "nuoc-uong", "nuoc-muoi-mon-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Cô Lan (56 tuổi) mới nhận kết quả suy thận giai đoạn 3. Nghe người quen bảo "bệnh thận phải kiêng thịt cá, kiêng cả rau xanh", cô sợ quá nên chỉ ăn cơm trắng với muối vừng suốt hai tuần, người gầy rộc và mệt lả. Thực tế, mỗi giai đoạn bệnh thận mạn có mức ăn uống khác nhau.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Không có một thực đơn chung cho cả 5 giai đoạn bệnh thận mạn. Giai đoạn 1–2 ưu tiên ăn nhạt và cân bằng; giai đoạn 3–4 cần giảm đạm có kiểm soát; giai đoạn 5 chưa lọc máu ăn nhạt và tiết chế chặt kali, phốt pho, nước, còn khi đã lọc máu lại cần tăng đạm để bù lượng mất qua dịch lọc.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao mỗi giai đoạn thận lại ăn khác nhau?</h2>
+    <p>Thận khỏe giúp lọc chất thải từ đạm (urê), điều hòa muối, nước, kali và phốt pho. Khi độ lọc cầu thận (eGFR) giảm dần từ giai đoạn 1 xuống giai đoạn 5, các chất này dễ ứ đọng trong máu gây phù, tăng huyết áp, rối loạn nhịp tim hoặc yếu xương.</p>
+    <p>Tuy nhiên, nếu kiêng đạm quá sớm hoặc cắt bỏ quá mức ở giai đoạn nhẹ, bạn lại rơi vào suy dinh dưỡng và mất cơ. Khi bước vào lọc máu chu kỳ hoặc lọc màng bụng, máy lọc làm mất một phần đạm nên nhu cầu đạm lại tăng lên.</p>
+  </section>
+
+  <!-- 4. Ăn gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Nguồn tinh bột ít phốt pho, ít kali:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a>, miến dong, bánh phở tươi — cung cấp năng lượng sạch để không bị gầy sút.</li>
+        <li><strong>Đạm giá trị sinh học cao:</strong> Lòng trắng <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/ca-loc">cá lóc</a>, ức gà bỏ da — ít chất thải nitơ hơn thịt đỏ nhiều mỡ.</li>
+        <li><strong>Rau củ ít kali (khi giai đoạn 3–5):</strong> <a href="/thuc-pham/bap-cai">Bắp cải</a>, bí xanh, su su, dưa leo — thái nhỏ, luộc bỏ nước giúp giảm thêm kali.</li>
+        <li><strong>Gia vị tự nhiên:</strong> Hành, tỏi, gừng, chanh giúp món ăn thơm ngon mà không cần nhiều muối.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Thực phẩm cần hạn chế theo giai đoạn</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đồ mặn, nhiều natri (mọi giai đoạn):</strong> <a href="/thuc-pham/nuoc-mam">Nước mắm</a>, dưa muối, mì gói, chao — gây giữ nước và tăng huyết áp.</li>
+        <li><strong>Thực phẩm chế biến có phụ gia phốt pho:</strong> <a href="/thuc-pham/xuc-xich">Xúc xích</a>, thịt nguội, nước ngọt có màu sẫm, phô mai chế biến.</li>
+        <li><strong>Rau quả quá giàu kali (chỉ kiêng khi bác sĩ báo kali máu cao ở giai đoạn 3–5):</strong> Chuối, cam, nước dừa, khoai tây chiên, rau dền đậm.</li>
+        <li><strong>Thuốc nam, lá cây không rõ nguồn gốc:</strong> Dễ gây suy thận cấp chồng lên bệnh thận mạn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Định lượng đạm, muối và nước theo 5 giai đoạn</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Giai đoạn 1–2 (eGFR từ 60 trở lên):</strong> Ăn đạm vừa phải (khoảng 0,8–1,0 g/kg cân nặng/ngày, tương đương 1 miếng thịt/cá bằng lòng bàn tay mỗi bữa), muối dưới 5 g/ngày. Chưa cần kiêng kali nếu xét nghiệm bình thường.</li>
+      <li><strong>Giai đoạn 3–4 (eGFR 15–59):</strong> Giảm đạm có kiểm soát (khoảng 0,6–0,8 g/kg/ngày theo hướng dẫn KDIGO, trừ khi suy dinh dưỡng). Không tự nhịn đói; cần bác sĩ thận học hoặc chuyên gia dinh dưỡng tính mức đạm cá thể hóa theo cân nặng và xét nghiệm.</li>
+      <li><strong>Giai đoạn 5 chưa lọc máu (eGFR dưới 15):</strong> Kiểm soát chặt đạm, muối (dưới 4–5 g/ngày), kali, phốt pho và lượng nước uống theo lượng nước tiểu 24 giờ.</li>
+      <li><strong>Giai đoạn 5 đang chạy thận / lọc màng bụng:</strong> Tăng đạm lên khoảng 1,0–1,2 g/kg/ngày; lượng dịch uống hằng ngày phải tuân theo chỉ định cá thể hóa của bác sĩ thận học dựa trên lượng nước tiểu tồn dư, mức độ phù và mức tăng cân giữa hai buổi lọc máu.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày mẫu (tham khảo cho giai đoạn 3–4 ổn định)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Miến xào thịt nạc băm (30 g thịt) + rau cải thìa thái nhỏ</td>
+          <td>Nêm nhạt, hạn chế nước dùng hầm xương</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm trắng 1 bát + cá lóc hấp gừng/luộc (50 g) + bắp cải luộc bỏ nước</td>
+          <td>Dùng dầu thực vật thay mỡ heo</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 quả táo nhỏ gọt vỏ hoặc 1 quả lê nhỏ ít đường</td>
+          <td>Ưu tiên trái cây ít kali nếu kali máu cao</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Cơm trắng 1 bát + 2 lòng trắng trứng chiên ít dầu + canh bí xanh nấu tôm (20 g)</td>
+          <td>Kiểm soát muối qua <a href="/cong-cu/nuoc-muoi-mon-an">công cụ muối</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo thực tế và khi nào cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Luôn mang theo kết quả xét nghiệm mới nhất (eGFR, kali, phốt pho, albumin) mỗi lần tái khám để bác sĩ điều chỉnh khẩu phần.</li>
+      <li>Rau củ thái nhỏ, ngâm nước ấm hoặc luộc bỏ nước đầu giúp giảm bớt một phần kali khi cần tiết chế.</li>
+      <li>Không tự ý mua sữa chuyên biệt cho người bệnh thận hoặc đạm bột khi chưa hỏi bác sĩ điều trị.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đi khám hoặc cấp cứu ngay nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Phù chân hoặc phù mặt tăng nhanh, khó thở khi nằm, tiểu ít hẳn hoặc vô niệu, tim đập rất chậm/loạn nhịp, yếu cơ đột ngột, buồn nôn nôn nhiều hoặc lơ mơ.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>
