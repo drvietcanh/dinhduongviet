@@ -1,0 +1,137 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["allopurinol-va-an-uong-o-nguoi-benh-gout"] ?? {
+  slug: "allopurinol-va-an-uong-o-nguoi-benh-gout",
+  title: "Allopurinol và ăn uống ở người bệnh gout: Uống đúng, nhận biết dị ứng nặng",
+  description: "Hướng dẫn dùng allopurinol lâu dài, không tự ngưng khi lên cơn gout cấp, uống đủ nước, kiêng rượu bia/fructose và nhận diện sớm phản ứng dị ứng da nặng (SCARs).",
+  emoji: "🦶",
+  category: "disease",
+  categoryName: "Cơ xương khớp",
+  displayCategory: "bai-viet",
+  specialty: "co-xuong-khop",
+  audience: ["gout"],
+  date: "2026-12-08",
+  readTime: 4,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "ACR", title: "2020 American College of Rheumatology Guideline for the Management of Gout", url: "https://rheumatology.org/gout-guideline" },
+    { name: "EULAR", title: "EULAR recommendations for the management of gout", url: "https://www.eular.org" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị bệnh Gút", url: "https://moh.gov.vn" }
+  ],
+  keywords: ["allopurinol", "bệnh gout", "acid uric", "dị ứng thuốc nặng", "SCARs", "Stevens-Johnson"],
+  relatedFoods: ["nuoc-suoi", "dau-phu", "trung-ga", "rau-muong", "gan-heo", "bia"],
+  relatedTools: ["nuoc-uong", "tuong-tac-thuoc-thuc-pham", "loc-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Anh Tuấn (44 tuổi) được bác sĩ kê allopurinol để hạ acid uric máu. Uống được 10 ngày thì ngón chân cái bỗng sưng đau lại một cơn gout cấp. Nghĩ thuốc làm bệnh nặng thêm, anh tự ý bỏ allopurinol rồi tìm mua thuốc giảm đau ngoài tiệm. Đây là hiểu lầm rất phổ biến khiến nhiều người điều trị gout mãi không ổn định.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Allopurinol giúp hạ acid uric về mức an toàn nhưng không phải thuốc giảm đau nhanh; khi mới dùng vẫn có thể gặp cơn gout bùng phát thoáng qua, bạn không nên tự ý ngưng thuốc nếu không có chỉ định bác sĩ. Tuy nhiên, nếu xuất hiện phát ban da, ngứa, sốt hoặc loét miệng, phải ngừng thuốc và đi khám ngay vì nguy cơ dị ứng thuốc nặng (SCARs).</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao ăn uống đúng vẫn cần dùng allopurinol đều đặn?</h2>
+    <p>Chế độ ăn ít purin chỉ giúp giảm khoảng 10–15% lượng acid uric máu, phần lớn acid uric đến từ chuyển hóa tự nhiên trong cơ thể. Allopurinol ức chế men tạo acid uric, giúp làm tan dần các tinh thể urat lắng đọng trong khớp.</p>
+    <p>Trong vài tuần đến vài tháng đầu mới uống allopurinol, tinh thể urat bắt đầu tan ra có thể kích hoạt cơn gout cấp; vì vậy bác sĩ thường kê kèm thuốc dự phòng cơn cấp trong giai đoạn đầu. Kiểm tra thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">công cụ tương tác thuốc và thực phẩm</a>.</p>
+  </section>
+
+  <!-- 4. Ăn gì? -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên khi dùng allopurinol</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><a href="/thuc-pham/nuoc-suoi">Nước lọc</a> uống đủ cả ngày — giúp thận đào thải acid uric tốt hơn và giảm nguy cơ sỏi urat.</li>
+        <li><strong>Đạm ít purin:</strong> <a href="/thuc-pham/trung-ga">Trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, sữa ít béo, sữa chua — an toàn hơn nội tạng và thịt đỏ.</li>
+        <li><strong>Rau xanh và trái cây ít ngọt:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, cải xanh, dưa leo, ổi, anh đào — giàu vitamin C và chất xơ.</li>
+        <li><strong>Tinh bột vừa phải:</strong> Cơm, bún, khoai luộc — duy trì cân nặng hợp lý, không nhịn đói đột ngột.</li>
+      </ul>
+    </div>
+
+    <!-- 5. Kiêng gì? -->
+    <div class="card">
+      <h2>Thực phẩm cần hạn chế mạnh hoặc tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Rượu bia (nhất là bia):</strong> <a href="/thuc-pham/bia">Bia</a> vừa chứa nhiều purin vừa cản trở thận thải acid uric, dễ kích cơn đau ngay sau khi uống.</li>
+        <li><strong>Nội tạng và hải sản giàu purin:</strong> <a href="/thuc-pham/gan-heo">Gan heo</a>, lòng, óc, cá trích, cá cơm, tôm cua ăn quá nhiều.</li>
+        <li><strong>Đồ uống ngọt chứa đường fructose cao:</strong> Nước ngọt có gas, trà sữa, nước trái cây đóng hộp nhiều siro bắp làm tăng tổng hợp acid uric.</li>
+        <li><strong>Nước hầm xương, nước lẩu thịt đun lâu:</strong> Purin tan nhiều vào nước dùng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Ăn bao nhiêu? -->
+  <section class="section card">
+    <h2>Định lượng nước uống và khẩu phần thực tế</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Lượng nước mỗi ngày:</strong> Thường khoảng 2–2,5 lít/ngày (trừ khi bạn có suy thận hoặc suy tim cần giới hạn dịch); tính nhanh tại <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</li>
+      <li><strong>Thịt cá trong ngày:</strong> Giới hạn tổng thịt nạc/cá nạc khoảng 100–120 g/ngày (bằng khoảng 1 lòng bàn tay), chia đều 2 bữa chính và xen kẽ bằng trứng, đậu phụ.</li>
+      <li><strong>Cách uống allopurinol:</strong> Uống sau bữa ăn với 1 cốc nước đầy để giảm cồn cào dạ dày; không tự ý tăng gấp đôi liều nếu lỡ quên một ngày.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cho người bệnh gout</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Bánh mì ốp la 1 quả trứng + dưa leo (hoặc cháo yến mạch)</td>
+          <td>Uống allopurinol ngay sau bữa ăn</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm 1 bát + đậu phụ sốt cà chua + cá lóc kho nhạt (50 g) + rau muống luộc</td>
+          <td>Không chan nước hầm xương đặc</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hộp sữa chua ít đường + nửa quả ổi</td>
+          <td>Uống rải rác thêm 1–2 ly nước lọc</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Cơm 1 bát + ức gà áp chảo (60 g) + canh bí xanh nấu hành ngò</td>
+          <td>Tránh bia rượu và ăn khuya</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế / Khi nào cần đi khám -->
+  <section class="section card">
+    <h2>Mẹo thực tế và dấu hiệu dị ứng thuốc nặng cần cấp cứu</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li>Khi lên cơn gout cấp, vẫn duy trì liều allopurinol đang uống và liên hệ bác sĩ để xử trí cơn đau thay vì tự bỏ thuốc.</li>
+      <li>Thịt cá nên luộc hoặc hấp và bỏ nước luộc đầu để giảm bớt lượng purin tự do; xem thêm món phù hợp ở <a href="/cong-cu/loc-thuc-pham">công cụ lọc thực phẩm</a>.</li>
+      <li>Người có bệnh thận mạn hoặc từng dị ứng thuốc cần được bác sĩ điều chỉnh liều khởi đầu thật thấp và theo dõi sát trong 8–12 tuần đầu.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Ngưng allopurinol và đi khám/cấp cứu NGAY nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Phát ban đỏ trên da, ngứa dữ dội, nổi mụn nước hoặc bong tróc da, sưng môi/mắt, loét miệng họng, sốt, đau họng hoặc vàng mắt/nước tiểu sẫm màu. Đây có thể là hội chứng dị ứng thuốc nặng (SCARs, Stevens-Johnson hoặc DRESS) đe dọa tính mạng, tuyệt đối không uống lại thuốc.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

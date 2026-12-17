@@ -2,215 +2,112 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 const article = articleBySlug["thuc-don-mo-mau"];
+if (!article) throw new Error("Article not found: thuc-don-mo-mau");
 ---
 
-<ArticleLayout article={article as any}>
-<p>Thực đơn cho người rối loạn mỡ máu (tăng LDL, tăng triglyceride, giảm HDL). Nguyên tắc: <strong>giảm mỡ bão hòa, tăng chất xơ & omega-3</strong>, tổng ~1500 kcal/ngày.</p>
-<hr />
-<h2>Bữa sáng (~350 kcal)</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Lợi ích</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bánh mì nguyên cám</td>
-<td>2 lát (60g)</td>
-<td>Chất xơ giúp giảm hấp thu mỡ</td>
-</tr>
-<tr>
-<td>Trứng ốp la 1 lòng đỏ + 2 lòng trắng</td>
-<td>—</td>
-<td>Ít cholesterol</td>
-</tr>
-<tr>
-<td>Sữa chua không đường</td>
-<td>1 hộp (100g)</td>
-<td>Probiotic có thể giảm LDL</td>
-</tr>
-<tr>
-<td>1 quả ổi</td>
-<td>1 quả vừa</td>
-<td>Chất xơ pectin</td>
-</tr>
-</tbody>
-</table>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Cháo yến mạch + sữa + trái cây ít ngọt</li>
-<li>1 ly sinh tố bơ + sữa chua không đường (không thêm đường)</li>
-</ul>
-<hr />
-<h2>Bữa trưa (~550 kcal)</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Lợi ích</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm gạo lứt</td>
-<td>3/4 chén (100g)</td>
-<td>Tăng HDL, giảm đường huyết</td>
-</tr>
-<tr>
-<td>Cá thu/hồi nướng</td>
-<td>100g</td>
-<td>Omega-3 giảm triglyceride</td>
-</tr>
-<tr>
-<td>Rau luộc (bông cải, rau muống)</td>
-<td>200g</td>
-<td>Chất xơ giảm hấp thu cholesterol</td>
-</tr>
-<tr>
-<td>Salad rau trộn dầu olive</td>
-<td>100g</td>
-<td>Chất béo không bão hòa đơn</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Cá nướng với tiêu, gừng, ớt. Salad trộn 1 muỗng dầu olive + giấm/chanh.</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Cá hồi → cá basa / cá lóc / ức gà nướng (bỏ da)</li>
-<li>Nên ăn cá ít nhất 3-4 bữa/tuần</li>
-</ul>
-<hr />
-<h2>Bữa phụ chiều (~150 kcal)</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1 nắm hạt (hạnh nhân, óc chó)</td>
-<td>20g</td>
-</tr>
-<tr>
-<td>1 quả táo hoặc lê</td>
-<td>1 quả</td>
-</tr>
-</tbody>
-</table>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Sữa đậu nành không đường 200ml + 1/2 quả bưởi</li>
-<li>Sữa chua không đường + 1 muỗng hạt chia</li>
-</ul>
-<hr />
-<h2>Bữa tối (~450 kcal)</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Lợi ích</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm gạo lứt</td>
-<td>1/2 chén (70g)</td>
-<td>Chất xơ</td>
-</tr>
-<tr>
-<td>Đậu phụ sốt nấm</td>
-<td>150g</td>
-<td>Đậu nành giảm LDL</td>
-</tr>
-<tr>
-<td>Rau cải ngọt luộc</td>
-<td>200g</td>
-<td>Chất xơ</td>
-</tr>
-<tr>
-<td>Canh rong biển nấu tép</td>
-<td>1 bát</td>
-<td>I-ốt, chất xơ hòa tan</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Đậu phụ chiên áp chảo (ít dầu), xào với nấm hương + hành. Canh rong biển nấu sôi với tép.</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Đậu phụ → cá nạc hấp / tôm rim ít ngọt</li>
-<li>Nên ăn tối nhẹ, trước 19h</li>
-</ul>
-<hr />
-<h2>Mục tiêu mỡ máu</h2>
-<table>
-<thead>
-<tr>
-<th>Chỉ số</th>
-<th>Mục tiêu</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>LDL</td>
-<td>dưới 2.6 mmol/L (dưới 1.8 nếu có bệnh tim)</td>
-</tr>
-<tr>
-<td>Triglyceride</td>
-<td>dưới 1.7 mmol/L</td>
-</tr>
-<tr>
-<td>HDL</td>
-<td>nam trên 1.0, nữ trên 1.3 mmol/L</td>
-</tr>
-</tbody>
-</table>
-<h2>Nên và tránh</h2>
-<table>
-<thead>
-<tr>
-<th>NÊN TĂNG</th>
-<th>HẠN CHẾ / TRÁNH</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cá béo 3-4 bữa/tuần</td>
-<td>Mỡ động vật, da gia cầm, mỡ heo</td>
-</tr>
-<tr>
-<td>Dầu olive, dầu lạc, dầu hướng dương</td>
-<td>Dầu dừa, dầu cọ (nhiều bão hòa)</td>
-</tr>
-<tr>
-<td>Chất xơ hòa tan (yến mạch, đậu, táo, hạt)</td>
-<td>Đồ chiên rán, thức ăn nhanh</td>
-</tr>
-<tr>
-<td>Đậu nành, đậu phụ</td>
-<td>Nội tạng, lòng, tim, gan</td>
-</tr>
-<tr>
-<td>Hạt, quả hạch mỗi ngày 20g</td>
-<td>Thịt đỏ (hạn chế 1-2 lần/tuần)</td>
-</tr>
-<tr>
-<td>Rau mỗi bữa 200g+</td>
-<td>Đường, nước ngọt, bánh kẹo</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Trái cây nhiều đường (sầu riêng, vải)</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Mẹo:</strong> Thay dầu ăn thường bằng dầu olive cho salad và xào nhẹ. Ăn cá thay thịt ít nhất 3 bữa/tuần. Thêm yến mạch, đậu, hạt vào chế độ ăn. Đi bộ 30 phút/ngày giúp tăng HDL.</p>
-</blockquote>
+<ArticleLayout article={article}>
+<section class="section card">
+  <h2>Tình huống thường gặp</h2>
+  <p>Chị Mai đi khám sức khỏe định kỳ thấy chỉ số mỡ máu LDL và triglyceride đều cao. Về nhà, chị sợ quá nên cắt sạch dầu mỡ, luộc tất cả mọi thứ và không dám ăn cả lòng đỏ trứng.</p>
+  <p>Thực ra, cơ thể vẫn cần chất béo tốt để hoạt động. Điều quan trọng là thay mỡ xấu bằng dầu lành mạnh và tăng chất xơ hòa tan trong bữa cơm Việt.</p>
+</section>
+
+<section class="section card">
+  <h2>Câu trả lời ngắn</h2>
+  <p><strong>Bạn nên giảm mỡ động vật, đồ chiên rán, nội tạng và đường ngọt, đồng thời tăng cá béo, rau xanh, đậu đỗ và yến mạch.</strong> Cách nấu luộc, hấp, áp chảo ít dầu giúp hạ mỡ máu bền vững mà không bị ngán.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Chất béo bão hòa trong thịt mỡ, da gà, bơ và chất béo chuyển hóa trong đồ chiên đi lại nhiều lần khiến gan tạo ra nhiều cholesterol xấu LDL. Ngược lại, chất xơ hòa tan trong rau, đậu và yến mạch giúp cuốn bớt cholesterol ra ngoài qua đường tiêu hóa.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Cá giàu omega-3:</strong> <a href="/thuc-pham/ca-hoi">Cá hồi</a>, cá thu, cá trích, cá nục giúp giảm triglyceride và bảo vệ tim mạch.</li>
+    <li><strong>Rau xanh và chất xơ hòa tan:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, đậu bắp, mồng tơi, yến mạch, táo, bưởi.</li>
+    <li><strong>Đạm nạc và đạm thực vật:</strong> <a href="/thuc-pham/uc-ga">Ức gà</a> bỏ da, đậu phụ, các loại đậu đỗ giúp thay thế thịt đỏ nhiều mỡ.</li>
+    <li><strong>Chất béo tốt lượng vừa:</strong> Dầu ô liu, dầu đậu nành, dầu mè, quả bơ hoặc một ít hạt không muối.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Thịt mỡ, nội tạng, da gia cầm:</strong> Ba chỉ, sườn mỡ, lòng, gan, óc chứa nhiều chất béo bão hòa và cholesterol.</li>
+    <li><strong>Đồ chiên rán và thức ăn nhanh:</strong> Gà rán, khoai tây chiên, bánh quy công nghiệp dễ chứa chất béo xấu.</li>
+    <li><strong>Đường tinh luyện và bia rượu:</strong> Nước ngọt, trà sữa, bánh kẹo và rượu bia làm triglyceride tăng vọt rất nhanh.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <ul>
+    <li><strong>Cá:</strong> 2–3 bữa cá mỗi tuần, mỗi bữa 1 khúc bằng lòng bàn tay (100–120g).</li>
+    <li><strong>Rau xanh:</strong> Ít nhất 300–400g mỗi ngày (khoảng 2–3 bát rau).</li>
+    <li><strong>Tinh bột:</strong> 1 bát con <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc cơm gạo lứt mỗi bữa, tránh ăn dư năng lượng.</li>
+    <li><strong>Dầu ăn:</strong> Khoảng 2–3 thìa cà phê dầu thực vật mỗi ngày cho người nấu.</li>
+  </ul>
+  <p>Bạn có thể kiểm tra mức độ cân đối của khẩu phần qua <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</p>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bữa</th>
+        <th>Món gợi ý</th>
+        <th>Ghi chú giảm mỡ máu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng</td>
+        <td>Cháo yến mạch 40g + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc</td>
+        <td>Chất xơ beta-glucan từ yến mạch giúp giảm LDL</td>
+      </tr>
+      <tr>
+        <td>Trưa</td>
+        <td>Cơm + cá nục kho nhạt + đậu bắp luộc + canh rau ngót</td>
+        <td>1 bát con cơm, 100g cá, 200g rau</td>
+      </tr>
+      <tr>
+        <td>Phụ chiều</td>
+        <td>1/2 quả táo hoặc 2 múi bưởi</td>
+        <td>Không chấm muối đường</td>
+      </tr>
+      <tr>
+        <td>Tối</td>
+        <td>Cơm + ức gà áp chảo ít dầu + đậu phụ hấp + rau muống luộc</td>
+        <td>3/4–1 bát con cơm, bỏ hoàn toàn da gà</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Phiên bản bình dân, tiết kiệm</h3>
+  <p>Không cần mua cá hồi đắt tiền, bạn có thể ăn cá nục, cá basa bỏ mỡ bụng, cá trích kết hợp đậu phụ, đậu bắp và rau xanh theo mùa.</p>
+
+  <h3>Phiên bản cho người bận rộn</h3>
+  <p>Buổi sáng pha nhanh yến mạch với sữa đậu nành không đường. Buổi trưa đặt cơm văn phòng ưu tiên cá kho, gà luộc bỏ da, đậu phụ và xin thêm rau luộc.</p>
+
+  <h3>Phiên bản cho người cao tuổi</h3>
+  <p>Chọn cá hấp gỡ xương, đậu phụ non, cháo yến mạch nấu mềm và bổ sung thêm rau thái nhỏ. Duy trì đi bộ nhẹ 30 phút mỗi ngày nếu sức khỏe cho phép.</p>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Dùng chảo chống dính hoặc nồi chiên không dầu để giảm lượng dầu khi chế biến món áp chảo.</li>
+    <li>Nếu triglyceride cao, việc cắt nước ngọt và rượu bia thường cho hiệu quả rõ rệt chỉ sau vài tuần.</li>
+    <li>Theo dõi chỉ số vòng eo và cân nặng định kỳ bằng <a href="/cong-cu/bmi">công cụ BMI và vòng eo</a>.</li>
+  </ul>
+  <p><strong>Khi nào cần đi khám ngay:</strong> Nếu bạn đau thắt ngực, khó thở khi gắng sức, chóng mặt đột ngột hoặc mỡ máu tăng rất cao (triglyceride trên 5,6 mmol/L) kèm đau bụng dữ dội. Nếu bác sĩ đã kê thuốc hạ mỡ máu, tuyệt đối không tự ý bỏ thuốc.</p>
+</section>
+
+<section class="section card">
+  <h2>Nguồn tham khảo</h2>
+  <p>Nội dung tham khảo khuyến cáo của Hiệp hội Tim mạch Hoa Kỳ (AHA), Hội Tim mạch Châu Âu (ESC) và Viện Dinh dưỡng Quốc gia.</p>
+</section>
 </ArticleLayout>

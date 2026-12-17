@@ -1,55 +1,82 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-
 const art = articleBySlug["dinh-duong-benh-copd"];
 if (!art) throw new Error("Article not found: dinh-duong-benh-copd");
 ---
 
 <ArticleLayout article={art}>
-<!-- 1️⃣ Tình huống -->
 <section class="section card">
-  <p>Bác Hùng (65 tuổi, từng hút thuốc lá nhiều năm) bị bệnh phổi tắc nghẽn mạn tính (COPD). Mỗi lần ăn quá no, đặc biệt là tô phở lớn hoặc bữa nhiều tinh bột, bác thấy tức ngực và khó thở hơn. Bác sĩ dinh dưỡng khuyên bác chia nhỏ bữa, ăn đủ năng lượng và protein, chọn chất béo tốt ở mức phù hợp thay vì tự tăng mỡ động vật quá nhiều.</p>
+  <p>Bác Hùng, 65 tuổi, mắc <strong>bệnh phổi tắc nghẽn mạn tính (COPD)</strong> — tình trạng đường thở hẹp mạn tính khiến việc thở tốn nhiều sức. Mỗi lần ăn một tô phở lớn hay bữa cơm quá no, bác thấy tức ngực và hụt hơi rõ rệt. Bác lo không biết nên ăn thế nào để vừa đủ sức thở, vừa không bị mệt sau bữa.</p>
+  <p>Nếu bạn đang sống chung với COPD, ăn uống đúng giúp giữ cơ hô hấp khỏe và giảm cảm giác nặng ngực sau ăn.</p>
 </section>
 
-<!-- 2️⃣ TL;DR -->
-<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
-  <p style="font-size:1.05rem;margin:0;color:var(--ink);">
-    <strong>👉 Người COPD dễ sụt cân, mất cơ hô hấp và khó thở hơn khi ăn quá no. Tinh bột tạo CO2 nhiều hơn chất béo khi chuyển hóa, nhưng điều đó không có nghĩa mọi bệnh nhân COPD phải ăn low-carb high-fat. Mục tiêu an toàn là đủ năng lượng, đủ protein, chia bữa nhỏ, chọn chất béo tốt và cá nhân hóa theo cân nặng, mỡ máu, tim mạch, đái tháo đường và mức khó thở.</strong>
+<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
+  <p style="font-size:1.05rem;margin:0;">
+    <strong>Câu trả lời ngắn:</strong> Người COPD rất dễ sụt cân và yếu cơ hô hấp, nên đừng ăn kiêng quá mức. Hãy chia thành 5–6 bữa nhỏ mỗi ngày, ăn đủ đạm, chọn chất béo tốt, giữ muối dưới 5 g/ngày (dưới 2.000 mg natri) và tránh ăn quá no một lúc.
   </p>
 </section>
 
-<!-- 3️⃣ Cơ chế -->
 <section class="section card">
-  <h2>Thương số Hô hấp (Respiratory Quotient - RQ)</h2>
-  <p>RQ là tỷ lệ giữa lượng khí CO2 sinh ra so với lượng O2 tiêu thụ khi cơ thể đốt cháy thức ăn.</p>
-  <ul style="line-height:1.8;padding-left:18px;">
-    <li>RQ của Tinh bột (Carb) = <strong>1.0</strong> (Sinh ra nhiều CO2 nhất).</li>
-    <li>RQ của Đạm (Protein) = <strong>0.8</strong>.</li>
-    <li>RQ của Chất béo (Fat) = <strong>0.7</strong> (Sinh ra ít CO2 nhất).</li>
-  </ul>
-  <p>Ở COPD, khí dễ bị ứ lại trong phổi và cơ hô hấp phải làm việc nhiều hơn. Bữa ăn quá lớn có thể làm đầy dạ dày, đẩy cơ hoành lên và khiến người bệnh khó thở hơn sau ăn. Vì vậy chia nhỏ bữa thường hữu ích hơn việc cắt cực đoan một nhóm chất.</p>
+  <h2>Vì sao lại thế?</h2>
+  <p>Khi mắc COPD, phổi phải làm việc vất vả hơn, nên cơ thể tiêu tốn nhiều năng lượng ngay cả lúc nghỉ ngơi. Nếu bạn ăn không đủ, cơ thể sẽ lấy đạm từ cơ bắp — bao gồm cả cơ hoành giúp bạn hít thở.</p>
+  <p>Ngoài ra, khi dạ dày quá đầy sau một bữa ăn lớn, nó sẽ đẩy cơ hoành lên cao, làm phổi khó nở hết cỡ. Tinh bột cũng tạo ra nhiều khí CO2 khi chuyển hóa hơn chất béo, nhưng bạn không cần cắt hết tinh bột; chỉ cần chia nhỏ bữa và cân đối chất béo tốt là đủ.</p>
 </section>
 
-<!-- 4️⃣ Giải pháp -->
-<section class="section grid two">
-  <div class="card">
-    <h2>Cách ăn giúp đỡ nặng sau bữa</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Chất béo tốt vừa đủ:</strong> Dầu olive, quả bơ, cá béo và các loại hạt giúp tăng năng lượng trong khẩu phần nhỏ. Hạn chế bơ động vật, mỡ lợn, phô mai béo nếu có mỡ máu cao hoặc bệnh tim mạch.</li>
-      <li><strong>Tinh bột vừa phải, chọn loại dễ dung nạp:</strong> Không cần bỏ cơm/phở hoàn toàn. Giảm khẩu phần quá lớn, ưu tiên cơm vừa đủ, khoai, yến mạch hoặc bún/phở ít nước mặn tùy mức dung nạp.</li>
-      <li><strong>Chia 6 bữa nhỏ:</strong> Dạ dày đầy thức ăn sẽ chèn ép lên cơ hoành (cơ hô hấp chính nằm ngay trên dạ dày), làm phổi không có chỗ để nở ra. Hãy ăn mỗi lần một bát nhỏ thôi.</li>
-      <li><strong>Sữa y học khi ăn không đủ:</strong> Một số công thức dinh dưỡng cho bệnh phổi có thể hữu ích khi sụt cân hoặc ăn kém. Nên dùng theo tư vấn vì còn phụ thuộc đường huyết, mỡ máu và chức năng tiêu hóa.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Ăn gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Đạm mềm, dễ nhai nuốt:</strong> <a href="/thuc-pham/trung-ga">Trứng gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, cá nạc, <a href="/thuc-pham/uc-ga">ức gà</a> hầm mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> giúp giữ khối cơ hô hấp.</li>
+    <li><strong>Chất béo tốt giàu năng lượng:</strong> Dầu ô liu, dầu đậu nành, quả bơ, các loại hạt giúp tăng năng lượng trong khẩu phần nhỏ.</li>
+    <li><strong>Tinh bột vừa phải, dễ tiêu:</strong> <a href="/mon-an/chao-ga">Cháo gà</a>, <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, <a href="/thuc-pham/khoai-lang">khoai lang</a>, yến mạch chia đều các bữa.</li>
+    <li><strong>Rau và trái cây ít gây đầy hơi:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, bí đỏ, mồng tơi, <a href="/thuc-pham/chuoi-tieu">chuối tiêu</a>, đu đủ chín.</li>
+  </ul>
+</section>
 
-  <div class="card">
-    <h2>Những món làm căng tức lồng ngực</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Thực phẩm sinh hơi:</strong> Súp lơ, bắp cải, đậu lăng, nước ngọt có ga hoặc bia có thể làm đầy bụng ở một số người. Hãy theo dõi cá nhân thay vì kiêng toàn bộ rau họ cải.</li>
-      <li><strong>Ăn quá nhiều muối:</strong> Muối cao làm kiểm soát huyết áp, phù và bệnh tim mạch khó hơn. Hạn chế món mặn, nước chấm đặc, đồ hộp.</li>
-      <li><strong>Đồ dai cứng:</strong> Nếu nhai mệt hoặc khó thở khi ăn, chọn thịt mềm, cá, trứng, đậu phụ, món hầm nhừ hoặc xay mềm.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Bữa ăn quá no hoặc đồ ăn quá dai cứng:</strong> Nhai lâu và dạ dày căng làm bạn nhanh mệt, hụt hơi.</li>
+    <li><strong>Thực phẩm dễ gây đầy hơi:</strong> Nước ngọt có ga, bia, hoặc các món khiến bạn chướng bụng (như bắp cải, súp lơ, đậu hạt nếu bạn thấy ăn vào bị tức bụng).</li>
+    <li><strong>Muối và thực phẩm mặn:</strong> Nước mắm mặn, dưa muối, đồ hộp làm tăng giữ nước và huyết áp, nhất là khi có bệnh tim mạch kèm theo.</li>
+    <li><strong>Mỡ động vật quá nhiều:</strong> Hạn chế mỡ heo, nội tạng, đồ chiên rán nếu bạn có mỡ máu cao hoặc bệnh tim.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Số bữa:</strong> 5–6 bữa nhỏ mỗi ngày thay vì 2–3 bữa lớn.</li>
+    <li><strong>Đạm:</strong> Khoảng 1,2–1,5 g/kg cân nặng/ngày nếu không có bệnh thận nặng kèm theo, tương đương khoảng 3 phần thịt cá cỡ lòng bàn tay nhỏ chia đều trong ngày. Tính thử tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</li>
+    <li><strong>Muối và natri:</strong> Dưới 5 g muối/ngày (dưới 2.000 mg natri). Kiểm tra qua <a href="/cong-cu/nuoc-muoi-mon-an">công cụ ước lượng muối</a>.</li>
+    <li><strong>Nước uống:</strong> Uống đủ nước trong ngày để đờm loãng, dễ khạc; nhưng nên uống từng ngụm nhỏ giữa các bữa, tránh uống nhiều nước ngay trước khi ăn làm đầy bụng. Xem <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <p>Thực đơn chia nhỏ bữa, giàu năng lượng và đạm, giúp giảm cảm giác khó thở sau khi ăn.</p>
+  <table class="table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 bát cháo gà nấu mềm với 1 quả trứng gà</td><td>Ăn chậm, nghỉ vài phút nếu thấy mệt</td></tr>
+      <tr><td>Phụ sáng</td><td>1 ly sữa dinh dưỡng ấm hoặc sữa chua</td><td>Bổ sung năng lượng không gây no lâu</td></tr>
+      <tr><td>Trưa</td><td>Nửa bát cơm trắng, 80 g cá hồi áp chảo, canh bí đỏ thịt băm</td><td>Thêm 1 thìa dầu thực vật vào canh hoặc cơm</td></tr>
+      <tr><td>Phụ chiều</td><td>1 quả chuối chín hoặc nửa quả bơ dầm sữa</td><td>Mềm, dễ nuốt, giàu kali và năng lượng</td></tr>
+      <tr><td>Tối</td><td>Nửa bát cơm mềm, 80 g ức gà hầm mềm, rau mồng tơi luộc</td><td>Ăn cách giờ đi ngủ ít nhất 2–3 tiếng</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li>Nghỉ ngơi 15–30 phút trước bữa ăn để nhịp thở ổn định hơn.</li>
+    <li>Nếu bạn dùng bình xịt giãn phế quản, hãy dùng theo chỉ định trước bữa ăn nếu bác sĩ hướng dẫn để dễ thở hơn khi ăn.</li>
+    <li>Theo dõi cân nặng hàng tuần và đánh giá nguy cơ suy dinh dưỡng tại <a href="/cong-cu/sang-loc-suy-dinh-duong">công cụ sàng lọc suy dinh dưỡng</a>.</li>
+    <li><strong>Khi nào cần đi khám ngay:</strong> Khó thở tăng nhanh không đỡ khi dùng thuốc xịt, tím môi hoặc đầu ngón tay, sốt kèm ho đờm đổi màu (vàng, xanh), sụt cân nhanh hoặc không ăn uống được trong 1–2 ngày.</li>
+  </ul>
 </section>
 </ArticleLayout>
