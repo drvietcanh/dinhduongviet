@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - codex/ui-accessibility-roadmap
+  pull_request:
+    branches:
+      - master
+      - codex/ui-accessibility-roadmap
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test, Typecheck, Build, and QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tool unit tests
+        run: npm run test:tools
+
+      - name: Run Astro check
+        run: npx astro check
+
+      - name: Run TypeScript typecheck
+        run: |
+          if [ -f tsconfig.strict.json ]; then
+            npx tsc -p tsconfig.strict.json --noEmit
+          else
+            npx tsc --noEmit
+          fi
+
+      - name: Build site and data artifacts
+        run: npm run build
+
+      - name: Run site QA checks
+        run: npm run qa
+
+      - name: Verify public and dist data consistency
+        run: npm run qa:data-consistency
