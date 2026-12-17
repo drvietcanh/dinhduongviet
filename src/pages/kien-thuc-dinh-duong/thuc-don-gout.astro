@@ -2,366 +2,113 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 const article = articleBySlug["thuc-don-gout"];
+if (!article) throw new Error("Article not found: thuc-don-gout");
 ---
 
-<ArticleLayout article={article as any}>
-<p>Đây là <strong>ví dụ tham khảo các bữa ăn kiểu Việt</strong>, không phải đơn thực đơn hay chế độ giới hạn purin theo một ngưỡng cố định. Với gout, có thể hạn chế rượu bia, đồ uống nhiều đường/fructose và khẩu phần thường xuyên quá nhiều thực phẩm giàu purin; ăn uống là phần hỗ trợ, còn thuốc hạ acid uric đã được chỉ định cần tiếp tục dùng theo đơn. Điều chỉnh theo bệnh thận, tim mạch, thuốc, dị ứng, ngân sách và sở thích.</p>
-<hr />
-<h2>Bữa sáng — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Thay thế</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Bánh mì nguyên cám</td>
-<td>2 lát (60g)</td>
-<td>Cơm gạo lứt 1 chén</td>
-</tr>
-<tr>
-<td>Trứng ốp la</td>
-<td>1 quả (không dầu)</td>
-<td>Đậu phụ rán 100g</td>
-</tr>
-<tr>
-<td>Sữa tươi không đường</td>
-<td>200ml</td>
-<td>Sữa chua không đường 1 hộp</td>
-</tr>
-<tr>
-<td>Dưa leo, xà lách</td>
-<td>Tùy ý</td>
-<td>Cà chua, rau thơm</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Lưu ý:</strong> Trứng và sữa là nguồn đạm ít purin, thường phù hợp hơn nhiều loại thịt đỏ/nội tạng trong khẩu phần người gout.</p>
-<hr />
-<h2>Bữa trưa — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Lưu ý</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm trắng</td>
-<td>1 chén (120g)</td>
-<td>Thực phẩm giàu tinh bột trong bữa; khẩu phần tùy nhu cầu, không dùng mức purin món này để đánh giá kiểm soát bệnh.</td>
-</tr>
-<tr>
-<td>Ức gà luộc xé phay</td>
-<td>80g</td>
-<td>Khẩu phần minh họa; điều chỉnh theo kế hoạch ăn và bệnh kèm.</td>
-</tr>
-<tr>
-<td>Rau luộc (cải, bông cải, mồng tơi)</td>
-<td>200g</td>
-<td>Rau có thể thay đổi theo mùa; không cần kiêng rau/đậu chỉ vì có purin thực vật.</td>
-</tr>
-<tr>
-<td>Canh rau củ (cà rốt, su hào)</td>
-<td>1 bát</td>
-<td>Chú ý khẩu phần, nước chấm và bệnh kèm.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Gà luộc với gừng, sả. Nêm vừa phải; việc pha loãng nước chấm không làm giảm lượng natri của phần nước mắm đã dùng.</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Ức gà → trứng, đậu phụ hoặc cá; chọn khẩu phần phù hợp, không cần áp dụng tần suất cố định cho mọi người.</li>
-<li>Cơm trắng → khoai lang luộc hoặc cơm gạo lứt</li>
-</ul>
-<hr />
-<h2>Bữa phụ — nếu phù hợp nhu cầu</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sữa chua không đường</td>
-<td>1 hộp</td>
-</tr>
-<tr>
-<td>1 quả táo hoặc 1/2 quả bưởi</td>
-</tr>
-</tbody>
-</table>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>1 ly sữa đậu nành không đường + 1 nắm hạt</li>
-<li>Vài lát dưa hấu hoặc thanh long</li>
-</ul>
-<hr />
-<h2>Bữa tối — gợi ý</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lượng</th>
-<th>Lưu ý</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm trắng</td>
-<td>3/4 chén (90g)</td>
-<td>Khẩu phần tinh bột minh họa; điều chỉnh theo nhu cầu cá nhân.</td>
-</tr>
-<tr>
-<td>Đậu phụ sốt cà chua</td>
-<td>150g</td>
-<td>Đậu phụ là một lựa chọn đạm thực vật; không cần kiêng rau/đậu chỉ vì purin thực vật.</td>
-</tr>
-<tr>
-<td>Rau muống luộc</td>
-<td>200g</td>
-<td>Chọn món ít nêm mặn; lưu ý lượng nước mắm và gia vị.</td>
-</tr>
-<tr>
-<td>Canh bí đao nấu đậu phụ</td>
-<td>1 bát</td>
-<td>Nêm vừa phải; điều chỉnh theo bệnh kèm và khẩu phần tổng thể.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Cách làm:</strong> Đậu phụ sốt cà chua với lượng dầu vừa phải; không thêm tép khô chỉ để tạo vị nếu đang cần hạn chế thực phẩm giàu purin.</p>
-<p><strong>🔄 Thay thế:</strong></p>
-<ul>
-<li>Đậu phụ → trứng, cá hoặc thịt nạc với khẩu phần phù hợp cá nhân; có thể đổi món để ăn đa dạng.</li>
-<li>Rau muống → rau ngót luộc hoặc bông cải xanh luộc</li>
-</ul>
-<hr />
-<h2>Nhóm nên lưu ý khẩu phần và tần suất</h2>
-<table>
-<thead>
-<tr>
-<th>Món</th>
-<th>Lý do</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nội tạng (gan, lòng, tim, cật)</td>
-<td>Thường giàu purin; nên tránh ăn thường xuyên hoặc khẩu phần lớn.</td>
-</tr>
-<tr>
-<td>Một số hải sản giàu purin (ví dụ cá cơm, cá mòi, một số nhuyễn thể)</td>
-<td>Cân nhắc khẩu phần và tần suất; không đồng nhất mọi loại hải sản có vỏ thành nhóm phải kiêng tuyệt đối.</td>
-</tr>
-<tr>
-<td>Thịt đỏ (bò, heo) ăn nhiều</td>
-<td>Tránh khẩu phần lớn hoặc ăn quá thường xuyên; không có số lần/tuần chung cho mọi người.</td>
-</tr>
-<tr>
-<td>Nước hầm/nước dùng cô đặc từ thịt cá</td>
-<td>Cân nhắc nếu dùng thường xuyên; lựa chọn khẩu phần và công thức phù hợp.</td>
-</tr>
-<tr>
-<td>Rượu bia và đồ uống nhiều đường</td>
-<td>Nên hạn chế; mức ảnh hưởng khác nhau, còn chế độ ăn là biện pháp hỗ trợ quản lý gout.</td>
-</tr>
-</tbody>
-</table>
-<h2>Lưu ý chung</h2>
-<table>
-<thead>
-<tr>
-<th>Nguyên tắc</th>
-<th>Chi tiết</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nước</td>
-<td>Uống đủ nước theo khát, thời tiết, vận động và bệnh tim-thận; tránh để nước tiểu quá cô đặc</td>
-</tr>
-<tr>
-<td>Đạm</td>
-<td>Ăn đa dạng nguồn đạm, điều chỉnh khẩu phần theo nhu cầu và bệnh kèm; không có tần suất chung áp dụng cho tất cả.</td>
-</tr>
-<tr>
-<td>Rau, đậu</td>
-<td>Đa dạng theo dung nạp; không cần loại bỏ đậu/rau chỉ vì purin thực vật.</td>
-</tr>
-<tr>
-<td>Trái cây</td>
-<td>Ưu tiên quả nguyên miếng và hạn chế nước ngọt/đồ uống nhiều đường; khẩu phần phù hợp sức khỏe tổng thể.</td>
-</tr>
-<tr>
-<td>Thuốc</td>
-<td>Nếu đang được kê thuốc hạ acid uric, dùng đúng đơn; không tự ngưng hoặc đổi liều khi chưa trao đổi với bác sĩ.</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Mẹo:</strong> Trứng, sữa và đậu phụ có thể là lựa chọn đạm trong khẩu phần đa dạng. Tránh mất nước nhưng không ép uống một lượng cố định: người suy tim, bệnh thận, phù hoặc đang hạn chế dịch phải theo hướng dẫn riêng. Nếu được kê thuốc hạ acid uric, hãy dùng theo đơn và trao đổi với bác sĩ trước khi đổi liều/ngưng.</p>
-</blockquote>
-<hr />
-<h2>Phiên bản bình dân, tiết kiệm</h2>
-<p>Đây là gợi ý món ăn, không phải mục tiêu kcal hay giới hạn purin cố định. Có thể hạn chế rượu bia, đồ uống nhiều đường và khẩu phần thường xuyên quá nhiều thực phẩm giàu purin; ăn uống là phần hỗ trợ, còn thuốc hạ acid uric đã được chỉ định cần tiếp tục dùng theo đơn. Người bệnh thận, suy tim, phù hoặc đang hạn chế dịch cần theo hướng dẫn riêng.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng: Có thể chọn phở với khẩu phần bánh phở và thịt phù hợp, thêm rau thơm; ưu tiên trà không đường. Nội tạng là nhóm nên tránh ăn thường xuyên hoặc khẩu phần lớn.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Cơm với trứng/cá/thịt hoặc đậu phụ, rau và canh bí đao. Lượng purin món hỗn hợp phụ thuộc nguyên liệu và khẩu phần nên không gán số ước tính ở đây.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🥛 Bữa phụ nếu phù hợp nhu cầu: sữa không đường hoặc sữa chua và một phần trái cây. Sữa có thể là lựa chọn thực phẩm, không phải thuốc hạ acid uric.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối: Cơm theo khẩu phần cá nhân, đậu phụ sốt cà chua, rau luộc và canh; điều chỉnh lượng đạm và gia vị theo bệnh kèm.</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Không cần đặt ngưỡng purin/ngày hoặc lượng nước giống nhau cho mọi người. Tránh mất nước nhưng không ép uống; không cần kiêng toàn bộ hải sản, rau hay đậu. Cân nhắc hạn chế nội tạng, một số thực phẩm giàu purin, bia rượu và đồ uống nhiều đường; nếu đang dùng thuốc, tiếp tục theo đơn và không tự chỉnh liều.</p>
-<hr />
-<h2>Phiên bản cho người bận rộn</h2>
-<p>Các gợi ý dưới đây giúp chọn món thuận tiện, không phải đơn điều trị hoặc giới hạn purin/nước uống chung. Ưu tiên giảm rượu bia và đồ uống nhiều đường; cân nhắc tần suất/khẩu phần thực phẩm giàu purin. Không cần loại bỏ mọi loại tôm, cua, cá, rau hay đậu. Ăn uống không thay thuốc hạ acid uric khi đã được kê.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng (7:00): 1 ly sữa tươi không đường + 1 lát bánh mì nướng + 1 quả chuối. Hoặc 1 tô cháo trắng thịt băm ít + 1 ly nước trà.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Chọn cơm văn phòng có rau và nguồn đạm phù hợp như trứng, đậu phụ, thịt hoặc cá; hạn chế gọi món nội tạng thường xuyên. Với cơm tấm, phở/bún và nước lẩu, cân nhắc khẩu phần, nước chấm và tần suất; không cần cấm mọi loại hải sản.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🥛 Xế (15:00): 1 hộp sữa chua không đường + 1/2 quả táo. Uống thêm 1 ly nước.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối (19:00): Gỏi gà xé phay + rau luộc (mua sẵn) hoặc cơm phần cá nướng + canh rau. Nếu ăn quán: gà nướng không tẩm, canh chua (không hải sản).</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Khi đi làm, có thể mang nước để chủ động uống và tránh mất nước; nhu cầu dịch tùy sức khỏe, nhất là ở người suy tim/bệnh thận hoặc đang được hạn chế dịch. Hạn chế nước ngọt có đường. Khẩu phần thịt/cá và mục tiêu dinh dưỡng cần phù hợp nhu cầu, bệnh kèm và hướng dẫn điều trị; không có ngưỡng purin/ngày được áp dụng ở đây.</p>
-<hr />
-<h2>Phiên bản cho người cao tuổi</h2>
-<p>Đây là gợi ý món ăn, không phải giới hạn purin hay lượng đạm/nước cố định. Người lớn tuổi có thể đồng thời mắc bệnh thận, suy tim, tăng huyết áp, suy dinh dưỡng hoặc khó nuốt; khẩu phần, dịch và kết cấu thức ăn nên được điều chỉnh theo đánh giá chuyên môn. Chế độ ăn không thay thuốc hạ acid uric khi đã được chỉ định.</p>
-<h3>🍜 Bữa sáng</h3>
-<p>🍜 Sáng: Có thể chọn cháo yến mạch nấu mềm với sữa nếu dung nạp, hoặc sữa kèm bánh mì mềm. Sữa là lựa chọn thực phẩm, không được xem như thuốc hạ acid uric.</p>
-<hr />
-<h3>🥪 Bữa trưa</h3>
-<p>🍚 Trưa: Cơm mềm, trứng hấp nấm, bí đỏ và canh rau; điều chỉnh độ mềm và gia vị theo khả năng ăn, bệnh kèm.</p>
-<hr />
-<h3>🥜 Bữa xế (phụ)</h3>
-<p>🍓 Xế (14:30): 1 ly sữa tươi không đường + 1/2 quả thanh long. Trái cây giúp bổ sung vitamin, chất xơ và nước cho khẩu phần.</p>
-<hr />
-<h3>🌙 Bữa tối</h3>
-<p>🌙 Tối: Cháo hoặc món tinh bột mềm kèm đậu phụ/trứng và rau nấu chín; số bữa tùy khẩu vị và tình trạng dinh dưỡng.</p>
-<hr />
-<h3>💡 Thay thế món</h3>
-<table>
-<thead>
-<tr>
-<th>Nếu không có</th>
-<th>Thay bằng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm</td>
-<td>Cơm gạo lứt, cơm gạo lứt trộn trắng</td>
-</tr>
-<tr>
-<td>Cá</td>
-<td>Gà bỏ da, tôm, đậu phụ, trứng</td>
-</tr>
-<tr>
-<td>Rau luộc</td>
-<td>Rau xào ít dầu, salad dầu dấm</td>
-</tr>
-<tr>
-<td>Canh</td>
-<td>Canh rau củ, canh thịt băm nhạt</td>
-</tr>
-<tr>
-<td>Trái cây ít ngọt</td>
-<td>Ổi, thanh long, táo, bưởi, lê</td>
-</tr>
-<tr>
-<td>Sữa</td>
-<td>Sữa chua không đường, sữa đậu nành</td>
-</tr>
-</tbody>
-</table>
-<h3>⚠️ Lưu ý</h3>
-<p>Tránh mất nước nhưng không ép uống một lượng chung; người suy tim, bệnh thận, phù hoặc đang hạn chế dịch cần theo đúng chỉ định. Có thể hạn chế bia rượu, đồ uống nhiều đường, nội tạng và khẩu phần thường xuyên lớn của một số thực phẩm giàu purin, nhưng không cần kiêng toàn bộ hải sản/đậu/rau. Đạm nên đủ và được cá thể hóa, đặc biệt khi có bệnh thận hoặc nguy cơ suy dinh dưỡng.</p>
+<ArticleLayout article={article}>
+<section class="section card">
+  <h2>Tình huống thường gặp</h2>
+  <p>Anh Tuấn mới bị một cơn sưng đau ngón chân cái lúc nửa đêm và được chẩn đoán gout. Từ hôm đó, anh nghe bạn bè dặn phải kiêng sạch thịt cá, đậu phụ, chỉ dám ăn cơm với rau luộc nên người lúc nào cũng đuối sức.</p>
+  <p>Ăn kiêng quá mức không giúp hết gout mà còn làm bạn thiếu đạm, mệt mỏi và dễ bùng phát cơn đau khi cơ thể sụt cân nhanh.</p>
+</section>
+
+<section class="section card">
+  <h2>Câu trả lời ngắn</h2>
+  <p><strong>Người bị gout không cần kiêng tuyệt đối thịt cá hay đậu phụ, nhưng cần tránh nội tạng, hải sản giàu purin và rượu bia, đồng thời uống đủ nước mỗi ngày.</strong> Chế độ ăn đóng vai trò hỗ trợ cùng thuốc bác sĩ kê.</p>
+</section>
+
+<section class="section card">
+  <h2>Vì sao lại thế?</h2>
+  <p>Purin trong thức ăn khi vào cơ thể sẽ chuyển hóa thành acid uric. Khi acid uric trong máu tăng cao, các tinh thể muối urat dễ lắng đọng ở khớp gây sưng nóng đỏ đau. Uống đủ nước giúp thận thải bớt acid uric qua nước tiểu.</p>
+</section>
+
+<section class="section card">
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Đạm ít purin:</strong> <a href="/thuc-pham/trung-ga">Trứng gà</a>, sữa tươi hoặc sữa chua ít béo, đậu phụ lượng vừa phải rất an toàn cho người gout.</li>
+    <li><strong>Rau xanh và quả giàu vitamin C:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, cải xanh, bí đao, ổi, cam, bưởi giúp tăng đào thải acid uric.</li>
+    <li><strong>Tinh bột lành mạnh:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a>, khoai lang, bánh mì vừa đủ để duy trì năng lượng.</li>
+    <li><strong>Nước lọc:</strong> Uống đều đặn suốt ngày, không đợi khát mới uống.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Nội tạng động vật và thịt đỏ nhiều:</strong> Gan, lòng, thận, óc và ăn quá nhiều thịt bò, thịt dê trong một bữa.</li>
+    <li><strong>Hải sản nhiều purin:</strong> Cá trích, cá mòi, cá cơm, sò, tôm cua ăn lượng lớn dễ kích hoạt cơn gout cấp.</li>
+    <li><strong>Rượu bia và nước ngọt có đường fructose:</strong> Bia và nước ngọt làm giảm khả năng thải acid uric của thận.</li>
+    <li><strong>Nước hầm xương đặc:</strong> Purin tan nhiều vào nước luộc thịt, nước lẩu ninh lâu.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <ul>
+    <li><strong>Thịt hoặc cá trắng:</strong> Tối đa khoảng 100–120g mỗi ngày (khoảng 1 lòng bàn tay), chia đều chứ không ăn dồn vào bữa tối.</li>
+    <li><strong>Cơm mỗi bữa:</strong> 1 bát con cơm (130–150g), kết hợp thêm rau xanh.</li>
+    <li><strong>Rau và trái cây:</strong> 300–400g rau và 1–2 phần trái cây ít ngọt mỗi ngày.</li>
+    <li><strong>Nước uống:</strong> 2–2,5 lít nước mỗi ngày nếu không bị suy tim hay suy thận phải hạn chế dịch.</li>
+  </ul>
+  <p>Bạn có thể tính lượng nước phù hợp theo cân nặng bằng <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</p>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bữa</th>
+        <th>Món gợi ý</th>
+        <th>Ghi chú cho người gout</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng</td>
+        <td>Bánh mì ốp la 1 quả trứng + dưa leo + 1 ly sữa tách béo</td>
+        <td>Đạm từ trứng và sữa rất ít purin</td>
+      </tr>
+      <tr>
+        <td>Trưa</td>
+        <td>Cơm + <a href="/thuc-pham/uc-ga">ức gà</a> luộc bỏ nước + cải ngọt luộc + canh bí đao</td>
+        <td>1 bát con cơm, 80g ức gà, không dùng nước luộc gà</td>
+      </tr>
+      <tr>
+        <td>Phụ chiều</td>
+        <td>1 quả ổi hoặc 1 hộp sữa chua ít đường</td>
+        <td>Vitamin C hỗ trợ thải acid uric</td>
+      </tr>
+      <tr>
+        <td>Tối</td>
+        <td>Cơm + đậu phụ sốt cà chua + rau muống xào ít dầu</td>
+        <td>1 bát con cơm, ăn tối nhẹ nhàng</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Phiên bản bình dân, tiết kiệm</h3>
+  <p>Ưu tiên trứng gà, đậu phụ, cá đồng hoặc cá nục lượng nhỏ, kết hợp rau muống, mồng tơi và ổi. Những món này vừa rẻ vừa dễ kiểm soát lượng purin.</p>
+
+  <h3>Phiên bản cho người bận rộn</h3>
+  <p>Khi đi ăn tiệc hoặc tiếp khách, ăn một ít rau và cơm trước khi vào món chính, chọn thịt gà hoặc đậu phụ và gọi nước lọc thay bia rượu.</p>
+
+  <h3>Phiên bản cho người cao tuổi</h3>
+  <p>Chia 3 bữa chính và 1–2 bữa phụ với sữa ít béo hoặc sữa chua để đủ đạm mà không quá tải purin. Tránh nhịn ăn đột ngột vì dễ làm acid uric tăng vọt.</p>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Luộc sơ thịt rồi bỏ nước luộc đầu giúp giảm bớt một phần purin hòa tan trước khi chế biến.</li>
+    <li>Kiểm soát cân nặng từ từ nếu đang thừa cân, không giảm cấp tốc quá 0,5–1kg mỗi tuần.</li>
+    <li>Lên kế hoạch món ăn cả tuần thuận tiện hơn với <a href="/cong-cu/lap-thuc-don-tuan">công cụ lập thực đơn tuần</a>.</li>
+  </ul>
+  <p><strong>Khi nào cần đi khám ngay:</strong> Nếu khớp sưng nóng đỏ đau dữ dội, kèm sốt, ớn lạnh, hoặc bạn thấy tiểu ít, phù chân, đau vùng thắt lưng nghi sỏi thận. Không tự ý ngưng hoặc tăng liều thuốc hạ acid uric khi chưa hỏi bác sĩ.</p>
+</section>
+
+<section class="section card">
+  <h2>Nguồn tham khảo</h2>
+  <p>Nội dung dựa trên hướng dẫn quản lý bệnh gout của Hội Thấp khớp học Hoa Kỳ (ACR), Liên đoàn Chống thấp khớp Châu Âu (EULAR) và Viện Dinh dưỡng Quốc gia.</p>
+</section>
 </ArticleLayout>

@@ -1,48 +1,81 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-
 const art = articleBySlug["xo-vua-dong-mach-vanh"];
 if (!art) throw new Error("Article not found: xo-vua-dong-mach-vanh");
 ---
 
 <ArticleLayout article={art}>
-<!-- 1️⃣ Tình huống -->
 <section class="section card">
-  <p>Chú Lâm (58 tuổi) đi khám sức khỏe tổng quát và được chẩn đoán hẹp mạch vành 60% do xơ vữa động mạch. Về nhà, chú sợ hãi nên kiêng gần hết thịt, trứng, chỉ ăn rau luộc và vẫn uống thuốc hạ mỡ máu. Sau 6 tháng, cân nặng giảm nhưng sức khỏe mệt hơn, còn mảng xơ vữa cần tiếp tục theo dõi. Khi gặp chuyên gia dinh dưỡng, chú hiểu rằng bệnh mạch vành không chỉ liên quan cholesterol, mà còn chịu ảnh hưởng của huyết áp, đường huyết, hút thuốc, viêm và cân nặng.</p>
+  <p>Chú Lâm, 58 tuổi, đi khám và phát hiện hẹp mạch vành 60% do <strong>xơ vữa động mạch</strong> (mảng bám mỡ và viêm làm hẹp lòng mạch máu nuôi tim). Về nhà, chú sợ quá nên bỏ hết thịt cá, chỉ ăn rau luộc. Sau nửa năm, chú mệt lả nhưng mảng xơ vữa vẫn cần theo dõi sát.</p>
+  <p>Nếu bạn bị bệnh mạch vành, ăn uống đúng giúp làm chậm mảng xơ vữa nhưng không thể thay thế thuốc tim mạch.</p>
 </section>
 
-<!-- 2️⃣ TL;DR -->
-<section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
-  <p style="font-size:1.05rem;margin:0;color:var(--ink);">
-    <strong>👉 Bệnh mạch vành là quá trình xơ vữa phức tạp, liên quan LDL-cholesterol, huyết áp, đường huyết, hút thuốc, viêm và lối sống. Dinh dưỡng có vai trò hỗ trợ rất lớn nhưng không thay thuốc tim mạch. Ưu tiên mô hình ăn Địa Trung Hải/DASH, nhiều rau quả, đậu, ngũ cốc nguyên hạt, cá, hạt; giảm trans fat, thịt chế biến, muối và đường. Không tự uống vitamin K2 hoặc dầu cá liều cao để "làm sạch mạch" khi chưa hỏi bác sĩ.</strong>
+<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
+  <p style="font-size:1.05rem;margin:0;">
+    <strong>Câu trả lời ngắn:</strong> Hãy ưu tiên cá béo, rau xanh, đậu, ngũ cốc nguyên hạt và dầu thực vật; giảm mỡ động vật, đồ chiên rán, thịt chế biến và giữ muối dưới 5 g/ngày (dưới 2.000 mg natri). Đừng tự uống thực phẩm chức năng để "làm sạch mạch" thay thuốc.
   </p>
 </section>
 
-<!-- 3️⃣ Cơ chế -->
 <section class="section card">
-  <h2>Bản chất thật của Mảng Xơ Vữa</h2>
-  <p>Xơ vữa bắt đầu từ tổn thương và rối loạn chức năng lớp nội mạc mạch máu. LDL-cholesterol, phản ứng viêm, huyết áp cao, khói thuốc và đường huyết cao cùng góp phần làm mảng xơ vữa hình thành và tiến triển.</p>
-  <p>Theo thời gian, mảng xơ vữa có thể hẹp lòng mạch, vôi hóa hoặc mất ổn định. Vì vậy điều trị thường cần phối hợp thuốc, kiểm soát yếu tố nguy cơ, vận động và chế độ ăn, chứ không thể chỉ dựa vào một vi chất.</p>
+  <h2>Vì sao lại thế?</h2>
+  <p>Mảng xơ vữa hình thành khi lớp lót bên trong mạch máu bị tổn thương bởi mỡ máu xấu (<strong>LDL-cholesterol</strong>), huyết áp cao, đường huyết cao và khói thuốc lá. Theo thời gian, lòng mạch hẹp dần, làm tim thiếu máu khi bạn gắng sức.</p>
+  <p>Ăn quá nhiều mỡ bão hòa và chất béo chuyển hóa làm tăng LDL-cholesterol. Ngược lại, chất xơ hòa tan và chất béo không bão hòa từ cá, hạt giúp cải thiện mỡ máu và giảm viêm mạch máu.</p>
 </section>
 
-<!-- 4️⃣ Giải pháp -->
-<section class="section grid two">
-  <div class="card">
-    <h2>Ăn uống hỗ trợ mạch vành</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Mô hình Địa Trung Hải/DASH:</strong> Ưu tiên rau quả, đậu, ngũ cốc nguyên hạt, cá, dầu thực vật tốt và các loại hạt. Đây là nền tảng bền vững hơn việc chỉ bổ sung một viên uống.</li>
-      <li><strong>Omega-3 từ thực phẩm:</strong> Cá béo, hạt lanh, hạt chia có thể hỗ trợ sức khỏe tim mạch. Viên dầu cá liều cao cần hỏi bác sĩ, đặc biệt nếu đang dùng thuốc chống đông hoặc chuẩn bị thủ thuật.</li>
-      <li><strong>Chất xơ hòa tan:</strong> Yến mạch, táo, đậu bắp, đậu và rau củ giúp cải thiện khẩu phần và hỗ trợ kiểm soát LDL-cholesterol.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Ăn gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Cá béo giàu omega-3:</strong> <a href="/thuc-pham/ca-hoi">Cá hồi</a>, cá thu, cá trích, cá nục giúp giảm viêm và tốt cho mạch máu.</li>
+    <li><strong>Đạm nạc và đạm thực vật:</strong> <a href="/thuc-pham/uc-ga">Ức gà</a> bỏ da, <a href="/thuc-pham/dau-phu">đậu phụ</a>, các loại đậu giúp cung cấp đạm ít mỡ bão hòa.</li>
+    <li><strong>Rau xanh và trái cây giàu chất xơ:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, bông cải xanh, đậu bắp, táo, bưởi giúp giảm hấp thu cholesterol.</li>
+    <li><strong>Tinh bột nguyên hạt hoặc phối hợp hợp lý:</strong> <a href="/thuc-pham/khoai-lang">Khoai lang</a>, gạo lứt xen kẽ <a href="/thuc-pham/com-trang">cơm trắng</a> để ổn định đường huyết.</li>
+  </ul>
+</section>
 
-  <div class="card">
-    <h2>Yếu tố nên loại bỏ hoặc giảm mạnh</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li><strong>Khói thuốc lá:</strong> Bỏ thuốc là một trong những can thiệp quan trọng nhất để giảm nguy cơ tim mạch. Cần hỗ trợ cai thuốc nếu đã hút lâu năm.</li>
-      <li><strong>Chất béo chuyển hóa (trans fat):</strong> Có thể gặp trong một số bánh công nghiệp, đồ chiên dầu dùng lại hoặc dầu hydro hóa một phần. Nên tránh càng nhiều càng tốt.</li>
-    </ul>
-  </div>
+<section class="section card">
+  <h2>Nên hạn chế gì?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Chất béo chuyển hóa (trans fat) và đồ chiên ngập dầu:</strong> Bánh quy công nghiệp, gà rán, khoai tây chiên làm tăng mạnh LDL-cholesterol.</li>
+    <li><strong>Mỡ động vật và nội tạng:</strong> Mỡ heo, ba rọi nhiều mỡ, da gà, óc, gan, lòng đỏ trứng ăn quá nhiều.</li>
+    <li><strong>Thịt chế biến sẵn và món mặn:</strong> Xúc xích, lạp xưởng, thịt nguội vừa nhiều mỡ xấu vừa nhiều natri. Kiểm tra bằng <a href="/cong-cu/nuoc-muoi-mon-an">công cụ ước lượng muối</a>.</li>
+    <li><strong>Đồ ngọt và nước ngọt:</strong> Đường dư thừa làm tăng mỡ máu triglyceride và tăng cân.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu?</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li><strong>Cá béo:</strong> Khoảng 2–3 bữa mỗi tuần, mỗi lần 1 khúc cá cỡ lòng bàn tay.</li>
+    <li><strong>Muối và natri:</strong> Dưới 5 g muối/ngày (tương đương dưới 2.000 mg natri) để kiểm soát huyết áp.</li>
+    <li><strong>Rau và trái cây:</strong> Ít nhất 400 g/ngày (khoảng 3 bát con rau nấu chín và 1–2 phần trái cây nguyên quả).</li>
+    <li><strong>Trứng và thịt đỏ:</strong> Thịt đỏ nạc ăn tối đa 1–2 bữa/tuần; <a href="/thuc-pham/trung-ga">trứng gà</a> ăn 2–4 quả/tuần nếu mỡ máu đang được kiểm soát tốt.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn</h2>
+  <p>Thực đơn theo nguyên tắc Địa Trung Hải kết hợp DASH biến tấu cho bữa cơm Việt.</p>
+  <table class="table" style="margin-top:10px;">
+    <thead>
+      <tr><th>Bữa</th><th>Món gợi ý</th><th>Ghi chú</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sáng</td><td>1 củ khoai lang luộc + 1 quả trứng gà luộc + 1 ly sữa tách béo</td><td>Không chiên rán, ít muối</td></tr>
+      <tr><td>Trưa</td><td>1 bát cơm trắng, 100 g cá hồi hấp gừng, rau muống luộc</td><td>Trộn thêm 1 thìa dầu ô liu hoặc dầu đậu nành vào rau</td></tr>
+      <tr><td>Phụ chiều</td><td>1 nắm nhỏ hạt óc chó hoặc hạnh nhân không muối + 1 quả táo</td><td>Khoảng 15–20 g hạt</td></tr>
+      <tr><td>Tối</td><td>1 bát cơm, đậu phụ sốt cà chua, <a href="/mon-an/canh-chua-ca">canh chua cá</a> nấu nhạt</td><td>Hạn chế nước canh quá mặn</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul style="line-height:1.8;padding-left:18px;">
+    <li>Ưu tiên luộc, hấp, áp chảo ít dầu thay vì chiên xào nhiều mỡ.</li>
+    <li>Bỏ thuốc lá hoàn toàn và vận động nhẹ đều đặn theo chỉ dẫn bác sĩ.</li>
+    <li>Theo dõi cân nặng, vòng eo bằng <a href="/cong-cu/bmi">công cụ BMI và vòng eo</a> và cân đối bữa ăn với <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a>.</li>
+    <li><strong>Khi nào cần đi khám ngay:</strong> Đau thắt ngực, tức nặng ngực lan lên vai hoặc hàm khi gắng sức hay nghỉ ngơi, khó thở đột ngột, vã mồ hôi lạnh hoặc choáng váng.</li>
+  </ul>
 </section>
 </ArticleLayout>

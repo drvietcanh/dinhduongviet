@@ -1,97 +1,109 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["dinh-duong-sau-phau-thuat"];
-if (!art) throw new Error("Article not found: dinh-duong-sau-phau-thuat");
+const article = articleBySlug["dinh-duong-sau-phau-thuat"];
+if (!article) throw new Error("Article not found: dinh-duong-sau-phau-thuat");
 ---
 
-<ArticleLayout article={art}>
+<ArticleLayout article={article}>
 <section class="section card">
-  <p>Chị Hồng, 45 tuổi, mổ u xơ tử cung. Sau mổ ngày thứ 2, chị mệt, không muốn ăn, chỉ uống nước. Bác sĩ lo: "Chị ăn được càng sớm, vết mổ lành càng nhanh. Không ăn là suy kiệt, nhiễm trùng."</p>
-  <p>Sau phẫu thuật, cơ thể cần nhiều năng lượng và dưỡng chất hơn bình thường để sửa chữa mô, sản sinh tế bào mới và chống nhiễm trùng. Đạm là nguyên liệu số 1 — nhu cầu tăng gấp rưỡi so với ngày thường.</p>
-</section>
-
-<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
-  <p style="font-size:1.05rem;margin:0;">
-    <strong>👉 Sau phẫu thuật: <u>tăng đạm 1.2–2g/kg</u> (thịt, cá, trứng, sữa, cháo thịt băm),
-    <u>vitamin C</u> (cam, ổi) + <u>kẽm</u> (thịt bò, hạt bí) giúp lành vết thương,
-    <u>uống đủ nước 1.5–2 lít</u>, <u>tránh đồ sống, chiên rán, rượu bia</u>.</strong>
-  </p>
+  <h2>Tình huống thường gặp</h2>
+  <p>Chị Hồng 45 tuổi vừa trải qua ca mổ bụng ngày thứ hai. Người còn đau và mệt nên chị chỉ dám uống vài ngụm nước lọc, lại nghe người quen bảo phải kiêng thịt gà, hải sản, rau muống kẻo sưng mủ hay sẹo lồi.</p>
+  <p>Kiêng khem quá mức sau mổ dễ làm bạn thiếu đạm, vết thương lâu liền và người yếu đi rất nhanh.</p>
 </section>
 
 <section class="section card">
-  <h2>Vì sao sau mổ cần nhiều đạm?</h2>
-  <p>Vết mổ là vùng tổn thương mô. Cơ thể phải tổng hợp collagen, tạo mạch máu mới, tái tạo da — tất cả cần đạm (acid amin). Nếu thiếu đạm, vết mổ chậm lành, dễ bục, dễ nhiễm trùng. Sốt sau mổ cũng làm tăng chuyển hóa, đốt cháy năng lượng nhanh hơn.</p>
-</section>
-
-<section class="section grid two">
-  <div class="card">
-    <h2>Thực phẩm nên ăn</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>Đạm dễ tiêu: cháo thịt băm, cá hấp, trứng luộc, sữa</li>
-      <li>Vitamin C: cam, ổi, rau ngót — tăng tổng hợp collagen</li>
-      <li>Kẽm: thịt bò, hàu, hạt bí — phân chia tế bào</li>
-      <li>Sắt: thịt đỏ, rau xanh — tạo máu</li>
-      <li>Sữa Ensure/Glucerna — nếu chán ăn, dễ uống</li>
-      <li>Cháo, súp, cơm nát — năng lượng dễ hấp thu</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h2>Thực phẩm cần tránh</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>⛔ Đồ sống/tái: gỏi, sushi, rau sống — nguy cơ nhiễm khuẩn</li>
-      <li>⛔ Đồ chiên rán nhiều dầu mỡ — khó tiêu</li>
-      <li>⛔ Bánh kẹo, nước ngọt — tăng viêm</li>
-      <li>⛔ Rượu bia, thuốc lá — chậm lành vết thương</li>
-      <li>⚠️ Đồ lạnh, uống nước đá — co mạch vết mổ</li>
-    </ul>
-  </div>
+  <h2>Câu trả lời ngắn</h2>
+  <p><strong>Sau phẫu thuật, khi bác sĩ cho phép ăn lại, bạn nên ưu tiên đạm dễ tiêu (thịt nạc, cá, trứng, sữa), thực phẩm giàu vitamin C và kẽm, uống đủ nước và ăn chín uống sôi.</strong> Hạn chế đồ sống, rượu bia và món nhiều dầu mỡ.</p>
 </section>
 
 <section class="section card">
-  <h2>Lộ trình ăn uống sau mổ</h2>
-  <table class="table"><thead><tr><th>Thời gian</th><th>Ăn gì?</th><th>Lưu ý</th></tr></thead><tbody>
-    <tr><td>6–12 giờ đầu</td><td>Nước trong, không ăn</td><td>Chờ hết tác dụng gây mê/gây tê</td></tr>
-    <tr><td>Khi có trung tiện</td><td>Cháo loãng, súp, nước canh</td><td>Bắt đầu từ lỏng, ăn ít</td></tr>
-    <tr><td>Ngày 2–3</td><td>Cháo thịt băm, cơm nát, cá hấp</td><td>Thêm sữa vào bữa phụ</td></tr>
-    <tr><td>Ngày 4–7</td><td>Cơm mềm + đạm đa dạng</td><td>Ăn đủ 1.2–1.5g đạm/kg</td></tr>
-    <tr><td>Tuần 2+</td><td>Ăn bình thường, đạm cao</td><td>Theo dõi lành vết thương</td></tr>
-  </tbody></table>
+  <h2>Vì sao lại thế?</h2>
+  <p>Vết mổ là vùng mô bị tổn thương cần được sửa chữa. Cơ thể phải dùng nhiều chất đạm để tạo collagen và mô mới, cùng với vitamin C, kẽm và sắt để tái tạo máu và chống nhiễm trùng. Nếu thiếu đạm và năng lượng, vết mổ dễ chậm lành và tăng nguy cơ biến chứng.</p>
 </section>
 
 <section class="section card">
-  <h2>Thực đơn gợi ý (ngày 2–3 sau mổ)</h2>
-  <table class="table"><thead><tr><th>Bữa</th><th>Món</th></tr></thead><tbody>
-    <tr><td>🌅 Sáng</td><td>Cháo thịt bằm + ½ ly sữa</td></tr>
-    <tr><td>🌞 Phụ</td><td>Nước cam hoặc 1 hũ sữa chua</td></tr>
-    <tr><td>🌞 Trưa</td><td>Cơm nát + cá hấp + canh rau ngót thịt băm</td></tr>
-    <tr><td>🌆 Phụ</td><td>Sữa Ensure 1 ly 250ml</td></tr>
-    <tr><td>🌙 Tối</td><td>Cháo gà hoặc súp gà</td></tr>
-    <tr><td>🌜 Phụ tối</td><td>Sữa ấm 200ml</td></tr>
-  </tbody></table>
+  <h2>Nên ăn gì?</h2>
+  <ul>
+    <li><strong>Đạm dễ tiêu hóa:</strong> Thịt heo nạc băm, <a href="/thuc-pham/uc-ga">ức gà</a> hầm mềm, <a href="/thuc-pham/ca-hoi">cá</a> hấp gỡ xương, <a href="/thuc-pham/trung-ga">trứng gà</a>, đậu phụ và sữa.</li>
+    <li><strong>Thực phẩm giàu vitamin C và kẽm:</strong> Cam, bưởi, ổi mềm, cà chua, thịt bò băm giúp tổng hợp collagen và làm lành mô.</li>
+    <li><strong>Tinh bột mềm dễ hấp thu:</strong> Cháo đặc, súp, <a href="/thuc-pham/com-trang">cơm</a> nát, khoai tây nghiền giúp cung cấp năng lượng mà không nặng bụng.</li>
+    <li><strong>Rau mềm dễ tiêu:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, rau ngót, mồng tơi, bí đỏ nấu chín mềm giúp bổ sung chất xơ và phòng táo bón sau mổ.</li>
+  </ul>
 </section>
 
 <section class="section card">
-  <h2>Mẹo & Khi nào cần khám</h2>
-  <div class="grid two" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div>
-      <h4>✅ Mẹo</h4>
-      <ul style="line-height:1.8;padding-left:18px;">
-        <li>Xay nhuyễn thịt/cá nấu cháo nếu khó nhai.</li>
-        <li>Không ăn quá no — chia 6–7 bữa nhỏ.</li>
-        <li>Ghi chép ăn uống — theo dõi lượng đạm.</li>
-        <li>Đi lại nhẹ sau 24h nếu được phép.</li>
-      </ul>
-    </div>
-    <div>
-      <h4>🚨 Khám ngay</h4>
-      <ul style="line-height:1.8;padding-left:18px;">
-        <li>Sốt &gt;38.5°C, vết mổ sưng đỏ, chảy mủ.</li>
-        <li>Không ăn uống được &gt;2 ngày.</li>
-        <li>Đau bụng nhiều, nôn, không trung tiện.</li>
-        <li>Chảy máu vết mổ.</li>
-      </ul>
-    </div>
-  </div>
+  <h2>Nên hạn chế gì?</h2>
+  <ul>
+    <li><strong>Đồ ăn sống hoặc tái:</strong> Gỏi, tiết canh, rau sống, trứng lòng đào dễ mang vi khuẩn gây nhiễm trùng đường tiêu hóa khi sức đề kháng đang yếu.</li>
+    <li><strong>Đồ chiên rán nhiều dầu mỡ:</strong> Làm đầy bụng, chậm tiêu hóa trong những ngày đầu sau gây mê.</li>
+    <li><strong>Rượu bia, thuốc lá và đồ uống nhiều đường:</strong> Làm giảm lưu thông máu tới vết mổ và tăng phản ứng viêm.</li>
+  </ul>
+</section>
+
+<section class="section card">
+  <h2>Ăn bao nhiêu là vừa?</h2>
+  <ul>
+    <li><strong>Tiến độ ăn lại:</strong> Bắt đầu theo đúng chỉ định của bác sĩ từ nước trong, cháo súp loãng khi có nhu động ruột, rồi chuyển dần sang cháo đặc và cơm mềm.</li>
+    <li><strong>Lượng đạm:</strong> Trong giai đoạn hồi phục, nhu cầu đạm thường cao hơn ngày thường (khoảng 1,2–1,5g đạm/kg cân nặng nếu không có bệnh thận nặng), tương đương mỗi bữa có 1 phần thịt cá cỡ lòng bàn tay.</li>
+    <li><strong>Số bữa:</strong> Chia 5–6 bữa nhỏ mỗi ngày thay vì cố ăn 3 bữa quá no.</li>
+    <li><strong>Nước uống:</strong> Khoảng 1,5–2 lít mỗi ngày nếu không phải hạn chế dịch vì bệnh tim hay thận.</li>
+  </ul>
+  <p>Bạn có thể ước lượng nhu cầu đạm hồi phục bằng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>.</p>
+</section>
+
+<section class="section card">
+  <h2>Gợi ý 1 ngày ăn (giai đoạn ăn cháo đặc và cơm mềm)</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Bữa</th>
+        <th>Món gợi ý</th>
+        <th>Ghi chú hồi phục</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sáng</td>
+        <td>Cháo thịt băm nấu cà rốt băm nhuyễn + 1 thìa dầu thực vật</td>
+        <td>Ăn ấm, mềm, dễ tiêu hóa</td>
+      </tr>
+      <tr>
+        <td>Phụ sáng</td>
+        <td>1 ly nước cam vắt hoặc 1 hộp sữa chua</td>
+        <td>Bổ sung vitamin C hỗ trợ liền vết thương</td>
+      </tr>
+      <tr>
+        <td>Trưa</td>
+        <td>Cơm nát + cá hấp gừng gỡ xương + canh rau ngót thịt băm</td>
+        <td>1 bát con cơm nát, 80–100g cá, rau nấu mềm</td>
+      </tr>
+      <tr>
+        <td>Phụ chiều</td>
+        <td>1 ly sữa dinh dưỡng y học hoặc sữa tươi tiệt trùng (200ml)</td>
+        <td>Hỏi bác sĩ nếu có tiểu đường hoặc bệnh thận kèm theo</td>
+      </tr>
+      <tr>
+        <td>Tối</td>
+        <td>Súp gà nấu bí đỏ và trứng gà khuấy chín kỹ</td>
+        <td>Chia nhỏ nếu còn thấy đầy bụng</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section card">
+  <h2>Mẹo thực tế và khi nào cần đi khám</h2>
+  <ul>
+    <li>Không cần kiêng thịt gà, trứng hay rau muống theo lời đồn nếu bạn không có tiền sử dị ứng hay cơ địa sẹo lồi nặng; thiếu đạm mới là nguyên nhân chính khiến vết mổ lâu lành.</li>
+    <li>Nếu sau mổ đường tiêu hóa, cần tuân thủ chặt chẽ mốc ăn uống riêng của bác sĩ phẫu thuật.</li>
+    <li>Theo dõi nguy cơ thiếu hụt dinh dưỡng bằng <a href="/cong-cu/sang-loc-suy-dinh-duong">công cụ sàng lọc suy dinh dưỡng</a> và <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</li>
+  </ul>
+  <p><strong>Khi nào cần đi khám ngay:</strong> Nếu bạn sốt trên 38,5°C, vết mổ sưng nóng đỏ, đau tăng dần hoặc chảy dịch mủ; nôn ói liên tục không ăn uống được trên 2 ngày; hoặc bí trung tiện, chướng bụng nhiều.</p>
+</section>
+
+<section class="section card">
+  <h2>Nguồn tham khảo</h2>
+  <p>Nội dung tham khảo hướng dẫn dinh dưỡng chu phẫu của Hiệp hội Dinh dưỡng Lâm sàng Châu Âu (ESPEN), NHS và Bộ Y tế Việt Nam.</p>
 </section>
 </ArticleLayout>
