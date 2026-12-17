@@ -9,9 +9,32 @@ OUT_DIR = ROOT / "public" / "api"
 SHARD_DIR = OUT_DIR / "vietnam-nutrients"
 DB_PATH = ROOT / "data" / "nutrition" / "nutrition_final_with_core.sqlite"
 FALLBACK_FOODS = OUT_DIR / "vietnam-foods.json"
-FALLBACK_NUTRIENTS = OUT_DIR / "vietnam-nutrients.json"
+LEGACY_MONOLITH = OUT_DIR / "vietnam-nutrients.json"
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def remove_legacy_monolith() -> None:
+    if LEGACY_MONOLITH.exists():
+        LEGACY_MONOLITH.unlink()
+        print(f"  Removed legacy {LEGACY_MONOLITH.relative_to(ROOT)}.")
+
+
+def load_nutrients_from_shards():
+    if not SHARD_DIR.exists():
+        return []
+    shard_files = sorted(SHARD_DIR.glob("*.json"))
+    if not shard_files:
+        return []
+    nutrients_list = []
+    for shard_path in shard_files:
+        grouped = json.loads(shard_path.read_text(encoding="utf-8"))
+        if isinstance(grouped, dict):
+            for code in sorted(grouped.keys()):
+                records = grouped[code]
+                if isinstance(records, list):
+                    nutrients_list.extend(records)
+    return nutrients_list
 
 
 def sanitize_food_rows(rows):
@@ -57,16 +80,19 @@ def write_nutrient_shards(nutrients_list) -> None:
 
 
 def copy_fallback() -> None:
-    if not FALLBACK_FOODS.exists() or not FALLBACK_NUTRIENTS.exists():
-        raise FileNotFoundError("Fallback Vietnam JSON files are missing from public/api.")
+    if not FALLBACK_FOODS.exists():
+        raise FileNotFoundError("Fallback public/api/vietnam-foods.json is missing.")
+
+    nutrients_list = load_nutrients_from_shards()
+    if not nutrients_list:
+        raise FileNotFoundError("Fallback nutrient shards are missing from public/api/vietnam-nutrients/.")
 
     foods_list = json.loads(FALLBACK_FOODS.read_text(encoding="utf-8"))
-    nutrients_list = json.loads(FALLBACK_NUTRIENTS.read_text(encoding="utf-8"))
     foods_list, excluded = sanitize_food_rows(foods_list)
     FALLBACK_FOODS.write_text(json.dumps(foods_list, ensure_ascii=False, indent=1), encoding="utf-8")
-    FALLBACK_NUTRIENTS.write_text(json.dumps(nutrients_list, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    remove_legacy_monolith()
     write_nutrient_shards(nutrients_list)
-    print("[export_vietnam_json] sqlite3 unavailable, reused checked-in JSON exports.")
+    print("[export_vietnam_json] sqlite3 unavailable, reused checked-in JSON exports and nutrient shards.")
     print(f"  Foods: {len(foods_list)}")
     print(f"  Excluded malformed/duplicate rows: {len(excluded)}")
     print(f"  Nutrients: {len(nutrients_list)}")
@@ -118,11 +144,8 @@ for r in rows:
             d[k] = None
     nutrients_list.append(d)
 
-(OUT_DIR / "vietnam-nutrients.json").write_text(
-    json.dumps(nutrients_list, ensure_ascii=False, separators=(",", ":")),
-    encoding="utf-8",
-)
-print(f"  {len(nutrients_list)} nutrient records written.")
+remove_legacy_monolith()
+print(f"  {len(nutrients_list)} nutrient records sharded.")
 write_nutrient_shards(nutrients_list)
 
 print("\nDone.")
