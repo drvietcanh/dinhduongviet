@@ -446,21 +446,8 @@ var foodSchema = {
   <section class="section">
     <DRIWidget nutrients={food.nutrients} name={food.name} />
   </section>
-  <script is:inline>
-    function shareRecipe() {
-      var title = document.title;
-      var url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: title, url: url }).catch(function(){});
-      } else {
-        navigator.clipboard.writeText(url).then(function() {
-          var status = document.getElementById('shareRecipeStatus');
-          if (status) status.textContent = 'Đã sao chép đường dẫn.';
-        }).catch(function(){});
-      }
-    }
-    document.getElementById('shareRecipeBtn')?.addEventListener('click', shareRecipe);
-    document.getElementById('printRecipeBtn')?.addEventListener('click', function() { window.print(); });
+  <script>
+    import "../../scripts/detail-widgets";
   </script>
 </BaseLayout>
 

@@ -1,8 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
-import { recipes } from "../../data/nutrition";
-import { calculateRecipe } from "../../lib/nutrition";
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
@@ -10,67 +8,7 @@ const breadcrumbs = [
   { label: "Lập thực đơn tuần & 1 ngày" },
 ];
 
-// Precompute all recipe data for embedding
-const recipeData = recipes.map(r => {
-  const n = calculateRecipe(r);
-  return {
-    slug: r.slug,
-    name: r.name,
-    tags: r.tags || [],
-    mealContexts: r.mealContexts || [],
-    kcal: n.energyKcal || 0,
-    protein: n.proteinG || 0,
-    fat: n.fatG || 0,
-    carb: n.carbG || 0,
-    fiber: n.fiberG ?? null,
-    sodium: n.sodiumMg ?? null,
-    satFat: n.saturatedFatG ?? null,
-    sugar: n.sugarG ?? null,
-    servingName: r.servingName || "",
-  };
-});
-
-// Meal-type classifier based on recipe name and tags
-function classifyMeal(r) {
-  const n = (r.name + " " + (r.tags || []).join(" ")).toLowerCase();
-  const mealContexts = r.mealContexts || [];
-  if (mealContexts.includes("communal") || mealContexts.includes("dinner-heavy")) return "trua";
-  // Breakfast
-  if (["phở","bún","cháo","bánh mì","xôi","sữa","trứng","bánh cuốn","bánh ướt","bánh hỏi","bánh bèo","bánh giò","bánh đúc","bánh tráng","bánh căn","bánh khọt","bánh xèo","bánh cống","bánh dày","bánh cam","bánh gối","bánh chuối","bánh da lợn","bánh bò","bánh flan","chè bà ba","chè đậu"].some(k => n.includes(k))) return "sang";
-  // Drink/dessert
-  if (["chè","sinh tố","nước","trà","cà phê","sữa","kem","yaourt","sữa chua","đồ uống"].some(k => n.includes(k))) return "phu";
-  // Lẩu thường là bữa tụ tập, nhiều nước dùng và dễ nặng bụng hơn; không ưu tiên xếp mặc định vào bữa tối.
-  if (["lẩu"].some(k => n.includes(k))) return "trua";
-  // Soup/stew for dinner
-  if (["canh","súp","tiết canh","cháo lòng","cháo huyết","cháo lươn"].some(k => n.includes(k))) return "toi";
-  return "trua"; // default to lunch
-}
-
-function isDinnerFriendly(r) {
-  const mealContexts = r.mealContexts || [];
-  if (mealContexts.includes("communal") || mealContexts.includes("dinner-heavy")) return false;
-  if (mealContexts.includes("dinner-light")) return true;
-  const n = (r.name + " " + (r.tags || []).join(" ")).toLowerCase();
-  if (n.includes("lẩu") || n.includes(" lau ") || n.startsWith("lau ")) return false;
-  if (r.kcal > 520) return false;
-  if (r.fat > 18) return false;
-  if (r.sodium > 700) return false;
-  if (r.satFat > 6) return false;
-  if (["chiên", "rán", "xôi", "nướng", "buffet"].some(k => n.includes(k))) return false;
-  return true;
-}
-
-const MEAL_MAP = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
-recipeData.forEach(r => {
-  const meal = classifyMeal(r);
-  MEAL_MAP[meal].push(r);
-});
-const MEAL_KEYS = ["sang","trua","chieu","toi"];
-const MEAL_VI = { sang: "🌅 Sáng", trua: "🌞 Trưa", chieu: "🌆 Chiều", toi: "🌙 Tối", phu: "🍿 Phụ" };
-const MEAL_PCT = { sang: 0.25, trua: 0.35, chieu: 0.10, toi: 0.30 };
-const DAY_NAMES = ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"];
-
-const SAFETY_GROUPS = {
+const SAFETY_GROUPS: Record<string, string> = {
   tieuDuong: "Đái tháo đường, tiền đái tháo đường, đang dùng insulin hoặc thuốc hạ đường huyết",
   tangHuyetAp: "Tăng huyết áp, bệnh tim mạch, suy tim hoặc đang dùng thuốc liên quan",
   suyThan: "Bệnh thận hoặc cần theo dõi kali/phospho/natri kỹ hơn",
@@ -120,7 +58,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         <label for="diseaseFilter">Trường hợp cần hỏi chuyên môn</label>
         <select id="diseaseFilter">
           <option value="">Không có</option>
-          {ALL_SAFETY_KEYS.map(k => <option value={k}>{SAFETY_GROUPS[k]}</option>)}
+          {ALL_SAFETY_KEYS.map((k) => <option value={k}>{SAFETY_GROUPS[k]}</option>)}
         </select>
       </div>
       <div class="conf-item">
@@ -152,149 +90,366 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     <div id="planStatus" class="plan-status" role="status" aria-live="polite" hidden></div>
   </section>
 
-  <div id="loading" class="loading-state">Đang tính toán thực đơn...</div>
+  <div id="loading" class="loading-state">Đang tải dữ liệu món ăn...</div>
   <div id="planContainer" aria-live="polite"></div>
   <div id="weekSummary" class="week-summary" style="display:none;"></div>
   <div id="healthTip" class="health-tip" style="display:none;"></div>
-
-  <!-- Embedded recipe data for client script -->
-  <div id="recipe-data-store" style="display:none" data-recipes={JSON.stringify(recipeData || [])} data-meal-map={JSON.stringify(Object.fromEntries(MEAL_KEYS.map(k => [k, MEAL_MAP[k].map(r => r.slug)])))}></div>
 </BaseLayout>
 
-  <script is:inline>
-(function() {
-  var store = document.getElementById('recipe-data-store');
-  var RECIPES = JSON.parse(store.getAttribute('data-recipes') || '[]');
-  var MEAL_MAP = JSON.parse(store.getAttribute('data-meal-map') || '{}');
-  var MEAL_KEYS = ["sang","trua","chieu","toi"];
-  var MEAL_VI = { sang:"🌅 Sáng", trua:"🌞 Trưa", chieu:"🌆 Chiều", toi:"🌙 Tối" };
-  var MEAL_PCT = { sang:0.25, trua:0.35, chieu:0.10, toi:0.30 };
-  var DAY_NAMES = ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy","Chủ Nhật"];
-  var PLAN_STORAGE_KEY = "ddv_week_plan_v1";
-  var currentPlan = null;
-  var SAFETY_GROUPS = {
+<script>
+  type MealSlot = "sang" | "trua" | "chieu" | "toi" | "phu";
+  type MainMealKey = "sang" | "trua" | "chieu" | "toi";
+
+  interface PlanRecipe {
+    slug: string;
+    name: string;
+    tags: string[];
+    mealContexts: string[];
+    kcal: number;
+    protein: number;
+    fat: number;
+    carb: number;
+    fiber: number | null;
+    sodium: number | null;
+    satFat: number | null;
+    sugar: number | null;
+    servingName: string;
+  }
+
+  interface RawSlimRecipe {
+    slug: string;
+    name: string;
+    tags?: string[];
+    mealContexts?: string[];
+    kcal?: number | null;
+    protein?: number | null;
+    fat?: number | null;
+    carb?: number | null;
+    fiber?: number | null;
+    sodium?: number | null;
+    satFat?: number | null;
+    sugar?: number | null;
+    servingName?: string;
+    nutrients?: {
+      energyKcal?: number;
+      proteinG?: number;
+      fatG?: number;
+      carbG?: number;
+      fiberG?: number;
+      sodiumMg?: number;
+      saturatedFatG?: number;
+      sugarG?: number;
+    };
+  }
+
+  interface DayMealEntry {
+    meal: MealSlot;
+    items: PlanRecipe[];
+    target: number;
+  }
+
+  interface DayPlan {
+    meals: DayMealEntry[];
+    kcal: number;
+    protein: number;
+    fat: number;
+    carb: number;
+    fiber: number;
+  }
+
+  interface WeekTotals {
+    kcal: number;
+    protein: number;
+    fat: number;
+    carb: number;
+    fiber: number;
+  }
+
+  interface SavedPlan {
+    createdAt: string;
+    calTarget: number;
+    disease: string;
+    bfastMode: string;
+    dietMode: string;
+    days: Array<{
+      dayIndex: number;
+      dayName: string;
+      meals: Array<{
+        meal: MealSlot;
+        target: number;
+        slugs: string[];
+      }>;
+      recipeSlugs: string[];
+    }>;
+  }
+
+  const MEAL_KEYS: MainMealKey[] = ["sang", "trua", "chieu", "toi"];
+  const MEAL_VI: Record<MealSlot, string> = {
+    sang: "🌅 Sáng",
+    trua: "🌞 Trưa",
+    chieu: "🌆 Chiều",
+    toi: "🌙 Tối",
+    phu: "🍿 Phụ",
+  };
+  const MEAL_PCT: Record<MainMealKey, number> = {
+    sang: 0.25,
+    trua: 0.35,
+    chieu: 0.1,
+    toi: 0.3,
+  };
+  const DAY_NAMES = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"];
+  const PLAN_STORAGE_KEY = "ddv_week_plan_v1";
+
+  const SAFETY_GROUPS: Record<string, string> = {
     tieuDuong: "Đái tháo đường, tiền đái tháo đường, đang dùng insulin hoặc thuốc hạ đường huyết",
     tangHuyetAp: "Tăng huyết áp, bệnh tim mạch, suy tim hoặc đang dùng thuốc liên quan",
     suyThan: "Bệnh thận hoặc cần theo dõi kali/phospho/natri kỹ hơn",
     gout: "Gout hoặc acid uric cao",
-    thaiKy: "Thai kỳ, cho con bú, trẻ em, người cao tuổi hoặc đang có nhu cầu dinh dưỡng đặc biệt"
+    thaiKy: "Thai kỳ, cho con bú, trẻ em, người cao tuổi hoặc đang có nhu cầu dinh dưỡng đặc biệt",
   };
 
-  var DIET_FILTERS = {
-    "it-natri": function(r) { return Number.isFinite(r.sodium) && r.sodium < 300; },
-    "it-mo": function(r) { return Number.isFinite(r.satFat) && r.satFat < 6; },
-    "nhieu-xo": function(r) { return Number.isFinite(r.fiber) && r.fiber >= 3; },
-    "it-do-ngot": function(r) { return Number.isFinite(r.sugar) && r.sugar < 10; },
+  const DIET_FILTERS: Record<string, (r: PlanRecipe) => boolean> = {
+    "it-natri": (r) => r.sodium !== null && Number.isFinite(r.sodium) && r.sodium < 300,
+    "it-mo": (r) => r.satFat !== null && Number.isFinite(r.satFat) && r.satFat < 6,
+    "nhieu-xo": (r) => r.fiber !== null && Number.isFinite(r.fiber) && r.fiber >= 3,
+    "it-do-ngot": (r) => r.sugar !== null && Number.isFinite(r.sugar) && r.sugar < 10,
   };
 
-  function isDinnerFriendly(r) {
-    var mealContexts = r.mealContexts || [];
-    if (mealContexts.indexOf("communal") !== -1 || mealContexts.indexOf("dinner-heavy") !== -1) return false;
-    if (mealContexts.indexOf("dinner-light") !== -1) return true;
-    var n = (r.name + " " + (r.tags || []).join(" ")).toLowerCase();
-    if (n.indexOf("lẩu") !== -1 || n.indexOf(" lau ") !== -1 || n.indexOf("lau ") === 0) return false;
-    if (r.kcal > 520) return false;
-    if (r.fat > 18) return false;
-    if (r.sodium > 700) return false;
-    if (r.satFat > 6) return false;
-    return !["chiên", "rán", "xôi", "nướng", "buffet"].some(function(k) { return n.indexOf(k) !== -1; });
+  let RECIPES: PlanRecipe[] = [];
+  let MEAL_MAP: Record<MealSlot, string[]> = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
+  let recipesLoaded = false;
+  let recipesPromise: Promise<boolean> | null = null;
+  let currentPlan: SavedPlan | null = null;
+  let currentPlanMode: "week" | "day" = "week";
+
+  function mapRawRecipe(r: RawSlimRecipe): PlanRecipe {
+    const n = r.nutrients;
+    return {
+      slug: r.slug,
+      name: r.name,
+      tags: Array.isArray(r.tags) ? r.tags : [],
+      mealContexts: Array.isArray(r.mealContexts) ? r.mealContexts : [],
+      kcal: Number(r.kcal ?? n?.energyKcal ?? 0) || 0,
+      protein: Number(r.protein ?? n?.proteinG ?? 0) || 0,
+      fat: Number(r.fat ?? n?.fatG ?? 0) || 0,
+      carb: Number(r.carb ?? n?.carbG ?? 0) || 0,
+      fiber: r.fiber ?? n?.fiberG ?? null,
+      sodium: r.sodium ?? n?.sodiumMg ?? null,
+      satFat: r.satFat ?? n?.saturatedFatG ?? null,
+      sugar: r.sugar ?? n?.sugarG ?? null,
+      servingName: r.servingName || "",
+    };
   }
 
-  // Pick recipe closest to target calories from a pool
-  function pickBest(pool, targetCal, history) {
+  function classifyMeal(r: PlanRecipe): MealSlot {
+    const n = (r.name + " " + r.tags.join(" ")).toLowerCase();
+    const mealContexts = r.mealContexts;
+    if (mealContexts.includes("communal") || mealContexts.includes("dinner-heavy")) return "trua";
+    if (
+      [
+        "phở", "bún", "cháo", "bánh mì", "xôi", "sữa", "trứng", "bánh cuốn",
+        "bánh ướt", "bánh hỏi", "bánh bèo", "bánh giò", "bánh đúc", "bánh tráng",
+        "bánh căn", "bánh khọt", "bánh xèo", "bánh cống", "bánh dày", "bánh cam",
+        "bánh gối", "bánh chuối", "bánh da lợn", "bánh bò", "bánh flan", "chè bà ba", "chè đậu",
+      ].some((k) => n.includes(k))
+    ) {
+      return "sang";
+    }
+    if (["chè", "sinh tố", "nước", "trà", "cà phê", "sữa", "kem", "yaourt", "sữa chua", "đồ uống"].some((k) => n.includes(k))) {
+      return "phu";
+    }
+    if (n.includes("lẩu")) return "trua";
+    if (["canh", "súp", "tiết canh", "cháo lòng", "cháo huyết", "cháo lươn"].some((k) => n.includes(k))) {
+      return "toi";
+    }
+    return "trua";
+  }
+
+  function buildMealMap(recipes: PlanRecipe[]): Record<MealSlot, string[]> {
+    const map: Record<MealSlot, string[]> = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
+    recipes.forEach((r) => {
+      map[classifyMeal(r)].push(r.slug);
+    });
+    return map;
+  }
+
+  function isDinnerFriendly(r: PlanRecipe): boolean {
+    const mealContexts = r.mealContexts;
+    if (mealContexts.includes("communal") || mealContexts.includes("dinner-heavy")) return false;
+    if (mealContexts.includes("dinner-light")) return true;
+    const n = (r.name + " " + r.tags.join(" ")).toLowerCase();
+    if (n.includes("lẩu") || n.includes(" lau ") || n.startsWith("lau ")) return false;
+    if (r.kcal > 520) return false;
+    if (r.fat > 18) return false;
+    if (r.sodium !== null && r.sodium > 700) return false;
+    if (r.satFat !== null && r.satFat > 6) return false;
+    return !["chiên", "rán", "xôi", "nướng", "buffet"].some((k) => n.includes(k));
+  }
+
+  async function ensureRecipesLoaded(): Promise<boolean> {
+    if (recipesLoaded) return true;
+    if (recipesPromise) return recipesPromise;
+
+    const loadingEl = document.getElementById("loading");
+    if (loadingEl) {
+      loadingEl.textContent = "Đang tải dữ liệu món ăn...";
+      loadingEl.style.display = "block";
+    }
+
+    recipesPromise = (async () => {
+      try {
+        let res = await fetch("/api/recipes-slim.json");
+        if (!res.ok) {
+          res = await fetch("/api-recipes.json");
+        }
+        if (!res.ok) throw new Error("Failed to load recipes");
+        const raw = (await res.json()) as RawSlimRecipe[];
+        RECIPES = (Array.isArray(raw) ? raw : []).map(mapRawRecipe);
+        MEAL_MAP = buildMealMap(RECIPES);
+        recipesLoaded = true;
+        if (loadingEl) loadingEl.style.display = "none";
+        return true;
+      } catch {
+        recipesPromise = null;
+        if (loadingEl) loadingEl.style.display = "none";
+        renderLoadError();
+        return false;
+      }
+    })();
+
+    return recipesPromise;
+  }
+
+  function renderLoadError(): void {
+    const container = document.getElementById("planContainer");
+    if (!container) return;
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    const msg = document.createElement("p");
+    msg.textContent = "Không tải được danh sách món ăn. Vui lòng kiểm tra kết nối và thử lại.";
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "btn-gen";
+    retryBtn.style.marginTop = "12px";
+    retryBtn.textContent = "Tải lại dữ liệu";
+    retryBtn.addEventListener("click", () => {
+      void initPlanner();
+    });
+    empty.appendChild(msg);
+    empty.appendChild(retryBtn);
+    container.replaceChildren(empty);
+  }
+
+  function pickBest(pool: PlanRecipe[], targetCal: number, history?: string[]): PlanRecipe | null {
     if (pool.length === 0) return null;
-    var available = history ? pool.filter(function(r) { return history.indexOf(r.slug) === -1; }) : pool.slice();
+    let available = history ? pool.filter((r) => !history.includes(r.slug)) : pool.slice();
     if (available.length === 0) available = pool;
 
-    var best = available[0];
-    var bestDiff = Math.abs(best.kcal - targetCal);
-    // Search up to 100 recipes for performance
-    var limit = Math.min(100, available.length);
-    for (var i = 1; i < limit; i++) {
-      var diff = Math.abs(available[i].kcal - targetCal);
-      if (diff < bestDiff) { bestDiff = diff; best = available[i]; }
+    let best = available[0];
+    let bestDiff = Math.abs(best.kcal - targetCal);
+    const limit = Math.min(100, available.length);
+    for (let i = 1; i < limit; i++) {
+      const diff = Math.abs(available[i].kcal - targetCal);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = available[i];
+      }
     }
     return best;
   }
 
-  window.generatePlan = function() {
-    var $loading = document.getElementById('loading');
-    $loading.style.display = 'block';
+  async function generatePlan(): Promise<void> {
+    const ok = await ensureRecipesLoaded();
+    if (!ok) return;
 
-    setTimeout(function() {
-      var calTarget = parseInt(document.getElementById('calTarget').value) || 2000;
-      var disease = document.getElementById('diseaseFilter').value;
-      var bfastMode = document.getElementById('breakfastMode').value;
-      var dietMode = document.getElementById('dietMode').value;
+    const loadingEl = document.getElementById("loading");
+    if (loadingEl) {
+      loadingEl.textContent = "Đang tính toán thực đơn...";
+      loadingEl.style.display = "block";
+    }
 
-      // Build pool
-      var pool = RECIPES.filter(function(r){return r.kcal > 0;});
+    window.setTimeout(() => {
+      const calEl = document.getElementById("calTarget") as HTMLSelectElement | null;
+      const disEl = document.getElementById("diseaseFilter") as HTMLSelectElement | null;
+      const bfEl = document.getElementById("breakfastMode") as HTMLSelectElement | null;
+      const dietEl = document.getElementById("dietMode") as HTMLSelectElement | null;
 
-      // Diet filter
+      const calTarget = Number.parseInt(calEl?.value || "2000", 10) || 2000;
+      const disease = disEl?.value || "";
+      const bfastMode = bfEl?.value || "auto";
+      const dietMode = dietEl?.value || "";
+
+      let pool = RECIPES.filter((r) => r.kcal > 0);
       if (dietMode && DIET_FILTERS[dietMode]) {
         pool = pool.filter(DIET_FILTERS[dietMode]);
       }
 
       if (pool.length < 7) {
-        $loading.style.display = 'none';
-        renderEmptyState('😕 Chưa đủ món cho bộ lọc đang chọn. Hãy thử đổi mốc tham khảo hoặc bỏ bớt ưu tiên lọc.');
+        if (loadingEl) loadingEl.style.display = "none";
+        renderEmptyState("😕 Chưa đủ món cho bộ lọc đang chọn. Hãy thử đổi mốc tham khảo hoặc bỏ bớt ưu tiên lọc.");
         renderWeekSummary(null);
         renderTip(disease, dietMode);
         return;
       }
 
-      // Build meal pools
-      var mealPools = {};
-      var eligibleSlugs = new Set(pool.map(function(r) { return r.slug; }));
-      MEAL_KEYS.forEach(function(k) {
-        var slugs = MEAL_MAP[k] || [];
-        mealPools[k] = slugs.map(function(s) { return RECIPES.find(function(r){return r.slug===s;}) }).filter(function(r) { return r && eligibleSlugs.has(r.slug); });
+      const recipeBySlug = new Map<string, PlanRecipe>();
+      RECIPES.forEach((r) => recipeBySlug.set(r.slug, r));
+      const eligibleSlugs = new Set(pool.map((r) => r.slug));
+
+      const mealPools: Record<MealSlot, PlanRecipe[]> = {
+        sang: [],
+        trua: [],
+        chieu: [],
+        toi: [],
+        phu: [],
+      };
+      (["sang", "trua", "chieu", "toi", "phu"] as MealSlot[]).forEach((k) => {
+        const slugs = MEAL_MAP[k] || [];
+        mealPools[k] = slugs
+          .map((s) => recipeBySlug.get(s))
+          .filter((r): r is PlanRecipe => Boolean(r && eligibleSlugs.has(r.slug)));
       });
-      var originalDinnerPool = mealPools.toi.slice();
+
+      const originalDinnerPool = mealPools.toi.slice();
       mealPools.toi = mealPools.toi.filter(isDinnerFriendly);
       if (mealPools.toi.length < 8) {
-        mealPools.toi = originalDinnerPool.filter(function(r) {
-          if ((r.mealContexts || []).includes("communal") || (r.mealContexts || []).includes("dinner-heavy")) return false;
-          if ((r.mealContexts || []).includes("dinner-light")) return true;
-          var n = (r.name + " " + (r.tags || []).join(" ")).toLowerCase();
+        mealPools.toi = originalDinnerPool.filter((r) => {
+          if (r.mealContexts.includes("communal") || r.mealContexts.includes("dinner-heavy")) return false;
+          if (r.mealContexts.includes("dinner-light")) return true;
+          const n = (r.name + " " + r.tags.join(" ")).toLowerCase();
           return !n.includes("lẩu") && !n.includes(" lau ") && !n.startsWith("lau ");
         });
       }
-      // Fallback: recipes not in any meal map → lunch
-      var leftover = pool.filter(function(r) {
-        return !MEAL_KEYS.some(function(k){return (MEAL_MAP[k]||[]).indexOf(r.slug)!==-1;});
-      });
+
+      const mainSlugs = new Set(MEAL_KEYS.flatMap((k) => MEAL_MAP[k] || []));
+      const leftover = pool.filter((r) => !mainSlugs.has(r.slug));
       mealPools.trua = mealPools.trua.concat(leftover);
 
-      // Breakfast mode: adjust morning pool
-      var mealPct = Object.assign({}, MEAL_PCT);
-      if (bfastMode === 'none') {
+      const mealPct: Record<MainMealKey, number> = { ...MEAL_PCT };
+      if (bfastMode === "none") {
         mealPools.sang = [];
-        // redistribute breakfast calories
-        mealPct.trua += 0.10;
-        mealPct.toi += 0.10;
+        mealPct.trua += 0.1;
+        mealPct.toi += 0.1;
         mealPct.chieu += 0.05;
-      } else if (bfastMode === 'light') {
-        mealPools.sang = mealPools.sang.filter(function(r){return r.kcal < 350;});
-      } else if (bfastMode === 'heavy') {
-        mealPools.sang = mealPools.sang.filter(function(r){return r.kcal > 300;});
+      } else if (bfastMode === "light") {
+        mealPools.sang = mealPools.sang.filter((r) => r.kcal < 350);
+      } else if (bfastMode === "heavy") {
+        mealPools.sang = mealPools.sang.filter((r) => r.kcal > 300);
       }
 
-      // Generate plan (7 days)
-      var plan = [];
-      var usedHistory = [];
-      var weekTotals = { kcal:0, protein:0, fat:0, carb:0, fiber:0 };
+      const plan: DayPlan[] = [];
+      const usedHistory: string[] = [];
+      const weekTotals: WeekTotals = { kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
 
-      for (var day = 0; day < 7; day++) {
-        var dayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+      for (let day = 0; day < 7; day++) {
+        const dayPlan: DayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
 
-        MEAL_KEYS.forEach(function(meal) {
-          var target = calTarget * (mealPct[meal] || 0);
-          var mealPool = mealPools[meal] || [];
-          var picked = [];
+        MEAL_KEYS.forEach((meal) => {
+          const target = calTarget * (mealPct[meal] || 0);
+          const mealPool = mealPools[meal] || [];
+          const picked: PlanRecipe[] = [];
 
-          // Pick 1 main recipe
-          var first = pickBest(mealPool, target, usedHistory);
+          const first = pickBest(mealPool, target, usedHistory);
           if (first) {
             picked.push(first);
             usedHistory.push(first.slug);
@@ -302,13 +457,12 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
             dayPlan.protein += first.protein;
             dayPlan.fat += first.fat;
             dayPlan.carb += first.carb;
-            dayPlan.fiber += first.fiber;
+            dayPlan.fiber += first.fiber || 0;
           }
 
-          // Add 2nd if calories are low (<60% target)
-          if (first && dayPlan.kcal < calTarget * 0.6 && meal !== 'chieu') {
-            var remTarget = target - first.kcal;
-            var second = pickBest(mealPool, Math.max(remTarget, 150), usedHistory);
+          if (first && dayPlan.kcal < calTarget * 0.6 && meal !== "chieu") {
+            const remTarget = target - first.kcal;
+            const second = pickBest(mealPool, Math.max(remTarget, 150), usedHistory);
             if (second && second.slug !== first.slug) {
               picked.push(second);
               usedHistory.push(second.slug);
@@ -316,138 +470,142 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
               dayPlan.protein += second.protein;
               dayPlan.fat += second.fat;
               dayPlan.carb += second.carb;
-              dayPlan.fiber += second.fiber;
+              dayPlan.fiber += second.fiber || 0;
             }
           }
 
-          dayPlan.meals.push({ meal: meal, items: picked, target: target });
+          dayPlan.meals.push({ meal, items: picked, target });
         });
 
-        // Add 1-2 snack items for calorie gap
-        var calDiff = calTarget - dayPlan.kcal;
+        const calDiff = calTarget - dayPlan.kcal;
         if (calDiff > 150) {
-          var snackPool = mealPools.phu || [];
-          if (snackPool.length < 2) snackPool = leftover.concat(pool.filter(function(r){return r.kcal < 200;}));
-          var snackCount = calDiff > 350 ? 2 : 1;
-          for (var s = 0; s < snackCount; s++) {
-            var snackTarget = Math.min(calDiff / (snackCount - s), 250);
-            var snack = pickBest(snackPool, snackTarget, usedHistory);
+          let snackPool = mealPools.phu || [];
+          if (snackPool.length < 2) {
+            snackPool = leftover.concat(pool.filter((r) => r.kcal < 200));
+          }
+          const snackCount = calDiff > 350 ? 2 : 1;
+          for (let s = 0; s < snackCount; s++) {
+            const snackTarget = Math.min(calDiff / (snackCount - s), 250);
+            const snack = pickBest(snackPool, snackTarget, usedHistory);
             if (snack) {
               usedHistory.push(snack.slug);
               dayPlan.kcal += snack.kcal;
               dayPlan.protein += snack.protein;
               dayPlan.fat += snack.fat;
               dayPlan.carb += snack.carb;
-              dayPlan.fiber += snack.fiber;
-              dayPlan.meals.push({ meal: 'phu', items: [snack], target: snackTarget });
+              dayPlan.fiber += snack.fiber || 0;
+              dayPlan.meals.push({ meal: "phu", items: [snack], target: snackTarget });
             }
           }
         }
 
-        // Update week totals
         weekTotals.kcal += dayPlan.kcal;
         weekTotals.protein += dayPlan.protein;
         weekTotals.fat += dayPlan.fat;
         weekTotals.carb += dayPlan.carb;
         weekTotals.fiber += dayPlan.fiber;
-
         plan.push(dayPlan);
       }
 
       currentPlan = {
         createdAt: new Date().toISOString(),
-        calTarget: calTarget,
-        disease: disease,
-        bfastMode: bfastMode,
-        dietMode: dietMode,
-        days: plan.map(function(day, idx) {
-          return {
-            dayIndex: idx,
-            dayName: DAY_NAMES[idx],
-            meals: day.meals.map(function(m) {
-              return {
-                meal: m.meal,
-                target: m.target,
-                slugs: (m.items || []).map(function(item) { return item.slug; })
-              };
-            }),
-            recipeSlugs: day.meals.reduce(function(acc, meal) {
-              (meal.items || []).forEach(function(item) { acc.push(item.slug); });
-              return acc;
-            }, [])
-          };
-        })
+        calTarget,
+        disease,
+        bfastMode,
+        dietMode,
+        days: plan.map((day, idx) => ({
+          dayIndex: idx,
+          dayName: DAY_NAMES[idx],
+          meals: day.meals.map((m) => ({
+            meal: m.meal,
+            target: m.target,
+            slugs: m.items.map((item) => item.slug),
+          })),
+          recipeSlugs: day.meals.reduce<string[]>((acc, meal) => {
+            meal.items.forEach((item) => acc.push(item.slug));
+            return acc;
+          }, []),
+        })),
       };
-      try { localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(currentPlan)); } catch(e) {}
 
-      renderPlan(plan, calTarget, disease, true);
+      try {
+        localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(currentPlan));
+      } catch {
+        // ignore storage errors
+      }
+
+      renderPlan(plan, true);
       renderWeekSummary(weekTotals);
       renderTip(disease, dietMode);
+      setPlanMode(currentPlanMode, false);
 
-      document.getElementById('exportBtn').style.display = 'inline-block';
-      document.getElementById('shoppingBtn').style.display = 'inline-block';
-      $loading.style.display = 'none';
-      showPlanStatus('Đã tạo và lưu thực đơn tuần.');
-    }, 100);
-  };
+      const exportBtn = document.getElementById("exportBtn");
+      const shoppingBtn = document.getElementById("shoppingBtn");
+      if (exportBtn) exportBtn.style.display = "inline-block";
+      if (shoppingBtn) shoppingBtn.style.display = "inline-block";
+      if (loadingEl) loadingEl.style.display = "none";
+      showPlanStatus(currentPlanMode === "day" ? "Đã tạo và lưu gợi ý thực đơn." : "Đã tạo và lưu thực đơn tuần.");
+    }, 60);
+  }
 
-  function renderPlan(plan, calTarget, disease, shouldScroll) {
-    var container = document.getElementById('planContainer');
-    var grid = document.createElement('div');
-    grid.className = 'plan-grid';
+  function renderPlan(plan: DayPlan[], shouldScroll: boolean): void {
+    const container = document.getElementById("planContainer");
+    if (!container) return;
+    const grid = document.createElement("div");
+    grid.className = "plan-grid";
 
-    plan.forEach(function(day, idx) {
-      var dayCard = document.createElement('div');
-      dayCard.className = 'day-card';
+    plan.forEach((day, idx) => {
+      const dayCard = document.createElement("div");
+      dayCard.className = "day-card";
 
-      var dayHead = document.createElement('button');
-      dayHead.type = 'button';
-      dayHead.className = 'day-head';
+      const dayHead = document.createElement("button");
+      dayHead.type = "button";
+      dayHead.className = "day-head";
 
-      var dayName = document.createElement('span');
-      dayName.className = 'day-name';
-      dayName.textContent = DAY_NAMES[idx];
+      const dayName = document.createElement("span");
+      dayName.className = "day-name";
+      dayName.textContent = DAY_NAMES[idx] || `Ngày ${idx + 1}`;
 
-      var dayCal = document.createElement('span');
-      dayCal.className = 'day-cal';
-      dayCal.textContent = Math.round(day.kcal) + ' kcal tham khảo';
+      const dayCal = document.createElement("span");
+      dayCal.className = "day-cal";
+      dayCal.textContent = Math.round(day.kcal) + " kcal tham khảo";
 
-      var dayToggle = document.createElement('span');
-      dayToggle.className = 'day-toggle';
-      dayToggle.textContent = '▼';
+      const dayToggle = document.createElement("span");
+      dayToggle.className = "day-toggle";
+      dayToggle.textContent = "▼";
 
       dayHead.appendChild(dayName);
       dayHead.appendChild(dayCal);
       dayHead.appendChild(dayToggle);
 
-      var dayBody = document.createElement('div');
-      dayBody.className = 'day-body';
+      const dayBody = document.createElement("div");
+      dayBody.className = "day-body";
 
-      dayHead.addEventListener('click', function() {
-        dayHead.classList.toggle('collapsed');
-        dayBody.classList.toggle('collapsed');
+      dayHead.addEventListener("click", () => {
+        dayHead.classList.toggle("collapsed");
+        dayBody.classList.toggle("collapsed");
       });
 
-      day.meals.forEach(function(m) {
+      day.meals.forEach((m) => {
         if (!m.items || m.items.length === 0) return;
-        var row = document.createElement('div');
-        row.className = 'meal-row';
+        const row = document.createElement("div");
+        row.className = "meal-row";
 
-        var label = document.createElement('span');
-        label.className = 'meal-lbl';
-        label.textContent = MEAL_VI[m.meal] || '🍿 Phụ';
+        const label = document.createElement("span");
+        label.className = "meal-lbl";
+        label.textContent = MEAL_VI[m.meal] || "🍿 Phụ";
 
-        var itemsWrap = document.createElement('div');
-        itemsWrap.className = 'meal-items';
+        const itemsWrap = document.createElement("div");
+        itemsWrap.className = "meal-items";
 
-        m.items.forEach(function(item) {
-          var link = document.createElement('a');
-          link.className = 'meal-badge';
-          link.href = '/mon-an/' + item.slug;
+        m.items.forEach((item) => {
+          const link = document.createElement("a");
+          link.className = "meal-badge";
+          link.href = "/mon-an/" + item.slug;
           link.textContent = item.name;
 
-          var small = document.createElement('small');
-          small.textContent = '(' + Math.round(item.kcal) + ' kcal)';
+          const small = document.createElement("small");
+          small.textContent = "(" + Math.round(item.kcal) + " kcal)";
           link.appendChild(small);
           itemsWrap.appendChild(link);
         });
@@ -457,13 +615,14 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
         dayBody.appendChild(row);
       });
 
-      var total = document.createElement('div');
-      total.className = 'day-total';
-      total.textContent = 'Ước tính tham khảo: ' +
-        'Đạm ' + day.protein.toFixed(0) + 'g · ' +
-        'Béo ' + day.fat.toFixed(0) + 'g · ' +
-        'Carb ' + day.carb.toFixed(0) + 'g · ' +
-        'Xơ ' + day.fiber.toFixed(0) + 'g';
+      const total = document.createElement("div");
+      total.className = "day-total";
+      total.textContent =
+        "Ước tính tham khảo: " +
+        "Đạm " + day.protein.toFixed(0) + "g · " +
+        "Béo " + day.fat.toFixed(0) + "g · " +
+        "Carb " + day.carb.toFixed(0) + "g · " +
+        "Xơ " + day.fiber.toFixed(0) + "g";
 
       dayBody.appendChild(total);
       dayCard.appendChild(dayHead);
@@ -473,50 +632,53 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
     container.replaceChildren(grid);
     if (shouldScroll) {
-      container.scrollIntoView({ behavior:'smooth', block:'start' });
+      container.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  function renderWeekSummary(totals) {
-    var summary = document.getElementById('weekSummary');
+  function renderWeekSummary(totals: WeekTotals | null): void {
+    const summary = document.getElementById("weekSummary");
+    if (!summary) return;
     if (!totals) {
       summary.replaceChildren();
-      summary.style.display = 'none';
+      summary.style.display = "none";
       return;
     }
 
-    var avg = {
+    const avg = {
       kcal: totals.kcal / 7,
       protein: totals.protein / 7,
       fat: totals.fat / 7,
       carb: totals.carb / 7,
-      fiber: totals.fiber / 7
+      fiber: totals.fiber / 7,
     };
-    var header = document.createElement('div');
-    header.className = 'ws-header';
-    header.textContent = '📊 Tổng kết tuần (tham khảo)';
+    const header = document.createElement("div");
+    header.className = "ws-header";
+    header.textContent = "📊 Tổng kết tuần (tham khảo)";
 
-    var grid = document.createElement('div');
-    grid.className = 'ws-grid';
+    const grid = document.createElement("div");
+    grid.className = "ws-grid";
 
-    [
-      ['🔥 ' + Math.round(avg.kcal), 'kcal/ngày (TB)'],
-      ['🥩 ' + avg.protein.toFixed(0) + 'g', 'Đạm/ngày'],
-      ['🧈 ' + avg.fat.toFixed(0) + 'g', 'Béo/ngày'],
-      ['🌾 ' + avg.carb.toFixed(0) + 'g', 'Carb/ngày'],
-      ['🌱 ' + avg.fiber.toFixed(0) + 'g', 'Xơ/ngày'],
-      ['🗓️ 7 ngày', Math.round(totals.kcal) + ' tổng kcal ước tính']
-    ].forEach(function(entry) {
-      var item = document.createElement('div');
-      item.className = 'ws-item';
+    const entries: Array<[string, string]> = [
+      ["🔥 " + Math.round(avg.kcal), "kcal/ngày (TB)"],
+      ["🥩 " + avg.protein.toFixed(0) + "g", "Đạm/ngày"],
+      ["🧈 " + avg.fat.toFixed(0) + "g", "Béo/ngày"],
+      ["🌾 " + avg.carb.toFixed(0) + "g", "Carb/ngày"],
+      ["🌱 " + avg.fiber.toFixed(0) + "g", "Xơ/ngày"],
+      ["🗓️ 7 ngày", Math.round(totals.kcal) + " tổng kcal ước tính"],
+    ];
 
-      var val = document.createElement('div');
-      val.className = 'ws-val';
-      val.textContent = entry[0];
+    entries.forEach(([valText, lblText]) => {
+      const item = document.createElement("div");
+      item.className = "ws-item";
 
-      var lbl = document.createElement('div');
-      lbl.className = 'ws-lbl';
-      lbl.textContent = entry[1];
+      const val = document.createElement("div");
+      val.className = "ws-val";
+      val.textContent = valText;
+
+      const lbl = document.createElement("div");
+      lbl.className = "ws-lbl";
+      lbl.textContent = lblText;
 
       item.appendChild(val);
       item.appendChild(lbl);
@@ -524,108 +686,113 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     });
 
     summary.replaceChildren(header, grid);
-    summary.style.display = 'block';
+    summary.style.display = currentPlanMode === "day" ? "none" : "block";
   }
 
-  function renderTip(disease, dietMode) {
-    var $tip = document.getElementById('healthTip');
-    $tip.replaceChildren();
+  function renderTip(disease: string, dietMode: string): void {
+    const tipEl = document.getElementById("healthTip");
+    if (!tipEl) return;
+    tipEl.replaceChildren();
 
-    var fragments = [];
+    const fragments: string[] = [];
     if (disease && SAFETY_GROUPS[disease]) {
-      fragments.push('Nhóm "' + SAFETY_GROUPS[disease] + '" cần hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi áp dụng thực đơn nhiều ngày.');
+      fragments.push(
+        `Nhóm "${SAFETY_GROUPS[disease]}" cần hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi áp dụng thực đơn nhiều ngày.`
+      );
     }
     if (dietMode) {
-      var tips = {
-        'it-natri':'Nếu bạn đang ưu tiên ít natri, hãy xem kết quả như gợi ý tham khảo và kiểm tra lại khi có bệnh nền hoặc cần theo dõi riêng.',
-        'it-mo':'Nếu bạn đang ưu tiên ít chất béo bão hòa, hãy xem kết quả như gợi ý tham khảo, không phải hướng dẫn cá thể hóa.',
-        'nhieu-xo':'Nếu bạn đang ưu tiên nhiều chất xơ, hãy xem kết quả như gợi ý tham khảo và điều chỉnh cùng chuyên gia nếu có bệnh tiêu hóa, thận hoặc đái tháo đường.',
-        'it-do-ngot':'Nếu bạn đang ưu tiên ít đường, hãy xem kết quả như gợi ý tham khảo và hỏi bác sĩ/chuyên gia khi đang theo dõi đường huyết hoặc dùng thuốc.'
+      const tips: Record<string, string> = {
+        "it-natri": "Nếu bạn đang ưu tiên ít natri, hãy xem kết quả như gợi ý tham khảo và kiểm tra lại khi có bệnh nền hoặc cần theo dõi riêng.",
+        "it-mo": "Nếu bạn đang ưu tiên ít chất béo bão hòa, hãy xem kết quả như gợi ý tham khảo, không phải hướng dẫn cá thể hóa.",
+        "nhieu-xo": "Nếu bạn đang ưu tiên nhiều chất xơ, hãy xem kết quả như gợi ý tham khảo và điều chỉnh cùng chuyên gia nếu có bệnh tiêu hóa, thận hoặc đái tháo đường.",
+        "it-do-ngot": "Nếu bạn đang ưu tiên ít đường, hãy xem kết quả như gợi ý tham khảo và hỏi bác sĩ/chuyên gia khi đang theo dõi đường huyết hoặc dùng thuốc.",
       };
       if (tips[dietMode]) fragments.push(tips[dietMode]);
     }
 
-    fragments.push('Không tự đổi thuốc, insulin, lợi tiểu hoặc chế độ ăn đang theo dõi dựa vào trang này.');
+    fragments.push("Không tự đổi thuốc, insulin, lợi tiểu hoặc chế độ ăn đang theo dõi dựa vào trang này.");
 
-    if (fragments.length === 0) {
-      $tip.style.display = 'none';
-      return;
-    }
+    const title = document.createElement("h3");
+    title.textContent = "💡 Lưu ý an toàn";
+    tipEl.appendChild(title);
 
-    var title = document.createElement('h3');
-    title.textContent = '💡 Lưu ý an toàn';
-    $tip.appendChild(title);
-
-    fragments.forEach(function(text) {
-      var p = document.createElement('p');
+    fragments.forEach((text) => {
+      const p = document.createElement("p");
       p.textContent = text;
-      $tip.appendChild(p);
+      tipEl.appendChild(p);
     });
 
-    $tip.style.display = 'block';
+    tipEl.style.display = "block";
   }
 
-  function renderEmptyState(message) {
-    var container = document.getElementById('planContainer');
-    var empty = document.createElement('div');
-    empty.className = 'empty';
+  function renderEmptyState(message: string): void {
+    const container = document.getElementById("planContainer");
+    if (!container) return;
+    const empty = document.createElement("div");
+    empty.className = "empty";
     empty.textContent = message;
     container.replaceChildren(empty);
   }
 
-  function showPlanStatus(message, isWarn) {
-    var statusEl = document.getElementById('planStatus');
+  function showPlanStatus(message: string, isWarn = false): void {
+    const statusEl = document.getElementById("planStatus");
     if (!statusEl) return;
     statusEl.textContent = message;
-    statusEl.classList.toggle('is-warn', Boolean(isWarn));
+    statusEl.classList.toggle("is-warn", isWarn);
     statusEl.hidden = false;
   }
 
-  function ensureCalTargetOption(kcalVal, labelText) {
-    var select = document.getElementById('calTarget');
+  function ensureCalTargetOption(kcalVal: number, labelText?: string): void {
+    const select = document.getElementById("calTarget") as HTMLSelectElement | null;
     if (!select || !Number.isFinite(kcalVal) || kcalVal <= 0) return;
-    var valStr = String(Math.round(kcalVal));
-    var existing = Array.from(select.options).find(function(opt) { return opt.value === valStr; });
+    const valStr = String(Math.round(kcalVal));
+    const existing = Array.from(select.options).find((opt) => opt.value === valStr);
     if (!existing) {
-      var opt = document.createElement('option');
+      const opt = document.createElement("option");
       opt.value = valStr;
-      opt.textContent = valStr + ' kcal — ' + (labelText || 'Mục tiêu đã lưu');
+      opt.textContent = valStr + " kcal — " + (labelText || "Mục tiêu đã lưu");
       select.insertBefore(opt, select.firstChild);
     }
   }
 
-  function applySavedTarget() {
+  function applySavedTarget(): number | null {
     try {
-      var raw = localStorage.getItem('ddv_targets_v1') || localStorage.getItem('mt-target-v2');
+      const raw = localStorage.getItem("ddv_targets_v1") || localStorage.getItem("mt-target-v2");
       if (!raw) return null;
-      var parsed = JSON.parse(raw);
-      var kcal = Number(parsed && parsed.kcal);
+      const parsed = JSON.parse(raw) as { kcal?: number };
+      const kcal = Number(parsed?.kcal);
       if (!Number.isFinite(kcal) || kcal <= 0) return null;
-      var rounded = Math.round(kcal);
-      ensureCalTargetOption(rounded, 'Mục tiêu của bạn');
-      var select = document.getElementById('calTarget');
+      const rounded = Math.round(kcal);
+      ensureCalTargetOption(rounded, "Mục tiêu của bạn");
+      const select = document.getElementById("calTarget") as HTMLSelectElement | null;
       if (select) select.value = String(rounded);
       return rounded;
-    } catch(e) {
+    } catch {
       return null;
     }
   }
 
-  function restoreSavedPlan() {
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null'); } catch(e) {}
+  function restoreSavedPlan(): boolean {
+    let saved: SavedPlan | null = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || "null") as SavedPlan | null;
+    } catch {
+      saved = null;
+    }
     if (!saved || !Array.isArray(saved.days) || saved.days.length === 0) return false;
 
-    var recipeBySlug = {};
-    RECIPES.forEach(function(r) { recipeBySlug[r.slug] = r; });
+    const recipeBySlug = new Map<string, PlanRecipe>();
+    RECIPES.forEach((r) => recipeBySlug.set(r.slug, r));
 
-    var weekTotals = { kcal:0, protein:0, fat:0, carb:0, fiber:0 };
-    var restoredPlan = saved.days.map(function(day) {
-      var dayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+    const weekTotals: WeekTotals = { kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
+    const restoredPlan: DayPlan[] = saved.days.map((day) => {
+      const dayPlan: DayPlan = { meals: [], kcal: 0, protein: 0, fat: 0, carb: 0, fiber: 0 };
       if (Array.isArray(day.meals) && day.meals.length > 0) {
-        day.meals.forEach(function(m) {
-          var items = (m.slugs || []).map(function(s) { return recipeBySlug[s]; }).filter(Boolean);
-          items.forEach(function(item) {
+        day.meals.forEach((m) => {
+          const items = (m.slugs || [])
+            .map((s) => recipeBySlug.get(s))
+            .filter((r): r is PlanRecipe => Boolean(r));
+          items.forEach((item) => {
             dayPlan.kcal += item.kcal || 0;
             dayPlan.protein += item.protein || 0;
             dayPlan.fat += item.fat || 0;
@@ -633,13 +800,15 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
             dayPlan.fiber += item.fiber || 0;
           });
           if (items.length > 0) {
-            dayPlan.meals.push({ meal: m.meal || 'phu', items: items, target: m.target || 0 });
+            dayPlan.meals.push({ meal: m.meal || "phu", items, target: m.target || 0 });
           }
         });
       } else if (Array.isArray(day.recipeSlugs) && day.recipeSlugs.length > 0) {
-        var items = day.recipeSlugs.map(function(s) { return recipeBySlug[s]; }).filter(Boolean);
-        items.forEach(function(item, idx) {
-          var mealKey = MEAL_KEYS[idx] || 'phu';
+        const items = day.recipeSlugs
+          .map((s) => recipeBySlug.get(s))
+          .filter((r): r is PlanRecipe => Boolean(r));
+        items.forEach((item, idx) => {
+          const mealKey: MealSlot = MEAL_KEYS[idx] || "phu";
           dayPlan.kcal += item.kcal || 0;
           dayPlan.protein += item.protein || 0;
           dayPlan.fat += item.fat || 0;
@@ -657,153 +826,194 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       return dayPlan;
     });
 
-    if (restoredPlan.every(function(d) { return d.meals.length === 0; })) return false;
+    if (restoredPlan.every((d) => d.meals.length === 0)) return false;
 
     currentPlan = saved;
     if (saved.calTarget) {
-      ensureCalTargetOption(Number(saved.calTarget), 'Mốc đã lưu');
-      var calEl = document.getElementById('calTarget');
+      ensureCalTargetOption(Number(saved.calTarget), "Mốc đã lưu");
+      const calEl = document.getElementById("calTarget") as HTMLSelectElement | null;
       if (calEl) calEl.value = String(Math.round(Number(saved.calTarget)));
     }
     if (saved.disease !== undefined) {
-      var disEl = document.getElementById('diseaseFilter');
-      if (disEl) disEl.value = saved.disease || '';
+      const disEl = document.getElementById("diseaseFilter") as HTMLSelectElement | null;
+      if (disEl) disEl.value = saved.disease || "";
     }
     if (saved.bfastMode) {
-      var bfEl = document.getElementById('breakfastMode');
+      const bfEl = document.getElementById("breakfastMode") as HTMLSelectElement | null;
       if (bfEl) bfEl.value = saved.bfastMode;
     }
     if (saved.dietMode !== undefined) {
-      var dietEl = document.getElementById('dietMode');
-      if (dietEl) dietEl.value = saved.dietMode || '';
+      const dietEl = document.getElementById("dietMode") as HTMLSelectElement | null;
+      if (dietEl) dietEl.value = saved.dietMode || "";
     }
 
-    renderPlan(restoredPlan, saved.calTarget || 2000, saved.disease || '', false);
+    renderPlan(restoredPlan, false);
     renderWeekSummary(weekTotals);
-    renderTip(saved.disease || '', saved.dietMode || '');
+    renderTip(saved.disease || "", saved.dietMode || "");
 
-    document.getElementById('exportBtn').style.display = 'inline-block';
-    document.getElementById('shoppingBtn').style.display = 'inline-block';
-    showPlanStatus('Đã khôi phục thực đơn tuần đã lưu gần nhất.');
+    const exportBtn = document.getElementById("exportBtn");
+    const shoppingBtn = document.getElementById("shoppingBtn");
+    if (exportBtn) exportBtn.style.display = "inline-block";
+    if (shoppingBtn) shoppingBtn.style.display = "inline-block";
+    showPlanStatus("Đã khôi phục thực đơn tuần đã lưu gần nhất.");
     return true;
   }
 
-  window.exportPlan = function() {
-    var text = '🗓️ THỰC ĐƠN TUẦN\n';
-    text += 'Ngày: ' + new Date().toLocaleDateString('vi-VN') + '\n';
-    text += 'Mốc năng lượng tham khảo: ' + document.getElementById('calTarget').value + ' kcal/ngày\n';
+  function downloadPlanFallback(text: string): void {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "thuc-don-tuan.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showPlanStatus("✅ Đã tải xuống tệp thuc-don-tuan.txt.");
+  }
 
-    if (document.getElementById('diseaseFilter').value) {
-      text += 'Nhóm cần hỏi chuyên môn: ' + document.getElementById('diseaseFilter').options[document.getElementById('diseaseFilter').selectedIndex].text + '\n';
+  function exportPlan(): void {
+    const calEl = document.getElementById("calTarget") as HTMLSelectElement | null;
+    const disEl = document.getElementById("diseaseFilter") as HTMLSelectElement | null;
+
+    let text = "🗓️ THỰC ĐƠN TUẦN\n";
+    text += "Ngày: " + new Date().toLocaleDateString("vi-VN") + "\n";
+    text += "Mốc năng lượng tham khảo: " + (calEl?.value || "2000") + " kcal/ngày\n";
+
+    if (disEl?.value && disEl.selectedIndex >= 0) {
+      text += "Nhóm cần hỏi chuyên môn: " + disEl.options[disEl.selectedIndex].text + "\n";
     }
-    text += 'Lưu ý: đây là khung tham khảo, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.\n';
-    text += '━━━━━━━━━━━━━━━━\n\n';
+    text += "Lưu ý: đây là khung tham khảo, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.\n";
+    text += "━━━━━━━━━━━━━━━━\n\n";
 
-    var cards = document.querySelectorAll('.day-card');
-    cards.forEach(function(card, idx) {
-      text += DAY_NAMES[idx] + '\n';
-      var rows = card.querySelectorAll('.meal-row');
-      rows.forEach(function(row) {
-        var lbl = row.querySelector('.meal-lbl');
-        var items = row.querySelectorAll('.meal-badge');
+    const cards = document.querySelectorAll<HTMLElement>(".day-card");
+    cards.forEach((card, idx) => {
+      if (card.style.display === "none") return;
+      text += (DAY_NAMES[idx] || `Ngày ${idx + 1}`) + "\n";
+      const rows = card.querySelectorAll<HTMLElement>(".meal-row");
+      rows.forEach((row) => {
+        const lbl = row.querySelector<HTMLElement>(".meal-lbl");
+        const items = row.querySelectorAll<HTMLElement>(".meal-badge");
         if (lbl) {
-          var names = [];
-          items.forEach(function(item) { names.push(item.textContent.trim()); });
-          text += '  ' + lbl.textContent.trim() + ': ' + names.join(', ') + '\n';
+          const names: string[] = [];
+          items.forEach((item) => names.push((item.textContent || "").trim()));
+          text += "  " + (lbl.textContent || "").trim() + ": " + names.join(", ") + "\n";
         }
       });
-      var total = card.querySelector('.day-total');
-      if (total) text += '  ' + total.textContent.trim() + '\n';
-      text += '\n';
+      const total = card.querySelector<HTMLElement>(".day-total");
+      if (total) text += "  " + (total.textContent || "").trim() + "\n";
+      text += "\n";
     });
 
-    // Copy to clipboard
-    navigator.clipboard.writeText(text).then(function() {
-      showPlanStatus('✅ Đã sao chép thực đơn! Dán vào ghi chú hoặc chat.');
-    }).catch(function() {
-      // Fallback: create temp textarea
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showPlanStatus('✅ Đã sao chép thực đơn!');
-    });
-  };
-
-  window.openShoppingFromPlan = function() {
-    if (!currentPlan) {
-      try { currentPlan = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || 'null'); } catch(e) {}
-    }
-    if (!currentPlan) {
-      showPlanStatus('Hãy tạo thực đơn tuần trước.', true);
-      return;
-    }
-    window.location.href = '/cong-cu/danh-sach-di-cho?from=week-plan';
-  };
-
-  document.getElementById('generatePlanBtn')?.addEventListener('click', window.generatePlan);
-  document.getElementById('exportBtn')?.addEventListener('click', window.exportPlan);
-  document.getElementById('shoppingBtn')?.addEventListener('click', window.openShoppingFromPlan);
-
-  // Mode switching (?mode=week | ?mode=day)
-  var currentPlanMode = 'week';
-  var modeTabs = Array.from(document.querySelectorAll('.plan-mode-tab'));
-  function setPlanMode(mode, syncUrl) {
-    currentPlanMode = mode === 'day' ? 'day' : 'week';
-    modeTabs.forEach(function(btn) {
-      var active = btn.getAttribute('data-mode') === currentPlanMode;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-    });
-    var genBtn = document.getElementById('generatePlanBtn');
-    if (genBtn) genBtn.textContent = currentPlanMode === 'day' ? 'Gợi ý thực đơn 1 ngày' : 'Tạo thực đơn tuần';
-    var cards = document.querySelectorAll('#planContainer .day-card');
-    cards.forEach(function(card, idx) {
-      card.style.display = (currentPlanMode === 'day' && idx > 0) ? 'none' : '';
-    });
-    var summary = document.getElementById('weekSummary');
-    if (summary && currentPlanMode === 'day') summary.style.display = 'none';
-    if (syncUrl) {
-      var url = new URL(window.location.href);
-      if (currentPlanMode === 'week') url.searchParams.delete('mode');
-      else url.searchParams.set('mode', currentPlanMode);
-      window.history.replaceState({}, '', url.toString());
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          showPlanStatus("✅ Đã sao chép thực đơn! Dán vào ghi chú hoặc chat.");
+        })
+        .catch(() => {
+          downloadPlanFallback(text);
+        });
+    } else {
+      downloadPlanFallback(text);
     }
   }
-  modeTabs.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      setPlanMode(btn.getAttribute('data-mode') || 'week', true);
+
+  function openShoppingFromPlan(): void {
+    if (!currentPlan) {
+      try {
+        currentPlan = JSON.parse(localStorage.getItem(PLAN_STORAGE_KEY) || "null") as SavedPlan | null;
+      } catch {
+        currentPlan = null;
+      }
+    }
+    if (!currentPlan) {
+      showPlanStatus("Hãy tạo thực đơn tuần trước.", true);
+      return;
+    }
+    window.location.href = "/cong-cu/danh-sach-di-cho?from=week-plan";
+  }
+
+  const modeTabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".plan-mode-tab"));
+  function setPlanMode(mode: string, syncUrl: boolean): void {
+    currentPlanMode = mode === "day" ? "day" : "week";
+    modeTabs.forEach((btn) => {
+      const active = btn.getAttribute("data-mode") === currentPlanMode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    const genBtn = document.getElementById("generatePlanBtn");
+    if (genBtn) genBtn.textContent = currentPlanMode === "day" ? "Gợi ý thực đơn 1 ngày" : "Tạo thực đơn tuần";
+    const cards = document.querySelectorAll<HTMLElement>("#planContainer .day-card");
+    cards.forEach((card, idx) => {
+      card.style.display = currentPlanMode === "day" && idx > 0 ? "none" : "";
+    });
+    const summary = document.getElementById("weekSummary");
+    if (summary && summary.childElementCount > 0) {
+      summary.style.display = currentPlanMode === "day" ? "none" : "block";
+    }
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      if (currentPlanMode === "week") url.searchParams.delete("mode");
+      else url.searchParams.set("mode", currentPlanMode);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+
+  modeTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setPlanMode(btn.getAttribute("data-mode") || "week", true);
     });
   });
 
-  // URL params: ?mode=day, ?dis=<key>, ?add=recipe:<slug>
-  var urlParams = new URLSearchParams(window.location.search);
-  var disParam = urlParams.get('dis');
-  if (disParam) {
-    var disEl = document.getElementById('diseaseFilter');
-    if (disEl && Array.from(disEl.options).some(function(o) { return o.value === disParam; })) {
-      disEl.value = disParam;
+  document.getElementById("generatePlanBtn")?.addEventListener("click", () => {
+    void generatePlan();
+  });
+  document.getElementById("exportBtn")?.addEventListener("click", exportPlan);
+  document.getElementById("shoppingBtn")?.addEventListener("click", openShoppingFromPlan);
+
+  const win = window as unknown as {
+    generatePlan?: () => Promise<void>;
+    exportPlan?: () => void;
+    openShoppingFromPlan?: () => void;
+  };
+  win.generatePlan = generatePlan;
+  win.exportPlan = exportPlan;
+  win.openShoppingFromPlan = openShoppingFromPlan;
+
+  async function initPlanner(): Promise<void> {
+    const urlParams = new URLSearchParams(window.location.search);
+    const disParam = urlParams.get("dis");
+    if (disParam) {
+      const disEl = document.getElementById("diseaseFilter") as HTMLSelectElement | null;
+      if (disEl && Array.from(disEl.options).some((o) => o.value === disParam)) {
+        disEl.value = disParam;
+      }
+    }
+
+    applySavedTarget();
+    setPlanMode(urlParams.get("mode") || "week", false);
+
+    const ok = await ensureRecipesLoaded();
+    if (!ok) return;
+
+    const restored = restoreSavedPlan();
+    const addParam = urlParams.get("add");
+    if (addParam && addParam.startsWith("recipe:")) {
+      const addSlug = addParam.slice("recipe:".length).trim();
+      const foundRecipe = RECIPES.find((r) => r.slug === addSlug);
+      if (foundRecipe) {
+        showPlanStatus(`Đã nhận món "${foundRecipe.name}" từ trang chi tiết. Nhấn Tạo thực đơn để cập nhật.`);
+      }
+    }
+
+    setPlanMode(urlParams.get("mode") || "week", false);
+    if (!restored && urlParams.get("mode") === "day") {
+      await generatePlan();
     }
   }
 
-  applySavedTarget();
-  var restored = restoreSavedPlan();
-  var addParam = urlParams.get('add');
-  if (addParam && addParam.indexOf('recipe:') === 0) {
-    var addSlug = addParam.slice('recipe:'.length).trim();
-    var foundRecipe = RECIPES.find(function(r) { return r.slug === addSlug; });
-    if (foundRecipe) {
-      showPlanStatus('Đã nhận món "' + foundRecipe.name + '" từ trang chi tiết. Nhấn Tạo thực đơn để cập nhật.');
-    }
-  }
-  setPlanMode(urlParams.get('mode') || 'week', false);
-  if (!restored && urlParams.get('mode') === 'day') {
-    window.generatePlan();
-    setTimeout(function() { setPlanMode('day', false); }, 50);
-  }
-})();
+  void initPlanner();
 </script>
 
 <style is:global>
@@ -829,7 +1039,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   /* Plan grid */
   .plan-grid { display:grid; grid-template-columns:1fr; gap:10px; }
   .day-card { background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg); overflow:hidden; box-shadow: var(--shadow-sm); }
-  .day-head { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--brand-light); cursor:pointer; transition:background var(--transition); }
+  .day-head { display:flex; align-items:center; gap:12px; width:100%; border:0; text-align:left; padding:12px 16px; background:var(--brand-light); cursor:pointer; transition:background var(--transition); color:var(--ink); }
   .day-head:hover { background:var(--brand-light2); }
   [data-theme="dark"] .day-head { background:#1a2e21; }
   .day-name { flex:1; font-weight:700; font-size:1rem; }

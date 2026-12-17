@@ -1,21 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { foods } from "../../data/nutrition";
 
 const title = "Tính chất xơ trong ngày";
 const desc = "Ước tính lượng chất xơ từ thực phẩm Việt Nam theo khẩu phần bạn nhập.";
-const fiberFoods = foods
-  .filter((food) => typeof food.nutrients.fiberG === "number" && food.nutrients.fiberG >= 0)
-  .map((food) => ({
-    id: food.id,
-    name: food.name,
-    category: food.category,
-    aliases: food.aliases,
-    fiberPer100g: food.nutrients.fiberG,
-    basis: food.basis,
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name, "vi"));
-const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout title={title} description={desc} canonical="/cong-cu/tinh-chat-xo">
@@ -39,7 +26,9 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
       <div>
         <div class="section-label"><span class="sl-num">1</span> Chọn thực phẩm</div>
         <input id="food-search" class="search-input" type="search" placeholder="Tìm rau, đậu, trái cây, hạt..." autocomplete="off" />
-        <div id="food-list" class="food-list"></div>
+        <div id="food-list" class="food-list">
+          <p class="empty">Đang tải danh sách thực phẩm...</p>
+        </div>
       </div>
       <aside>
         <div class="section-label"><span class="sl-num">2</span> Tổng trong ngày</div>
@@ -59,15 +48,38 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
     </section>
   </main>
 
-  <script is:inline id="fiber-data" type="application/json" set:html={data}></script>
   <script>
     import {
       calculateFiberGoalProgress,
       formatFiberNumber,
     } from "../../lib/fiber-sugar-calculators";
     import { readTargets } from "../../lib/user-store";
-    const foods = JSON.parse(document.getElementById("fiber-data")?.textContent || "[]");
-    const selected: Array<{ food: { id: string; fiberPer100g: number }; grams: number }> = [];
+
+    interface FiberFoodItem {
+      id: string;
+      name: string;
+      category: string;
+      aliases: string[];
+      fiberPer100g: number;
+      basis: string;
+    }
+
+    interface SlimFoodApi {
+      id?: string;
+      slug: string;
+      name: string;
+      category?: string;
+      aliases?: string[];
+      fiber?: number | null;
+      basis?: string;
+      nutrients?: { fiberG?: number | null };
+    }
+
+    let foods: FiberFoodItem[] = [];
+    let isLoading = true;
+    let loadError = false;
+    const selected: Array<{ food: FiberFoodItem; grams: number }> = [];
+
     const list = document.getElementById("food-list");
     const search = document.getElementById("food-search") as HTMLInputElement | null;
     const target = document.getElementById("target-input") as HTMLInputElement | null;
@@ -79,36 +91,58 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
     const fill = document.getElementById("progress-fill");
     const note = document.getElementById("progress-note");
 
-    const normalize = (value: string) =>
+    const normalize = (value: string): string =>
       String(value || "")
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/đ/g, "d");
 
-    function renderFoods() {
+    const escapeHtml = (value: string): string =>
+      String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    function renderFoods(): void {
+      if (!list) return;
+      if (isLoading) {
+        list.innerHTML = '<p class="empty">Đang tải danh sách thực phẩm...</p>';
+        return;
+      }
+      if (loadError) {
+        list.innerHTML =
+          '<div class="empty"><p>Không tải được danh sách thực phẩm. Vui lòng thử lại.</p><button id="retry-fiber-btn" type="button" style="margin-top:10px;">Tải lại</button></div>';
+        document.getElementById("retry-fiber-btn")?.addEventListener("click", () => {
+          void loadFiberFoods();
+        });
+        return;
+      }
+
       const query = normalize(search?.value || "");
       const matches = foods
-        .filter((food: any) =>
+        .filter((food) =>
           normalize([food.name, food.category, ...(food.aliases || [])].join(" ")).includes(query)
         )
         .slice(0, 60);
-      if (!list) return;
+
       list.innerHTML =
         matches
           .map(
-            (food: any) => `
-        <div class="food-row" data-id="${food.id}">
-          <div><strong>${food.name}</strong><small>${food.category} · ${formatFiberNumber(food.fiberPer100g)} g chất xơ/100 g</small></div>
-          <label><input class="grams" type="number" min="1" max="2000" step="1" value="100" aria-label="Khối lượng ${food.name}"> g</label>
+            (food) => `
+        <div class="food-row" data-id="${escapeHtml(food.id)}">
+          <div><strong>${escapeHtml(food.name)}</strong><small>${escapeHtml(food.category)} · ${formatFiberNumber(food.fiberPer100g)} g chất xơ/100 g</small></div>
+          <label><input class="grams" type="number" min="1" max="2000" step="1" value="100" aria-label="Khối lượng ${escapeHtml(food.name)}"> g</label>
           <button class="add-btn" type="button">Thêm</button>
         </div>`
           )
           .join("") || '<p class="empty">Không tìm thấy thực phẩm có dữ liệu chất xơ.</p>';
+
       list.querySelectorAll(".add-btn").forEach((button) =>
         button.addEventListener("click", () => {
           const row = button.closest(".food-row") as HTMLElement | null;
-          const food = foods.find((item: any) => item.id === row?.dataset.id);
+          const food = foods.find((item) => item.id === row?.dataset.id);
           const grams = Number((row?.querySelector(".grams") as HTMLInputElement | null)?.value || 0);
           if (food && grams > 0) selected.push({ food, grams });
           renderTotal();
@@ -116,7 +150,7 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
       );
     }
 
-    function renderTotal() {
+    function renderTotal(): void {
       const progress = calculateFiberGoalProgress(
         selected.map((item) => ({
           fiberPer100g: item.food.fiberPer100g,
@@ -129,14 +163,49 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
       if (note) note.textContent = progress.note;
     }
 
+    async function loadFiberFoods(): Promise<void> {
+      isLoading = true;
+      loadError = false;
+      renderFoods();
+      try {
+        let res = await fetch("/api/foods-slim.json");
+        if (!res.ok) {
+          res = await fetch("/api-foods.json");
+        }
+        if (!res.ok) throw new Error("Failed to fetch fiber foods");
+        const raw = (await res.json()) as SlimFoodApi[];
+        foods = (Array.isArray(raw) ? raw : [])
+          .map((food) => {
+            const fiberVal = food.fiber ?? food.nutrients?.fiberG;
+            if (typeof fiberVal !== "number" || !Number.isFinite(fiberVal) || fiberVal < 0) return null;
+            return {
+              id: food.id || food.slug,
+              name: food.name,
+              category: food.category || "",
+              aliases: Array.isArray(food.aliases) ? food.aliases : [],
+              fiberPer100g: fiberVal,
+              basis: food.basis || "",
+            };
+          })
+          .filter((item): item is FiberFoodItem => Boolean(item))
+          .sort((a, b) => a.name.localeCompare(b.name, "vi"));
+        isLoading = false;
+        renderFoods();
+      } catch {
+        isLoading = false;
+        loadError = true;
+        renderFoods();
+      }
+    }
+
     search?.addEventListener("input", renderFoods);
     target?.addEventListener("input", renderTotal);
     document.getElementById("reset-btn")?.addEventListener("click", () => {
       selected.splice(0);
       renderTotal();
     });
-    renderFoods();
     renderTotal();
+    void loadFiberFoods();
   </script>
 
   <style>
@@ -157,12 +226,12 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
     .sl-num { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:var(--brand-light); color:var(--brand); font-size:.8rem; }
     .search-input { width:100%; margin-bottom:12px; }
     .food-list { display:grid; gap:8px; }
-    .food-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; border:1px solid var(--card-border); border-radius:var(--radius); padding:11px 12px; background:var(--card); }
-    .food-row strong { display:block; font-size:.9rem; }
-    .food-row small { display:block; color:var(--ink-secondary); margin-top:4px; }
-    .food-row label { display:flex; align-items:center; gap:4px; color:var(--ink-secondary); font-size:.82rem; }
-    .grams { width:70px; min-height:36px; padding:6px; }
-    button { min-height:44px; border:0; border-radius:var(--radius); background:var(--brand); color:white; padding:8px 13px; font-weight:700; cursor:pointer; }
+    :global(.food-row) { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:10px; border:1px solid var(--card-border); border-radius:var(--radius); padding:11px 12px; background:var(--card); }
+    :global(.food-row strong) { display:block; font-size:.9rem; }
+    :global(.food-row small) { display:block; color:var(--ink-secondary); margin-top:4px; }
+    :global(.food-row label) { display:flex; align-items:center; gap:4px; color:var(--ink-secondary); font-size:.82rem; }
+    :global(.grams) { width:70px; min-height:36px; padding:6px; border:1px solid var(--card-border); border-radius:var(--radius); background:var(--bg); color:var(--ink); font:inherit; }
+    button, :global(.food-row button), :global(#retry-fiber-btn) { min-height:44px; border:0; border-radius:var(--radius); background:var(--brand); color:white; padding:8px 13px; font-weight:700; cursor:pointer; }
     button:focus-visible { outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent); outline-offset:2px; }
     .total-card { position:sticky; top:88px; text-align:center; }
     .total-number { color:var(--brand); font-size:2.2rem; font-weight:800; }
@@ -173,6 +242,6 @@ const data = JSON.stringify(fiberFoods).replace(/</g, "\\u003c");
     .total-card button { background:transparent; color:var(--brand); border:1px solid var(--brand); }
     .safety-note { display:flex; gap:8px; margin-top:18px; color:var(--ink-secondary); font-size:.88rem; }
     .empty { color:var(--ink-secondary); }
-    @media (max-width:700px) { .target-card, .builder-layout { grid-template-columns:1fr; display:grid; } .total-card { position:static; } .food-row { grid-template-columns:1fr; } .food-row label, .food-row button { width:100%; } .h-text { font-size:1.35rem; } }
+    @media (max-width:700px) { .target-card, .builder-layout { grid-template-columns:1fr; display:grid; } .total-card { position:static; } :global(.food-row) { grid-template-columns:1fr; } :global(.food-row label), :global(.food-row button) { width:100%; } .h-text { font-size:1.35rem; } }
   </style>
 </BaseLayout>

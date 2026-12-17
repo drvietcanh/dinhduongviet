@@ -3,15 +3,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Callout from "../../components/ui/Callout.astro";
-import { recipes } from "../../data/nutrition";
-import { calculateRecipe } from "../../lib/nutrition";
-
-const recipeData = recipes.map((r) => ({
-  slug: r.slug,
-  name: r.name,
-  servingName: r.servingName || "1 suất",
-  nutrients: calculateRecipe(r),
-}));
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
@@ -52,7 +43,7 @@ const breadcrumbs = [
   <section id="cmp-panel-foods" role="tabpanel" aria-labelledby="cmp-tab-foods" class="app-container">
     <div class="search-box">
       <label for="food-search" class="cmp-label">Tìm và thêm thực phẩm (tối đa 4 mục)</label>
-      <input type="text" id="food-search" placeholder="Tìm thực phẩm... (ví dụ: thịt heo, trứng gà, cơm trắng)" autocomplete="off" />
+      <input type="text" id="food-search" placeholder="Đang tải danh sách thực phẩm..." autocomplete="off" />
       <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý thực phẩm"></div>
     </div>
 
@@ -60,7 +51,7 @@ const breadcrumbs = [
 
     <div class="compare-area" id="compare-area" aria-live="polite">
       <div class="empty-state" id="empty-state">
-        <p>Chọn ít nhất 2 thực phẩm để xem bảng so sánh dữ liệu.</p>
+        <p>Đang tải dữ liệu thực phẩm...</p>
       </div>
       <div id="table-area" style="display:none"></div>
     </div>
@@ -71,37 +62,33 @@ const breadcrumbs = [
     <div class="picker-grid">
       <div class="picker-col">
         <label for="meal1">Món 1 <span class="required">*</span></label>
-        <select id="meal1" class="meal-select">
-          <option value="">-- Chọn món --</option>
-          {recipeData.map((r) => <option value={r.slug}>{r.name}</option>)}
+        <select id="meal1" class="meal-select" disabled>
+          <option value="">-- Đang tải danh sách món... --</option>
         </select>
       </div>
       <div class="picker-col">
         <label for="meal2">Món 2 <span class="required">*</span></label>
-        <select id="meal2" class="meal-select">
-          <option value="">-- Chọn món --</option>
-          {recipeData.map((r) => <option value={r.slug}>{r.name}</option>)}
+        <select id="meal2" class="meal-select" disabled>
+          <option value="">-- Đang tải danh sách món... --</option>
         </select>
       </div>
       <div class="picker-col">
         <label for="meal3">Món 3</label>
-        <select id="meal3" class="meal-select">
-          <option value="">-- Không chọn --</option>
-          {recipeData.map((r) => <option value={r.slug}>{r.name}</option>)}
+        <select id="meal3" class="meal-select" disabled>
+          <option value="">-- Đang tải danh sách món... --</option>
         </select>
       </div>
       <div class="picker-col">
         <label for="meal4">Món 4</label>
-        <select id="meal4" class="meal-select">
-          <option value="">-- Không chọn --</option>
-          {recipeData.map((r) => <option value={r.slug}>{r.name}</option>)}
+        <select id="meal4" class="meal-select" disabled>
+          <option value="">-- Đang tải danh sách món... --</option>
         </select>
       </div>
     </div>
 
     <div id="meal-results" aria-live="polite">
       <div class="empty-state">
-        <p>Chọn ít nhất 2 món ăn ở trên để xem bảng so sánh dữ liệu.</p>
+        <p>Đang tải dữ liệu món ăn...</p>
       </div>
     </div>
   </section>
@@ -120,9 +107,58 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <script is:inline id="recipe-data" type="application/json" set:html={JSON.stringify(recipeData)}></script>
-
   <script>
+    interface CompareFood {
+      id: string;
+      slug: string;
+      name: string;
+      category?: string;
+      aliases?: string[];
+      nutrients: Record<string, number | null | undefined>;
+    }
+
+    interface SlimFoodRecord {
+      id?: string;
+      slug: string;
+      name: string;
+      category?: string;
+      aliases?: string[];
+      kcal?: number | null;
+      protein?: number | null;
+      carb?: number | null;
+      fat?: number | null;
+      satFat?: number | null;
+      fiber?: number | null;
+      sugar?: number | null;
+      cholesterol?: number | null;
+      sodium?: number | null;
+      potassium?: number | null;
+      calcium?: number | null;
+      iron?: number | null;
+    }
+
+    interface CompareRecipe {
+      slug: string;
+      name: string;
+      servingName: string;
+      nutrients: Record<string, number | null | undefined>;
+    }
+
+    interface SlimRecipeRecord {
+      slug: string;
+      name: string;
+      servingName?: string;
+      kcal?: number | null;
+      protein?: number | null;
+      fat?: number | null;
+      carb?: number | null;
+      fiber?: number | null;
+      sugar?: number | null;
+      satFat?: number | null;
+      sodium?: number | null;
+      nutrients?: Record<string, number | null | undefined>;
+    }
+
     // Tab Switching
     const cmpTabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".cmp-tab"));
     const cmpPanels: Record<string, HTMLElement | null> = {
@@ -130,7 +166,7 @@ const breadcrumbs = [
       meals: document.getElementById("cmp-panel-meals"),
     };
 
-    function activateCmpTab(tab: string, syncUrl = true) {
+    function activateCmpTab(tab: string, syncUrl = true): void {
       const target = tab === "meals" ? "meals" : "foods";
       cmpTabs.forEach((btn) => {
         const active = btn.dataset.tab === target;
@@ -146,6 +182,9 @@ const breadcrumbs = [
         else url.searchParams.set("tab", target);
         window.history.replaceState({}, "", url.toString());
       }
+      if (target === "meals") {
+        void loadMealsData();
+      }
     }
 
     cmpTabs.forEach((btn) => {
@@ -156,49 +195,19 @@ const breadcrumbs = [
 
     const params = new URLSearchParams(window.location.search);
     const initialTab = params.get("tab") === "meals" ? "meals" : "foods";
-    activateCmpTab(initialTab, false);
 
-    // ==================== FOODS COMPARISON ====================
-    let foods: any[] = [];
-    let selected: any[] = [];
-    let currentMatches: any[] = [];
-    let currentFocus = -1;
-    const MAX_SLOTS = 4;
-
-    const FOOD_NUTRIENTS = [
-      { key: "energyKcal", label: "Năng lượng", unit: "kcal" },
-      { key: "proteinG", label: "Đạm", unit: "g" },
-      { key: "carbG", label: "Glucid", unit: "g" },
-      { key: "fatG", label: "Chất béo", unit: "g" },
-      { key: "saturatedFatG", label: "Béo bão hòa", unit: "g" },
-      { key: "fiberG", label: "Chất xơ", unit: "g" },
-      { key: "sugarG", label: "Đường", unit: "g" },
-      { key: "cholesterolMg", label: "Cholesterol", unit: "mg" },
-      { key: "sodiumMg", label: "Natri", unit: "mg" },
-      { key: "potassiumMg", label: "Kali", unit: "mg" },
-      { key: "calciumMg", label: "Canxi", unit: "mg" },
-      { key: "ironMg", label: "Sắt", unit: "mg" },
-      { key: "zincMg", label: "Kẽm", unit: "mg" },
-      { key: "phosphorusMg", label: "Phốt pho", unit: "mg" },
-      { key: "vitaminCMg", label: "Vitamin C", unit: "mg" },
-      { key: "vitaminAUg", label: "Vitamin A", unit: "µg" },
-      { key: "folateUg", label: "Folate (B9)", unit: "µg" },
-    ];
-
-    const searchInput = document.getElementById("food-search") as HTMLInputElement;
-    const suggestionsEl = document.getElementById("suggestions")!;
-    const slotContainer = document.getElementById("slot-container")!;
-    const emptyState = document.getElementById("empty-state")!;
-    const tableArea = document.getElementById("table-area")!;
-
-    function createNode(tag: string, className?: string, textValue?: string) {
+    function createNode<K extends keyof HTMLElementTagNameMap>(
+      tag: K,
+      className?: string,
+      textValue?: string
+    ): HTMLElementTagNameMap[K] {
       const node = document.createElement(tag);
       if (className) node.className = className;
-      if (textValue !== undefined && textValue !== null) node.textContent = textValue;
+      if (textValue !== undefined) node.textContent = textValue;
       return node;
     }
 
-    function normalizeText(value: string) {
+    function normalizeText(value: string): string {
       return String(value || "")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -224,185 +233,22 @@ const breadcrumbs = [
       return slugs;
     }
 
-    function findFoodBySlug(slug: string) {
-      const target = String(slug || "").trim();
-      if (!target) return null;
-      return foods.find((f) => f.slug === target || f.id === target) || null;
-    }
-
-    function applyFoodQueryParams() {
-      if (initialTab !== "foods") return;
-      for (const slug of collectSlugParams()) {
-        if (selected.length >= MAX_SLOTS) break;
-        const match = findFoodBySlug(slug);
-        if (match && !selected.some((s) => s.id === match.id)) {
-          selected.push(match);
-        }
-      }
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch("/api-foods.json");
-        if (!res.ok) throw new Error("Failed to fetch foods");
-        const raw = await res.json();
-        foods = raw.sort((a: any, b: any) => a.name.localeCompare(b.name, "vi"));
-        applyFoodQueryParams();
-        renderSlots();
-        renderComparison();
-      } catch {
-        emptyState.querySelector("p")!.textContent = "Không tải được dữ liệu thực phẩm. Vui lòng thử lại sau.";
-      }
-    }
-
-    function getNut(food: any, key: string) {
-      const val = food?.nutrients?.[key];
-      return val === undefined || val === null ? null : val;
-    }
-
-    function getGlycemicLoad(food: any) {
-      const n = food?.nutrients;
-      if (!n) return null;
-      return n.glycemicIndex != null && n.carbG != null ? Math.round((n.glycemicIndex * n.carbG) / 100) : null;
-    }
-
-    function formatVal(v: number | null) {
+    function formatVal(v: number | null): string {
       if (v === null || v === undefined) return "—";
       return Number.isInteger(v) ? String(v) : v.toFixed(1);
     }
 
-    function getSection(key: string) {
-      if (["energyKcal"].includes(key)) return "Năng lượng";
-      if (["proteinG", "carbG", "fatG", "saturatedFatG", "fiberG", "sugarG"].includes(key)) return "Thành phần đa lượng";
-      if (["cholesterolMg", "sodiumMg", "potassiumMg"].includes(key)) return "Khoáng đa lượng";
-      if (["calciumMg", "ironMg", "zincMg", "phosphorusMg"].includes(key)) return "Vi khoáng";
-      return "Vitamin";
-    }
-
-    function addFood(food: any) {
-      if (!food || selected.length >= MAX_SLOTS) return;
-      if (selected.find((s) => s.id === food.id)) return;
-      selected.push(food);
-      searchInput.value = "";
-      currentMatches = [];
-      closeSuggestions();
-      renderSlots();
-      renderComparison();
-    }
-
-    function removeFood(idx: number) {
-      selected.splice(idx, 1);
-      renderSlots();
-      renderComparison();
-    }
-
-    function renderSlots() {
-      slotContainer.replaceChildren();
-      for (let i = 0; i < MAX_SLOTS; i++) {
-        const slot = createNode("div", "slot" + (selected[i] ? " filled" : ""));
-        if (selected[i]) {
-          const name = createNode("span", "food-name", selected[i].name);
-          const removeBtn = createNode("button", "remove-btn", "✕") as HTMLButtonElement;
-          removeBtn.type = "button";
-          removeBtn.setAttribute("aria-label", `Xóa ${selected[i].name}`);
-          removeBtn.addEventListener("click", () => removeFood(i));
-          slot.appendChild(name);
-          slot.appendChild(removeBtn);
-        } else {
-          const placeholder = createNode("span", "placeholder", i === 0 ? "Chọn thực phẩm..." : "...");
-          slot.appendChild(placeholder);
-        }
-        slotContainer.appendChild(slot);
-      }
-    }
-
-    function setSuggestionActive() {
-      const items = suggestionsEl.querySelectorAll(".suggestion-item[data-index]");
-      items.forEach((item, index) => {
-        item.classList.toggle("is-active", index === currentFocus);
-      });
-    }
-
-    function closeSuggestions() {
-      suggestionsEl.classList.remove("open");
-      suggestionsEl.replaceChildren();
-      currentFocus = -1;
-    }
-
-    function renderSuggestions(matches: any[]) {
-      suggestionsEl.replaceChildren();
-      if (!matches.length) {
-        suggestionsEl.appendChild(createNode("div", "suggestion-item suggestion-empty", "Không tìm thấy thực phẩm phù hợp"));
-        suggestionsEl.classList.add("open");
-        currentFocus = -1;
-        return;
-      }
-
-      matches.forEach((food, index) => {
-        const item = createNode("div", "suggestion-item");
-        item.setAttribute("role", "option");
-        item.dataset.id = food.id;
-        item.dataset.index = String(index);
-        item.appendChild(createNode("span", "s-name", food.name));
-        item.appendChild(createNode("span", "s-cat", food.category || ""));
-        item.addEventListener("click", () => addFood(food));
-        suggestionsEl.appendChild(item);
-      });
-
-      suggestionsEl.classList.add("open");
-      currentFocus = -1;
-    }
-
-    function getMatches(query: string) {
-      const q = normalizeText(query);
-      if (!q) return [];
-      const selectedIds = new Set(selected.map((s) => s.id));
-      return foods
-        .filter((f) => {
-          if (selectedIds.has(f.id)) return false;
-          const aliases = Array.isArray(f.aliases) ? f.aliases : [];
-          return normalizeText(f.name).includes(q) || aliases.some((a: string) => normalizeText(a).includes(q));
-        })
-        .slice(0, 10);
-    }
-
-    searchInput?.addEventListener("input", function () {
-      currentMatches = getMatches(this.value);
-      if (!this.value.trim()) {
-        closeSuggestions();
-        return;
-      }
-      renderSuggestions(currentMatches);
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!(e.target as HTMLElement)?.closest(".search-box")) closeSuggestions();
-    });
-
-    searchInput?.addEventListener("keydown", function (e) {
-      const items = suggestionsEl.querySelectorAll(".suggestion-item[data-index]");
-      if (!items.length) return;
-      if (e.key === "ArrowDown") {
-        currentFocus = Math.min(currentFocus + 1, items.length - 1);
-        setSuggestionActive();
-        e.preventDefault();
-      } else if (e.key === "ArrowUp") {
-        currentFocus = Math.max(currentFocus - 1, 0);
-        setSuggestionActive();
-        e.preventDefault();
-      } else if (e.key === "Enter" && currentFocus >= 0 && currentMatches[currentFocus]) {
-        e.preventDefault();
-        addFood(currentMatches[currentFocus]);
-      }
-    });
-
-    function getExtremes(values: Array<number | null>) {
+    function getExtremes(values: Array<number | null>): { max: number | null; min: number | null } {
       const nums = values.filter((v): v is number => v !== null);
       if (!nums.length) return { max: null, min: null };
       return { max: Math.max(...nums), min: Math.min(...nums) };
     }
 
-    function appendValueCell(row: HTMLTableRowElement, value: number | null, comparison: { max: number | null; min: number | null }) {
+    function appendValueCell(
+      row: HTMLTableRowElement,
+      value: number | null,
+      comparison: { max: number | null; min: number | null }
+    ): void {
       const td = document.createElement("td");
       if (value === null) {
         td.textContent = "—";
@@ -427,7 +273,261 @@ const breadcrumbs = [
       row.appendChild(td);
     }
 
-    function renderComparison() {
+    // ==================== FOODS COMPARISON ====================
+    let foods: CompareFood[] = [];
+    let selected: CompareFood[] = [];
+    let currentMatches: CompareFood[] = [];
+    let currentFocus = -1;
+    const MAX_SLOTS = 4;
+
+    const FOOD_NUTRIENTS = [
+      { key: "energyKcal", label: "Năng lượng", unit: "kcal" },
+      { key: "proteinG", label: "Đạm", unit: "g" },
+      { key: "carbG", label: "Glucid", unit: "g" },
+      { key: "fatG", label: "Chất béo", unit: "g" },
+      { key: "saturatedFatG", label: "Béo bão hòa", unit: "g" },
+      { key: "fiberG", label: "Chất xơ", unit: "g" },
+      { key: "sugarG", label: "Đường", unit: "g" },
+      { key: "cholesterolMg", label: "Cholesterol", unit: "mg" },
+      { key: "sodiumMg", label: "Natri", unit: "mg" },
+      { key: "potassiumMg", label: "Kali", unit: "mg" },
+      { key: "calciumMg", label: "Canxi", unit: "mg" },
+      { key: "ironMg", label: "Sắt", unit: "mg" },
+      { key: "zincMg", label: "Kẽm", unit: "mg" },
+      { key: "phosphorusMg", label: "Phốt pho", unit: "mg" },
+      { key: "vitaminCMg", label: "Vitamin C", unit: "mg" },
+      { key: "vitaminAUg", label: "Vitamin A", unit: "µg" },
+      { key: "folateUg", label: "Folate (B9)", unit: "µg" },
+    ];
+
+    const searchInput = document.getElementById("food-search") as HTMLInputElement | null;
+    const suggestionsEl = document.getElementById("suggestions");
+    const slotContainer = document.getElementById("slot-container");
+    const emptyState = document.getElementById("empty-state");
+    const tableArea = document.getElementById("table-area");
+
+    function findFoodBySlug(slug: string): CompareFood | null {
+      const target = String(slug || "").trim();
+      if (!target) return null;
+      return foods.find((f) => f.slug === target || f.id === target) || null;
+    }
+
+    function applyFoodQueryParams(): void {
+      if (initialTab !== "foods") return;
+      for (const slug of collectSlugParams()) {
+        if (selected.length >= MAX_SLOTS) break;
+        const match = findFoodBySlug(slug);
+        if (match && !selected.some((s) => s.id === match.id)) {
+          selected.push(match);
+        }
+      }
+    }
+
+    function mapSlimFood(f: SlimFoodRecord): CompareFood {
+      return {
+        id: f.id || f.slug,
+        slug: f.slug,
+        name: f.name,
+        category: f.category || "",
+        aliases: f.aliases || [],
+        nutrients: {
+          energyKcal: f.kcal ?? null,
+          proteinG: f.protein ?? null,
+          carbG: f.carb ?? null,
+          fatG: f.fat ?? null,
+          saturatedFatG: f.satFat ?? null,
+          fiberG: f.fiber ?? null,
+          sugarG: f.sugar ?? null,
+          cholesterolMg: f.cholesterol ?? null,
+          sodiumMg: f.sodium ?? null,
+          potassiumMg: f.potassium ?? null,
+          calciumMg: f.calcium ?? null,
+          ironMg: f.iron ?? null,
+        },
+      };
+    }
+
+    async function loadFoodsData(): Promise<void> {
+      try {
+        let raw: CompareFood[] = [];
+        const fullRes = await fetch("/api-foods.json");
+        if (fullRes.ok) {
+          raw = (await fullRes.json()) as CompareFood[];
+        } else {
+          const slimRes = await fetch("/api/foods-slim.json");
+          if (!slimRes.ok) throw new Error("Failed to fetch foods");
+          const slimData = (await slimRes.json()) as SlimFoodRecord[];
+          raw = slimData.map(mapSlimFood);
+        }
+        foods = raw.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+        if (searchInput) {
+          searchInput.placeholder = "Tìm thực phẩm... (ví dụ: thịt heo, trứng gà, cơm trắng)";
+        }
+        if (emptyState) {
+          emptyState.replaceChildren(createNode("p", "", "Chọn ít nhất 2 thực phẩm để xem bảng so sánh dữ liệu."));
+        }
+        applyFoodQueryParams();
+        renderSlots();
+        renderComparison();
+      } catch {
+        if (searchInput) searchInput.placeholder = "Không tải được dữ liệu thực phẩm";
+        if (emptyState) {
+          emptyState.replaceChildren();
+          emptyState.appendChild(createNode("p", "", "Không tải được dữ liệu thực phẩm. Vui lòng thử lại sau."));
+          const retry = createNode("button", "cmp-retry-btn", "Thử lại");
+          retry.type = "button";
+          retry.addEventListener("click", () => {
+            void loadFoodsData();
+          });
+          emptyState.appendChild(retry);
+        }
+      }
+    }
+
+    function getNut(food: CompareFood, key: string): number | null {
+      const val = food?.nutrients?.[key];
+      return typeof val === "number" && Number.isFinite(val) ? val : null;
+    }
+
+    function getGlycemicLoad(food: CompareFood): number | null {
+      const n = food?.nutrients;
+      if (!n) return null;
+      return n.glycemicIndex != null && n.carbG != null ? Math.round((n.glycemicIndex * n.carbG) / 100) : null;
+    }
+
+    function getSection(key: string): string {
+      if (["energyKcal"].includes(key)) return "Năng lượng";
+      if (["proteinG", "carbG", "fatG", "saturatedFatG", "fiberG", "sugarG"].includes(key)) return "Thành phần đa lượng";
+      if (["cholesterolMg", "sodiumMg", "potassiumMg"].includes(key)) return "Khoáng đa lượng";
+      if (["calciumMg", "ironMg", "zincMg", "phosphorusMg"].includes(key)) return "Vi khoáng";
+      return "Vitamin";
+    }
+
+    function addFood(food: CompareFood): void {
+      if (!food || selected.length >= MAX_SLOTS) return;
+      if (selected.some((s) => s.id === food.id)) return;
+      selected.push(food);
+      if (searchInput) searchInput.value = "";
+      currentMatches = [];
+      closeSuggestions();
+      renderSlots();
+      renderComparison();
+    }
+
+    function removeFood(idx: number): void {
+      selected.splice(idx, 1);
+      renderSlots();
+      renderComparison();
+    }
+
+    function renderSlots(): void {
+      if (!slotContainer) return;
+      slotContainer.replaceChildren();
+      for (let i = 0; i < MAX_SLOTS; i++) {
+        const slot = createNode("div", "slot" + (selected[i] ? " filled" : ""));
+        if (selected[i]) {
+          const name = createNode("span", "food-name", selected[i].name);
+          const removeBtn = createNode("button", "remove-btn", "✕");
+          removeBtn.type = "button";
+          removeBtn.setAttribute("aria-label", `Xóa ${selected[i].name}`);
+          removeBtn.addEventListener("click", () => removeFood(i));
+          slot.appendChild(name);
+          slot.appendChild(removeBtn);
+        } else {
+          const placeholder = createNode("span", "placeholder", i === 0 ? "Chọn thực phẩm..." : "...");
+          slot.appendChild(placeholder);
+        }
+        slotContainer.appendChild(slot);
+      }
+    }
+
+    function setSuggestionActive(): void {
+      if (!suggestionsEl) return;
+      const items = suggestionsEl.querySelectorAll(".suggestion-item[data-index]");
+      items.forEach((item, index) => {
+        item.classList.toggle("is-active", index === currentFocus);
+      });
+    }
+
+    function closeSuggestions(): void {
+      if (!suggestionsEl) return;
+      suggestionsEl.classList.remove("open");
+      suggestionsEl.replaceChildren();
+      currentFocus = -1;
+    }
+
+    function renderSuggestions(matches: CompareFood[]): void {
+      if (!suggestionsEl) return;
+      suggestionsEl.replaceChildren();
+      if (!matches.length) {
+        suggestionsEl.appendChild(createNode("div", "suggestion-item suggestion-empty", "Không tìm thấy thực phẩm phù hợp"));
+        suggestionsEl.classList.add("open");
+        currentFocus = -1;
+        return;
+      }
+
+      matches.forEach((food, index) => {
+        const item = createNode("div", "suggestion-item");
+        item.setAttribute("role", "option");
+        item.dataset.id = food.id;
+        item.dataset.index = String(index);
+        item.appendChild(createNode("span", "s-name", food.name));
+        item.appendChild(createNode("span", "s-cat", food.category || ""));
+        item.addEventListener("click", () => addFood(food));
+        suggestionsEl.appendChild(item);
+      });
+
+      suggestionsEl.classList.add("open");
+      currentFocus = -1;
+    }
+
+    function getMatches(query: string): CompareFood[] {
+      const q = normalizeText(query);
+      if (!q) return [];
+      const selectedIds = new Set(selected.map((s) => s.id));
+      return foods
+        .filter((f) => {
+          if (selectedIds.has(f.id)) return false;
+          const aliases = Array.isArray(f.aliases) ? f.aliases : [];
+          return normalizeText(f.name).includes(q) || aliases.some((a) => normalizeText(a).includes(q));
+        })
+        .slice(0, 10);
+    }
+
+    searchInput?.addEventListener("input", () => {
+      if (!searchInput) return;
+      currentMatches = getMatches(searchInput.value);
+      if (!searchInput.value.trim()) {
+        closeSuggestions();
+        return;
+      }
+      renderSuggestions(currentMatches);
+    });
+
+    document.addEventListener("click", (e: MouseEvent) => {
+      if (!(e.target as HTMLElement | null)?.closest(".search-box")) closeSuggestions();
+    });
+
+    searchInput?.addEventListener("keydown", (e: KeyboardEvent) => {
+      if (!suggestionsEl) return;
+      const items = suggestionsEl.querySelectorAll(".suggestion-item[data-index]");
+      if (!items.length) return;
+      if (e.key === "ArrowDown") {
+        currentFocus = Math.min(currentFocus + 1, items.length - 1);
+        setSuggestionActive();
+        e.preventDefault();
+      } else if (e.key === "ArrowUp") {
+        currentFocus = Math.max(currentFocus - 1, 0);
+        setSuggestionActive();
+        e.preventDefault();
+      } else if (e.key === "Enter" && currentFocus >= 0 && currentMatches[currentFocus]) {
+        e.preventDefault();
+        addFood(currentMatches[currentFocus]);
+      }
+    });
+
+    function renderComparison(): void {
+      if (!emptyState || !tableArea) return;
       if (selected.length < 2) {
         emptyState.style.display = "";
         tableArea.style.display = "none";
@@ -455,7 +555,7 @@ const breadcrumbs = [
         const section = getSection(nutrient.key);
         if (section !== currentSection) {
           const sectionRow = document.createElement("tr");
-          const sectionCell = createNode("td", "section-label", section) as HTMLTableCellElement;
+          const sectionCell = createNode("td", "section-label", section);
           sectionCell.colSpan = selected.length + 1;
           sectionRow.appendChild(sectionCell);
           tbody.appendChild(sectionRow);
@@ -479,7 +579,7 @@ const breadcrumbs = [
       const glValues = selected.map((food) => getGlycemicLoad(food));
       if (glValues.some((value) => value !== null)) {
         const sectionRow = document.createElement("tr");
-        const sectionCell = createNode("td", "section-label", "Glycemic Load tham khảo") as HTMLTableCellElement;
+        const sectionCell = createNode("td", "section-label", "Glycemic Load tham khảo");
         sectionCell.colSpan = selected.length + 1;
         sectionRow.appendChild(sectionCell);
         tbody.appendChild(sectionRow);
@@ -503,14 +603,15 @@ const breadcrumbs = [
       );
     }
 
-    loadData();
-
     // ==================== MEALS COMPARISON ====================
-    const RECIPES: any[] = JSON.parse(document.getElementById("recipe-data")?.textContent || "[]");
-    const mealSelects = ["meal1", "meal2", "meal3", "meal4"].map(
-      (id) => document.getElementById(id) as HTMLSelectElement
-    );
-    const mealResultsEl = document.getElementById("meal-results")!;
+    let recipes: CompareRecipe[] = [];
+    let mealsLoaded = false;
+    let mealsLoadingPromise: Promise<void> | null = null;
+
+    const mealSelects = ["meal1", "meal2", "meal3", "meal4"]
+      .map((id) => document.getElementById(id) as HTMLSelectElement | null)
+      .filter((el): el is HTMLSelectElement => Boolean(el));
+    const mealResultsEl = document.getElementById("meal-results");
 
     const MEAL_NUTRIENTS = [
       { key: "energyKcal", lbl: "Năng lượng", unit: "kcal" },
@@ -527,16 +628,95 @@ const breadcrumbs = [
       { key: "vitaminCMg", lbl: "Vitamin C", unit: "mg" },
     ];
 
-    function fmtMeal(v: number | null) {
-      if (v === null || !Number.isFinite(v)) return "—";
-      if (v === 0) return "0";
-      return v < 10 ? v.toFixed(1) : String(Math.round(v));
+    function mapRecipeRecord(r: SlimRecipeRecord): CompareRecipe {
+      const nutrients = r.nutrients ?? {
+        energyKcal: r.kcal ?? null,
+        proteinG: r.protein ?? null,
+        fatG: r.fat ?? null,
+        carbG: r.carb ?? null,
+        fiberG: r.fiber ?? null,
+        sugarG: r.sugar ?? null,
+        saturatedFatG: r.satFat ?? null,
+        sodiumMg: r.sodium ?? null,
+      };
+      return {
+        slug: r.slug,
+        name: r.name,
+        servingName: r.servingName || "1 suất",
+        nutrients,
+      };
     }
 
-    function renderMeals() {
+    function populateMealSelects(): void {
+      mealSelects.forEach((sel, idx) => {
+        const frag = document.createDocumentFragment();
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = idx < 2 ? "-- Chọn món --" : "-- Không chọn --";
+        frag.appendChild(placeholder);
+
+        recipes.forEach((r) => {
+          const opt = document.createElement("option");
+          opt.value = r.slug;
+          opt.textContent = r.name;
+          frag.appendChild(opt);
+        });
+
+        sel.replaceChildren(frag);
+        sel.disabled = false;
+      });
+    }
+
+    async function loadMealsData(): Promise<void> {
+      if (mealsLoaded) return;
+      if (mealsLoadingPromise) return mealsLoadingPromise;
+
+      mealsLoadingPromise = (async () => {
+        try {
+          let res = await fetch("/api-recipes.json");
+          if (!res.ok) {
+            res = await fetch("/api/recipes-slim.json");
+          }
+          if (!res.ok) throw new Error("Failed to fetch recipes");
+          const raw = (await res.json()) as SlimRecipeRecord[];
+          recipes = (Array.isArray(raw) ? raw : []).map(mapRecipeRecord);
+          mealsLoaded = true;
+          populateMealSelects();
+
+          if (initialTab === "meals") {
+            const mealSlugs = collectSlugParams();
+            mealSlugs.slice(0, 4).forEach((slug, idx) => {
+              if (mealSelects[idx] && recipes.some((r) => r.slug === slug)) {
+                mealSelects[idx].value = slug;
+              }
+            });
+          }
+          renderMeals();
+        } catch {
+          mealsLoadingPromise = null;
+          if (mealResultsEl) {
+            mealResultsEl.replaceChildren();
+            const errBox = createNode("div", "empty-state");
+            errBox.appendChild(createNode("p", "", "Không tải được danh sách món ăn. Vui lòng thử lại sau."));
+            const retry = createNode("button", "cmp-retry-btn", "Thử lại");
+            retry.type = "button";
+            retry.addEventListener("click", () => {
+              void loadMealsData();
+            });
+            errBox.appendChild(retry);
+            mealResultsEl.appendChild(errBox);
+          }
+        }
+      })();
+
+      return mealsLoadingPromise;
+    }
+
+    function renderMeals(): void {
+      if (!mealResultsEl) return;
       const chosen = mealSelects
-        .map((sel) => RECIPES.find((r) => r.slug === sel.value))
-        .filter((r): r is any => Boolean(r));
+        .map((sel) => recipes.find((r) => r.slug === sel.value))
+        .filter((r): r is CompareRecipe => Boolean(r));
 
       mealResultsEl.replaceChildren();
       if (chosen.length < 2) {
@@ -586,17 +766,14 @@ const breadcrumbs = [
       );
     }
 
-    if (initialTab === "meals") {
-      const mealSlugs = collectSlugParams();
-      mealSlugs.slice(0, 4).forEach((slug, idx) => {
-        if (mealSelects[idx] && RECIPES.some((r) => r.slug === slug)) {
-          mealSelects[idx].value = slug;
-        }
-      });
-    }
-
     mealSelects.forEach((sel) => sel.addEventListener("change", renderMeals));
-    renderMeals();
+
+    activateCmpTab(initialTab, false);
+    renderSlots();
+    void loadFoodsData();
+    if (initialTab === "meals") {
+      void loadMealsData();
+    }
   </script>
 </BaseLayout>
 
@@ -622,6 +799,17 @@ const breadcrumbs = [
     background: var(--brand);
     border-color: var(--brand);
     color: var(--on-brand, #ffffff);
+  }
+  .cmp-retry-btn {
+    margin-top: 12px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand);
+    color: var(--on-brand, #ffffff);
+    font-weight: 700;
+    cursor: pointer;
   }
   .app-container { max-width: 1100px; margin: 0 auto; }
   .cmp-label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--ink); }
