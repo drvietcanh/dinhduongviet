@@ -470,7 +470,7 @@ const aliasesCount = lookupFoods.reduce((count, food) => count + (food.aliases?.
       if (category !== 'all') chips.push({ key: 'category', label: 'Nhóm: ' + category });
       if (profile !== 'all') chips.push({ key: 'profile', label: profileLabels[profile] || profile });
       if (activeTag !== 'all') chips.push({ key: 'tag', label: tagLabels[activeTag] || activeTag });
-      [['max-kcal', maxKcal, '≤ '], ['min-protein', minProtein, 'Đạm ≥ '], ['max-carb', maxCarb, 'Carb ≤ '], ['max-sodium', maxSodium, 'Natri ≤ ']].forEach(function(pair) { if (pair[1] && pair[1].value) chips.push({ key: pair[0], label: pair[2] + pair[1].value }); });
+      [{ key: 'max-kcal', input: maxKcal, prefix: '≤ ' }, { key: 'min-protein', input: minProtein, prefix: 'Đạm ≥ ' }, { key: 'max-carb', input: maxCarb, prefix: 'Carb ≤ ' }, { key: 'max-sodium', input: maxSodium, prefix: 'Natri ≤ ' }].forEach(function(item) { if (item.input instanceof HTMLInputElement && item.input.value) chips.push({ key: item.key, label: item.prefix + item.input.value }); });
       activeFilterChips.innerHTML = chips.map(function(chip) { return '<button type="button" class="active-filter-chip" data-clear-filter="' + chip.key + '">' + escapeHtml(chip.label) + '<span aria-hidden="true">×</span></button>'; }).join('');
       activeFilterChips.hidden = chips.length === 0;
     }
@@ -559,7 +559,7 @@ const aliasesCount = lookupFoods.reduce((count, food) => count + (food.aliases?.
       if (profileFilter && profileFilter.value !== 'all') next.set('profile', profileFilter.value);
       if (activeTag !== 'all') next.set('tag', activeTag);
       if (sortSelect && sortSelect.value !== 'name-asc') next.set('sort', sortSelect.value);
-      [['maxKcal', maxKcal], ['minProtein', minProtein], ['maxCarb', maxCarb], ['maxSodium', maxSodium]].forEach(function(pair) { if (pair[1] && pair[1].value) next.set(pair[0], pair[1].value); });
+      [{ param: 'maxKcal', input: maxKcal }, { param: 'minProtein', input: minProtein }, { param: 'maxCarb', input: maxCarb }, { param: 'maxSodium', input: maxSodium }].forEach(function(item) { if (item.input instanceof HTMLInputElement && item.input.value) next.set(item.param, item.input.value); });
       var url = window.location.pathname + (next.toString() ? '?' + next.toString() : '') + (window.location.hash === '#food-results' ? '#food-results' : '');
       window.history.replaceState({}, '', url);
     }
@@ -570,7 +570,7 @@ const aliasesCount = lookupFoods.reduce((count, food) => count + (food.aliases?.
       if (profileFilter && params.get('profile')) profileFilter.value = params.get('profile');
       if (sortSelect && params.get('sort') && sortSelect.querySelector('option[value="' + CSS.escape(params.get('sort')) + '"]')) sortSelect.value = params.get('sort');
       if (params.get('tag') && document.querySelector('.tag-filter[data-filter="' + CSS.escape(params.get('tag')) + '"]')) activeTag = params.get('tag');
-      [['maxKcal', maxKcal], ['minProtein', minProtein], ['maxCarb', maxCarb], ['maxSodium', maxSodium]].forEach(function(pair) { if (pair[1] && params.get(pair[0])) pair[1].value = params.get(pair[0]); });
+      [{ param: 'maxKcal', input: maxKcal }, { param: 'minProtein', input: minProtein }, { param: 'maxCarb', input: maxCarb }, { param: 'maxSodium', input: maxSodium }].forEach(function(item) { var value = params.get(item.param); if (item.input instanceof HTMLInputElement && value) item.input.value = value; });
     }
     function focusResults() {
       var results = document.getElementById('food-results');

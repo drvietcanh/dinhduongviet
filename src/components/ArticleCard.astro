@@ -15,10 +15,10 @@ export interface Props {
   prefix?: string; // URL prefix, default "/kien-thuc-dinh-duong"
 }
 
-const { title, slug, emoji, description, readTime, date, audience, tags, series, specialty, prefix = "/kien-thuc-dinh-duong" } = Astro.props;
-const articlePrefix = series === "dung-tin-ngay"
+const { title, slug, emoji, description, readTime, date, audience, tags, series, specialty, prefix } = Astro.props;
+const articlePrefix = prefix ?? (series === "dung-tin-ngay"
   ? "/dung-tin-ngay"
-  : "/kien-thuc-dinh-duong";
+  : "/kien-thuc-dinh-duong");
 const href = `${articlePrefix}/${slug}`;
 const normalizedAudience = canonicalAudienceList(audience);
 

@@ -1,6 +1,5 @@
 ---
 const { nutrients, name } = Astro.props;
-const kcal = nutrients.energyKcal || 0;
 const protein = nutrients.proteinG || 0;
 const fat = nutrients.fatG || 0;
 const carb = nutrients.carbG || 0;
@@ -36,9 +35,6 @@ const bars = [
   { label: "Béo bão hòa", key: "satFat", val: satFat, max: DRI.satFat.value, unit: "g", color: "#f4511e" },
   { label: "Natri", key: "sodium", val: sodium, max: DRI.sodium.value, unit: "mg", color: "#5c6bc0" },
 ];
-
-const barWidth = 100; // percentage scale
-const barHeight = 18;
 ---
 
 <section class="card chart-section">

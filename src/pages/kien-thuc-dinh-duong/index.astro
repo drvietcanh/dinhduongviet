@@ -57,15 +57,6 @@ const articleSearchText = (article: ArticleMeta) => [
   ...(article.audience ?? []),
 ].filter(Boolean).join(" ");
 
-// Display category labels (for sub-grouping within each specialty)
-const dcLabel = {
-  "bai-viet": { name: "📝 Bài viết", desc: "Dinh dưỡng cơ bản, lối sống, bệnh lý, chăm sóc" },
-  "mon-an": { name: "🍜 Món ăn & Thực phẩm", desc: "Phân tích từng món" },
-  "thuc-don": { name: "📋 Thực đơn mẫu", desc: "Thực đơn 1 ngày" },
-  "dung-tin-ngay": { name: "🔍 Đừng Tin Ngay", desc: "Hiểu lầm thường gặp" },
-};
-const dcKeys = ["bai-viet", "mon-an", "thuc-don", "dung-tin-ngay"] as const;
-
 // Audiences
 const audiences = [
   { id: "diabetes", label: "🩸 Người đái tháo đường" },

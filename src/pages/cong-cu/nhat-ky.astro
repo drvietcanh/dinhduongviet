@@ -1045,8 +1045,8 @@ const breadcrumbs = [
       showStatus('Trình duyệt đang chặn cửa sổ bật lên (popup). Hãy cho phép popup để xuất PDF.', true);
       return;
     }
-    win.document.write(h);
-    win.document.close();
+    var doc = new DOMParser().parseFromString('<!DOCTYPE html>' + h, 'text/html');
+    win.document.replaceChild(win.document.importNode(doc.documentElement, true), win.document.documentElement);
     win.focus();
     setTimeout(function() { win.print(); }, 300);
   }

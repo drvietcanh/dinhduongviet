@@ -1,6 +1,6 @@
 # Danh sách kiểm tra sẵn sàng triển khai Dinh dưỡng Việt (2026-12-08)
 
-Tài liệu này hướng dẫn cấu hình build Cloudflare Pages, quy trình hợp nhất và đẩy nhánh Git, kiểm tra chuyển hướng 301, xác minh Service Worker `ddv-v5` và nộp sitemap lên Google Search Console cho **Dinh dưỡng Việt** (`https://dinh-duong-viet.pages.dev`).
+Tài liệu này hướng dẫn cấu hình build Cloudflare Pages, quy trình hợp nhất và đẩy nhánh Git, kiểm tra chuyển hướng 301, xác minh Service Worker `ddv-v6` và nộp sitemap lên Google Search Console cho **Dinh dưỡng Việt** (`https://dinh-duong-viet.pages.dev`).
 
 ---
 
@@ -104,20 +104,20 @@ curl.exe -s -I "https://dinh-duong-viet.pages.dev/cong-cu/tinh-nang-luong" | Sel
 
 ---
 
-## 4. Xác minh Service Worker PWA (`ddv-v5`) & làm mới cache
+## 4. Xác minh Service Worker PWA (`ddv-v6`) & làm mới cache
 
-`public/sw.js` sử dụng `const CACHE = "ddv-v5"`, `self.skipWaiting()` khi cài đặt, và trong sự kiện `activate` sẽ xóa mọi cache cũ có tên khác `"ddv-v5"`, sau đó gọi `self.clients.claim()`. Ngoài ra `sw.js` tự động đọc HTML của `PRECACHE_PAGES` để cache các file `/_astro/*.css|js` mới theo hash build.
+`public/sw.js` sử dụng `const CACHE = "ddv-v6"`, `self.skipWaiting()` khi cài đặt, và trong sự kiện `activate` sẽ xóa mọi cache cũ có tên khác `"ddv-v6"`, sau đó gọi `self.clients.claim()`. Ngoài ra `sw.js` tự động đọc HTML của `PRECACHE_PAGES` để cache các file `/_astro/*.css|js` mới theo hash build.
 
 Các bước kiểm tra sau khi deploy:
 
-1. Kiểm tra tệp `sw.js` trên production trả về HTTP `200` và chứa `ddv-v5`:
+1. Kiểm tra tệp `sw.js` trên production trả về HTTP `200` và chứa `ddv-v6`:
    ```powershell
-   (Invoke-WebRequest -Uri "https://dinh-duong-viet.pages.dev/sw.js" -UseBasicParsing).Content | Select-String "ddv-v5"
+   (Invoke-WebRequest -Uri "https://dinh-duong-viet.pages.dev/sw.js" -UseBasicParsing).Content | Select-String "ddv-v6"
    ```
 2. Mở `https://dinh-duong-viet.pages.dev` trong Chrome/Edge DevTools -> tab **Application**:
    - **Service Workers:** Xác nhận `/sw.js` ở trạng thái `activated and is running` (được đăng ký từ `src/layouts/BaseLayout.astro`).
-   - **Cache Storage:** Xác nhận tồn tại cache `ddv-v5` và các cache phiên bản cũ (`ddv-v4` trở về trước) đã bị xóa tự động.
-   - **Offline check:** Bật chế độ **Offline** trong DevTools và tải lại `/`, `/thuc-pham`, `/cong-cu/nhat-ky`, kiểm tra trang hiển thị bình thường từ cache; thử một URL không có trong cache để xác nhận fallback `/404.html`.
+   - **Cache Storage:** Xác nhận tồn tại cache `ddv-v6` và các cache phiên bản cũ (`ddv-v5` trở về trước) đã bị xóa tự động.
+   - **Offline check:** Bật chế độ **Offline** trong DevTools và tải lại `/`, `/thuc-pham`, `/cong-cu/nhat-ky`, kiểm tra trang hiển thị bình thường từ cache; thử một URL không có trong cache để xác nhận fallback `/offline/`.
 
 ---
 

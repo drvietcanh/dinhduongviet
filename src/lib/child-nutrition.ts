@@ -139,7 +139,7 @@ function invalidResult(error: string, activity: ChildActivity): ChildNutritionRe
   };
 }
 
-function getAgeBand(ageYears: number): ChildNutritionResult["ageBand"] {
+function getAgeBand(ageYears: number): NonNullable<ChildNutritionResult["ageBand"]> {
   if (ageYears < 2) return "under_2";
   if (ageYears < 4) return "2_3";
   if (ageYears < 9) return "4_8";
