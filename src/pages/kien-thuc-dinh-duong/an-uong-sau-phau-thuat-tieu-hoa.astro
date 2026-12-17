@@ -1,17 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-sau-phau-thuat-tieu-hoa'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-sau-phau-thuat-tieu-hoa"];
+if (!art) throw new Error("Article not found: an-uong-sau-phau-thuat-tieu-hoa");
 ---
 
-<ArticleLayout article={article}>
-<p>Sau mổ dạ dày hoặc ruột, khả năng dung nạp thay đổi theo vị trí và phương pháp phẫu thuật. Hãy tiến triển khẩu phần theo kế hoạch của phẫu thuật viên và chuyên gia dinh dưỡng, không tự suy ra từ một ca bệnh khác.</p>
-  <h2>Nguyên tắc thường dùng</h2>
-  <ul>
-    <li>Ăn chậm, chia nhỏ bữa và tăng độ đặc từng bước khi không đầy bụng, đau hoặc nôn.</li>
-    <li>Theo dõi thực phẩm gây tiêu chảy, xì hơi hoặc đau; ghi nhật ký để trao đổi khi tái khám thay vì loại bỏ quá nhiều nhóm thực phẩm.</li>
-    <li>Uống đủ theo chỉ định. Người có hậu môn nhân tạo, tiêu chảy hoặc bệnh thận cần kế hoạch dịch và điện giải cá thể hóa.</li>
-    <li>Duy trì đạm và năng lượng phù hợp; nếu ăn không đủ, hỏi về sản phẩm dinh dưỡng y học thay vì tự mua loại nhiều đường hoặc nhiều kali.</li>
-  </ul>
-  <p>Đau tăng, bụng chướng, nôn xanh/nâu, sốt, tiêu chảy nhiều, chóng mặt hoặc tiểu ít là lý do liên hệ ngay nhóm điều trị.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cô Loan (56 tuổi) vừa xuất viện sau phẫu thuật cắt một phần dạ dày – ruột. Về nhà, người thân thương cô gầy yếu nên hầm ngay một bát lớn chân giò béo ngậy và ép cô ăn thật nhiều cơm để “mau lại sức”. Chỉ sau 30 phút, cô đau quặn bụng, đầy chướng, vã mồ hôi, tim đập nhanh và đi ngoài lỏng nhiều lần. Ngược lại, nhiều bệnh nhân lại sợ đau vết mổ đến mức chỉ húp nước cháo loãng suốt nhiều tuần, dẫn tới vết mổ chậm liền và mất cơ nghiêm trọng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Chế độ ăn sau phẫu thuật tiêu hóa (dạ dày, ruột non, đại trực tràng, túi mật) phải <strong>tiến triển từng bước từ lỏng → mềm nhuyễn → cơm mềm → ăn thường</strong> theo đúng vị trí mổ và chỉ định của phẫu thuật viên.</li>
+        <li>Mục tiêu kép là <strong>bảo vệ miệng nối tiêu hóa</strong> đồng thời <strong>cung cấp đủ đạm và năng lượng</strong> giúp vết thương lành nhanh và ngăn teo cơ.</li>
+        <li><strong>Chia 5–6 bữa nhỏ/ngày, ăn rất chậm, nhai thật kỹ</strong>, tách nước uống khỏi bữa ăn đặc nếu có cắt dạ dày, và ghi nhật ký dung nạp thay vì tự kiêng khem cực đoan kéo dài.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao phải tiến triển kết cấu thức ăn từng bước?</h2>
+    <p>Sau mổ đường tiêu hóa, nhu động ruột tạm thời chậm lại, miệng nối đang trong giai đoạn liền mô và dung tích dạ dày (hoặc diện tích hấp thu ruột) có thể bị thu nhỏ. Theo khuyến cáo phẫu thuật phục hồi sớm <strong>ERAS</strong> và hướng dẫn dinh dưỡng ngoại khoa <strong>ESPEN</strong>, nuôi ăn đường miệng sớm theo khả năng dung nạp giúp ruột nhanh hồi phục, giảm nhiễm trùng và rút ngắn ngày nằm viện — nhưng phải tăng dần độ đặc từng nấc và ưu tiên đạm dễ tiêu thay vì đột ngột ăn món nhiều xơ dai hay nhiều dầu mỡ.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong giai đoạn hồi phục</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (giai đoạn cháo/mềm 2–4 tuần đầu, tùy loại mổ):</strong> Tinh bột ít xơ thô dễ tiêu như <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ, cháo thịt nạc băm, <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, khoai tây/bí đỏ nghiền; đạm mềm chất lượng cao như <a href="/thuc-pham/ca-basa">cá basa</a> hấp bỏ xương, <a href="/thuc-pham/uc-ga">ức gà</a> băm/xé nhuyễn, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp/luộc mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, sữa chua hoặc sữa dinh dưỡng y học ít đường theo tư vấn; rau củ gọt vỏ nấu thật mềm (<a href="/thuc-pham/ca-rot">cà rốt</a>, bí đỏ, bầu, mướp); trái cây mềm chín (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>, táo hấp).</li>
+      <li><strong>Nên hạn chế tạm thời:</strong> Rau sống, rau nhiều xơ dai (măng, rau cần, giá đỗ, nấm dai, ngô hạt, đậu nguyên vỏ, trái cây còn vỏ/hạt cứng) trong giai đoạn đầu vì có thể gây đầy chướng hoặc tắc nghẽn cơ học; món chiên rán nhiều dầu mỡ, nước hầm xương quá béo, đồ cay nóng, nước ngọt có gas, cà phê đặc và rượu bia; đường đơn đậm đặc (chè ngọt, nước trái cây đường) ở người cắt dạ dày vì dễ kích hoạt hội chứng dumping (vã mồ hôi, hoa mắt, tiêu chảy sau ăn).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần đạm, nước và nhịp chia bữa giúp vết mổ mau lành</h2>
+    <ul>
+      <li><strong>Chất đạm tái tạo mô:</strong> Người sau phẫu thuật lớn thường cần khoảng <strong>1,2–1,5 g đạm/kg cân nặng/ngày</strong> (tương đương 70–90 g đạm/ngày cho người 60 kg, cá thể hóa nếu có bệnh thận kèm theo). Ước tính nhanh bằng <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và kiểm tra nguy cơ thiếu hụt qua <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Số bữa và tốc độ:</strong> Chia <strong>5–6 bữa nhỏ/ngày</strong>, mỗi bữa chỉ khoảng 1/2–2/3 bát con thức ăn mềm, nhai kỹ 20–30 lần/miếng và kéo dài bữa ăn 20–30 phút.</li>
+      <li><strong>Nước uống:</strong> Duy trì <strong>1,5–2 lít/ngày</strong> (uống từng ngụm nhỏ giữa các bữa). Riêng người cắt dạ dày nên uống nước cách bữa ăn đặc 30 phút để tránh căng đầy và giảm nguy cơ hội chứng dumping. Người có hậu môn nhân tạo hoặc tiêu chảy nhiều cần bù dịch – điện giải cá thể hóa theo bác sĩ. Tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày giai đoạn thức ăn mềm (khi đã dung nạp tốt cháo đặc)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mẹo thực hành sau mổ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:30)</td>
+            <td>1 bát nhỏ <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ nhiều thịt xé + 1 quả trứng gà hấp mềm</td>
+            <td>Ăn ấm vừa, không quá nóng, không thêm tiêu ớt cay</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>1 hộp sữa chua ít đường hoặc 1/2 quả chuối chín nghiền</td>
+            <td>Uống nước lọc rải đều giữa các bữa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>2/3 bát cơm nấu mềm, 80 g cá basa hấp gừng (không ăn xơ gừng), <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nấu nhừ</td>
+            <td>Thử từng lượng nhỏ; dừng ngay nếu thấy căng tức thượng vị</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 phần sữa dinh dưỡng y học ít đường (hoặc 100 g đậu phụ non hấp)</td>
+            <td>Giúp bổ sung thêm đạm và vi chất mà không nặng bụng</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:00)</td>
+            <td>2/3 bát cơm mềm hoặc cháo đặc, 70 g ức gà băm rim nhạt, cà rốt luộc mềm</td>
+            <td>Ngồi thẳng hoặc đi lại nhẹ nhàng 30 phút sau ăn, không nằm ngay</td>
+          </tr>
+          <tr>
+            <td>Phụ tối (20:30)</td>
+            <td>1 miếng đu đủ chín mềm hoặc 1/2 cốc sữa ấm ít béo (nếu dung nạp lactose)</td>
+            <td>Giúp người bệnh không bị đói đêm và tránh sụt cân</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể theo dõi tổng thể bữa ăn bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi dung nạp và dấu hiệu cần liên hệ bác sĩ phẫu thuật ngay</h2>
+    <ul>
+      <li>Thử thêm từng món mới một, với lượng nhỏ để dễ nhận diện món gây đầy hơi hoặc đi ngoài lỏng; khi đã hồi phục hoàn toàn (thường sau 4–8 tuần theo đánh giá tái khám), mở rộng dần thực đơn giàu chất xơ trở lại.</li>
+      <li>Nếu bác sĩ có kê men tiêu hóa, thuốc bảo vệ dạ dày hoặc vitamin (như B12, sắt sau cắt dạ dày/hồi tràng), hãy dùng đúng lịch và không tự ý ngưng.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ nhóm phẫu thuật / đi cấp cứu NGAY:</strong> Đau bụng tăng dữ dội hoặc đau nhói vết mổ, bụng chướng căng không trung tiện/đại tiện được, nôn ói liên tục (đặc biệt nôn dịch xanh vàng hoặc nâu sẫm), sốt từ 38°C trở lên, vết mổ sưng đỏ rỉ dịch mủ, tiêu chảy nhiều lần/ngày không cầm, chóng mặt choáng váng, tiểu rất ít, hoặc đi ngoài phân đen/ra máu.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Practical Guideline: Clinical Nutrition in Surgery, ERAS Society Perioperative Care Guidelines và Hướng dẫn dinh dưỡng ngoại khoa Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

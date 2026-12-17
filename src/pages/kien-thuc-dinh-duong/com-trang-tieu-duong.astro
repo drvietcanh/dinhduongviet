@@ -1,167 +1,138 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const article = articleBySlug["com-trang-tieu-duong"];
+
+const art = articleBySlug["com-trang-tieu-duong"];
+if (!art) throw new Error("Article not found: com-trang-tieu-duong");
 ---
 
-<ArticleLayout article={article as any}>
-<p>Có một câu hỏi mà hầu như người Việt nào cũng từng thắc mắc: <strong>"Cơm trắng có phải nguyên nhân gây đái tháo đường không?"</strong></p>
-<p>Câu trả lời ngắn: Cơm trắng <strong>không phải</strong> nguyên nhân trực tiếp, nhưng <strong>ăn quá nhiều và sai cách</strong> là yếu tố nguy cơ.</p>
-<h2>Cơm trắng có gì?</h2>
-<p>100g cơm trắng (≈ 1 chén cơm vừa) chứa:</p>
-<table>
-<thead>
-<tr>
-<th>Chất</th>
-<th>Lượng</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Năng lượng</td>
-<td>~130 kcal</td>
-</tr>
-<tr>
-<td>Carb</td>
-<td>28-30g</td>
-</tr>
-<tr>
-<td>Đạm</td>
-<td>2.7g</td>
-</tr>
-<tr>
-<td>Chất xơ</td>
-<td>0.4g</td>
-</tr>
-<tr>
-<td>Chỉ số đường huyết (GI)</td>
-<td><strong>73</strong> (cao)</td>
-</tr>
-</tbody>
-</table>
-<p>Chỉ số đường huyết cao (73) nghĩa là cơm trắng được tiêu hóa nhanh và có thể làm đường huyết tăng nhanh sau ăn. Nếu ăn khẩu phần lớn, lặp lại thường xuyên và ít vận động, nguy cơ tăng cân, kháng insulin và đái tháo đường type 2 có thể cao hơn theo thời gian.</p>
-<h2>Cơm trắng có gây đái tháo đường không?</h2>
-<p><strong>Cơm trắng không trực tiếp gây đái tháo đường</strong>, nhưng ăn quá nhiều trong thời gian dài là yếu tố nguy cơ.</p>
-<p>Nghiên cứu (Harvard, 350.000 người, 20 năm) cho thấy:</p>
-<ul>
-<li>Ăn <strong>5-7 phần cơm trắng/tuần</strong> → nguy cơ đái tháo đường type 2 tăng <strong>17%</strong></li>
-<li>Thay <strong>50g cơm trắng bằng gạo lứt</strong> → giảm <strong>16%</strong> nguy cơ</li>
-</ul>
-<p>Nhưng đây chỉ là <strong>yếu tố nguy cơ</strong>, không phải nguyên nhân trực tiếp. Người Việt ăn cơm 3 bữa/ngày từ nhỏ, và đa số không bị đái tháo đường nếu duy trì cân nặng hợp lý và vận động đủ.</p>
-<blockquote>
-<p><strong>Vấn đề thực sự là:</strong> Ăn quá nhiều tinh bột tinh chế (cơm trắng, bánh mì, bún, phở) + ít vận động + thừa cân → kháng insulin → đái tháo đường.</p>
-</blockquote>
-<h2>7 cách ăn cơm lành mạnh hơn</h2>
-<h3>1. Giảm lượng cơm</h3>
-<p>Không cần bỏ cơm, chỉ cần giảm:</p>
-<table>
-<thead>
-<tr>
-<th>Đối tượng</th>
-<th>Khuyến nghị</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Người ít vận động, muốn giảm cân</td>
-<td>Mỗi bữa <strong>1/2 - 2/3 chén</strong> cơm</td>
-</tr>
-<tr>
-<td>Người hoạt động bình thường</td>
-<td>Mỗi bữa <strong>1 chén vừa</strong></td>
-</tr>
-<tr>
-<td>Người lao động tay chân</td>
-<td>Mỗi bữa <strong>1 - 1.5 chén</strong></td>
-</tr>
-</tbody>
-</table>
-<h3>2. Thay một phần bằng gạo lứt</h3>
-<p>Không cần bỏ gạo trắng hoàn toàn — có thể trộn gạo lứt với gạo trắng để tăng chất xơ và giúp bữa cơm no lâu hơn.</p>
-<h3>3. Ăn rau trước, cơm sau</h3>
-<p>Ăn rau (chất xơ) trước → tạo lớp "gel" trong ruột → làm chậm hấp thu đường từ cơm. Đơn giản mà hiệu quả.</p>
-<h3>4. Kết hợp đạm + rau trong cùng bữa</h3>
-<p>Bữa cơm nên có: <strong>1 phần cơm + 1 phần đạm + 2 phần rau</strong>. Đạm và rau giúp đường huyết tăng chậm hơn.</p>
-<h3>5. Cơm nguội (cơm để tủ lạnh)</h3>
-<p>Cơm để nguội hoặc hâm lại có <strong>tinh bột kháng (resistant starch)</strong> — loại tinh bột không bị tiêu hóa hoàn toàn → chỉ số đường huyết thấp hơn cơm nóng.</p>
-<h3>6. Không ăn cơm với nước ngọt</h3>
-<p>Nước ngọt, trà sữa + cơm = "công thức" tăng đường huyết cực nhanh.</p>
-<h3>7. Ăn cơm vào bữa sáng và trưa</h3>
-<p>Cơm buổi sáng và trưa thường dễ được cân đối với hoạt động trong ngày hơn. Buổi tối vẫn ăn cơm được, nhưng nên giảm khẩu phần nếu ít vận động hoặc dễ tăng cân.</p>
-<h2>So sánh các loại tinh bột</h2>
-<table>
-<thead>
-<tr>
-<th>Loại</th>
-<th>GI</th>
-<th>Chất xơ</th>
-<th>Ghi chú</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm trắng</td>
-<td>73</td>
-<td>Thấp</td>
-<td>Mềm, dễ ăn</td>
-</tr>
-<tr>
-<td>Cơm gạo lứt</td>
-<td>50-55</td>
-<td>Cao</td>
-<td>Có thể phù hợp hơn nếu kiểm soát khẩu phần và dung nạp tốt</td>
-</tr>
-<tr>
-<td>Bún tươi</td>
-<td>75-85</td>
-<td>Thấp</td>
-<td>GI cao hơn cơm trắng</td>
-</tr>
-<tr>
-<td>Phở</td>
-<td>70-80</td>
-<td>Thấp</td>
-<td>Phụ thuộc nước dùng</td>
-</tr>
-<tr>
-<td>Miến dong</td>
-<td>75-85</td>
-<td>Thấp</td>
-<td>GI cao</td>
-</tr>
-<tr>
-<td>Bánh mì trắng</td>
-<td>75-85</td>
-<td>Thấp</td>
-</tr>
-<tr>
-<td>Bánh mì nguyên cám</td>
-<td>55-65</td>
-<td>Cao</td>
-<td>Tốt hơn</td>
-</tr>
-<tr>
-<td>Khoai lang luộc</td>
-<td>44-54</td>
-<td>Cao</td>
-<td>Thay cơm rất tốt</td>
-</tr>
-<tr>
-<td>Yến mạch</td>
-<td>55-65</td>
-<td>Cao</td>
-<td>Bữa sáng lý tưởng</td>
-</tr>
-</tbody>
-</table>
-<h2>Ai cần đặc biệt chú ý?</h2>
-<ul>
-<li>Người <strong>tiền đái tháo đường</strong> → cần giảm cơm trắng, tăng gạo lứt</li>
-<li>Người <strong>đái tháo đường type 2</strong> → kiểm soát lượng cơm mỗi bữa (khoảng 1/2 - 2/3 chén)</li>
-<li>Người <strong>thừa cân, béo phì</strong> → cần giảm tinh bột nói chung</li>
-<li>Người <strong>bị gan nhiễm mỡ</strong> → cũng nên giảm cơm trắng, vì carb dư thừa chuyển thành mỡ gan</li>
-</ul>
-<blockquote>
-<p><strong>Kết luận:</strong> Cơm trắng không xấu — vấn đề là <strong>ăn bao nhiêu</strong> và <strong>ăn cùng gì</strong>. Người Việt không cần bỏ cơm. Giảm lượng phù hợp, thêm gạo lứt nếu hợp, ăn rau trước và kết hợp đạm có thể giúp kiểm soát đường huyết sau ăn tốt hơn.</p>
-</blockquote>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Rất nhiều gia đình Việt băn khoăn: <em>“Cơm trắng có phải nguyên nhân gây đái tháo đường không?”</em> Không ít người vừa phát hiện tiền đái tháo đường đã cắt bỏ hoàn toàn cơm trắng trong bữa ăn, dẫn đến đói cồn cào, mệt mỏi và ăn bù bằng bánh quy, trái cây ngọt hoặc xôi vào xế chiều — khiến đường huyết còn khó kiểm soát hơn.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Cơm trắng không trực tiếp gây đái tháo đường</strong>, nhưng ăn khẩu phần quá lớn, ít rau đạm đi kèm và ít vận động là yếu tố nguy cơ rõ rệt dẫn đến thừa cân, kháng insulin và đái tháo đường type 2.</li>
+        <li>Người Việt không cần bỏ cơm tuyệt đối: chỉ cần <strong>điều chỉnh khẩu phần vừa phải</strong>, ăn theo thứ tự <strong>rau — đạm — cơm</strong> và xen kẽ gạo lứt, khoai hoặc đậu khi dung nạp tốt.</li>
+        <li>Nếu đã chẩn đoán đái tháo đường và đang dùng thuốc hoặc insulin, không tự cắt hết tinh bột đột ngột để tránh hạ đường huyết.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Giá trị dinh dưỡng của cơm trắng và cơ chế tăng đường huyết</h2>
+    <p>Theo Bảng thành phần thực phẩm Việt Nam (Viện Dinh dưỡng Quốc gia) và cơ sở dữ liệu dinh dưỡng quốc tế, 100 g <a href="/thuc-pham/com-trang">cơm trắng</a> chín (tương đương khoảng 1 bát con lưng) cung cấp xấp xỉ 130 kcal, 28–30 g carbohydrate, 2,7 g đạm và chỉ khoảng 0,4 g chất xơ, với chỉ số đường huyết <strong>GI khoảng 73</strong> (nhóm cao).</p>
+    <p>Vì lớp cám giàu chất xơ đã bị xay xát bỏ đi, tinh bột trong cơm trắng được tiêu hóa và hấp thu thành glucose khá nhanh. Các phân tích gộp quy mô lớn (bao gồm nghiên cứu theo dõi dài hạn tại Harvard trên hơn 350.000 người) ghi nhận ăn nhiều phần cơm trắng lặp lại thường xuyên liên quan đến tăng nguy cơ đái tháo đường type 2, nhất là ở người thừa cân và ít vận động; ngược lại, thay một phần cơm trắng bằng ngũ cốc nguyên hạt như gạo lứt giúp giảm nguy cơ này.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ăn kèm và những thói quen cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên kết hợp với cơm:</strong> Rau lá xanh và rau củ ít tinh bột (<a href="/thuc-pham/rau-muong">rau muống</a>, cải xanh, bông cải, bí xanh) ăn trước để chất xơ tạo lớp đệm làm chậm hấp thu đường; chất đạm nạc (<a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>); xen kẽ gạo lứt, cơm trắng trộn đậu đen/đậu xanh hoặc <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc.</li>
+      <li><strong>Nên hạn chế:</strong> Ăn 2–3 bát cơm trắng đầy chỉ với đồ kho mặn và ít rau; ăn cơm kèm nước ngọt, trà sữa hoặc nước trái cây đóng hộp; ăn cháo ninh quá nhừ, bún phở nhiều bánh ít rau hay cơm cháy chiên dầu thường xuyên.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Ăn bao nhiêu cơm là vừa? So sánh nhanh với các nguồn tinh bột Việt</h2>
+    <p>Khẩu phần tinh bột cần cá thể hóa theo cân nặng, mức vận động, mục tiêu đường huyết và phác đồ thuốc (theo <strong>ADA Standards of Care</strong> và <strong>Hội Nội tiết &amp; Đái tháo đường Việt Nam</strong>):</p>
+    <ul>
+      <li><strong>Người đái tháo đường type 2, tiền đái tháo đường hoặc muốn giảm cân:</strong> Thường khoảng <strong>1/2–2/3 bát con cơm</strong> (70–100 g cơm chín) mỗi bữa chính, phối hợp quy tắc đĩa ăn: 1/2 đĩa rau, 1/4 đĩa đạm, 1/4 đĩa tinh bột.</li>
+      <li><strong>Người trưởng thành khỏe mạnh, vận động trung bình:</strong> Khoảng <strong>1 bát con cơm vừa</strong> (100–130 g cơm chín) mỗi bữa chính.</li>
+      <li><strong>Người lao động thể lực nặng:</strong> Có thể <strong>1–1,5 bát con cơm</strong> mỗi bữa, vẫn giữ đủ rau và đạm đi kèm.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nguồn tinh bột</th>
+            <th>GI tham khảo</th>
+            <th>Chất xơ</th>
+            <th>Lưu ý thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cơm trắng nóng</td>
+            <td>~73</td>
+            <td>Thấp</td>
+            <td>Nên giảm lượng, ăn sau rau và đạm; để nguội rồi hâm nhẹ giúp tăng tinh bột kháng</td>
+          </tr>
+          <tr>
+            <td>Cơm gạo lứt</td>
+            <td>50–55</td>
+            <td>Cao</td>
+            <td>Đường huyết lên êm hơn nếu kiểm soát đúng khẩu phần</td>
+          </tr>
+          <tr>
+            <td>Bún tươi / Phở / Bánh mì trắng</td>
+            <td>70–85</td>
+            <td>Thấp</td>
+            <td>Dễ tăng đường huyết nhanh nếu nhiều bánh, ít thịt và rau</td>
+          </tr>
+          <tr>
+            <td>Khoai lang luộc vừa chín</td>
+            <td>44–54</td>
+            <td>Cao</td>
+            <td>Thay cơm tốt ở khẩu phần 1 củ nhỏ (100–120 g)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước lượng nhanh tải đường của cả bữa ăn Việt tại <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a> hoặc tra bảng <a href="/cong-cu/chi-so-gi">Chỉ số GI thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày vẫn ăn cơm mà đường huyết ổn định</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Cách ăn giúp êm đường huyết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô nhỏ <a href="/mon-an/pho-bo">phở bò</a> bớt 1/3 bánh phở, thêm giá trụng và rau thơm; hoặc 1 củ nhỏ khoai lang + 1 trứng luộc</td>
+            <td>Không uống kèm cà phê sữa đặc hay nước ngọt</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>2/3–1 bát cơm trắng (hoặc cơm trộn 1/3 gạo lứt), 100 g cá basa kho nhạt, 1 đĩa rau muống luộc</td>
+            <td>Ăn rau và cá trước, ăn cơm sau cùng</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua không đường hoặc nửa quả ổi tươi nguyên vỏ</td>
+            <td>Tránh bánh ngọt và nước ép đóng chai</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm trắng, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, 80 g ức gà áp chảo, canh cải xanh</td>
+            <td>Đi bộ nhẹ 10–15 phút sau bữa ăn để giảm đỉnh đường huyết sau ăn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem toàn bộ hướng dẫn ăn uống và theo dõi đường huyết tại <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo thực tế và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Nấu cơm vừa chín tới (không quá nhão); nấu sẵn một phần để ngăn mát rồi hâm lại giúp hình thành <strong>tinh bột kháng</strong> làm chậm tăng đường huyết phần nào.</li>
+      <li><strong>Không tự giảm hoặc bỏ thuốc tiểu đường/insulin</strong> chỉ vì bạn vừa giảm lượng cơm mà chưa kiểm tra đường huyết mao mạch và trao đổi với bác sĩ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay:</strong> Khát nước dữ dội, tiểu nhiều liên tục, sụt cân nhanh không rõ lý do, đường huyết đo tại nhà thường xuyên trên 13,9 mmol/L (250 mg/dL), hoặc có dấu hiệu hạ đường huyết (&lt;3,9 mmol/L / 70 mg/dL) như run tay, vã mồ hôi lạnh, tim đập nhanh, hoa mắt, lơ mơ.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ADA Standards of Care in Diabetes, WHO Healthy Diet Guidelines, Viện Dinh dưỡng Quốc gia Việt Nam và Hướng dẫn chẩn đoán điều trị đái tháo đường type 2 của Bộ Y tế.</p>
+  </section>
 </ArticleLayout>

@@ -2,40 +2,102 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["copd-suy-dinh-duong-beo-phi-thuc-don"];
+const art = articleBySlug["copd-suy-dinh-duong-beo-phi-thuc-don"];
+if (!art) throw new Error("Article not found: copd-suy-dinh-duong-beo-phi-thuc-don");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>COPD có thể đi với hai thái cực: suy dinh dưỡng, mất cơ, ăn kém vì khó thở; hoặc béo phì làm nặng khó thở và giảm vận động. Kế hoạch ăn cần nhìn vào cân nặng, khối cơ, mức khó thở và đợt cấp gần đây.</p>
-    <p>Dinh dưỡng không thay thuốc hít, phục hồi chức năng hô hấp hoặc cai thuốc lá. Nếu khó thở tăng, tím môi, sốt, đờm đổi màu hoặc ăn uống tụt nhanh, cần đi khám.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Trong cùng phòng khám hô hấp có hai bệnh nhân COPD (bệnh phổi tắc nghẽn mạn tính) ở hai thái cực hoàn toàn ngược nhau: bác Hùng (67 tuổi) chỉ nặng 44 kg, ăn vài thìa cơm đã mệt thở dốc nên ngày càng sụt cân và nhập viện liên tục; trong khi chú Thành (58 tuổi) lại béo bụng (BMI 29 kg/m²), khó thở nặng hơn khi nằm và khi đi bộ. Rõ ràng, <strong>không thể áp dụng một thực đơn chung cho mọi người bệnh COPD</strong>.</p>
   </section>
 
-  <section class="article-section" data-section="malnutrition">
-    <h2>Khi COPD ăn ít, sụt cân</h2>
-    <ul>
-      <li>Chia 5-6 bữa nhỏ, ăn chậm, nghỉ trước bữa.</li>
-      <li>Tăng năng lượng đậm đặc: thêm dầu thực vật, bơ đậu phộng, sữa chua, trứng, đậu hũ, cá mềm.</li>
-      <li>Uống sau bữa nếu uống trước làm nhanh no; hỏi chuyên gia về sữa dinh dưỡng khi sụt cân.</li>
-    </ul>
-  </section>
-
-  <section class="article-section" data-section="obesity">
-    <h2>Khi COPD kèm béo phì</h2>
-    <ul>
-      <li>Giảm nước ngọt, bánh kẹo, đồ chiên và khẩu phần tinh bột lớn.</li>
-      <li>Giữ đủ đạm để không mất cơ khi giảm cân.</li>
-      <li>Kết hợp vận động/phục hồi hô hấp theo khả năng, không tự ép tập nặng khi khó thở.</li>
-    </ul>
-  </section>
-
-  <section class="article-section" data-section="sample">
-    <h2>Gợi ý bữa dễ thở hơn</h2>
-    <div class="food-table">
-      <div class="food-row"><span class="food-cat">Sáng</span><span>Cháo đặc thịt bằm/trứng hoặc bánh mì mềm kèm trứng và sữa không quá ngọt.</span></div>
-      <div class="food-row"><span class="food-cat">Trưa</span><span>Cơm vừa lượng, cá kho nhạt, rau mềm, canh ít nước nếu nhanh no.</span></div>
-      <div class="food-row"><span class="food-cat">Phụ</span><span>Sữa chua, chuối nhỏ, đậu hũ non, sinh tố ít đường tùy mục tiêu cân nặng.</span></div>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người bệnh COPD có thể rơi vào <strong>suy dinh dưỡng – mất cơ</strong> (làm yếu cơ hô hấp và tăng nguy cơ đợt cấp) hoặc <strong>thừa cân – béo phì</strong> (tăng gánh nặng cơ học lên lồng ngực và cơ hoành).</li>
+        <li>Dù ở thể trạng nào, nguyên tắc chung là <strong>đủ đạm bảo vệ cơ hô hấp, chia bữa vừa phải để không ép cơ hoành, tránh đầy hơi</strong> và uống đủ nước giúp loãng đờm.</li>
+        <li>Dinh dưỡng giúp nâng thể trạng và giảm khó thở trong bữa ăn, <strong>nhưng không thay thế thuốc hít giãn phế quản/ICS, cai thuốc lá hoàn toàn và phục hồi chức năng hô hấp</strong> theo chỉ định bác sĩ.</li>
+      </ul>
     </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao cân nặng và khối cơ quyết định trực tiếp sức thở ở người COPD?</h2>
+    <p>Người bệnh COPD phải tiêu tốn năng lượng cho công thở cao gấp nhiều lần người bình thường. Cộng thêm tình trạng viêm mạn tính, khó thở khi nhai nuốt và đôi khi dùng corticoid đường uống trong đợt cấp, khối cơ toàn thân (bao gồm cả cơ hoành và cơ liên sườn) rất dễ bị teo đi. Nghiên cứu lâm sàng (theo báo cáo <strong>GOLD</strong> và <strong>ESPEN</strong>) cho thấy chỉ số BMI thấp (đặc biệt &lt;21 kg/m² ở người COPD) và suy giảm khối cơ nạc là yếu tố tiên lượng xấu độc lập. Ngược lại, béo phì nặng làm mỡ bụng đẩy cơ hoành lên cao, giảm dung tích phổi và làm tăng nguy cơ ngưng thở khi ngủ.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế theo từng thể trạng</h2>
+    <ul>
+      <li><strong>Khi COPD gầy yếu, ăn kém, sụt cân (ưu tiên đậm đặc năng lượng và đạm):</strong> Chia <strong>5–6 bữa nhỏ/ngày</strong>; chọn món mềm dễ nhai, giàu đạm và chất béo tốt như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/uc-ga">ức gà</a> mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a>, sữa chua, sữa dinh dưỡng y học; thêm 1 thìa cà phê dầu thực vật hoặc bơ đậu phộng vào cháo/súp để tăng calo mà không tăng thể tích bữa; uống nước <em>sau</em> bữa ăn 30 phút để không no ngang.</li>
+      <li><strong>Khi COPD kèm thừa cân, béo phì (ưu tiên giảm mỡ, giữ nguyên cơ):</strong> Cắt giảm nước ngọt, trà sữa, bánh kẹo, đồ chiên ngập dầu và thu gọn khẩu phần cơm/bún/phở lớn; vẫn <strong>giữ đủ chất đạm nạc</strong> và tăng rau xanh ít sinh hơi để giảm cân chậm rãi (0,25–0,5 kg/tuần), tuyệt đối không nhịn ăn gây mất cơ hô hấp.</li>
+      <li><strong>Nên hạn chế chung cho cả hai nhóm:</strong> Thực phẩm dễ sinh hơi làm căng dạ dày và đẩy cơ hoành gây khó thở (nước ngọt có gas, bia, bắp cải/đậu quá nhiều nếu dễ đầy bụng, ăn quá no một bữa); thực phẩm quá mặn (dưa cà muối, mì gói, đồ hộp) nhất là khi có kèm tăng huyết áp, suy tim phải (tâm phế mạn) hoặc đang dùng corticoid; rượu bia và tuyệt đối bỏ thuốc lá.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần đạm, năng lượng và nước tham khảo</h2>
+    <ul>
+      <li><strong>Chất đạm:</strong> Khoảng <strong>1,2–1,5 g đạm/kg cân nặng lý tưởng/ngày</strong> (phân bố đều các bữa để duy trì cơ hoành và cơ tứ chi; cá thể hóa nếu có suy thận mạn). Ước lượng nhanh bằng <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>, kiểm tra thể trạng qua <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a> và tầm soát nguy cơ tại <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Năng lượng:</strong> Người COPD suy dinh dưỡng cần khoảng <strong>30–35 kcal/kg/ngày</strong>; người COPD béo phì giảm nhẹ 300–500 kcal/ngày so với mức duy trì nhưng không hạ thấp quá mức gây mệt lả.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–2 lít/ngày</strong> (uống rải đều giữa các bữa) giúp làm loãng đờm, dễ khạc đờm hơn; nếu có kèm suy tim cần tuân thủ giới hạn dịch của bác sĩ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nhẹ bụng, dễ thở cho người COPD</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Nhóm COPD gầy, dễ hụt hơi</th>
+            <th>Nhóm COPD thừa cân, béo phì</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu đặc + 1 quả trứng + 1 thìa cà phê dầu thực vật</td>
+            <td>1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 quả trứng luộc + rau dưa leo</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 hộp sữa dinh dưỡng năng lượng cao hoặc sữa chua + nửa quả chuối</td>
+            <td>1 hộp sữa chua không đường tách béo</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, 100 g cá thu kho nhạt, rau nấu mềm, ít nước canh</td>
+            <td>2/3 bát cơm, 100 g cá basa hấp gừng, 1 đĩa rau cải luộc lớn, ít nước canh</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 chén nhỏ đậu phụ non + 1 lát <a href="/thuc-pham/banh-mi">bánh mì</a> mềm phết bơ đậu phộng</td>
+            <td>Nửa quả táo hoặc vài múi <a href="/thuc-pham/cam">cam</a> tươi</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>3/4 bát cơm mềm, 90 g ức gà rim mềm, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> đặc</td>
+            <td>1/2–2/3 bát cơm, 90 g ức gà áp chảo, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau luộc</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm lộ trình đầy đủ tại <a href="/theo-benh/ho-hap-man">Lộ trình hô hấp mạn tính</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo thở dễ hơn khi ăn và dấu hiệu đợt cấp cần đi khám ngay</h2>
+    <ul>
+      <li>Nghỉ ngơi 15–20 phút trước bữa ăn; nếu có chỉ định dùng thuốc giãn phế quản tác dụng ngắn hoặc oxy tại nhà, hãy tuân thủ đúng hướng dẫn bác sĩ để đỡ hụt hơi lúc nhai.</li>
+      <li>Ngồi thẳng lưng, nhai chậm, ăn miếng nhỏ và tránh vừa ăn vừa nói chuyện; ưu tiên bữa chính vào buổi sáng hoặc trưa khi sức thở còn tốt nhất trong ngày.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Khó thở tăng đột ngột hơn mức hằng ngày hoặc khó thở ngay cả khi nghỉ ngơi; môi hoặc đầu ngón tay tím tái; sốt cao; lượng đờm tăng nhiều hoặc đờm đổi sang màu vàng đục/xanh đặc; phù hai chân tăng nhanh; lơ mơ, đau đầu buổi sáng; hoặc sụt cân nhanh không chủ ý kèm ăn uống tụt giảm mạnh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> GOLD (Global Initiative for Chronic Obstructive Lung Disease) Report, ESPEN Nutrition in Pulmonary Disease Recommendations, NICE NG115 (COPD) và Hướng dẫn chẩn đoán điều trị COPD của Bộ Y tế Việt Nam.</p>
   </section>
 </ArticleLayout>

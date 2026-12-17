@@ -2,37 +2,100 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["alzheimer-giai-doan-muon-an-uong"];
+const art = articleBySlug["alzheimer-giai-doan-muon-an-uong"];
+if (!art) throw new Error("Article not found: alzheimer-giai-doan-muon-an-uong");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Ở giai đoạn muộn của Alzheimer hoặc sa sút trí tuệ, vấn đề chính thường là quên ăn, từ chối ăn, nuốt khó, sặc, sụt cân và gánh nặng cho người chăm sóc. Mục tiêu không phải “ăn để cải thiện trí nhớ”, mà là an toàn, đủ năng lượng và giữ chất lượng sống.</p>
-    <p>Thực phẩm bổ sung có thể giúp cải thiện tình trạng dinh dưỡng khi ăn kém, nhưng không có vai trò chữa sa sút trí tuệ. Quyết định nuôi ăn qua ống cần trao đổi kỹ với bác sĩ và gia đình theo mục tiêu chăm sóc.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bà Hoa (82 tuổi) mắc bệnh Alzheimer giai đoạn muộn, thường ngậm thức ăn rất lâu trong miệng, đôi khi quay mặt từ chối khi con cháu đút cơm và hay ho khù khụ lúc uống nước canh. Gia đình rất hoang mang, vừa lo mẹ sụt cân nhanh vừa tìm mua nhiều loại thực phẩm chức năng đắt tiền với hy vọng “phục hồi trí nhớ”, trong khi điều cấp thiết nhất lại là kỹ thuật chăm bữa an toàn, phòng hít sặc và giữ chất lượng sống hằng ngày cho bà.</p>
   </section>
 
-  <section class="article-section" data-section="care">
-    <h2>Cách chăm bữa ăn</h2>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ở giai đoạn muộn của bệnh Alzheimer và sa sút trí tuệ, mục tiêu dinh dưỡng thực tế là <strong>ăn uống an toàn (tránh sặc), đủ năng lượng – đạm, đủ dịch và giữ sự thoải mái</strong> — không có thực phẩm hay sản phẩm bổ sung nào có thể chữa khỏi sa sút trí tuệ.</li>
+        <li>Chia nhiều bữa nhỏ đậm đặc năng lượng, dùng món mềm ẩm dễ nuốt, giữ không gian ăn yên tĩnh ít xao nhãng và tôn trọng nhịp độ chậm của người bệnh.</li>
+        <li>Khi người bệnh sụt cân nhanh hoặc nuốt khó nặng, hãy trao đổi thẳng thắn với bác sĩ lão khoa về <strong>mục tiêu chăm sóc</strong>; theo khuyến cáo quốc tế (ESPEN, AGS), <strong>nuôi ăn qua ống thông dài hạn ở sa sút trí tuệ giai đoạn cuối thường không kéo dài tuổi thọ và không giảm viêm phổi hít</strong>, nên cần cân nhắc rất kỹ giữa bác sĩ và gia đình.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao người bệnh Alzheimer giai đoạn muộn hay từ chối ăn và dễ sụt cân?</h2>
+    <p>Tình trạng ăn kém không chỉ do mất trí nhớ (quên đã ăn hay chưa, quên cách cầm thìa/đũa) mà còn do nhiều nguyên nhân thực thể thường bị bỏ sót: <strong>rối loạn phản xạ nuốt</strong>, suy giảm khứu giác và vị giác, đau răng/hàm giả lỏng, loét miệng, táo bón nặng, nhiễm trùng tiểu tiềm ẩn, trầm cảm hoặc tác dụng phụ gây buồn ngủ/khô miệng của thuốc. Kiểm tra và xử lý các nguyên nhân nền này thường giúp người bệnh ăn hợp tác hơn rất nhiều so với việc cố ép ăn.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần tránh để giảm nguy cơ hít sặc</h2>
     <ul>
-      <li>Giữ giờ ăn quen thuộc, ít tiếng ồn, ít lựa chọn phức tạp.</li>
-      <li>Dùng món mềm, cắt nhỏ, dễ cầm nếu người bệnh còn tự ăn được.</li>
-      <li>Tăng năng lượng trong khẩu phần nhỏ: trứng, sữa, dầu thực vật, đậu hũ, cá mềm.</li>
-      <li>Theo dõi dấu hiệu sặc: ho khi ăn, giọng ướt, chảy nước miếng, sốt tái diễn.</li>
+      <li><strong>Nên ưu tiên:</strong> Món ăn <strong>mềm, mịn, ẩm, độ kết dính đồng nhất</strong> và <strong>giàu năng lượng – đạm trong thể tích nhỏ</strong> như <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ bổ sung thêm 1 thìa cà phê dầu thực vật hoặc lòng đỏ trứng, <a href="/thuc-pham/ca-basa">cá basa</a> hấp dầm nhuyễn, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm kiểu chawanmushi, <a href="/thuc-pham/dau-phu">đậu phụ</a> non hấp sốt thịt băm nhuyễn, <a href="/mon-an/canh-bi-do-thit-bam">súp bí đỏ thịt băm</a> đặc sánh, <a href="/thuc-pham/khoai-lang">khoai lang</a> nghiền sữa, sữa chua mịn, <a href="/thuc-pham/chuoi">chuối</a>/<a href="/thuc-pham/du-du">đu đủ</a> chín nghiền; đồ ăn cầm tay mềm (<em>finger foods</em>) nếu người bệnh còn tự cầm được.</li>
+      <li><strong>Cần tránh:</strong> Món ăn khô, bở, dễ rời vụn (bánh quy khô, cơm khô rời, lạc/hạt cứng); thịt dai nhiều gân, rau nhiều xơ dài chưa cắt nhỏ; thực phẩm có vỏ cứng hoặc hai kết cấu lỏng – rắn lẫn nhau (canh nước loãng lẫn miếng rau/thịt cứng) vì nước dễ trôi xuống thanh quản trước khi người bệnh kịp nuốt gây sặc; đồ ăn quá nóng dễ gây bỏng miệng.</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="problems">
-    <h2>Khi người bệnh từ chối ăn</h2>
+  <section class="section card">
+    <h2>Khẩu phần đậm đặc năng lượng và kỹ thuật đút ăn an toàn</h2>
     <ul>
-      <li>Kiểm tra đau răng, táo bón, trầm cảm, thuốc gây buồn ngủ hoặc buồn nôn.</li>
-      <li>Không ép nhanh; thử bữa nhỏ, món quen, nhiệt độ dễ chịu.</li>
-      <li>Nếu sụt cân hoặc mất nước, cần đánh giá dinh dưỡng và nuốt.</li>
+      <li><strong>Tăng năng lượng trong khẩu phần nhỏ:</strong> Vì người bệnh thường mệt sau 15–20 phút ăn, hãy tăng mật độ năng lượng trên mỗi thìa bằng cách thêm 1 thìa cà phê dầu ô liu/dầu thực vật (+45 kcal), 1 quả trứng đánh tan vào cháo nóng (+70 kcal), hoặc bổ sung sữa dinh dưỡng y học giữa các bữa chính (nhắm mục tiêu tối thiểu <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> nếu không suy thận nặng). Kiểm tra nhanh tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Kỹ thuật cho ăn an toàn:</strong> Tắt tivi, giữ bàn ăn yên tĩnh; dùng bát đĩa màu tương phản với màu thức ăn để người bệnh dễ nhìn thấy; đặt người bệnh ngồi thẳng lưng 90 độ, cằm hơi cúi nhẹ khi nuốt; đút từng nửa thìa nhỏ, nhắc nhẹ “nhai kỹ – nuốt đi mẹ/bố” và đợi nuốt hết hoàn toàn mới đút thìa tiếp theo; giữ ngồi thẳng 30 phút sau ăn và vệ sinh khoang miệng sạch sẽ để giảm vi khuẩn gây viêm phổi hít.</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="caregiver">
-    <h2>Người chăm sóc cũng cần được hỗ trợ</h2>
-    <p>Ghi lại lượng ăn, cân nặng, số lần sặc và món dung nạp tốt giúp buổi khám hiệu quả hơn. Gia đình nên thống nhất trước mục tiêu chăm sóc: kéo dài ăn uống an toàn, giảm khó chịu, hay can thiệp dinh dưỡng tích cực.</p>
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày mềm mịn, giàu năng lượng cho người bệnh sa sút trí tuệ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú cho người chăm sóc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:30)</td>
+            <td>1 bát vừa <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ (thêm 1 thìa cà phê dầu thực vật + rau băm thật nhuyễn)</td>
+            <td>Độ sánh mịn đồng nhất, ấm vừa, không quá loãng</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>1/2–1 hộp sữa dinh dưỡng y học hoặc sữa chua mịn sánh</td>
+            <td>Chia từng ngụm nhỏ; dùng chất làm đặc dịch nếu bác sĩ/chuyên viên nuốt chỉ định</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>Cơm nát hoặc cháo đặc, 70 g cá basa hấp dầm nhuyễn không xương, <a href="/mon-an/canh-bi-do-thit-bam">súp bí đỏ thịt băm</a> đặc</td>
+            <td>Màu cam của bí đỏ tương phản tốt giúp người bệnh dễ nhận diện món ăn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:00)</td>
+            <td>1/2 quả chuối chín nghiền hoặc 1/2 củ khoai lang hấp nghiền ẩm với chút sữa</td>
+            <td>Món vị ngọt dịu tự nhiên thường dễ được người bệnh hợp tác hơn</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (17:30)</td>
+            <td>Cháo đặc hoặc nui nấu thật mềm, 1 quả trứng hấp mềm + 80 g đậu phụ non dầm sốt cà chua mịn</td>
+            <td>Ăn tối sớm để tránh buồn ngủ lúc nhai và giảm trào ngược ban đêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chăm sóc người cao tuổi tại <a href="/theo-benh/nguoi-cao-tuoi">Lộ trình người cao tuổi</a> và đánh giá lượng ăn ngày tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Hỗ trợ người chăm sóc và dấu hiệu cần đưa đi khám ngay</h2>
+    <ul>
+      <li>Ghi chép đơn giản hằng tuần: cân nặng (nếu cân được), lượng ăn ước lượng, số lần ho sặc và số lần đi tiêu để báo bác sĩ trong buổi tái khám.</li>
+      <li>Kiểm tra định kỳ răng miệng, thuốc đang dùng (hỏi bác sĩ xem có thuốc nào gây khô miệng, chán ăn hay an thần quá mức không) qua công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Ho sặc dữ dội, tím tái hoặc khó thở trong khi ăn; sốt, thở nhanh, khò khè nhiều đờm sau các lần sặc (nghi <strong>viêm phổi hít</strong>); từ chối uống nước kéo dài gây mất nước (môi lưỡi khô khốc, tiểu rất ít, nước tiểu sẫm màu, lơ mơ tăng đột ngột); sụt cân nhanh; hoặc táo bón nhiều ngày kèm chướng đau bụng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Guidelines on Nutrition in Dementia, American Geriatrics Society (AGS) Position Statement on Feeding Tubes in Advanced Dementia, WHO Dementia Guidelines và Hội Lão khoa Việt Nam.</p>
   </section>
 </ArticleLayout>

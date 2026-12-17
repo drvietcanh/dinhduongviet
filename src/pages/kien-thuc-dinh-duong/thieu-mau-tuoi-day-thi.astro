@@ -1,27 +1,103 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const art = articleBySlug["thieu-mau-tuoi-day-thi"];
 if (!art) throw new Error("Article not found: thieu-mau-tuoi-day-thi");
 ---
 
 <ArticleLayout article={art}>
-<section class="section card">
-  <p>Thiếu máu thiếu sắt ở tuổi dậy thì rất dễ bị bỏ qua vì biểu hiện giống “mệt do học nhiều”: xanh xao, chóng mặt, hụt hơi khi vận động, móng tóc yếu, học kém tập trung. Ở bạn gái đã có kinh, kinh nhiều hoặc kéo dài là nguyên nhân quan trọng cần hỏi kỹ.</p>
-</section>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Hà (14 tuổi, học lớp 8) dạo gần đây hay ngủ gật trên lớp, leo hai tầng cầu thang là thở dốc, hay chóng mặt lúc đứng lên và kết quả học tập giảm sút. Gia đình ban đầu tưởng con “mệt do học thêm nhiều”, đến khi khám tổng quát mới biết bé thiếu máu thiếu sắt mức trung bình (Hb 9,8 g/dL, ferritin rất thấp) do bỏ bữa sáng thường xuyên, ít ăn thịt cá, thích uống trà sữa ngay sau bữa ăn và kỳ kinh nguyệt kéo dài 6–7 ngày.</p>
+  </section>
 
-<section class="section card">
-  <h2>Ăn để hỗ trợ tạo máu</h2>
-  <ul>
-    <li><strong>Sắt heme:</strong> thịt nạc, cá, trứng, gan dùng vừa phải và bảo đảm an toàn thực phẩm.</li>
-    <li><strong>Sắt thực vật:</strong> đậu, mè, rau xanh đậm; nên ăn cùng trái cây giàu vitamin C như cam, ổi, đu đủ.</li>
-    <li><strong>Folate và B12:</strong> rau xanh, trứng, sữa, cá/thịt; người ăn chay trường cần được tư vấn bổ sung B12.</li>
-    <li><strong>Tránh cản hấp thu:</strong> không uống trà đặc/cà phê sát bữa chính hoặc sát viên sắt.</li>
-  </ul>
-</section>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Tuổi dậy thì là giai đoạn cơ thể tăng vọt chiều cao, khối cơ và thể tích máu — đặc biệt ở bạn nữ bắt đầu có kinh nguyệt — nên <strong>nguy cơ thiếu máu thiếu sắt rất cao</strong>.</li>
+        <li>Xây dựng bữa ăn đủ <strong>sắt heme (thịt đỏ nạc, cá, trứng)</strong> kết hợp <strong>vitamin C</strong> và tránh uống trà đặc, trà sữa hay cà phê ngay sát bữa chính giúp cải thiện hấp thu sắt rõ rệt.</li>
+        <li><strong>Không tự mua viên sắt liều cao cho trẻ uống kéo dài</strong> khi chưa xét nghiệm công thức máu và ferritin, vì cần loại trừ nguyên nhân khác (như thalassemia hoặc cường kinh).</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="section card">
-  <h2>Khi nào không chỉ chỉnh ăn?</h2>
-  <p>Đi khám nếu trẻ ngất, khó thở, tim đập nhanh, kinh nguyệt ra rất nhiều, đi ngoài phân đen, đau bụng kéo dài hoặc nghi thiếu máu nặng. Không tự uống sắt liều cao kéo dài nếu chưa xét nghiệm, vì thừa sắt cũng có hại.</p>
-</section>
+  <section class="section card">
+    <h2>Vì sao tuổi dậy thì rất dễ bị thiếu máu?</h2>
+    <p>Theo <strong>WHO</strong> và <strong>Viện Dinh dưỡng Quốc gia Việt Nam</strong>, nhu cầu sắt ở tuổi vị thành niên tăng mạnh do ba yếu tố cộng hưởng: tốc độ tăng trưởng thể chất nhanh, lượng máu mất định kỳ qua chu kỳ kinh nguyệt ở nữ sinh, và thói quen ăn uống thiếu cân đối (bỏ bữa sáng, ăn kiêng giảm cân cực đoan theo mạng xã hội, ăn nhiều mì gói/đồ ăn nhanh, uống nhiều trà sữa chứa tannin cản hấp thu sắt).</p>
+    <p>Thiếu sắt ngay cả khi chưa giảm Hb nhiều cũng đã làm giảm khả năng tập trung, giảm trí nhớ ngắn hạn, giảm sức bền thể thao và khiến trẻ dễ nhiễm trùng hơn.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ăn và thói quen cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm giàu <strong>sắt heme dễ hấp thu</strong> như <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, thịt heo nạc, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, cá nục, <a href="/thuc-pham/trung-ga">trứng gà</a>, và gan động vật dùng vừa phải (1 lần/tuần nếu đảm bảo vệ sinh); nguồn <strong>sắt thực vật</strong> như đậu xanh, đậu đen, <a href="/thuc-pham/dau-phu">đậu phụ</a>, mè đen, rau ngót, rau dền, cải bó xôi; trái cây giàu <strong>vitamin C</strong> ăn tráng miệng ngay sau bữa (<a href="/thuc-pham/cam">cam</a>, ổi, <a href="/thuc-pham/du-du">đu đủ</a>, bưởi) để tăng hấp thu sắt; thực phẩm giàu vitamin B12 và folate (sữa, trứng, cá, rau lá xanh).</li>
+      <li><strong>Nên hạn chế:</strong> Uống trà sữa, trà đặc, cà phê hoặc nước ngọt có gas trong vòng 1–2 giờ quanh bữa ăn chính hoặc sát lúc uống viên sắt; bỏ bữa sáng hoặc nhịn ăn theo trào lưu “giảm cân cấp tốc”; thay thế bữa chính bằng snack, bánh kẹo hay mì ăn liền.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần dinh dưỡng tham khảo cho tuổi dậy thì</h2>
+    <ul>
+      <li><strong>Nhu cầu sắt khuyến nghị (Viện Dinh dưỡng Quốc gia / NIH):</strong> Khoảng <strong>11–15 mg sắt/ngày</strong> ở tuổi 10–18 (nữ sinh có kinh nguyệt cần mức cao hơn nam cùng tuổi; một số trường hợp kinh nhiều cần bác sĩ đánh giá bổ sung sắt dự phòng hoặc điều trị).</li>
+      <li><strong>Chất đạm mỗi bữa:</strong> Khoảng <strong>1 lòng bàn tay thịt/cá/trứng/đậu</strong> (80–120 g thịt cá chín) trong cả 2 bữa trưa và tối, cộng thêm bữa sáng có đạm (trứng, phở bò, bánh mì thịt hoặc sữa). Tra cứu nhu cầu theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Sữa và canxi:</strong> Trẻ tuổi dậy thì vẫn cần 2–3 đơn vị sữa/chế phẩm sữa mỗi ngày để phát triển chiều cao, chỉ cần bố trí uống vào bữa phụ (giữa sáng, xế chiều hoặc tối) thay vì uống cùng lúc với viên sắt.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày giàu sắt, tăng sức bền cho học sinh dậy thì</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mục tiêu dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> thịt nạc thêm giá + lát chanh; hoặc 1 ổ <a href="/thuc-pham/banh-mi">bánh mì</a> trứng ốp la + dưa leo</td>
+            <td>Nạp đạm, sắt heme và năng lượng bền cho buổi học sáng</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ sáng</td>
+            <td>1 hộp sữa tươi không đường (180–200 ml)</td>
+            <td>Bổ sung canxi tách biệt với bữa trưa giàu sắt</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1–1,5 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g thịt bò nạc xào ớt chuông, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, 1 quả cam</td>
+            <td>Tối ưu sắt heme + sắt thực vật + vitamin C</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua + 1 quả chuối hoặc 1 nắm nhỏ hạt điều</td>
+            <td>Tránh trà sữa có trà đậm cản hấp thu sắt</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm, 100 g cá thu sốt cà chua, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ</a>, rau muống xào tỏi, 1 miếng đu đủ chín</td>
+            <td>Bổ sung sắt, omega-3, folate và chất xơ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Kiểm tra thêm tương tác giữa viên sắt với sữa, trà, cà phê tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo thực tế cho gia đình và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Với bạn nữ có chu kỳ kinh ra nhiều (thấm đẫm băng vệ sinh dưới 2 giờ, có nhiều cục máu đông hoặc kéo dài trên 7 ngày), cần khám phụ khoa/nhi khoa để xử lý gốc rễ gây mất máu song song với bù sắt.</li>
+      <li>Nếu trẻ ăn chay, cần trao đổi bác sĩ dinh dưỡng để đánh giá sắt, kẽm và vitamin B12 định kỳ; tẩy giun định kỳ theo hướng dẫn y tế cũng giúp phòng mất máu tiêu hóa âm thầm.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay:</strong> Trẻ ngất xỉu hoặc gần ngất, khó thở khi gắng sức nhẹ, tim đập nhanh/đánh trống ngực thường xuyên, da niêm mạc rất xanh xao, kinh nguyệt ra ồ ạt, đi ngoài phân đen hoặc có máu, đau bụng kéo dài, sụt cân không rõ nguyên nhân hoặc kết quả xét nghiệm nghi ngờ thiếu máu nặng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> WHO Guideline on Daily Iron Supplementation in Adult Women and Adolescent Girls, NIH Office of Dietary Supplements (Iron Fact Sheet), Viện Dinh dưỡng Quốc gia và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>
