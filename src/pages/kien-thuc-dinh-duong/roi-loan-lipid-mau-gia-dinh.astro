@@ -2,37 +2,101 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["roi-loan-lipid-mau-gia-dinh"];
+const art = articleBySlug["roi-loan-lipid-mau-gia-dinh"];
+if (!art) throw new Error("Article not found: roi-loan-lipid-mau-gia-dinh");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Rối loạn lipid máu gia đình, đặc biệt tăng cholesterol máu gia đình, là tình trạng LDL-C rất cao do di truyền. Người bệnh có thể ăn không quá xấu nhưng LDL vẫn cao và nguy cơ bệnh mạch vành sớm tăng rõ.</p>
-    <p>Ăn uống rất quan trọng nhưng thường không đủ thay thuốc. Không tự ngưng statin hoặc thuốc hạ lipid khi thấy ăn uống đã lành mạnh hơn; mọi thay đổi thuốc cần theo chỉ định bác sĩ.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Tuấn (34 tuổi), vóc dáng gầy, chạy bộ đều đặn và hầu như không ăn mỡ động vật, nhưng khám sức khỏe công ty vẫn phát hiện LDL-C lên tới 5,4 mmol/L (209 mg/dL). Hỏi kỹ mới biết bố anh từng đặt stent mạch vành năm 51 tuổi và chị gái anh cũng có mỡ máu cao từ năm 30 tuổi. Đây là bức tranh rất điển hình của <strong>tăng cholesterol máu gia đình (Familial Hypercholesterolemia — FH)</strong>.</p>
   </section>
 
-  <section class="article-section" data-section="clues">
-    <h2>Khi nào nên nghĩ đến yếu tố gia đình?</h2>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Rối loạn lipid máu gia đình khiến LDL-C tăng rất cao ngay từ trẻ do khiếm khuyết di truyền trong việc dọn sạch LDL tại gan, làm tăng mạnh nguy cơ bệnh mạch vành sớm.</li>
+        <li>Chế độ ăn bảo vệ tim mạch giúp giảm thêm gánh nặng xơ vữa, <strong>nhưng hầu như không đủ thay thế thuốc hạ lipid</strong> (statin, ezetimibe hoặc thuốc sinh học theo chỉ định).</li>
+        <li><strong>Không tự ngừng thuốc</strong> khi thấy xét nghiệm LDL đã đẹp; đồng thời nên tầm soát bộ mỡ máu cho người thân bậc một (cha mẹ, anh chị em ruột, con cái).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào nên nghĩ đến rối loạn lipid máu gia đình?</h2>
+    <p>Theo hướng dẫn của <strong>ESC/EAS</strong> và <strong>AHA/ACC</strong>, bạn nên trao đổi với bác sĩ tim mạch hoặc nội tiết để đánh giá nguy cơ di truyền nếu có một hoặc nhiều dấu hiệu sau:</p>
     <ul>
-      <li>LDL-C rất cao từ trẻ hoặc người trẻ.</li>
-      <li>Gia đình có người nhồi máu cơ tim, đặt stent hoặc đột quỵ sớm.</li>
-      <li>Có u vàng gân, vòng giác mạc sớm hoặc nhiều người thân mỡ máu cao.</li>
+      <li><strong>LDL-C rất cao từ sớm:</strong> Người lớn có LDL-C từ <strong>4,9 mmol/L (190 mg/dL)</strong> trở lên, hoặc trẻ em/thanh thiếu niên từ 4,1 mmol/L (160 mg/dL) trở lên dù không béo phì.</li>
+      <li><strong>Tiền sử gia đình bệnh tim mạch sớm:</strong> Có cha/anh em trai bị nhồi máu cơ tim, đặt stent hoặc đột quỵ trước 55 tuổi; hoặc mẹ/chị em gái trước 60 tuổi.</li>
+      <li><strong>Dấu hiệu thực thể:</strong> Xuất hiện nốt u vàng ở gân gót (gân Achilles), mu bàn tay, ban vàng quanh mí mắt hoặc vòng giác mạc trắng xám trước 45 tuổi.</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="diet">
-    <h2>Ăn uống hỗ trợ LDL</h2>
+  <section class="section card">
+    <h2>Thực phẩm nên ăn và cần hạn chế để hỗ trợ hạ LDL-C</h2>
     <ul>
-      <li>Giảm mỡ bão hòa: mỡ heo, da, bơ động vật, thịt chế biến, đồ chiên nhiều dầu.</li>
-      <li>Tăng xơ hòa tan: yến mạch, đậu, rau, trái cây nguyên quả.</li>
-      <li>Chọn cá, đậu hũ, thịt nạc, hạt và dầu thực vật thay cho thịt mỡ.</li>
-      <li>Giữ cân nặng, vận động và không hút thuốc để giảm nguy cơ tim mạch tổng thể.</li>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm giàu <strong>chất xơ hòa tan</strong> giúp gắn kết acid mật và giảm hấp thu cholesterol tại ruột như yến mạch, đậu xanh, đậu đen, đậu lăng, hạt chia, rau xanh, <a href="/thuc-pham/cam">cam</a>, táo, bưởi (lưu ý bưởi chùm nếu đang uống simvastatin/atorvastatin); nguồn đạm ít béo bão hòa như <a href="/thuc-pham/ca-thu">cá thu</a>, cá hồi, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/uc-ga">ức gà</a> bỏ da; chất béo không bão hòa từ dầu ô liu, dầu cải, dầu đậu nành, quả bơ và hạt không tẩm muối.</li>
+      <li><strong>Nên hạn chế mạnh:</strong> Mỡ heo, da gà/vịt, thịt ba chỉ, nội tạng động vật, bơ động vật, kem béo, dầu dừa/dầu cọ dùng thường xuyên, đồ chiên ngập dầu (quẩy, gà rán, khoai chiên), bánh ngọt công nghiệp có chất béo chuyển hóa (trans fat) và thịt chế biến sẵn (lạp xưởng, xúc xích, giò chả nhiều mỡ).</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="family">
-    <h2>Gia đình cũng cần kiểm tra</h2>
-    <p>Nếu nghi rối loạn lipid máu gia đình, người thân bậc một nên được xét nghiệm lipid theo hướng dẫn bác sĩ. Phát hiện sớm giúp phòng nhồi máu cơ tim trước khi có triệu chứng.</p>
+  <section class="section card">
+    <h2>Khẩu phần dinh dưỡng hỗ trợ kiểm soát mỡ máu</h2>
+    <ul>
+      <li><strong>Chất béo bão hòa:</strong> Giữ dưới <strong>7% tổng năng lượng/ngày</strong> (với mức 1.800 kcal/ngày tương đương dưới 14 g chất béo bão hòa).</li>
+      <li><strong>Chất xơ tổng số:</strong> Đạt <strong>25–30 g/ngày</strong>, trong đó ưu tiên <strong>5–10 g chất xơ hòa tan/ngày</strong> (ví dụ 40–50 g yến mạch + 1 phần đậu/đậu phụ + 300–400 g rau củ và 2 phần trái cây nguyên quả). Ước lượng nhanh tại công cụ <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>.</li>
+      <li><strong>Cá béo giàu omega-3:</strong> Tối thiểu <strong>2 bữa cá/tuần</strong> (mỗi bữa khoảng 100–120 g cá hấp, nướng hoặc kho nhạt). Bạn có thể đối chiếu hàm lượng chất béo bão hòa giữa các món tại <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a> và kiểm tra <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> nếu đang dùng statin.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày giảm chất béo bão hòa, giàu xơ hòa tan</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lợi ích cho LDL-C</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>50 g cháo yến mạch nấu sữa đậu nành không đường + 1 quả trứng luộc (hoặc lòng trắng) + nửa quả táo</td>
+            <td>Cung cấp beta-glucan (xơ hòa tan) giúp giảm hấp thu cholesterol</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc gạo lứt, 100 g cá thu kho cà chua nhạt, rau muống luộc, canh bí đỏ</td>
+            <td>Thay thịt đỏ nhiều mỡ bằng cá giàu omega-3 và rau giàu chất xơ</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ</td>
+            <td>15–20 g hạt óc chó hoặc hạnh nhân không muối + 1 hộp sữa chua ít béo không đường</td>
+            <td>Bổ sung chất béo không bão hòa đơn/đa tốt cho thành mạch</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>3/4–1 bát cơm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, 80 g ức gà áp chảo dầu thực vật, dưa leo và cải thìa hấp</td>
+            <td>Đạm thực vật (đậu nành) + đạm nạc giúp kiểm soát mỡ máu buổi tối</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm lộ trình đầy đủ tại <a href="/theo-benh/mo-mau-tim-mach">Lộ trình mỡ máu &amp; tim mạch</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Tầm soát gia đình và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li><strong>Sàng lọc tầng (cascade screening):</strong> Nếu bạn được chẩn đoán tăng cholesterol máu gia đình, hãy khuyến khích cha mẹ, anh chị em ruột và con cái xét nghiệm lipid máu sớm theo tư vấn bác sĩ.</li>
+      <li>Kết hợp bỏ thuốc lá hoàn toàn, vận động tối thiểu 150 phút/tuần và tái kiểm tra mỡ máu, men gan theo đúng lịch hẹn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Đau thắt ngực, nặng ngực lan lên vai/hàm/cánh tay trái, khó thở đột ngột, vã mồ hôi lạnh, yếu liệt một bên mặt hoặc tay chân, nói khó. Ngoài ra, báo bác sĩ sớm nếu xuất hiện đau cơ lan tỏa nặng hoặc nước tiểu sẫm màu khi đang dùng thuốc hạ mỡ máu — tuyệt đối không tự ngưng thuốc đột ngột nếu chưa trao đổi (trừ khi có dấu hiệu dị ứng hoặc cấp cứu).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESC/EAS Guidelines for the Management of Dyslipidaemias, AHA/ACC Blood Cholesterol Guideline, WHO Healthy Diet Guidelines và Hội Tim mạch học Việt Nam.</p>
   </section>
 </ArticleLayout>

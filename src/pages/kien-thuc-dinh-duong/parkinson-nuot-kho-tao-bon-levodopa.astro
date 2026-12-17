@@ -2,36 +2,103 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["parkinson-nuot-kho-tao-bon-levodopa"];
+const art = articleBySlug["parkinson-nuot-kho-tao-bon-levodopa"];
+if (!art) throw new Error("Article not found: parkinson-nuot-kho-tao-bon-levodopa");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Parkinson có thể làm chậm tiêu hóa, táo bón, sụt cân, run khi ăn và nuốt khó. Levodopa cũng có thể bị ảnh hưởng bởi bữa ăn giàu đạm ở một số người, nhưng không có nghĩa là phải kiêng đạm.</p>
-    <p>Không tự đổi giờ thuốc hoặc giảm đạm mạnh nếu chưa hỏi bác sĩ thần kinh. Mục tiêu là giữ thuốc hiệu quả, đủ dinh dưỡng và phòng sặc.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Ông Tùng (71 tuổi) mắc bệnh Parkinson 6 năm, đang dùng levodopa/carbidopa ngày 3 lần. Gần đây gia đình nhận thấy mỗi lần ông uống thuốc ngay sau bữa sáng nhiều thịt, trứng hoặc sữa là cả buổi sáng tay chân cứng đơ hơn, thuốc dường như “không ngấm”. Lo sợ đạm làm mất tác dụng thuốc, gia đình định cắt hẳn thịt cá của ông — nhưng làm vậy sẽ khiến ông sụt cân, teo cơ và dễ té ngã hơn nhiều.</p>
   </section>
 
-  <section class="article-section" data-section="levodopa">
-    <h2>Levodopa và bữa ăn</h2>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người bệnh Parkinson thường đối mặt cùng lúc 3 thách thức dinh dưỡng: <strong>tương tác giữa levodopa với đạm, táo bón mạn tính và rối loạn nuốt (dễ sặc)</strong>.</li>
+        <li><strong>Không tự kiêng đạm hay tự đổi giờ uống thuốc</strong>: giải pháp chuẩn là uống levodopa xa bữa ăn giàu đạm theo hướng dẫn bác sĩ thần kinh, hoặc phân bố phần đạm chính vào bữa tối nếu có hiện tượng dao động vận động.</li>
+        <li>Đánh giá nuốt sớm khi có ho sặc, chỉnh kết cấu món mềm ẩm và tăng chất xơ + nước hợp lý giúp giữ cân nặng, giảm táo bón và phòng viêm phổi hít.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế tương tác giữa Levodopa và chất đạm trong bữa ăn</h2>
+    <p>Levodopa là một acid amin lớn trung tính; khi đi qua thành ruột non và hàng rào máu não, thuốc sử dụng <strong>chung kênh vận chuyển</strong> với các acid amin từ chất đạm trong thịt, cá, trứng, sữa và đậu. Vì thế, ở người bệnh Parkinson giai đoạn trung bình – muộn có dao động vận động (“bật – tắt”), bữa ăn quá giàu đạm dùng sát giờ uống thuốc có thể làm chậm hoặc giảm hấp thu levodopa.</p>
+    <p>Theo hướng dẫn của <strong>ESPEN (Clinical Nutrition in Neurology)</strong> và <strong>NICE</strong>, người bệnh vẫn cần đủ đạm mỗi ngày để không suy mòn cơ bắp; điều cần điều chỉnh là <strong>thời điểm uống thuốc</strong> (thường uống trước bữa ăn 30–60 phút hoặc sau ăn 60–90 phút nếu dung nạp dạ dày tốt) hoặc áp dụng <strong>chế độ phân bố lại đạm</strong> (ăn ít đạm hơn vào bữa sáng/trưa, dồn phần đạm lớn hơn vào bữa tối khi ít cần vận động) theo chỉ định bác sĩ thần kinh.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế</h2>
     <ul>
-      <li>Nếu thấy thuốc kém tác dụng sau bữa nhiều đạm, hãy ghi nhật ký giờ thuốc, giờ ăn và triệu chứng.</li>
-      <li>Bác sĩ có thể hướng dẫn uống thuốc xa bữa hoặc phân bố đạm nhiều hơn vào bữa tối, tùy từng người.</li>
-      <li>Không tự bỏ thịt cá trứng sữa vì dễ mất cơ và sụt cân.</li>
+      <li><strong>Nên ưu tiên:</strong> Món <strong>mềm, ẩm, kết dính vừa phải</strong> dễ nuốt như <a href="/mon-an/chao-ga">cháo gà</a> xay/băm nhuyễn, <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm chan sốt sệt, <a href="/thuc-pham/ca-basa">cá basa</a> hấp bỏ xương kỹ, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ</a> nấu nhừ; thực phẩm chống táo bón giàu xơ mềm như <a href="/thuc-pham/du-du">đu đủ</a> chín, <a href="/thuc-pham/chuoi">chuối</a> chín kỹ, <a href="/thuc-pham/khoai-lang">khoai lang</a> nghiền, yến mạch chín nhừ và rau lá xanh nấu thật mềm.</li>
+      <li><strong>Nên hạn chế:</strong> Thực phẩm khô vụn dễ hít sặc (bánh quy khô, cơm cháy, hạt cứng nhỏ, thịt khô xơ dai); đồ ăn trộn lẫn hai pha lỏng – rắn khó kiểm soát khi nuốt (ví dụ bún/phở nhiều nước loãng kèm sợi dai nếu người bệnh đã có nuốt khó); bữa sáng/trưa quá giàu đạm sát giờ uống levodopa ở người có dao động vận động; rượu bia và thực phẩm ít chất xơ làm nặng thêm táo bón.</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="constipation">
-    <h2>Táo bón</h2>
+  <section class="section card">
+    <h2>Khẩu phần đạm, chất xơ và nước hằng ngày</h2>
     <ul>
-      <li>Tăng chất xơ từ từ: rau mềm, yến mạch, khoai, đu đủ, hạt chia ngâm nếu nuốt được.</li>
-      <li>Uống nước theo khả năng và bệnh nền tim thận.</li>
-      <li>Đi bộ, tập phục hồi và tạo giờ đi tiêu cố định có thể giúp ruột hoạt động đều hơn.</li>
+      <li><strong>Chất đạm:</strong> Duy trì tối thiểu <strong>0,8–1,0 g đạm/kg cân nặng/ngày</strong> (hoặc 1,0–1,2 g/kg ở người cao tuổi sụt cân, theo đánh giá bác sĩ) để bảo tồn cơ lực. Kiểm tra mức đạm phù hợp tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và tra cứu <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+      <li><strong>Chất xơ và nước (giảm táo bón):</strong> Đạt <strong>25–30 g chất xơ/ngày</strong> (tăng từ từ để không đầy bụng) đi kèm <strong>1,5–2 lít nước/ngày</strong> (nếu không bị suy tim hay suy thận hạn chế dịch). Người có nuốt khó với nước loãng có thể cần dùng bột làm đặc dịch theo chuyên viên âm ngữ trị liệu. Tham khảo <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a> và <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Vi chất cần lưu ý:</strong> Người dùng levodopa kéo dài nên được bác sĩ theo dõi định kỳ <strong>vitamin B12, folate và vitamin D</strong> (để bảo vệ thần kinh và xương khớp, giảm nguy cơ gãy xương khi té ngã).</li>
     </ul>
   </section>
 
-  <section class="article-section" data-section="swallow">
-    <h2>Nuốt khó</h2>
-    <p>Nếu ho sặc, nghẹn, ăn lâu bất thường hoặc viêm phổi tái diễn, cần đánh giá nuốt. Món mềm, ẩm, có độ kết dính vừa phải thường dễ hơn món khô vụn hoặc nước loãng.</p>
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày phân bố đạm hợp lý và dễ nuốt</h2>
+    <p><em>Lưu ý:</em> Lịch thuốc dưới đây chỉ mang tính minh họa nguyên tắc tách bữa — luôn tuân thủ chính xác giờ uống thuốc do bác sĩ thần kinh kê đơn.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ / Bữa</th>
+            <th>Thuốc hoặc món ăn gợi ý</th>
+            <th>Mục tiêu lâm sàng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00 (Uống thuốc)</td>
+            <td>Levodopa với 1 cốc nước lọc đầy (nếu không buồn nôn khi đói)</td>
+            <td>Cách bữa sáng 30–45 phút để thuốc hấp thu tối ưu</td>
+          </tr>
+          <tr>
+            <td>07:45 (Bữa sáng nhẹ đạm)</td>
+            <td>1 bát cháo yến mạch bí đỏ nấu mềm + 1 miếng đu đủ chín mềm</td>
+            <td>Ít cản trở levodopa buổi sáng, giàu xơ mềm giúp dễ đi cầu</td>
+          </tr>
+          <tr>
+            <td>12:00 (Bữa trưa vừa đạm)</td>
+            <td>3/4–1 bát cơm nấu mềm, 100 g đậu phụ hấp sốt cà chua mềm, rau mồng tơi nấu nhừ, 1/2 quả chuối chín</td>
+            <td>Uống cữ levodopa trưa cách bữa ít nhất 30–60 phút theo chỉ định</td>
+          </tr>
+          <tr>
+            <td>15:30 (Bữa phụ chiều)</td>
+            <td>1/2 củ khoai lang hấp nghiền ẩm với chút dầu ô liu hoặc sinh tố đặc</td>
+            <td>Bổ sung năng lượng phòng sụt cân</td>
+          </tr>
+          <tr>
+            <td>18:30 (Bữa tối giàu đạm hơn)</td>
+            <td>1 bát cơm mềm, 100 g cá basa hấp gừng bỏ xương + 1 quả trứng hấp mềm, canh rau ngót nấu nhừ</td>
+            <td>Bù đủ tổng lượng đạm ngày vào buổi tối để giữ khối cơ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chăm sóc toàn diện tại <a href="/theo-benh/nguoi-cao-tuoi">Lộ trình người cao tuổi</a> và <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo an toàn khi ăn và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Ngồi thẳng lưng 90 độ khi ăn và giữ tư thế ngồi ít nhất 30 phút sau ăn; ăn từng miếng nhỏ, nuốt sạch hoàn toàn trước khi đút miếng tiếp theo và không nói chuyện lúc đang nhai.</li>
+      <li>Nếu uống levodopa lúc đói bị buồn nôn, có thể ăn kèm 1–2 miếng bánh quy nhạt ít đạm hoặc hỏi bác sĩ, tuyệt đối không tự bỏ cữ thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Ho sặc lặp lại trong hoặc ngay sau khi ăn uống, giọng nói khàn ướt sau nuốt, nghẹn thức ăn ở cổ họng, sốt kèm ho đờm hoặc khó thở (nghi <strong>viêm phổi hít</strong>), sụt cân nhanh trên 5% trong 3–6 tháng, táo bón nặng kéo dài kèm đau chướng bụng, hoặc cứng đơ/té ngã tăng đột ngột.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Guideline on Clinical Nutrition in Neurology, NICE NG71 (Parkinson's Disease in Adults), International Parkinson and Movement Disorder Society (MDS) và Bộ Y tế Việt Nam.</p>
   </section>
 </ArticleLayout>

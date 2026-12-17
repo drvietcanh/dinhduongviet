@@ -2,36 +2,97 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["tang-triglyceride-nang"];
+const art = articleBySlug["tang-triglyceride-nang"];
+if (!art) throw new Error("Article not found: tang-triglyceride-nang");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Tăng triglyceride nặng không chỉ là “mỡ máu cao”. Khi rất cao, nguy cơ viêm tụy cấp tăng, nhất là nếu có rượu bia, đái tháo đường chưa kiểm soát, béo bụng hoặc ăn nhiều đường/tinh bột tinh chế.</p>
-    <p>Nếu triglyceride rất cao hoặc từng viêm tụy, cần theo bác sĩ. Ăn uống hỗ trợ mạnh, nhưng có thể cần thuốc hạ triglyceride và kiểm soát đường huyết.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Hưng (45 tuổi), hay uống bia tiếp khách buổi tối và thích uống trà sữa, nước ngọt kèm cơm phần nhiều cơm. Xét nghiệm máu định kỳ cho thấy chỉ số triglyceride lên tới 8,2 mmol/L (726 mg/dL), huyết thanh đục như sữa. Anh tưởng chỉ cần bỏ mỡ heo là đủ nhưng vẫn tiếp tục uống bia và nước ép trái cây đóng chai — hai tác nhân đẩy triglyceride tăng vọt và tiềm ẩn nguy cơ <strong>viêm tụy cấp</strong>.</p>
   </section>
 
-  <section class="article-section" data-section="targets">
-    <h2>3 thứ cần giảm trước</h2>
-    <ul>
-      <li><strong>Rượu bia:</strong> Là yếu tố làm triglyceride tăng mạnh ở nhiều người; cần tránh nếu mức rất cao hoặc từng viêm tụy.</li>
-      <li><strong>Đường lỏng:</strong> Nước ngọt, trà sữa, nước ép, cà phê sữa nhiều đường.</li>
-      <li><strong>Tinh bột dư:</strong> Cơm/bún/phở khẩu phần lớn, bánh ngọt, snack, ăn khuya.</li>
-    </ul>
-  </section>
-
-  <section class="article-section" data-section="plate">
-    <h2>Đĩa ăn phù hợp hơn</h2>
-    <div class="food-table">
-      <div class="food-row"><span class="food-cat">Nên chọn</span><span>Rau, đạm nạc, cá, đậu hũ, sữa không đường, tinh bột vừa lượng, trái cây nguyên quả.</span></div>
-      <div class="food-row"><span class="food-cat">Cần giảm</span><span>Bia rượu, nước đường, bánh kẹo, cơm quá nhiều, đồ chiên, thịt mỡ.</span></div>
-      <div class="food-row"><span class="food-cat">Theo dõi</span><span>Đường huyết, HbA1c, vòng eo, cân nặng và triglyceride sau can thiệp.</span></div>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Khi triglyceride máu tăng rất cao (từ <strong>5,6 mmol/L / 500 mg/dL trở lên</strong>), mục tiêu cấp bách nhất không chỉ là phòng bệnh tim mạch mà còn là <strong>ngăn ngừa viêm tụy cấp đe dọa tính mạng</strong>.</li>
+        <li>Ba tác nhân cần cắt giảm đầu tiên là: <strong>rượu bia (kiêng tuyệt đối nếu rất cao), đường lỏng/đồ ngọt và tinh bột tinh chế dư thừa</strong>.</li>
+        <li>Dinh dưỡng tạo hiệu quả hạ triglyceride rất mạnh, nhưng người có mức rất cao hoặc từng viêm tụy cần điều trị thuốc theo bác sĩ và kiểm soát tốt đường huyết kèm theo.</li>
+      </ul>
     </div>
   </section>
 
-  <section class="article-section" data-section="urgent">
-    <h2>Cấp cứu nếu</h2>
-    <p>Đau bụng dữ dội vùng thượng vị lan ra sau lưng, nôn nhiều, sốt hoặc mệt lả có thể gợi ý viêm tụy cấp và cần đi cấp cứu.</p>
+  <section class="section card">
+    <h2>Vì sao triglyceride tăng cao dù ít ăn dầu mỡ?</h2>
+    <p>Khác với cholesterol, phần lớn triglyceride trong máu được gan tổng hợp trực tiếp từ <strong>năng lượng dư thừa của đường đơn (đặc biệt là fructose trong nước ngọt), tinh bột tinh chế và cồn trong rượu bia</strong>. Khi có thêm kháng insulin, béo bụng hoặc đái tháo đường kiểm soát kém, gan giải phóng ồ ạt hạt mỡ giàu triglyceride vào máu. Nếu nồng độ vượt ngưỡng 5,6–11,3 mmol/L (500–1.000 mg/dL), các hạt mỡ lớn (chylomicron) làm tắc vi tuần hoàn tụy và kích hoạt men tụy gây viêm tụy cấp.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ăn và cần tránh tuyệt đối</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Rau xanh không tinh bột (rau muống, cải xanh, bông cải, bí đao, dưa leo); nguồn đạm nạc ít béo như <a href="/thuc-pham/uc-ga">ức gà</a> bỏ da, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a> (lưu ý nếu triglyceride &gt;11,3 mmol/L / 1.000 mg/dL, bác sĩ có thể yêu cầu giai đoạn ăn cực ít tổng chất béo dưới 10–15% năng lượng trước khi thêm lại cá béo); <a href="/thuc-pham/dau-phu">đậu phụ</a>, lòng trắng trứng; sữa không đường tách béo; trái cây ít ngọt nguyên quả vừa lượng.</li>
+      <li><strong>Cần tránh và hạn chế nghiêm ngặt:</strong> <strong>Toàn bộ rượu bia</strong> (kể cả bia không cồn có đường hoặc rượu vang); nước ngọt, trà sữa, nước tăng lực, nước ép trái cây đóng hộp, cà phê sữa đặc; bánh kẹo, chè, xôi, cơm/bún/phở ăn quá nhiều; đồ chiên rán, mỡ động vật, nội tạng và ăn khuya sát giờ ngủ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần kiểm soát triglyceride hằng ngày</h2>
+    <ul>
+      <li><strong>Đường tự do:</strong> Giảm tối đa xuống <strong>gần bằng 0 g/ngày</strong> trong giai đoạn triglyceride &gt;5,6 mmol/L (không pha đường vào đồ uống, không dùng nước sốt ngọt). Kiểm tra nhanh lượng đường ẩn tại công cụ <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a>.</li>
+      <li><strong>Tinh bột:</strong> Thu gọn xuống khoảng <strong>1/2–3/4 bát con cơm mỗi bữa chính</strong> (hoặc thay bằng ngũ cốc nguyên hạt, khoai luộc vừa lượng), không ăn dồn vào buổi tối. Kiểm soát tải đường bữa ăn bằng <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a>.</li>
+      <li><strong>Chất béo:</strong> Khi triglyceride 5,6–11,2 mmol/L, giữ tổng chất béo khoảng <strong>20–25% tổng năng lượng</strong> (ưu tiên chất béo không bão hòa); khi trên 11,3 mmol/L (1.000 mg/dL) hoặc mới qua đợt viêm tụy, giảm rất thấp chất béo theo hướng dẫn sát sao của bác sĩ/chuyên gia dinh dưỡng.</li>
+      <li><strong>Cân nặng:</strong> Giảm 5–10% cân nặng hiện tại (nếu thừa cân) có thể giúp hạ triglyceride tới 20% trở lên theo khuyến cáo <strong>AHA</strong> và <strong>Endocrine Society</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hạ triglyceride an toàn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú khẩu phần</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 lát bánh mì nguyên cám hoặc 1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 2 lòng trắng trứng (hoặc 1 quả trứng luộc) + dưa leo</td>
+            <td>Uống nước lọc hoặc trà nhạt không đường</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>3/4 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g ức gà hấp gừng, 1 đĩa rau luộc lớn, <a href="/mon-an/canh-chua-ca">canh chua cá</a> nấu ít đường</td>
+            <td>Ăn rau và đạm trước, cơm ăn chậm sau cùng</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua không đường tách béo hoặc nửa quả ổi tươi</td>
+            <td>Không thay bằng nước ép đóng hộp hay sinh tố sữa đặc</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1/2–3/4 bát cơm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> ít dầu, 80 g cá hấp, canh cải xanh</td>
+            <td>Ăn trước 19:30, tránh ăn đêm và tuyệt đối không uống bia rượu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tham khảo thêm <a href="/theo-benh/mo-mau-tim-mach">Lộ trình mỡ máu &amp; tim mạch</a> và đánh giá cân đối bữa ăn bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi y khoa và dấu hiệu cấp cứu viêm tụy cấp</h2>
+    <ul>
+      <li>Kiểm tra đồng thời đường huyết đói, HbA1c, chức năng tuyến giáp (TSH) và men gan vì đái tháo đường chưa ổn định hay suy giáp là nguyên nhân thứ phát rất hay gặp làm triglyceride tăng vọt.</li>
+      <li><strong>Không tự ngừng thuốc hạ triglyceride</strong> (fibrate, omega-3 kê đơn, statin) hoặc thuốc đái tháo đường khi chưa có chỉ định của bác sĩ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi cấp cứu ngay:</strong> Đau bụng dữ dội đột ngột vùng thượng vị (trên rốn) thường lan xuyên ra sau lưng, buồn nôn và nôn nhiều không giảm đau sau nôn, bụng chướng cứng, sốt, mạch nhanh hoặc mệt lả — đây là dấu hiệu cảnh báo <strong>viêm tụy cấp</strong>, cần đến bệnh viện ngay lập tức và nhịn ăn uống trong lúc chờ cấp cứu.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AHA Scientific Statement on Triglycerides and Cardiovascular Disease, Endocrine Society Hypertriglyceridemia Guideline, ESC/EAS Dyslipidaemia Guidelines và Bộ Y tế Việt Nam.</p>
   </section>
 </ArticleLayout>

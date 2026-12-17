@@ -2,41 +2,104 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug["suy-tim-hfref-hfpef-theo-doi-an-uong"];
+const art = articleBySlug["suy-tim-hfref-hfpef-theo-doi-an-uong"];
+if (!art) throw new Error("Article not found: suy-tim-hfref-hfpef-theo-doi-an-uong");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Suy tim phân suất tống máu giảm (HFrEF) và bảo tồn (HFpEF) khác nhau về cơ chế và thuốc, nhưng ăn uống hằng ngày đều cần chú ý muối, dịch, cân nặng, phù và kali máu.</p>
-    <p>Không tự đổi liều lợi tiểu, thuốc ức chế men chuyển/ARB/ARNI, MRA hoặc SGLT2i chỉ vì thấy cân nặng thay đổi. Hãy dùng kế hoạch theo dõi do bác sĩ tim mạch hướng dẫn.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bác Nam (68 tuổi) bị suy tim phân suất tống máu giảm (HFrEF). Thấy cuối tuần cổ chân hơi phù và tăng 1,5 kg sau bữa giỗ ăn nhiều thịt kho, dưa món và uống nước canh đậm, bác tự ý uống thêm viên lợi tiểu ở nhà rồi cắt hẳn nước uống suốt cả ngày hôm sau. Kết quả là tối hôm đó bác chóng mặt, tụt huyết áp và chuột rút dữ dội phải đi cấp cứu.</p>
   </section>
 
-  <section class="article-section" data-section="daily">
-    <h2>4 việc nên theo dõi mỗi ngày</h2>
-    <ul>
-      <li><strong>Cân buổi sáng:</strong> Cân sau đi vệ sinh, trước ăn sáng, ghi lại để phát hiện giữ nước sớm.</li>
-      <li><strong>Phù và khó thở:</strong> Để ý cổ chân, bụng căng, khó nằm đầu thấp hoặc phải kê thêm gối.</li>
-      <li><strong>Muối:</strong> Giảm nước chấm, đồ kho mặn, mì gói, đồ hộp và thịt chế biến.</li>
-      <li><strong>Kali:</strong> Không tự uống muối kali hoặc viên bổ sung kali; xét nghiệm quyết định cần tăng hay giảm kali.</li>
-    </ul>
-  </section>
-
-  <section class="article-section" data-section="foods">
-    <h2>Bữa ăn thực tế</h2>
-    <div class="food-table">
-      <div class="food-row"><span class="food-cat">Nên chọn</span><span>Cơm vừa lượng, rau nấu nhạt, cá/thịt nạc/đậu hũ, trái cây theo xét nghiệm kali, sữa ít đường nếu dung nạp.</span></div>
-      <div class="food-row"><span class="food-cat">Giảm mạnh</span><span>Nước chấm chan nhiều, dưa cà muối, đồ hộp, xúc xích, mì ăn liền, snack mặn.</span></div>
-      <div class="food-row"><span class="food-cat">Cẩn thận</span><span>Nước dừa, chuối, cam, khoai, muối ăn kiêng chứa kali nếu đang dùng thuốc giữ kali hoặc có bệnh thận.</span></div>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Cả suy tim phân suất tống máu giảm (<strong>HFrEF</strong>) và suy tim phân suất tống máu bảo tồn (<strong>HFpEF</strong>) đều cần theo dõi sát 4 trụ cột hằng ngày: <strong>muối ăn, lượng dịch, cân nặng buổi sáng và kali máu</strong>.</li>
+        <li>Giảm natri giúp tim bớt gánh nặng giữ nước, nhưng cắt muối hoặc cắt nước cực đoan mà không theo chỉ định có thể gây tụt huyết áp, rối loạn điện giải và ăn kém.</li>
+        <li><strong>Không tự chỉnh liều lợi tiểu</strong> hay thuốc suy tim (ACEi/ARB/ARNI, chẹn beta, MRA, SGLT2i); luôn tuân thủ kế hoạch hành động bằng văn bản từ bác sĩ tim mạch.</li>
+      </ul>
     </div>
   </section>
 
-  <section class="article-section" data-section="urgent">
-    <h2>Dấu hiệu cần liên hệ bác sĩ</h2>
+  <section class="section card">
+    <h2>Khác nhau giữa HFrEF và HFpEF trong theo dõi dinh dưỡng</h2>
+    <p>Ở <strong>HFrEF</strong>, cơ tim co bóp yếu nên người bệnh giai đoạn tiến triển dễ mệt, chán ăn, nhanh no và sụt cơ (suy mòn do tim — cardiac cachexia), cần chú ý giữ đủ đạm và chia bữa nhỏ. Ở <strong>HFpEF</strong>, cơ tim kém giãn nở, thường đi kèm tăng huyết áp, béo phì và đái tháo đường type 2, nên kiểm soát cân nặng lành mạnh, vòng eo và đường huyết song song với ăn nhạt đóng vai trò rất lớn theo khuyến cáo <strong>AHA/ACC/HFSA</strong> và <strong>ESC</strong>.</p>
+    <p>Điểm chung của cả hai thể là theo dõi 4 chỉ số hằng ngày:</p>
     <ul>
-      <li>Tăng cân nhanh trong vài ngày, phù tăng hoặc khó thở tăng.</li>
-      <li>Choáng, tụt huyết áp, hồi hộp, chuột rút nhiều hoặc tiểu rất ít.</li>
-      <li>Không ăn uống được, tiêu chảy/nôn nhiều khi đang dùng lợi tiểu hoặc thuốc tim mạch.</li>
+      <li><strong>Cân buổi sáng:</strong> Cân cùng một chiếc cân sau khi đi tiểu, trước khi ăn sáng, mặc quần áo tương đương để phát hiện tình trạng ứ dịch sớm trước khi khó thở rõ.</li>
+      <li><strong>Triệu chứng phù và khó thở:</strong> Quan sát mắt cá chân, cẳng chân, cảm giác căng bụng hoặc phải kê thêm gối mới ngủ được.</li>
+      <li><strong>Lượng muối ẩn:</strong> Kiểm soát nước mắm, hạt nêm, đồ kho mặn, mì gói, đồ hộp và thực phẩm chế biến sẵn.</li>
+      <li><strong>Kali máu:</strong> Thuốc lợi tiểu quai có thể làm hạ kali, trong khi ACEi/ARB/ARNI/MRA lại có thể làm tăng kali — chỉ xét nghiệm máu mới quyết định bạn cần tăng hay giảm kali.</li>
     </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên chọn và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên chọn:</strong> Thực phẩm tươi tự chế biến nhạt như <a href="/thuc-pham/com-trang">cơm trắng</a> vừa lượng, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, trứng, rau xanh luộc/hấp, trái cây tươi theo mức kali máu và sữa ít đường nếu dung nạp.</li>
+      <li><strong>Nên hạn chế mạnh:</strong> Dưa muối, cà muối, mắm ruốc, cá khô, xúc xích, chả lụa, mì ăn liền, snack mặn, nước dùng phở/bún đậm vị, nước chấm chan tràn vào cơm; hạn chế rượu bia vì rượu có thể làm tổn thương cơ tim và kích hoạt rối loạn nhịp.</li>
+      <li><strong>Cần thận trọng theo xét nghiệm:</strong> Muối ăn kiêng chứa kali, viên điện giải, nước dừa hoặc lượng lớn <a href="/thuc-pham/chuoi">chuối</a>/<a href="/thuc-pham/cam">cam</a> nếu kali máu đang cao hoặc có kèm bệnh thận mạn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần muối, dịch và đạm thực tế</h2>
+    <ul>
+      <li><strong>Muối (natri):</strong> Đa số người bệnh suy tim ổn định được khuyến nghị hạn chế natri quanh mức <strong>dưới 2.000–2.300 mg/ngày</strong> (khoảng dưới 5 g muối/ngày, tương đương chưa tới 1 thìa cà phê muối tính cả nước chấm và gia vị ẩn).</li>
+      <li><strong>Nước và chất lỏng:</strong> Không phải mọi bệnh nhân suy tim đều phải ép uống thật ít nước. Chỉ hạn chế dịch (thường khoảng 1,5–2 lít/ngày, tính cả canh, súp, sữa, trà) khi suy tim nặng, ứ dịch khó kiểm soát hoặc hạ natri máu theo chỉ định bác sĩ.</li>
+      <li><strong>Chất đạm:</strong> Duy trì khoảng <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> ở người suy tim không suy thận nặng để phòng teo cơ, chia đều 3 bữa chính và 1–2 bữa phụ nhẹ. Bạn có thể tham khảo công cụ <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>, <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nhẹ muối, dễ thở cho người suy tim</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lưu ý thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát vừa <a href="/mon-an/chao-ga">cháo gà</a> nấu đặc vừa phải, ít muối, thêm gừng và hành</td>
+            <td>Ăn chậm, tránh ăn quá no một lúc gây tức bụng, khó thở</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát con cơm trắng, 80 g cá basa áp chảo nghệ tỏi, rau cải luộc, ít nước canh</td>
+            <td>Nếu bác sĩ dặn hạn chế dịch, giảm bớt nước canh loãng và tính vào tổng dịch ngày</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua ít đường hoặc 1 quả táo nhỏ cắt miếng</td>
+            <td>Giúp bổ sung năng lượng nhẹ mà không làm căng dạ dày</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>3/4–1 bát cơm trắng, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> nấu nhạt, thịt heo nạc luộc</td>
+            <td>Ăn tối xong trước giờ ngủ ít nhất 2–3 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tìm hiểu thêm tại <a href="/theo-benh/mo-mau-tim-mach">Lộ trình mỡ máu &amp; tim mạch</a> và <a href="/theo-benh/cao-huyet-ap">Lộ trình tăng huyết áp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo thực tế và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Nếu nhanh mệt khi ăn, hãy chia thành 4–5 bữa nhỏ mềm, ăn chậm và nghỉ ngơi 15 phút trước bữa.</li>
+      <li>Tập thói quen đọc nhãn dinh dưỡng (dòng Sodium / Natri) trước khi mua bánh quy, sữa hạt đóng hộp hay gia vị ướp sẵn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / gọi cấp cứu:</strong> Tăng cân nhanh từ <strong>2 kg trong 2–3 ngày</strong> (hoặc &gt;1 kg qua 1 đêm), phù chân tăng rõ, khó thở khi nằm hoặc phải thức giấc giữa đêm vì hụt hơi, đau thắt ngực, chóng mặt sắp ngất, tiểu rất ít, hoặc nôn/tiêu chảy nhiều không ăn uống được khi đang dùng lợi tiểu và thuốc suy tim.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AHA/ACC/HFSA Guideline for the Management of Heart Failure, ESC Heart Failure Guidelines, WHO Sodium Guidelines và Hướng dẫn chẩn đoán điều trị suy tim của Bộ Y tế Việt Nam.</p>
   </section>
 </ArticleLayout>

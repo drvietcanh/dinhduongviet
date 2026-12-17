@@ -1,44 +1,108 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const art = articleBySlug["di-ung-sua-bo-o-tre-thuc-hanh"];
 if (!art) throw new Error("Article not found: di-ung-sua-bo-o-tre-thuc-hanh");
 ---
 
 <ArticleLayout article={art}>
-<section class="section card">
-  <p>Nhiều phụ huynh nhầm dị ứng đạm sữa bò với bất dung nạp lactose hoặc "bụng yếu". Kết quả là đổi sữa liên tục, tự dùng sữa dê, hoặc mẹ kiêng quá nhiều món không cần thiết. Bài này tập trung vào phần thực hành: khi nào cần nghĩ đến dị ứng thật sự và lựa chọn thay thế nào thường được dùng.</p>
-</section>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Mít (7 tháng tuổi) nổi mẩn đỏ quanh miệng và đi ngoài phân nhầy có tia máu vài ngày sau khi bắt đầu uống thêm sữa công thức thông thường. Nghe người quen mách, gia đình lập tức đổi sang sữa dê, rồi chuyển sang sữa công thức không lactose (lactose-free), nhưng tình trạng vẫn tái diễn. Nguyên nhân là cả sữa dê lẫn sữa không lactose đều <strong>vẫn chứa đạm sữa gây phản ứng chéo hoặc đạm sữa bò nguyên vẹn</strong> — hoàn toàn không phải lựa chọn điều trị dị ứng đạm sữa bò.</p>
+  </section>
 
-<section class="section card" style="background:var(--surface-info);border:1px solid var(--border-info);">
-  <p style="font-size:1.05rem;margin:0;">
-    <strong>👉 Dị ứng đạm sữa bò ở trẻ cần chẩn đoán bởi bác sĩ. Về dinh dưỡng, trọng tâm là <u>tránh đúng tác nhân</u>, chọn <u>công thức thay thế phù hợp</u> và vẫn phải theo dõi tăng trưởng, không để trẻ thiếu năng lượng hay vi chất.</strong>
-  </p>
-</section>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Dị ứng đạm sữa bò (CMPA)</strong> là phản ứng miễn dịch với protein sữa bò (casein, whey), khác hoàn toàn với bất dung nạp đường lactose — cần được <strong>bác sĩ nhi khoa hoặc chuyên khoa dị ứng chẩn đoán</strong>.</li>
+        <li>Trẻ đang bú mẹ nên <strong>tiếp tục bú mẹ</strong> (mẹ chỉ kiêng sữa và chế phẩm sữa bò có hướng dẫn bác sĩ, đồng thời bổ sung đủ canxi và vitamin D cho mẹ); trẻ dùng sữa công thức cần <strong>sữa thủy phân toàn phần (eHF)</strong> hoặc <strong>sữa acid amin (AAF)</strong> theo chỉ định.</li>
+        <li><strong>Không tự đổi sang sữa dê, sữa cừu, sữa không lactose hay các loại sữa hạt tự nấu</strong> thay thế sữa công thức cho trẻ dưới 1 tuổi; cần theo dõi sát tăng trưởng và tái đánh giá dung nạp đúng lịch hẹn.</li>
+      </ul>
+    </div>
+  </section>
 
-<section class="section grid two">
-  <div class="card">
-    <h2>Điều thường đúng</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>Sữa mẹ vẫn là nền tảng nếu trẻ bú tốt</li>
-      <li>eHF hoặc AAF là các lựa chọn hay gặp theo chỉ định nhi khoa</li>
-      <li>Ăn dặm nên đi từ từ, đọc kỹ thành phần bánh, cháo, phô mai, sữa chua</li>
-      <li>Theo dõi cân nặng, chiều dài, phân, da và hô hấp của trẻ</li>
+  <section class="section card">
+    <h2>Phân biệt dị ứng đạm sữa bò với bất dung nạp lactose và những sai lầm hay gặp</h2>
+    <p>Theo hướng dẫn của <strong>ESPGHAN 2024</strong> và <strong>WAO (DRACMA)</strong>, dị ứng đạm sữa bò chia làm hai nhóm chính: nhóm qua trung gian <strong>IgE</strong> (phản ứng nhanh trong vòng vài phút đến 2 giờ: nổi mày đay, sưng môi/mắt, nôn ói, khò khè, thậm chí sốc phản vệ) và nhóm <strong>không qua IgE</strong> (phản ứng chậm sau nhiều giờ đến vài ngày: phân nhầy máu, tiêu chảy kéo dài, chàm da nặng, trào ngược, chậm tăng cân).</p>
+    <p>Ba sai lầm phổ biến nhất cha mẹ cần tránh:</p>
+    <ul>
+      <li><strong>Dùng sữa dê hoặc sữa cừu:</strong> Đạm sữa dê có độ tương đồng cấu trúc tới &gt;90% với đạm sữa bò nên tỷ lệ dị ứng chéo rất cao.</li>
+      <li><strong>Dùng sữa không lactose hoặc sữa thủy phân một phần (pHF):</strong> Sữa không lactose vẫn giữ nguyên đạm sữa bò; sữa thủy phân một phần không đủ an toàn để điều trị trẻ đã được chẩn đoán dị ứng đạm sữa bò.</li>
+      <li><strong>Tự kiêng quá nhiều nhóm thực phẩm (thịt bò, trứng, cá, hải sản) cùng lúc</strong> mà không có bằng chứng dị ứng, khiến cả mẹ và trẻ thiếu năng lượng, thiếu đạm và chậm phát triển.</li>
     </ul>
-  </div>
-  <div class="card">
-    <h2>Sai lầm phổ biến</h2>
-    <ul style="line-height:1.8;padding-left:18px;">
-      <li>Tự đổi sang sữa dê hoặc cừu</li>
-      <li>Dùng sữa không lactose để điều trị dị ứng đạm sữa bò</li>
-      <li>Kiêng quá mức khiến trẻ thiếu dinh dưỡng</li>
-      <li>Không tái thử hoặc đánh giá lại theo lịch hẹn của bác sĩ</li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<section class="section card">
-  <h2>Gợi ý đọc nhãn</h2>
-  <p>Phụ huynh nên để ý các từ như casein, whey, milk solids, butter milk, skim milk powder, cheese powder. Với trẻ dị ứng nặng, vấn đề không chỉ là "uống sữa" mà còn là thành phần ẩn trong bánh, snack, kẹo và thực phẩm ăn dặm đóng gói.</p>
-</section>
+  <section class="section card">
+    <h2>Thực phẩm nên chọn, cần tránh và cách đọc nhãn ẩn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Sữa mẹ là nguồn dinh dưỡng lý tưởng nhất; nếu dùng sữa công thức, chọn đúng loại <strong>eHF</strong> (đạm thủy phân toàn phần) hoặc <strong>AAF</strong> (công thức acid amin — dành cho dị ứng nặng/phản vệ hoặc không đáp ứng eHF) theo đơn bác sĩ. Khi trẻ ăn dặm (từ 6 tháng): ưu tiên nguyên liệu tươi tự nấu tại nhà không thêm bơ/phô mai/sữa như cháo gạo, <a href="/thuc-pham/uc-ga">ức gà</a>, thịt heo nạc, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> (thử từng món theo lịch ăn dặm), <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, rau xanh đậm, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a> và dầu thực vật.</li>
+      <li><strong>Cần tránh tuyệt đối (khi đang giai đoạn kiêng điều trị):</strong> <a href="/thuc-pham/sua-tuoi">Sữa tươi</a>, sữa đặc, sữa chua, phô mai, váng sữa, bơ sữa bò, kem tươi, sữa dê/cừu; bánh quy, bánh ăn dặm, cháo gói, xúc xích, sô-cô-la hoặc gia vị đóng gói có chứa đạm sữa ẩn.</li>
+      <li><strong>Từ khóa đạm sữa ẩn cần soi trên nhãn thực phẩm:</strong> <em>Casein, caseinate, whey, lactalbumin, lactoglobulin, milk solids, skim milk powder, buttermilk, cheese powder, butter fat</em> (hoặc tiếng Việt: đạm sữa, bột váng sữa, bột sữa gầy, chất béo từ sữa).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần canxi, sữa thay thế và bảo đảm tăng trưởng</h2>
+    <ul>
+      <li><strong>Trẻ 6–12 tháng:</strong> Sữa mẹ hoặc sữa công thức y học (eHF/AAF) vẫn cung cấp phần lớn năng lượng và canxi (thường <strong>500–700 ml/ngày</strong> kết hợp 2–3 bữa ăn dặm giàu đạm và chất béo). Không thay bằng <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> thông thường hay sữa hạnh nhân/yến mạch cho trẻ dưới 12 tháng.</li>
+      <li><strong>Trẻ trên 1–2 tuổi:</strong> Nếu vẫn còn dị ứng đạm sữa bò, tiếp tục dùng sữa công thức phù hợp hoặc sữa thay thế tăng cường canxi – đạm (như sữa đậu nành tăng cường canxi nếu trẻ không dị ứng đậu nành) khoảng <strong>400–500 ml/ngày</strong> để đạt mục tiêu <strong>500–700 mg canxi/ngày</strong> cùng vitamin D (400 IU/ngày theo hướng dẫn nhi khoa).</li>
+      <li><strong>Mẹ cho con bú đang kiêng sữa bò:</strong> Mẹ cần bổ sung khoảng <strong>1.000 mg canxi/ngày</strong> và vitamin D theo tư vấn bác sĩ để bảo vệ xương của mẹ. Tra cứu nhu cầu theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và tìm nguyên liệu an toàn qua <a href="/cong-cu/loc-thuc-pham">Lọc thực phẩm</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày không đạm sữa bò cho trẻ ăn dặm (12–18 tháng)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý (100% không sữa bò)</th>
+            <th>Lưu ý dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát nhỏ <a href="/mon-an/chao-ga">cháo gà</a> nấu cà rốt + 1 thìa cà phê dầu ô liu/dầu mè</td>
+            <td>Tự nấu từ nguyên liệu tươi, không cho phô mai hay bơ sữa</td>
+          </tr>
+          <tr>
+            <td>Cữ sữa sáng</td>
+            <td>150–180 ml sữa mẹ hoặc sữa công thức eHF/AAF theo chỉ định</td>
+            <td>Đảm bảo nguồn canxi và đạm sinh học cao</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cháo đặc hoặc cơm nát, 40 g cá basa hấp dầm nhuyễn, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Bổ sung sắt, kẽm, omega-3 và canxi từ rau xanh</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1/2 quả chuối chín hoặc khoai lang hấp nghiền + cữ sữa eHF/sữa mẹ</td>
+            <td>Tránh bánh ăn dặm công nghiệp khi chưa đọc kỹ bảng thành phần</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>Cơm nát, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, 40 g đậu phụ (nếu trẻ dung nạp tốt đậu nành) hoặc trứng hấp</td>
+            <td>Cân đối đủ 4 nhóm chất; theo dõi biểu đồ cân nặng – chiều cao hàng tháng</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Rà soát cân đối bữa ăn trẻ tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi tái đánh giá dung nạp và dấu hiệu cấp cứu phản vệ</h2>
+    <ul>
+      <li>Phần lớn trẻ dị ứng đạm sữa bò sẽ dần dung nạp lại được khi lớn lên (thường đánh giá lại sau mỗi 6–12 tháng theo hướng dẫn bác sĩ — ví dụ thang sữa nướng <em>milk ladder</em> ở nhóm không phản vệ). <strong>Tuyệt đối không tự thử lại sữa tại nhà</strong> nếu trẻ từng có phản ứng kiểu IgE nặng hoặc phản vệ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Dấu hiệu sốc phản vệ — GỌI CẤP CỨU / ĐI VIỆN NGAY LẬP TỨC:</strong> Sưng môi, sưng lưỡi, sưng mí mắt nhanh; nổi mày đay lan toàn thân; khàn tiếng, ho ông ổng, thở rít, khò khè hoặc khó thở rút lõm lồng ngực; nôn ói liên tục sau ăn; trẻ tím tái, lạnh tay chân, li bì hoặc ngất xỉu. Ngoài ra, đưa trẻ khám nhi sớm nếu phân có máu kéo dài hoặc cân nặng đứng yên/sụt giảm trên biểu đồ tăng trưởng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPGHAN 2024 Position Paper on Diagnosis and Management of Cow's Milk Allergy, World Allergy Organization (WAO) DRACMA Guidelines, NICE CG116 và Bệnh viện Nhi Trung ương.</p>
+  </section>
 </ArticleLayout>
