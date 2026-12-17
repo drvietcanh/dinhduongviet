@@ -211,4 +211,12 @@ export const foodQualityReviews: Record<string, FoodQualityReview> = {
     candidateSource: "USDA FDC SR Legacy 173876: Pork sausage, link/patty, fully cooked, unheated - close_match.",
     needsDietitianReview: true,
   },
+  "trung-ga-chien": {
+    dataQuality: "recipe_estimate",
+    sourceConfidence: "low",
+    sourceReviewStatus: "reviewed_keep_current",
+    basisNote: "100g trứng gà chiên dầu thành phẩm (khoảng 2 quả nhỏ, 1 quả ~45g); năng lượng và chất béo thay đổi mạnh theo lượng dầu/mỡ chiên hấp thụ.",
+    reviewNote: "Giữ số ước tính công thức hiện tại ở mức tham khảo; VN 2007 chỉ có trứng gà nguyên liệu sống (9001), chưa có hồ sơ trứng gà chiên theo mức thấm dầu thực tế.",
+    candidateSource: "VN 2007: 9001 Trứng gà - ingredient_only.",
+  },
 };

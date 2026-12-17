@@ -139,7 +139,6 @@ if (!art) throw new Error("Article not found: thap-dinh-duong-viet-nam");
   (() => {
     const FOODS_URL = '/api/foods-slim.json';
     let allFoods = [];
-    let currentTier = 1;
 
     // Tier food definitions by category matching
     const tierCategories = {
@@ -189,7 +188,6 @@ if (!art) throw new Error("Article not found: thap-dinh-duong-viet-nam");
     }
 
     window.showTier = function(tier) {
-      currentTier = tier;
       // Update active state
       document.querySelectorAll('.tier').forEach(el => el.classList.remove('active'));
       document.querySelector('.tier-' + tier)?.classList.add('active');

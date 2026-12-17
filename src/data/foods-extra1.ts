@@ -1,4 +1,4 @@
-import type { Food, Recipe } from "./nutrition";
+import type { Food } from "./nutrition";
 
 // ── RAU CỦ QUẢ (Vegetables) ──
 export const extraFoods1: Food[] = [

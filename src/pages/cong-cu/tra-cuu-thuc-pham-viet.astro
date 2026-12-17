@@ -247,14 +247,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       "1073": "Bánh phồng tôm, rán",
     });
 
-    let loading = false;
     let loadPromise = null;
     const loadedShards = {};
     const shardPromises = {};
 
     async function load() {
       if (loadPromise) return loadPromise;
-      loading = true;
       loadPromise = new Promise(async (resolve) => {
         const f = await fetch("/api/vietnam-foods.json").then(r => r.json());
         const seenCodes = new Set();
@@ -292,7 +290,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             ? `${notes.join("; ")}. API gốc vẫn giữ nguyên để đối chiếu nguồn.`
             : "Tên hiển thị được giữ theo bản ghi nguồn; API gốc vẫn là nguồn đối chiếu.";
         }
-        loading = false;
         resolve();
       });
       return loadPromise;

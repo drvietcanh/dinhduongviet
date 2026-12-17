@@ -22,7 +22,7 @@ export function availableCarbohydratePer100g(food: AvailableCarbohydrateFood): n
 
   if (food.sourceId.startsWith("usda-fdc-")) {
     const fiber = food.nutrients.fiberG;
-    if (!Number.isFinite(fiber) || fiber < 0 || fiber > carbohydrate) return null;
+    if (typeof fiber !== "number" || !Number.isFinite(fiber) || fiber < 0 || fiber > carbohydrate) return null;
     return Math.max(0, carbohydrate - fiber);
   }
 
