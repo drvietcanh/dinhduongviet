@@ -576,6 +576,9 @@ function checkDistBudgetsAndShards() {
     "dist/cong-cu/tinh-gl-bua-an/index.html",
     "dist/cong-cu/danh-gia-bua-an/index.html",
     "dist/cong-cu/nhat-ky/index.html",
+    "dist/cong-cu/lap-thuc-don-tuan/index.html",
+    "dist/cong-cu/so-sanh-thuc-pham/index.html",
+    "dist/cong-cu/tinh-chat-xo/index.html",
   ];
 
   for (const relPath of budgetedPages) {
