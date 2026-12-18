@@ -1,7 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['hen-suyen-thuc-pham-kich-hoat-va-nhat-ky'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["hen-suyen-thuc-pham-kich-hoat-va-nhat-ky"];
+if (!art) throw new Error("Article not found: hen-suyen-thuc-pham-kich-hoat-va-nhat-ky");
 ---
-<ArticleLayout article={article}>
-<p>Hen suyễn cần thuốc kiểm soát và kế hoạch hành động; thực phẩm chỉ là một yếu tố ở một số người.</p><ul><li>Ghi món ăn, thời điểm, triệu chứng và thuốc để tìm mối liên quan có lặp lại.</li><li>Không tự kiêng nhiều nhóm thực phẩm hoặc thay thuốc hít bằng vitamin, thảo dược.</li><li>Khò khè tăng nhanh, khó nói, tím tái hoặc không đáp ứng thuốc cắt cơn cần cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Hạnh (35 tuổi) mắc hen phế quản từ nhỏ. Mỗi lần lên cơn khò khè nhẹ ban đêm, nhiều người quen lại khuyên chị kiêng hẳn tôm cua, thịt gà, trứng, sữa và bỏ thuốc xịt dự phòng để uống thực phẩm chức năng “bổ phổi”. Sau một tháng tự ngừng bình xịt kiểm soát, chị phải nhập viện cấp cứu vì cơn hen nặng. Thực tế y khoa rất rõ ràng: <strong>hen suyễn cần thuốc kiểm soát đường thở và kế hoạch hành động chuẩn</strong>; thực phẩm chỉ là yếu tố kích hoạt ở một nhóm nhỏ người bệnh và cần được truy tìm khoa học bằng nhật ký thay vì kiêng khem mù quáng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Thuốc hít kiểm soát viêm đường thở (ICS / ICS-formoterol) và kế hoạch xử trí cơn hen của bác sĩ là nền tảng; <strong>tuyệt đối không thay thế thuốc hít bằng vitamin, thảo dược hay chế độ ăn kiêng</strong>.</li>
+        <li>Không tự ý loại bỏ đồng loạt sữa, trứng, hải sản nếu chưa có chẩn đoán dị ứng thực phẩm; chế độ ăn giàu rau xanh, trái cây tươi và cá béo (kiểu Địa Trung Hải Việt hóa) kết hợp giữ cân nặng hợp lý hỗ trợ kiểm soát hen tốt hơn.</li>
+        <li>Ghi <strong>nhật ký 2–4 tuần</strong> (món ăn, đồ uống, thời điểm triệu chứng, lưu lượng đỉnh/số lần dùng thuốc cắt cơn) giúp nhận diện đúng tác nhân lặp lại như <strong>dị ứng thực phẩm thực sự, nhạy cảm sulfite hoặc trào ngược dạ dày ban đêm</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm có thể kích hoạt cơn hen qua những cơ chế nào?</h2>
+    <p>Phần lớn cơn hen khởi phát do nhiễm virus hô hấp, dị nguyên đường thở (mạt bụi nhà, lông thú, phấn hoa, nấm mốc), khói thuốc, không khí lạnh hoặc gắng sức. Tuy nhiên, theo báo cáo <strong>GINA</strong> và hướng dẫn của <strong>AAAAI</strong>, yếu tố ăn uống có thể tác động đến hen theo 3 nhóm chính:</p>
+    <ul>
+      <li><strong>Dị ứng thực phẩm thực sự (qua IgE):</strong> Thường gặp nhất là đậu phộng, hạt cây, hải sản giáp xác, cá, trứng, sữa. Người vừa mắc hen vừa dị ứng thực phẩm có nguy cơ phản vệ và co thắt phế quản nặng cao hơn — cần tránh tuyệt đối dị nguyên đã xác định và mang thuốc cấp cứu theo chỉ định.</li>
+      <li><strong>Nhạy cảm chất bảo quản sulfite:</strong> Gặp ở khoảng 3–10% người hen (đặc biệt hen nặng hoặc phụ thuộc corticoid). Sulfite thường có trong rượu vang, bia, trái cây sấy khô tẩm lưu huỳnh, đồ muối chua đóng lọ, nước cốt chanh đóng chai hoặc một số thực phẩm chế biến sẵn — có thể gây khò khè nhanh sau ăn uống.</li>
+      <li><strong>Trào ngược dạ dày – thực quản (GERD) và thừa cân:</strong> Ăn quá no, nhiều dầu mỡ hoặc uống rượu bia sát giờ ngủ dễ làm axit trào ngược kích thích cơn ho khò khè ban đêm; béo phì làm tăng viêm đường thở và giảm đáp ứng với thuốc hít corticoid.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế cho người bệnh hen suyễn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm tươi nguyên giàu chất chống oxy hóa, magie và omega-3 như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a> (nếu không dị ứng cá), <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> (nếu không dị ứng); rau xanh đậm (<a href="/thuc-pham/rau-muong">rau muống</a>, rau cải, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>) và trái cây tươi (<a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>).</li>
+      <li><strong>Cần hạn chế:</strong> Thực phẩm đã được xác nhận gây dị ứng hoặc kích hoạt khò khè lặp lại ở chính bạn; thực phẩm giàu phụ gia sulfite (rượu vang, trái cây sấy khô có ghi E220–E228 trên nhãn, đồ hộp/mứt đóng sẵn nhiều chất bảo quản) nếu bạn thuộc nhóm nhạy cảm; đồ uống có đường, thức ăn nhanh nhiều mỡ bão hòa; ăn quá no trong vòng 2–3 giờ trước khi đi ngủ.</li>
+      <li><strong>Cảnh báo thuốc giảm đau:</strong> Một số người hen kèm polyp mũi có thể lên cơn co thắt phế quản nặng sau khi uống <strong>aspirin hoặc thuốc giảm đau kháng viêm NSAID</strong> (ibuprofen, naproxen) — luôn hỏi bác sĩ trước khi dùng nhóm thuốc này.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách ghi nhật ký truy tìm tác nhân và khẩu phần nền tham khảo</h2>
+    <ul>
+      <li><strong>Nhật ký hen &amp; bữa ăn 2–4 tuần:</strong> Ghi lại trong <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> mỗi khi có khò khè, nặng ngực hoặc phải xịt thuốc cắt cơn: món ăn/đồ uống trong 2–4 giờ trước đó (chú ý phụ gia/rượu/đồ sấy), yếu tố môi trường (bụi, lạnh, mùi khói), thuốc đã dùng và mức độ nặng triệu chứng. Chỉ kiêng một món khi thấy mối liên hệ lặp lại rõ ràng và đã trao đổi bác sĩ.</li>
+      <li><strong>Khẩu phần cân bằng chống viêm:</strong> Ít nhất <strong>400 g rau củ và 200 g trái cây tươi/ngày</strong>, <strong>2–3 bữa cá/tuần</strong> (~100 g/bữa), uống đủ <strong>1,8–2 lít nước/ngày</strong> (tra nhanh tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>) và duy trì cân nặng hợp lý (kiểm tra tại <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tươi sạch, ít phụ gia cho người bệnh hen</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn tươi tự nấu</th>
+            <th>Lợi ích hỗ trợ đường thở</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/pho-ga">phở gà</a> ít mỡ hoặc <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc</td>
+            <td>Ít chất bảo quản sulfite, năng lượng ổn định</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/tao">táo</a> hoặc 1 quả <a href="/thuc-pham/cam">cam</a> tươi (không dùng trái cây sấy đóng gói)</td>
+            <td>Giàu flavonoid và vitamin C tự nhiên, không sulfite</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-thu">cá thu</a> sốt cà chua tươi tự làm, rau luộc, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Cung cấp omega-3, hạn chế nước sốt đóng chai nhiều phụ gia</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường + 1 quả <a href="/thuc-pham/chuoi">chuối</a> (nếu không dị ứng sữa)</td>
+            <td>Cung cấp kali, magie và đạm nhẹ bụng</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (trước ngủ 3 giờ)</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo nhạt, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Nhẹ bụng, hạn chế trào ngược kích phát cơn hen ban đêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm <a href="/kien-thuc-dinh-duong/hen-suyen-beo-phi-giam-can">Hen suyễn kèm thừa cân và giảm cân an toàn</a> và <a href="/kien-thuc-dinh-duong/dinh-duong-hen-suyen">Dinh dưỡng tổng quan cho người hen suyễn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo an toàn dùng thuốc hít và dấu hiệu cấp cứu cơn hen nặng</h2>
+    <ul>
+      <li>Dùng thuốc hít dự phòng đều đặn đúng kỹ thuật mỗi ngày (kể cả khi thấy hết triệu chứng), súc miệng nhổ bỏ nước sạch ngay sau khi xịt thuốc chứa corticoid để tránh nấm miệng và khàn tiếng; luôn mang theo thuốc cắt cơn bên người.</li>
+      <li>Kiểm tra kỹ nhãn phụ gia (E220–E228, natri metabisulfite) trên đồ uống và thực phẩm chế biến sẵn nếu bạn từng khò khè sau khi ăn trái cây sấy hoặc uống rượu vang.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi cấp cứu / gọi 115 ngay lập tức:</strong> Khò khè và khó thở tăng nhanh; nói ngắt quãng từng từ, không nói hết câu được; co kéo hõm ức, cánh mũi phập phồng; môi hoặc đầu ngón tay tím tái; thuốc cắt cơn không mang lại cải thiện sau các nhát xịt theo kế hoạch hành động hen hoặc phải lặp lại quá gần nhau; hoặc khò khè xuất hiện kèm sưng môi/lưỡi, mày đay, choáng váng sau ăn (nghi <a href="/kien-thuc-dinh-duong/phan-ve-do-an-xu-tri-khan-cap">phản vệ</a>).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> GINA (Global Initiative for Asthma — Global Strategy for Asthma Management and Prevention), NICE NG245 / BTS-SIGN Asthma Guideline, AAAAI (Asthma &amp; Food/Sulfite Triggers) và Hướng dẫn chẩn đoán, điều trị Hen phế quản của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

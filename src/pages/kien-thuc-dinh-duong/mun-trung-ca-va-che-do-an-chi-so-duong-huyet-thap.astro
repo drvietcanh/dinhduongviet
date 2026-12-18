@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['mun-trung-ca-va-che-do-an-chi-so-duong-huyet-thap'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["mun-trung-ca-va-che-do-an-chi-so-duong-huyet-thap"];
+if (!art) throw new Error("Article not found: mun-trung-ca-va-che-do-an-chi-so-duong-huyet-thap");
 ---
-<ArticleLayout article={article}>
-<p>Một số nghiên cứu nhỏ gợi ý khẩu phần ít thực phẩm làm tăng đường huyết nhanh có thể giảm mụn, nhưng bằng chứng chưa đủ để thay thế thuốc.</p><ul><li>Giảm nước ngọt, bánh kẹo và tinh bột tinh chế; thay bằng rau, đậu, trái cây nguyên quả và ngũ cốc phù hợp.</li><li>Không cần loại bỏ sữa hoặc mọi món chiên nếu chưa thấy mối liên quan rõ ràng.</li><li>Mụn viêm, sẹo hoặc kéo dài cần khám da liễu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Minh Anh (21 tuổi) bị mụn viêm vùng cằm và hai bên má suốt hơn một năm. Nghe nhiều lời đồn trên mạng, bạn cắt bỏ toàn bộ thịt đỏ, dầu ăn, trái cây ngọt và chỉ uống nước rau má mỗi ngày nhưng mụn bọc vẫn mọc đều, da sạm và hay mệt mỏi. Hiểu đúng bằng chứng khoa học về <strong>chế độ ăn chỉ số/tải lượng đường huyết thấp (GI/GL thấp)</strong> sẽ giúp bạn hỗ trợ làn da thiết thực mà không kiêng khem cực đoan hay bỏ lỡ điều trị da liễu cần thiết.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Bằng chứng lâm sàng vững chắc nhất hiện nay gợi ý <strong>chế độ ăn có tải lượng đường huyết (GL) thấp</strong> có thể giúp giảm mức độ mụn trứng cá ở một số người, nhưng <strong>không thay thế được phác đồ thuốc bôi/thuốc uống Da liễu</strong>.</li>
+        <li>Ưu tiên giảm <strong>đồ uống có đường, trà sữa, bánh kẹo, tinh bột tinh chế</strong> và thay bằng rau xanh, các loại đậu, trái cây nguyên quả, cá béo và đạm nạc.</li>
+        <li>Không cần cắt bỏ cực đoan sữa bò hay mọi chất béo nếu chưa thấy mối liên hệ rõ ràng ở chính bạn; mụn viêm nặng, mụn nang hoặc có nguy cơ sẹo lõm cần khám bác sĩ Da liễu sớm.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế: Vì sao thực phẩm làm tăng đường huyết nhanh có thể làm mụn nặng hơn?</h2>
+    <p>Mụn trứng cá hình thành do 4 yếu tố chính: tăng tiết bã nhờn, dày sừng bít tắc nang lông, vi khuẩn <em>Cutibacterium acnes</em> và phản ứng viêm. Khi bạn thường xuyên ăn thực phẩm có chỉ số và tải lượng đường huyết cao (như trà sữa trân châu, nước ngọt, bánh ngọt, bánh mì trắng ăn vã không kèm đạm/rau), đường huyết tăng vọt kéo theo tăng tiết <strong>insulin</strong> và yếu tố tăng trưởng <strong>IGF-1</strong>. Nồng độ insulin và IGF-1 tăng cao kích thích nội tiết androgen, thúc đẩy tuyến bã nhờn tiết nhiều dầu hơn và tăng phản ứng viêm quanh nang lông. Hướng dẫn điều trị mụn trứng cá của <strong>Học viện Da liễu Hoa Kỳ (AAD 2024)</strong> ghi nhận chế độ ăn GL thấp có thể mang lại lợi ích bổ trợ vừa phải bên cạnh điều trị y khoa chuẩn.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi bị mụn trứng cá</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (GL thấp – trung bình, giàu chất xơ và omega-3):</strong> Đậu hạt và đạm lành mạnh như <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh">đậu xanh</a>, <a href="/thuc-pham/dau-den">đậu đen</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>; tinh bột tiêu hóa chậm hơn hoặc ăn kèm nhiều rau/đạm như <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc vừa chín, cơm ăn kèm rau xanh đậm trước; rau củ giàu kẽm, beta-carotene và chất chống oxy hóa như <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/rau-muong">rau muống</a>; trái cây nguyên quả ít tăng đường huyết đột ngột như <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/cam">cam</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Đồ uống chứa đường tự do (trà sữa, nước ngọt có gas, nước tăng lực, nước ép đóng hộp); bánh kẹo, đồ ăn nhanh chiên ngập dầu nhiều tinh bột trắng; ăn vặt nhiều đường vào ban đêm.</li>
+      <li><strong>Góc nhìn cân bằng về sữa và đạm whey:</strong> Một số nghiên cứu quan sát thấy sữa tách béo và bột đạm whey (hay dùng khi tập gym) có liên quan đến bùng mụn ở một nhóm người nhạy cảm, nhưng bằng chứng chưa đủ mạnh để cấm sữa ở tất cả mọi người. Nếu nghi ngờ, bạn có thể theo dõi nhật ký trong 4–6 tuần (hoặc thử đổi whey sang đạm từ thực phẩm/đậu) và đảm bảo bù đủ canxi từ <a href="/thuc-pham/dau-phu">đậu phụ</a>, rau xanh, cá nhỏ nếu giảm sữa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần kiểm soát tải lượng đường huyết (GL) và nguyên tắc bữa ăn</h2>
+    <ul>
+      <li><strong>Hạ GL bữa ăn kiểu Việt rất dễ:</strong> Không cần bỏ hoàn toàn <a href="/thuc-pham/com-trang">cơm trắng</a>; chỉ cần giảm lượng cơm về mức vừa phải (khoảng 2/3–1 bát/bữa) và luôn ăn theo thứ tự <strong>rau xanh + đạm trước, cơm ăn kèm sau</strong> để làm chậm tốc độ tăng đường huyết. Tra cứu trực tiếp tại <a href="/cong-cu/chi-so-gi">Tra chỉ số GI</a> và <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a>.</li>
+      <li><strong>Đường tự do:</strong> Giữ dưới <strong>25 g/ngày</strong> (~5–6 thìa cà phê, tương đương chưa tới 1 ly trà sữa nhỏ) theo khuyến nghị WHO. Kiểm tra lượng đường ẩn trong đồ uống tại <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a>.</li>
+      <li><strong>Rau quả và cá:</strong> Đạt ít nhất <strong>300–400 g rau củ/ngày</strong> và <strong>2–3 bữa cá/tuần</strong>; uống khoảng <strong>1,8–2 lít nước lọc/ngày</strong> thay cho đồ uống ngọt.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tải lượng đường huyết thấp hỗ trợ kiểm soát mụn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn GL thấp – trung bình</th>
+            <th>Mẹo giữ đường huyết ổn định</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 2 quả <a href="/thuc-pham/trung-ga">trứng gà</a> ốp la ít dầu + <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a></td>
+            <td>Thay thế bánh mì ngọt/xôi nhiều đường bằng tinh bột kèm đạm và rau</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/oi">ổi</a> giòn hoặc vài múi <a href="/thuc-pham/buoi">bưởi</a></td>
+            <td>Ăn trái cây nguyên quả thay vì uống nước ép lọc bỏ xơ</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>2/3–1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-thu">cá thu</a> áp chảo hoặc sốt cà chua nhạt, 1 đĩa lớn rau luộc, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Ăn rau và cá trước khi ăn cơm để giảm đỉnh insulin sau bữa</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 nắm nhỏ <a href="/thuc-pham/hanh-nhan">hạnh nhân</a> không đường + 1 quả <a href="/thuc-pham/tao">táo</a> nhỏ (hoặc sữa đậu nành không đường)</td>
+            <td>Thay hẳn trà sữa, bánh ngọt buổi chiều</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo hoặc <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau cải luộc, canh bí</td>
+            <td>Cân bằng đạm – xơ, tránh ăn khuya nhiều tinh bột</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tìm hiểu thêm về nền tảng chăm sóc da tại <a href="/kien-thuc-dinh-duong/dinh-duong-tri-mun-acne">Dinh dưỡng hỗ trợ trị mụn</a> và trường hợp mụn nội tiết tại <a href="/kien-thuc-dinh-duong/buong-trung-da-nang-pcos">Hội chứng buồng trứng đa nang (PCOS)</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý thực hành và dấu hiệu cần đi khám bác sĩ Da liễu ngay</h2>
+    <ul>
+      <li>Kiên trì theo dõi 8–12 tuần khi điều chỉnh chế độ ăn và chăm sóc da cơ bản (rửa mặt dịu nhẹ 2 lần/ngày, dưỡng ẩm không gây bít tắc, chống nắng phù hợp, không tự nặn mụn viêm); tránh tự ý uống kẽm liều cao kéo dài hoặc vitamin A liều cao gây độc tính.</li>
+      <li>Nếu đang uống isotretinoin theo toa bác sĩ Da liễu, hãy ăn kèm bữa có một ít chất béo lành mạnh để thuốc hấp thu tốt hơn, tránh uống thêm vitamin A và tuân thủ tuyệt đối hướng dẫn tránh thai, xét nghiệm định kỳ của bác sĩ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám bác sĩ Da liễu sớm:</strong> Mụn viêm đỏ dày đặc, mụn bọc, mụn nang sâu đau nhức hoặc bắt đầu xuất hiện sẹo lõm/sẹo lồi; mụn không cải thiện sau 8–12 tuần chăm sóc chuẩn; nữ giới bị mụn nặng vùng hàm cằm kèm kinh nguyệt thưa/không đều, rậm lông hoặc tăng cân nhanh (cần tầm soát PCOS/rối loạn nội tiết); mụn bùng phát đột ngột kèm sốt, đau khớp; hoặc tình trạng mụn gây lo âu, mất tự tin kéo dài.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAD Guidelines of Care for the Management of Acne Vulgaris (2024), NICE NG198 (Acne vulgaris: management), NHS (Acne) và Viện Dinh dưỡng Quốc gia Việt Nam (Bảng chỉ số đường huyết thực phẩm Việt Nam).</p>
+  </section>
 </ArticleLayout>

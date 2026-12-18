@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-ho-tro-lanh-vet-thuong-da'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-ho-tro-lanh-vet-thuong-da"];
+if (!art) throw new Error("Article not found: dinh-duong-ho-tro-lanh-vet-thuong-da");
 ---
-<ArticleLayout article={article}>
-<p>Đủ năng lượng, đạm và nước giúp cơ thể sửa chữa mô, nhưng không thay thế làm sạch và chăm sóc vết thương đúng cách.</p><ul><li>Ăn đủ bữa với nguồn đạm như cá, trứng, thịt nạc, đậu và sữa nếu phù hợp.</li><li>Người bệnh thận, tiểu đường hoặc suy tim cần cá thể hóa lượng đạm, đường và dịch.</li><li>Đỏ lan, sưng nóng, mủ, sốt, đau tăng hoặc vết thương không tiến triển cần khám sớm.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Sau một vết rách da phải khâu 5 mũi ở cẳng chân, bác Quang (59 tuổi, có đái tháo đường type 2) được hàng xóm khuyên kiêng toàn bộ thịt gà, thịt bò, trứng, tôm cá và chỉ ăn cơm trắng với ít thịt heo nạc kho mặn cho “khỏi mưng mủ, khỏi sẹo lồi”. Hai tuần sau, vết thương vẫn ẩm ướt, chậm khép miệng và bác sụt mất 2 kg. Thực tế y khoa hoàn toàn ngược lại: <strong>thiếu chất đạm và năng lượng chính là nguyên nhân hàng đầu làm vết thương lâu lành và dễ nhiễm trùng</strong>.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Cơ thể cần <strong>đủ năng lượng, chất đạm, nước và vi chất (vitamin C, kẽm, vitamin A, sắt)</strong> để tổng hợp collagen và tái tạo biểu mô da, nhưng dinh dưỡng chỉ hỗ trợ và <strong>không thay thế làm sạch, thay băng vô khuẩn và chăm sóc vết thương đúng cách</strong>.</li>
+        <li><strong>Không nên kiêng đồng loạt thịt gà, trứng, bò hay cá</strong> (trừ khi bạn bị dị ứng với món đó); kiêng đạm quá mức làm chậm liền thương rõ rệt.</li>
+        <li>Người có <strong>đái tháo đường, bệnh thận mạn hoặc suy tim</strong> bắt buộc phải cá thể hóa lượng đường, đạm và dịch với bác sĩ — đặc biệt kiểm soát tốt đường huyết là điều kiện sống còn giúp vết thương liền.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế: Cơ thể cần những nguyên liệu gì để hàn gắn vết thương da?</h2>
+    <p>Quá trình liền vết thương trải qua các pha liên tiếp: cầm máu – viêm – tăng sinh (tạo mô hạt, mạch máu mới và sợi collagen) – tái cấu trúc mô sẹo. Để thực hiện các pha này, cơ thể tiêu hao năng lượng và chất đạm cao hơn bình thường. Cụ thể, <strong>protein (đạm)</strong> là vật liệu xây dựng trực tiếp cho tế bào mới và collagen; <strong>vitamin C</strong> cần thiết cho quá trình liên kết chéo giúp sợi collagen bền chắc; <strong>kẽm</strong> hỗ trợ phân chia tế bào và miễn dịch tại chỗ; <strong>nước</strong> duy trì tưới máu mao mạch mang oxy và dưỡng chất tới mép vết thương. Theo hướng dẫn của <strong>ESPEN</strong> và <strong>EPUAP/NPIAP/PPPIA</strong>, suy dinh dưỡng hoặc đường huyết tăng cao kéo dài đều làm suy giảm bạch cầu và kéo dài thời gian lành thương.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong giai đoạn lành vết thương</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm giàu đạm giá trị sinh học cao ở mọi bữa ăn như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; trái cây và rau củ giàu vitamin C và vitamin A như <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, rau xanh đậm; nguồn kẽm tự nhiên từ thịt nạc, trứng, đậu hạt.</li>
+      <li><strong>Cần hạn chế:</strong> Đồ uống nhiều đường, bánh kẹo, tinh bột tinh chế quá mức (làm tăng đường huyết và cản trở chức năng bạch cầu, nhất là ở người đái tháo đường); rượu bia (gây giãn mạch, làm suy yếu miễn dịch và mất nước); thực phẩm chế biến mặn nếu có phù nề; và <strong>tuyệt đối tránh thuốc lá</strong> (nicotine gây co mạch, giảm nghiêm trọng oxy tới vết thương).</li>
+      <li><strong>Giải đáp chuyện “kiêng ăn sợ sẹo lồi”:</strong> Sẹo lồi chủ yếu phụ thuộc vào cơ địa di truyền, vị trí căng kéo của vết thương và tình trạng nhiễm trùng tại chỗ — hiện không có bằng chứng khoa học cho thấy ăn trứng, thịt gà hay rau muống gây sẹo lồi ở người bình thường. Bạn hoàn toàn có thể xoay vòng đa dạng các loại rau xanh khác nếu muốn yên tâm, nhưng tuyệt đối đừng cắt bỏ nguồn đạm.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần đạm, năng lượng và vi chất tham khảo</h2>
+    <ul>
+      <li><strong>Chất đạm:</strong> Với vết thương vừa đến lớn, vết mổ hoặc loét tì đè, nhu cầu thường tăng lên khoảng <strong>1,2–1,5 g đạm/kg cân nặng/ngày</strong> (người lớn nặng 55 kg cần khoảng 66–82 g đạm/ngày, chia đều 3 bữa chính + 1–2 bữa phụ). <em>Lưu ý quan trọng:</em> người bệnh thận mạn chưa lọc máu cần hỏi bác sĩ/chuyên gia dinh dưỡng mức đạm an toàn riêng. Tính nhanh tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Năng lượng và nước:</strong> Khoảng <strong>30–35 kcal/kg/ngày</strong> và <strong>30–35 ml nước/kg/ngày</strong> (~1,8–2,2 lít/ngày ở người không bị hạn chế dịch do suy tim/thận). Tra nhanh tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và rà soát nguy cơ thiếu hụt tại <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Thận trọng khi uống viên bổ sung:</strong> Nếu ăn uống đủ đa dạng, đa số vết thương nhỏ không cần uống thêm viên kẽm hay vitamin C liều cao; dùng kẽm quá liều kéo dài (&gt;40 mg/ngày) có thể gây thiếu đồng và ngược lại làm giảm miễn dịch.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày giàu đạm và vitamin C hỗ trợ liền da</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn phục hồi mô</th>
+            <th>Dưỡng chất nổi bật</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> hoặc <a href="/mon-an/pho-ga">phở gà</a> nhiều thịt + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc</td>
+            <td>~25 g đạm dễ tiêu khởi đầu ngày mới</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/oi">ổi</a> hoặc 1 quả <a href="/thuc-pham/cam">cam</a> tươi + 1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a></td>
+            <td>Vitamin C hỗ trợ tổng hợp collagen + thêm đạm</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a> xào <a href="/thuc-pham/ca-rot">cà rốt</a> ít dầu, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Giàu đạm, sắt, kẽm và tiền vitamin A</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> không đường (hoặc sữa dinh dưỡng chuyên biệt nếu người lớn tuổi ăn kém) + vài miếng <a href="/thuc-pham/du-du">đu đủ</a></td>
+            <td>Bổ sung năng lượng, dịch và chất chống oxy hóa</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3–1 bát cơm, 100 g <a href="/thuc-pham/ca-thu">cá thu</a> hoặc <a href="/thuc-pham/ca-basa">cá basa</a> áp chảo, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Kết hợp đạm cá + đạm thực vật + omega-3 điều hòa viêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Người có bệnh nền đái tháo đường xem thêm hướng dẫn đặc biệt tại <a href="/kien-thuc-dinh-duong/cham-soc-ban-chan-dai-thao-duong">Chăm sóc bàn chân đái tháo đường</a> và <a href="/kien-thuc-dinh-duong/an-uong-24-gio-dau-sau-mo">Ăn uống 24 giờ đầu sau mổ</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý chăm sóc vết thương an toàn và dấu hiệu nhiễm trùng cần khám ngay</h2>
+    <ul>
+      <li>Rửa tay sạch trước và sau khi thay băng; giữ vết thương sạch theo đúng hướng dẫn nhân viên y tế; không tự đắp lá cây, thuốc lào, bột kháng sinh hay kem đánh răng lên vết thương hở vì nguy cơ nhiễm trùng nặng và uốn ván.</li>
+      <li>Nếu có vết thương ở người lớn tuổi nằm lâu, kết hợp xoay trở chống tì đè định kỳ và đảm bảo đủ đạm mỗi bữa để phòng loét lan rộng.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Quầng đỏ quanh vết thương lan rộng dần, vùng da sưng nóng, ấn đau tăng lên; chảy dịch mủ đục hoặc có mùi hôi; mép vết thương há rộng hoặc chảy máu không cầm; xuất hiện sốt, ớn lạnh; vùng da quanh vết thương thâm tím hoặc đen hoại tử; hoặc vết thương không có dấu hiệu thu nhỏ sau 1–2 tuần (đặc biệt mọi vết loét bàn chân ở người đái tháo đường cần được bác sĩ đánh giá càng sớm càng tốt).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Guidelines on Clinical Nutrition in Surgery &amp; Geriatrics, EPUAP/NPIAP/PPPIA International Clinical Practice Guideline (Nutrition in Wound &amp; Pressure Injury Healing), NICE (Diabetic foot &amp; Wound Management) và Viện Dinh dưỡng Quốc gia Việt Nam.</p>
+  </section>
 </ArticleLayout>

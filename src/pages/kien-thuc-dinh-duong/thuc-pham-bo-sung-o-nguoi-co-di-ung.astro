@@ -1,7 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['thuc-pham-bo-sung-o-nguoi-co-di-ung'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["thuc-pham-bo-sung-o-nguoi-co-di-ung"];
+if (!art) throw new Error("Article not found: thuc-pham-bo-sung-o-nguoi-co-di-ung");
 ---
-<ArticleLayout article={article}>
-<p>Vitamin, thảo dược và sản phẩm thể thao vẫn có thể chứa thành phần gây dị ứng hoặc tương tác thuốc.</p><ul><li>Đọc toàn bộ nhãn, tá dược và cảnh báo lây nhiễm chéo; chọn sản phẩm nguồn rõ.</li><li>Báo bác sĩ/dược sĩ mọi sản phẩm đang dùng, nhất là khi từng phản vệ.</li><li>Phát ban lan nhanh, sưng mặt, khó thở hoặc choáng sau dùng sản phẩm cần cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Khánh (33 tuổi) có tiền sử dị ứng nặng với tôm cua nhưng nghĩ thực phẩm bảo vệ sức khỏe là “tự nhiên và lành tính”, nên tự mua viên uống bổ khớp glucosamine và một hộp bột đạm whey vị hạt để tập gym. Ngay sau lần uống đầu tiên, anh thấy ngứa ran cổ họng và nổi mẩn đỏ khắp ngực vì glucosamine được chiết xuất từ vỏ giáp xác, còn bột đạm lại có cảnh báo lây nhiễm chéo đậu phộng và hạt cây. Với người có cơ địa dị ứng, <strong>vitamin, thảo dược hay bột dinh dưỡng thể thao đều có thể chứa dị nguyên ẩn hoặc tương tác thuốc nguy hiểm</strong>.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Thực phẩm bổ sung (vitamin, khoáng chất, collagen, bột đạm, dầu cá, thảo dược) <strong>vẫn có thể chứa protein gây dị ứng hoặc bị lây nhiễm chéo</strong> ngay trong thành phần chính lẫn tá dược.</li>
+        <li>Luôn ưu tiên <strong>thực phẩm tự nhiên an toàn trước</strong>; chỉ bổ sung khi có thiếu hụt hoặc chỉ định rõ ràng, và <strong>đọc toàn bộ nhãn (hoạt chất, tá dược, cảnh báo dị ứng)</strong> mỗi lần mua.</li>
+        <li>Báo bác sĩ và dược sĩ tất cả sản phẩm đang dùng (nhất là nếu từng bị phản vệ hoặc đang uống thuốc điều trị bệnh mạn); tuyệt đối không bắt đầu nhiều loại sản phẩm mới cùng một lúc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Những dị nguyên ẩn thường gặp trong thực phẩm bổ sung</h2>
+    <p>Không giống thuốc kê đơn được kiểm soát cực kỳ nghiêm ngặt về thành phần phụ, nhiều sản phẩm bổ sung hoặc thảo dược xách tay có quy trình chiết xuất và đóng gói trên dây chuyền dùng chung với nhiều nguyên liệu thực phẩm. Theo cảnh báo từ <strong>FDA</strong>, <strong>NIH Office of Dietary Supplements (ODS)</strong> và <strong>AAAAI</strong>, người có cơ địa dị ứng cần đặc biệt chú ý các nguồn ẩn sau:</p>
+    <ul>
+      <li><strong>Nguồn giáp xác và cá:</strong> Glucosamine, chitosan (thường chiết từ vỏ tôm, cua), dầu cá omega-3, collagen cá biển (cần thận trọng ở người dị ứng cá hoặc hải sản giáp xác; có thể hỏi bác sĩ về dạng tổng hợp hoặc nguồn tảo biển).</li>
+      <li><strong>Nguồn sữa, trứng, đậu nành và hạt:</strong> Bột đạm whey/casein (từ sữa bò), lecithin đậu nành trong viên nang mềm, dầu đậu phộng/dầu mè làm dung môi vitamin tan trong dầu (A, D, E, K), thanh năng lượng thể thao chứa hạt cây hoặc lây nhiễm chéo dây chuyền.</li>
+      <li><strong>Nguồn thực vật và chế phẩm ong:</strong> Phấn hoa ong, keo ong (propolis), sữa ong chúa và các thảo dược họ Cúc (như cúc dại <em>Echinacea</em>, hoa cúc) có thể gây phản ứng chéo hoặc phản vệ nặng ở người dị ứng phấn hoa hoặc hen suyễn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguyên tắc nên ưu tiên và những sản phẩm cần hạn chế hoặc tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên nguồn dinh dưỡng từ thức ăn thật đã kiểm chứng an toàn:</strong> Ví dụ thay vì vội uống collagen hay viên tổng hợp khi chưa rõ nguồn gốc, hãy ưu tiên đủ đạm, vitamin C, kẽm, omega-3 từ <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/ca-thu">cá thu</a> (nếu không dị ứng cá), <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/ca-rot">cà rốt</a> và rau xanh đậm.</li>
+      <li><strong>Nếu thực sự cần bổ sung (ví dụ vitamin D, sắt, canxi, B12 khi ăn kiêng dị ứng):</strong> Chọn sản phẩm được cấp phép lưu hành rõ ràng, đơn thành phần (thay vì hỗn hợp thảo dược nhiều vị), có nhãn ghi minh bạch tá dược và tuyên bố không chứa dị nguyên bạn dị ứng; kiểm tra hạn dùng và nguồn gốc nhà sản xuất.</li>
+      <li><strong>Cần hạn chế và tránh tuyệt đối:</strong> Sản phẩm xách tay không nhãn phụ tiếng Việt, không công bố đầy đủ tá dược; sản phẩm quảng cáo “tăng đề kháng chữa khỏi dị ứng/hen/mày đay”; trộn nhiều loại thực phẩm chức năng cùng lúc gây khó truy vết dị nguyên và tăng nguy cơ tổn thương gan thận hoặc tương tác thuốc (xem thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Bảng kiểm đọc nhãn và định lượng bổ sung an toàn</h2>
+    <ul>
+      <li><strong>Không vượt quá giới hạn dung nạp tối đa (UL):</strong> Uống liều cao vitamin A, D, sắt hoặc kẽm không giúp “giảm dị ứng” mà còn dễ gây ngộ độc. Kiểm tra nhu cầu chuẩn theo tuổi và giới tính tại <a href="/cong-cu/tra-cuu-nhu-cau-dinh-duong">Tra cứu nhu cầu dinh dưỡng</a> và rà soát bữa ăn bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> trước khi quyết định uống bổ sung.</li>
+      <li><strong>Quy tắc 5 bước kiểm tra trước khi uống bất kỳ viên bổ sung nào:</strong> (1) Đọc kỹ cả mục hoạt chất và mục “thành phần khác/tá dược” (gelatin, dầu nền, hương liệu, chất tạo màu); (2) Tìm dòng cảnh báo “Contains / May contain” về lây nhiễm chéo; (3) Kiểm tra lại mỗi lần mua hộp mới vì công thức có thể thay đổi; (4) Chỉ thêm tối đa 1 sản phẩm mới tại một thời điểm và ghi lại trong <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>; (5) Hỏi ý kiến bác sĩ/dược sĩ nếu bạn từng bị phản vệ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý so sánh: lấy vi chất từ thực phẩm an toàn vs lưu ý khi chọn sản phẩm bổ sung</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dưỡng chất thường cần</th>
+            <th>Nguồn thực phẩm Việt ưu tiên (tùy nhóm không dị ứng)</th>
+            <th>Lưu ý dị nguyên ẩn nếu phải dùng dạng bổ sung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chất đạm</td>
+            <td><a href="/thuc-pham/uc-ga">Ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh">đậu xanh</a></td>
+            <td>Bột đạm whey/casein chứa đạm sữa bò; bột đạm thực vật có thể lẫn đậu nành, hạt cây</td>
+          </tr>
+          <tr>
+            <td>Omega-3</td>
+            <td><a href="/thuc-pham/ca-hoi">Cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/hat-chia">hạt chia</a></td>
+            <td>Dầu cá/nhuyễn thể liên quan cá và giáp xác; viên nang có thể chứa gelatin hoặc lecithin đậu nành</td>
+          </tr>
+          <tr>
+            <td>Vitamin C &amp; chống oxy hóa</td>
+            <td><a href="/thuc-pham/oi">Ổi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/du-du">đu đủ</a>, rau xanh đậm</td>
+            <td>Viên sủi/viên nhai có thể chứa hương liệu, phẩm màu hoặc chất tạo ngọt gây nhạy cảm</td>
+          </tr>
+          <tr>
+            <td>Canxi &amp; Vitamin D</td>
+            <td><a href="/thuc-pham/sua-tuoi">Sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> đông tụ canxi</td>
+            <td>Viên canxi vỏ sò/vitamin D hòa tan trong dầu nền (đậu phộng, đậu nành) cần đọc kỹ tá dược</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tham khảo thêm <a href="/kien-thuc-dinh-duong/di-ung-thuc-pham-nguoi-lon-an-uong-an-toan">Dị ứng thực phẩm ở người lớn: ăn uống an toàn</a> và <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">Tương tác thuốc và thực phẩm thường gặp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo bảo quản an toàn và dấu hiệu cấp cứu sau khi uống sản phẩm bổ sung</h2>
+    <ul>
+      <li>Giữ nguyên vỏ hộp và tờ hướng dẫn sử dụng của sản phẩm bổ sung để bác sĩ xem chính xác thành phần khi đi khám hoặc khi không may xảy ra phản ứng.</li>
+      <li>Nếu cần bổ sung do đang kiêng nhiều nhóm thực phẩm (như dị ứng đạm sữa bò ở trẻ nhỏ hoặc dị ứng đa thực phẩm), hãy dùng loại được bác sĩ/chuyên gia dinh dưỡng chỉ định cụ thể thay vì tự mua theo lời giới thiệu truyền miệng.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi cấp cứu ngay / gọi 115:</strong> Sau khi uống vitamin, thảo dược hoặc bột bổ sung xuất hiện phát ban/mày đay lan nhanh, ngứa dữ dội, sưng mặt/môi/lưỡi, khàn tiếng, khò khè, khó thở, đau quặn bụng, nôn ói hoặc choáng váng (nghi <a href="/kien-thuc-dinh-duong/phan-ve-do-an-xu-tri-khan-cap">phản vệ</a> — gọi 115 và tiêm adrenaline nếu có!). Ngoài ra, ngừng sản phẩm và đi khám sớm nếu xuất hiện mệt mỏi bất thường, vàng da, vàng mắt hoặc nước tiểu sẫm màu (nghi tổn thương gan do thảo dược/thực phẩm chức năng).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NIH Office of Dietary Supplements (ODS — Dietary Supplements: What You Need to Know), U.S. FDA (Food Allergies &amp; Dietary Supplement Labeling), AAAAI (Allergies to Supplements &amp; Herbal Products) và hướng dẫn an toàn thực phẩm bảo vệ sức khỏe của Cục An toàn thực phẩm – Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

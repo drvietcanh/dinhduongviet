@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['cham-soc-giong-noi-khi-khan-tieng-keo-dai'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["cham-soc-giong-noi-khi-khan-tieng-keo-dai"];
+if (!art) throw new Error("Article not found: cham-soc-giong-noi-khi-khan-tieng-keo-dai");
 ---
-<ArticleLayout article={article}>
-<p>Uống đủ theo nhu cầu, nghỉ giọng và tránh khói thuốc giúp giảm kích ứng, nhưng không tự chẩn đoán nguyên nhân.</p><ul><li>Ưu tiên nước, món mềm ẩm nếu đau họng; tránh rượu bia và đồ uống quá nóng.</li><li>Không thì thầm kéo dài hoặc lạm dụng viên ngậm có chất gây tê.</li><li>Khàn tiếng trên 3 tuần, khó thở, nuốt đau hoặc có khối cổ cần khám sớm.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cô Dung (38 tuổi, giáo viên tiểu học) bị khàn giọng sau một đợt cảm lạnh, nghĩ chỉ do nói nhiều nên tự mua kẹo ngậm bạc hà cay nồng và cố nói thì thầm để “giữ giọng”. Sau hơn 3 tuần, giọng cô vẫn khàn đặc, nhanh hụt hơi và rát họng mỗi chiều. Thực tế, <strong>khàn tiếng kéo dài quá 2–3 tuần cần được nội soi thanh quản</strong> để tìm đúng nguyên nhân (viêm thanh quản mạn, hạt xơ dây thanh, trào ngược thanh quản hay tổn thương thực thể khác), đồng thời chăm sóc giọng nói và ăn uống đúng cách để dây thanh hồi phục.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Uống đủ nước, nghỉ giọng hợp lý, hạn chế trào ngược dạ dày và tránh khói thuốc giúp giảm kích ứng dây thanh, nhưng <strong>không thay thế nội soi thanh quản</strong> khi khàn tiếng kéo dài.</li>
+        <li>Ưu tiên nước lọc ấm/nhiệt độ phòng và món mềm ẩm; <strong>tránh nói thì thầm kéo dài</strong> (thì thầm thực chất làm căng dây thanh hơn nói nhẹ bình thường) và không lạm dụng viên ngậm chứa chất gây tê.</li>
+        <li>Khàn tiếng kéo dài <strong>trên 3 tuần</strong> (nhất là ở người hút thuốc hoặc uống rượu bia) cần khám chuyên khoa Tai Mũi Họng sớm để loại trừ bệnh lý ác tính thanh quản.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nước uống, trào ngược và thói quen ăn uống ảnh hưởng đến dây thanh?</h2>
+    <p>Hai dây thanh âm rung động hàng trăm lần mỗi giây khi bạn nói và cần một lớp màng nhầy mỏng, ẩm mịn để rung trơn tru. Khi cơ thể thiếu nước, hoặc khi bạn uống nhiều rượu bia, hút thuốc, thở trong phòng điều hòa khô, lớp niêm mạc này khô đặc lại, làm tăng ma sát và dễ gây phù nề hoặc hình thành hạt xơ dây thanh. Bên cạnh đó, <strong>trào ngược họng – thanh quản (LPR)</strong> thường diễn ra âm thầm không kèm ợ nóng rõ: axit và men pepsin từ dạ dày trào lên làm bỏng rát thanh quản khi bạn ăn quá no vào buổi tối, nằm ngay sau ăn hoặc dùng nhiều đồ chua, cay, béo và đồ uống có gas.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi đang khàn tiếng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc ấm hoặc nhiệt độ phòng uống từng ngụm đều đặn; trà thảo mộc không chứa caffeine (trà hoa cúc loãng, nước ấm pha chút <a href="/thuc-pham/mat-ong">mật ong</a> cho người lớn và trẻ từ 1 tuổi trở lên); các món mềm ẩm, ít dầu mỡ và ít kích thích như <a href="/mon-an/chao-ga">cháo gà</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, <a href="/thuc-pham/ca-basa">cá basa</a> hấp, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/chuoi">chuối</a> chín, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Rượu bia và thuốc lá (hai yếu tố kích ứng niêm mạc và tăng mạnh nguy cơ ung thư thanh quản); đồ uống quá nóng bốc khói hoặc quá lạnh buốt; món quá cay, quá chua (ớt, tiêu nhiều, giấm, trái cây quá chua khi bụng đói), đồ chiên rán nhiều mỡ, sô-cô-la, nước ngọt có gas và cà phê đặc uống sát giờ ngủ (dễ kích hoạt trào ngược lên thanh quản).</li>
+      <li><strong>Cảnh báo về viên ngậm và bạc hà:</strong> Hạn chế lạm dụng viên ngậm chứa tinh dầu bạc hà nồng (có thể gây khô họng và làm giãn cơ thắt thực quản dưới gây trào ngược) hoặc viên ngậm chứa chất gây tê tại chỗ (làm mất cảm giác đau bảo vệ, khiến bạn cố nói to và tổn thương dây thanh nặng thêm).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước và nhịp ăn uống bảo vệ thanh quản</h2>
+    <ul>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,8–2,2 lít/ngày</strong> (tăng nhẹ nếu phải giảng dạy hoặc làm việc trong phòng máy lạnh; cá thể hóa nếu có bệnh tim hoặc thận). Uống từng ngụm nhỏ mỗi 20–30 phút thay vì chờ khát mới uống. Tra cứu tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Khoảng cách bữa tối và giấc ngủ:</strong> Ăn bữa tối nhẹ nhàng và kết thúc <strong>trước khi đi ngủ ít nhất 2–3 giờ</strong> để hạn chế trào ngược axit lên dây thanh suốt đêm.</li>
+      <li><strong>Chia bữa hợp lý:</strong> Ăn <strong>3 bữa chính vừa phải + 1–2 bữa phụ nhỏ</strong>, tránh ăn một bữa quá no làm tăng áp lực dạ dày. Đánh giá cân đối bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày dịu họng, hạn chế trào ngược thanh quản</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn</th>
+            <th>Mục tiêu bảo vệ dây thanh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> ấm vừa, ít tiêu + 1 ly nước lọc ấm</td>
+            <td>Làm ẩm niêm mạc họng đầu ngày, không gây trào ngược</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/chuoi">chuối</a> chín hoặc vài miếng <a href="/thuc-pham/du-du">đu đủ</a> + 200 ml nước ấm</td>
+            <td>Trái cây ít axit, dịu niêm mạc thanh quản</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, 100 g <a href="/thuc-pham/ca-basa">cá basa</a> hấp gừng nhẹ, rau cải luộc, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Đủ đạm, ít dầu mỡ giúp dạ dày tiêu hóa nhanh</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không quá lạnh + 1 ly nước ấm (không caffeine)</td>
+            <td>Giữ ẩm họng buổi chiều mà không gây mất ngủ hay trào ngược</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (trước 19h)</td>
+            <td>2/3 bát cơm mềm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo nhạt, <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Nhẹ bụng, kết thúc sớm trước giờ ngủ ít nhất 2–3 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tìm hiểu thêm về mối liên hệ với dạ dày tại <a href="/kien-thuc-dinh-duong/trao-nguoc-thanh-quan-an-uong-giam-kich-ung">Trào ngược thanh quản và ăn uống giảm kích ứng</a> và <a href="/kien-thuc-dinh-duong/viem-hong-an-uong-khi-dau">Đau họng: ăn uống thế nào để dễ chịu</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Vệ sinh giọng nói đúng cách và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li><strong>Nghỉ giọng đúng cách:</strong> Nói nhẹ nhàng, chậm rãi với âm lượng vừa đủ nghe hoặc dùng micro khi giảng dạy; tránh hét lớn, tránh nói thì thầm và thay thói quen tằng hắng (hắng giọng mạnh làm hai dây thanh va đập nhau) bằng cách uống một ngụm nước nhỏ hoặc nuốt nhẹ.</li>
+      <li>Hít thở hơi nước ấm nhẹ (xông mũi họng bằng nước sạch ấm) và tăng độ ẩm phòng điều hòa giúp niêm mạc dây thanh dễ chịu hơn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / chuyên khoa Tai Mũi Họng:</strong> Khàn tiếng kéo dài <strong>trên 3 tuần</strong> (hoặc trên 2 tuần ở người hút thuốc lá, uống rượu bia thường xuyên); khó thở, thở rít; nuốt đau, nuốt nghẹn hoặc đau lan lên tai; ho ra máu; sờ thấy khối u/hạch bất thường vùng cổ; hoặc sụt cân không rõ nguyên nhân.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAO-HNS Clinical Practice Guideline: Hoarseness (Dysphonia), NICE NG12 (Suspected cancer: recognition and referral — persistent unexplained hoarseness), NHS (Laryngitis &amp; Hoarse voice) và Hướng dẫn chẩn đoán, điều trị bệnh Tai Mũi Họng của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

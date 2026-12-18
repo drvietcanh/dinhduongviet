@@ -1,14 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['di-ung-thuc-pham-tre-nho-dua-thuc-pham-lai'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["di-ung-thuc-pham-tre-nho-dua-thuc-pham-lai"];
+if (!art) throw new Error("Article not found: di-ung-thuc-pham-tre-nho-dua-thuc-pham-lai");
 ---
-<ArticleLayout article={article}>
-<p>Trẻ có phản ứng sau ăn cần được bác sĩ đánh giá. Nhật ký món ăn và triệu chứng giúp phân biệt dị ứng với bất dung nạp hoặc nguyên nhân khác.</p>
-  <ul>
-    <li>Không tự loại bỏ sữa, trứng, lúa mì hay nhiều nhóm thực phẩm cùng lúc; nguy cơ thiếu năng lượng và vi chất.</li>
-    <li>Thực phẩm nghi ngờ chỉ được đưa lại khi có kế hoạch của bác sĩ/chuyên gia dinh dưỡng, đôi khi cần thực hiện tại cơ sở y tế.</li>
-    <li>Tiếp tục các thực phẩm trẻ đã ăn an toàn theo hướng dẫn, thay vì kiêng lan rộng.</li>
-    <li>Khó thở, sưng lưỡi, nôn liên tục, lừ đừ hoặc tím tái sau ăn cần cấp cứu.</li>
-  </ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Su (14 tháng tuổi) sau một lần ăn cháo trứng bị nổi vài nốt đỏ quanh miệng. Quá lo lắng, gia đình liền cắt bỏ cùng lúc trứng, sữa bò, tôm cá, đậu nành và lúa mì khỏi thực đơn của bé suốt nửa năm. Kết quả là bé tăng cân chậm, thiếu máu nhẹ và sợ giờ ăn. Thực tế, <strong>trẻ dị ứng thực phẩm cần được chẩn đoán chính xác và chỉ kiêng đúng dị nguyên đã xác định</strong>; việc đưa thực phẩm trở lại cũng cần đúng thời điểm và đúng phương pháp an toàn theo hướng dẫn bác sĩ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Không tự ý loại bỏ đồng loạt nhiều nhóm thực phẩm thiết yếu (sữa, trứng, cá, lúa mì) khi chưa có chẩn đoán chuyên khoa vì nguy cơ cao gây <strong>suy dinh dưỡng, chậm tăng trưởng và thiếu vi chất</strong> ở trẻ nhỏ.</li>
+        <li>Phân biệt rõ phản ứng <strong>dị ứng tức thì qua IgE</strong> (nổi mày đay, sưng môi, khò khè, nôn ngay trong 2 giờ) với phản ứng chậm hoặc bất dung nạp thông thường.</li>
+        <li><strong>Tuyệt đối không tự thử cho trẻ ăn lại tại nhà</strong> thực phẩm từng gây phản ứng nặng hoặc phản vệ; mọi kế hoạch đưa thực phẩm trở lại cần có bác sĩ Nhi – Dị ứng/chuyên gia dinh dưỡng xây dựng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao phải loại bỏ đúng và đưa thực phẩm trở lại có kế hoạch?</h2>
+    <p>Nhiều trẻ nhỏ bị dị ứng đạm sữa bò, trứng hoặc lúa mì có khả năng <strong>dung nạp lại tự nhiên khi lớn lên</strong> (nhiều trẻ hết dị ứng sữa, trứng ở lứa tuổi mẫu giáo hoặc tiểu học), trong khi dị ứng đậu phộng, hạt cây hay hải sản thường kéo dài hơn. Nếu gia đình kiêng kéo dài không cần thiết hoặc kiêng lan sang cả những món trẻ ăn vẫn bình thường, trẻ sẽ mất cơ hội phát triển dung nạp miễn dịch và thiếu hụt năng lượng, canxi, sắt, kẽm, vitamin D. Ngược lại, nếu tự ý “thử lại một miếng nhỏ cho quen” tại nhà ở trẻ có dị ứng IgE mức độ nặng, trẻ có thể lên cơn <a href="/kien-thuc-dinh-duong/phan-ve-do-an-xu-tri-khan-cap">phản vệ</a> đe dọa tính mạng. Theo hướng dẫn của <strong>EAACI</strong> và <strong>NICE CG116</strong>, bác sĩ sẽ căn cứ vào bệnh sử, xét nghiệm phù hợp và quyết định thực hiện <em>test kích thích thức ăn đường miệng (OFC)</em> tại bệnh viện hoặc áp dụng bậc thang thức ăn nấu chín kỹ (như bậc thang sữa/trứng) nếu thuộc nhóm nguy cơ thấp.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và nguyên tắc thay thế an toàn cho trẻ</h2>
+    <ul>
+      <li><strong>Nên ưu tiên duy trì đa dạng các thực phẩm trẻ đã ăn an toàn:</strong> Nếu trẻ chỉ dị ứng 1–2 món (ví dụ dị ứng trứng hoặc sữa bò), vẫn cho trẻ ăn đầy đủ các nhóm còn lại đã kiểm chứng dung nạp tốt như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-basa">cá basa</a> (nếu không dị ứng cá), <a href="/thuc-pham/dau-phu">đậu phụ</a> (nếu không dị ứng đậu nành), rau xanh và trái cây (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/cam">cam</a>).</li>
+      <li><strong>Thay thế đúng dưỡng chất của nhóm phải kiêng:</strong> Nếu trẻ dị ứng đạm sữa bò (cần cắt sữa bò và chế phẩm sữa bò), trẻ dưới 1 tuổi dùng sữa mẹ (mẹ chỉ kiêng sữa bò khi bác sĩ chỉ định) hoặc sữa công thức thủy phân toàn phần/axit amin theo toa; trẻ lớn hơn cần nguồn canxi và vitamin D thay thế phù hợp theo tư vấn dinh dưỡng — không tự thay bằng sữa hạt tự nấu nghèo đạm và canxi.</li>
+      <li><strong>Cần hạn chế và tránh sai lầm:</strong> Không tự ý thử lại dị nguyên nghi ngờ tại nhà khi trẻ đang ốm, sốt, viêm da cơ địa bùng phát hoặc có tiền sử khò khè/sưng môi/nôn dữ dội; không dựa vào các xét nghiệm IgG không được thẩm định để lập danh sách kiêng ăn hàng chục món.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần thay thế và nguyên tắc ghi nhật ký theo dõi</h2>
+    <ul>
+      <li><strong>Theo dõi tăng trưởng định kỳ:</strong> Cân đo chiều cao, cân nặng mỗi 1–3 tháng để đảm bảo chế độ kiêng không làm chững biểu đồ tăng trưởng. Đối chiếu nhu cầu năng lượng, đạm, canxi theo độ tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và rà bữa ăn với <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Ghi nhật ký ăn uống 2 tuần trước khi đi khám:</strong> Ghi chính xác tên món, lượng ăn, thời gian từ lúc ăn đến khi xuất hiện triệu chứng (phút hay giờ), biểu hiện da/tiêu hóa/hô hấp và ảnh chụp vết ban tại <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>.</li>
+      <li><strong>Nguyên tắc khi bác sĩ cho phép đưa thực phẩm trở lại (nhóm nguy cơ thấp):</strong> Chỉ thử 1 thực phẩm tại một thời điểm, vào buổi sáng/trưa ngày thường (để dễ quan sát trong 24–48 giờ và thuận tiện đi viện nếu cần), bắt đầu từ lượng nhỏ dạng nấu chín kỹ theo đúng phác đồ bác sĩ ghi rõ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đủ chất cho trẻ 1–3 tuổi (ví dụ đang kiêng trứng và hải sản)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn an toàn, giàu đạm và vi chất</th>
+            <th>Mục tiêu dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 chén <a href="/mon-an/chao-ga">cháo gà</a> bí đỏ + 1 thìa cà phê dầu ăn</td>
+            <td>Đạm dễ tiêu từ thịt gà, năng lượng đậm đặc cho trẻ nhỏ</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>150 ml <a href="/thuc-pham/sua-tuoi">sữa tươi</a> nguyên kem (hoặc sữa thủy phân nếu dị ứng đạm sữa bò) + nửa quả <a href="/thuc-pham/chuoi">chuối</a></td>
+            <td>Bổ sung canxi, năng lượng và kali</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cơm nát + 40–50 g <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> băm rim nhạt + <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Cung cấp sắt, kẽm, chất xơ thay thế nhóm hải sản</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> (nếu dung nạp sữa) hoặc 1 miếng <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp mềm + vài miếng <a href="/thuc-pham/du-du">đu đủ</a> chín</td>
+            <td>Đa dạng hương vị, duy trì đủ đạm và vitamin A, C</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>Cơm nát + 40–50 g <a href="/thuc-pham/ca-basa">cá basa</a> gỡ kỹ xương (nếu chỉ dị ứng tôm cua, không dị ứng cá) + <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Bổ sung chất béo tốt hỗ trợ phát triển trí não</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chuyên biệt tại <a href="/kien-thuc-dinh-duong/di-ung-sua-bo-o-tre-thuc-hanh">Dị ứng sữa bò ở trẻ: hướng dẫn thực hành</a> và <a href="/kien-thuc-dinh-duong/di-ung-thuc-pham-o-truong-ke-hoach-an-toan">Dị ứng thực phẩm ở trường và kế hoạch an toàn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý an toàn cho cha mẹ và dấu hiệu cấp cứu sau ăn</h2>
+    <ul>
+      <li>Luôn đọc kỹ nhãn sản phẩm đóng gói (bánh quy, mì sợi, gia vị nêm, sữa công thức) vì trứng, sữa, đậu nành và lúa mì thường ẩn trong nguyên liệu phụ.</li>
+      <li>Thông báo rõ danh sách thực phẩm trẻ dị ứng cho ông bà, bảo mẫu và giáo viên mầm non để tránh cho trẻ ăn nhầm hoặc lây nhiễm chéo từ thìa bát.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi cấp cứu ngay / gọi 115:</strong> Sau khi ăn hoặc thử lại thực phẩm, trẻ xuất hiện khó thở, thở rít, khò khè, ho liên tục, khàn tiếng; sưng môi, sưng lưỡi hoặc sưng mặt; nổi mày đay lan nhanh toàn thân; nôn ói liên tục nhiều lần, lừ đừ, tái xanh, mềm nhũn hoặc tím môi. Đưa trẻ đi cấp cứu ngay lập tức và dùng thuốc adrenaline tự tiêm nếu đã được bác sĩ kê sẵn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> EAACI Guidelines on the Diagnosis and Management of IgE-Mediated Food Allergy (2023), NICE CG116 (Food allergy in under 19s), AAP (Clinical Guidance on Food Allergy in Children) và Viện Dinh dưỡng Quốc gia Việt Nam.</p>
+  </section>
 </ArticleLayout>

@@ -1,7 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['may-day-man-va-nhat-ky-thuc-an'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["may-day-man-va-nhat-ky-thuc-an"];
+if (!art) throw new Error("Article not found: may-day-man-va-nhat-ky-thuc-an");
 ---
-<ArticleLayout article={article}>
-<p>Mày đay mạn thường không do một món ăn duy nhất. Nhật ký giúp nhận biết thời điểm, thuốc và yếu tố kích hoạt mà không kiêng quá mức.</p><ul><li>Ghi số lượng nốt, ngứa, thức ăn, thuốc, nhiễm trùng và stress trong 7 ngày.</li><li>Không tự loại bỏ nhiều nhóm thực phẩm hoặc dùng xét nghiệm không được thẩm định.</li><li>Sưng môi/lưỡi, khó thở, choáng hoặc nôn kèm mày đay là cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Nga (36 tuổi) bị nổi sẩn phù đỏ ngứa râm ran gần như mỗi tối suốt hơn 2 tháng nay. Nghĩ mình bị dị ứng thức ăn, chị lần lượt cắt hết tôm cua, thịt bò, thịt gà, trứng, sữa và chỉ ăn cơm trắng với rau luộc, nhưng mảng mày đay vẫn cứ nổi lên rồi tự lặn sau vài giờ. Trên thực tế, <strong>mày đay mạn tính (kéo dài từ 6 tuần trở lên) rất hiếm khi do dị ứng một món ăn đơn lẻ</strong>; việc kiêng ăn hà khắc kéo dài thường không hết ngứa mà chỉ gây kiệt sức và thiếu chất.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Phần lớn trường hợp mày đay mạn tính là <strong>mày đay tự phát mạn tính (CSU)</strong> liên quan cơ chế tự miễn/tự viêm hoặc yếu tố vật lý (nóng, lạnh, tì đè, căng thẳng), <strong>không phải dị ứng thực phẩm điển hình</strong>.</li>
+        <li><strong>Nhật ký 7–14 ngày</strong> (số lượng sẩn phù, mức ngứa, món ăn, thuốc giảm đau NSAID, nhiễm trùng, stress) giúp bác sĩ xác định đúng yếu tố làm nặng cơn thay vì kiêng khem mù quáng.</li>
+        <li>Thuốc kháng histamine thế hệ 2 dùng đều đặn theo chỉ định bác sĩ là nền tảng điều trị; tuyệt đối không tự mua các gói xét nghiệm IgG thực phẩm không có giá trị chẩn đoán để cắt bỏ hàng loạt nhóm thức ăn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao mày đay mạn thường không do một món ăn duy nhất?</h2>
+    <p>Trong mày đay cấp (dưới 6 tuần), dị ứng thức ăn hoặc nhiễm virus có thể là nguyên nhân rõ ràng. Tuy nhiên, khi mày đay kéo dài trên 6 tuần, hướng dẫn quốc tế <strong>EAACI/GA²LEN/EuroGuiDerm/APAAACI (2022)</strong> nhấn mạnh rằng cơ chế chính thường là tế bào mast ở da bị hoạt hóa tự phát, không cần có dị nguyên thực phẩm bên ngoài. Dù vậy, một số yếu tố có thể đóng vai trò <strong>“chất khuếch đại” làm cơn ngứa bùng nặng hơn</strong>: thuốc giảm đau kháng viêm NSAID (aspirin, ibuprofen, diclofenac), rượu bia, đồ ăn quá cay nóng, nhiễm trùng, thiếu ngủ, căng thẳng tâm lý, hoặc một số thực phẩm giàu phụ gia/histamine ở một nhóm nhỏ người bệnh nhạy cảm.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi đang theo dõi mày đay mạn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm tươi mới nấu trong ngày, ít phụ gia và chế biến đơn giản để dễ theo dõi đáp ứng như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-basa">cá basa</a> tươi, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, rau củ tươi nấu chín (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, rau xanh) và trái cây tươi (<a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>).</li>
+      <li><strong>Cần hạn chế:</strong> Rượu bia (làm giãn mạch và thúc đẩy giải phóng histamine mạnh); đồ uống đóng chai nhiều phẩm màu/chất bảo quản, thực phẩm siêu chế biến, đồ muối chua lên men lâu ngày, cá biển để lâu kém tươi (dễ tích tụ histamine gây ngứa giả dị ứng); đồ ăn quá cay nóng dễ làm tăng cảm giác bừng đỏ và ngứa da.</li>
+      <li><strong>Điều tuyệt đối không nên làm:</strong> Không tự ý cắt bỏ đồng thời thịt, cá, trứng, sữa và hải sản khi nhật ký không cho thấy mối liên hệ lặp lại rõ ràng; nếu bác sĩ chuyên khoa đề nghị thử chế độ ăn ít phụ gia/giả dị nguyên (<em>low-pseudoallergen</em>), chỉ áp dụng có kiểm soát trong <strong>2–4 tuần</strong> rồi đánh giá lại — nếu không cải thiện rõ cần ăn lại bình thường ngay.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách ghi nhật ký 7 ngày và cân đối khẩu phần dinh dưỡng</h2>
+    <ul>
+      <li><strong>Nhật ký chuẩn 7 ngày (theo dõi UAS7):</strong> Mỗi ngày ghi lại 4 cột ngắn gọn bằng <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>: (1) số lượng sẩn phù (&lt;20, 20–50, hay &gt;50 nốt) và mức độ ngứa; (2) bữa ăn/đồ uống có yếu tố lạ (rượu bia, đồ hộp, hải sản kém tươi, gia vị cay); (3) thuốc đang uống (đặc biệt thuốc giảm đau NSAID, thực phẩm chức năng); (4) nhiệt độ, mồ hôi, quần áo bó sát, giấc ngủ và mức độ căng thẳng.</li>
+      <li><strong>Giữ đủ đạm và nước:</strong> Đảm bảo khoảng <strong>0,8–1,0 g đạm/kg/ngày</strong> và <strong>1,8–2 lít nước/ngày</strong> (cá thể hóa theo bệnh nền) để da không khô nứt và cơ thể không suy nhược. Kiểm tra cân đối bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và <a href="/cong-cu/loc-thuc-pham">Lọc thực phẩm</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tươi gọn, ít phụ gia trong giai đoạn theo dõi nhật ký</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn tươi, nấu trong ngày</th>
+            <th>Lý do phù hợp khi ghi nhật ký</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu mới, nêm muối nhẹ, không tương ớt</td>
+            <td>Nguyên liệu đơn giản, không phẩm màu hay chất bảo quản</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/tao">táo</a> hoặc 1 quả <a href="/thuc-pham/chuoi">chuối</a> + 1 ly nước lọc</td>
+            <td>Trái cây tươi nguyên quả, dễ đánh giá dung nạp</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> luộc/áp chảo, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, rau xanh luộc</td>
+            <td>Đủ đạm và năng lượng, tránh đồ kho mặn để qua nhiều ngày</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> hấp hoặc 1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> (nếu không dị ứng sữa)</td>
+            <td>Không dùng đồ ăn vặt đóng gói nhiều hương liệu</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 100 g <a href="/thuc-pham/ca-basa">cá basa</a> tươi hấp hoặc <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo, <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Nấu chín tươi, không rượu bia giúp giấc ngủ tối êm hơn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm kiến thức liên quan tại <a href="/kien-thuc-dinh-duong/me-day-man-dinh-duong">Mề đay mạn tính và dinh dưỡng</a> và <a href="/kien-thuc-dinh-duong/thuc-pham-bo-sung-o-nguoi-co-di-ung">Thực phẩm bổ sung ở người có cơ địa dị ứng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo giảm ngứa an toàn và dấu hiệu cấp cứu cần đi khám ngay</h2>
+    <ul>
+      <li>Dùng thuốc kháng histamine không gây buồn ngủ đúng liều hằng ngày theo chỉ định bác sĩ Da liễu – Dị ứng (uống đều giúp kiểm soát tốt hơn nhiều so với chỉ uống khi đã nổi ngứa); mặc quần áo rộng thoáng, tắm nước mát vừa và dưỡng ẩm dịu nhẹ.</li>
+      <li>Chủ động trao đổi với bác sĩ trước khi dùng bất kỳ thuốc giảm đau/hạ sốt NSAID nào vì nhóm này có thể kích hoạt cơn mày đay ở tới 20–30% người bệnh mày đay mạn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Mày đay đi kèm sưng môi, sưng lưỡi, sưng họng, khàn tiếng, khó thở, khò khè, chóng mặt, choáng váng hoặc đau quặn bụng nôn ói (dấu hiệu <a href="/kien-thuc-dinh-duong/phan-ve-do-an-xu-tri-khan-cap">phản vệ</a> — gọi 115 ngay!). Ngoài ra, cần khám sớm bác sĩ chuyên khoa nếu từng nốt mày đay tồn tại <strong>lâu hơn 24 giờ ở cùng một vị trí</strong>, để lại vết bầm thâm, hoặc kèm sốt, đau khớp, mệt mỏi kéo dài (cần loại trừ viêm mạch mày đay).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> EAACI/GA²LEN/EuroGuiDerm/APAAACI International Guideline for Urticaria (2022), AAAAI (Chronic Hives / Urticaria), NHS (Hives / Urticaria) và Hướng dẫn chẩn đoán, điều trị bệnh Da liễu của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

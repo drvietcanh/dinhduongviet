@@ -1,15 +1,108 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['u-tai-va-caffeine-muoi-thoi-quen-an-uong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["u-tai-va-caffeine-muoi-thoi-quen-an-uong"];
+if (!art) throw new Error("Article not found: u-tai-va-caffeine-muoi-thoi-quen-an-uong");
 ---
 
-<ArticleLayout article={article}>
-<p>Ù tai có nhiều nguyên nhân như ráy tai, giảm thính lực, thuốc hoặc bệnh mạch máu. Không nên quy kết ngay cho cà phê hay muối; hãy ghi nhật ký và khám nếu triệu chứng kéo dài.</p>
-  <ul>
-    <li>Ghi thời điểm ù tai, giấc ngủ, caffeine, rượu, thuốc và mức độ căng thẳng để nhận ra yếu tố liên quan.</li>
-    <li>Giảm dần caffeine hoặc rượu nếu thấy kích hoạt triệu chứng; tránh ngừng đột ngột nếu đang dùng nhiều.</li>
-    <li>Ăn nhạt vừa phải tốt cho sức khỏe chung, nhưng không tự áp chế độ cực thấp nếu không có chỉ định.</li>
-    <li>Ù tai một bên đột ngột kèm giảm thính lực, chóng mặt dữ dội hoặc yếu liệt cần được đánh giá khẩn.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cô Mai (54 tuổi) gần đây thường nghe tiếng ve kêu nhẹ trong tai vào buổi tối yên tĩnh. Đọc trên mạng thấy khuyên “bỏ hẳn cà phê và ăn nhạt tuyệt đối”, cô ngừng uống cà phê ngay trong một ngày khiến đầu đau như búa bổ, mất ngủ cả tuần và tiếng ù tai lại nghe rõ hơn trước. Thực tế, <strong>ù tai là một triệu chứng có rất nhiều nguyên nhân</strong> — từ ráy tai, giảm thính lực, tác dụng phụ thuốc cho đến bệnh mạch máu — nên việc kiêng khem vội vàng không thay thế được khám Tai Mũi Họng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ù tai cần được khám để tìm nguyên nhân gốc (thính lực, tai ngoài/tai giữa, thuốc đang dùng, huyết áp); không nên quy kết ngay cho cà phê hay muối.</li>
+        <li>Bằng chứng hiện tại <strong>không khuyến cáo cấm tuyệt đối caffeine cho mọi người bị ù tai</strong>; việc cai cà phê đột ngột có thể gây đau đầu, căng thẳng và làm ù tai khó chịu hơn.</li>
+        <li>Hãy <strong>ghi nhật ký 2–4 tuần</strong> về giấc ngủ, caffeine, rượu bia, độ mặn và mức độ ù tai; giữ chế độ ăn nhạt vừa phải (&lt;5 g muối/ngày) tốt cho tim mạch và tuần hoàn tai trong.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Caffeine, muối và thói quen ăn uống tác động đến ù tai như thế nào?</h2>
+    <p>Các nghiên cứu lâm sàng (được tổng hợp trong hướng dẫn của Hiệp hội Tai Mũi Họng Hoa Kỳ <strong>AAO-HNS</strong> và <strong>NICE</strong>) cho thấy không có một thực đơn chung giúp “xóa sổ” tiếng ù tai. Tuy nhiên, một số yếu tố lối sống có thể làm thay đổi cảm nhận tiếng ù ở từng cá nhân:</p>
+    <ul>
+      <li><strong>Caffeine (cà phê, trà đặc, nước tăng lực):</strong> Nếu dùng quá nhiều hoặc uống sát giờ ngủ, caffeine gây mất ngủ và tăng lo âu — hai yếu tố trực tiếp khiến não bộ chú ý nhiều hơn đến tiếng ù. Tuy nhiên, nếu bạn đã quen uống 1 ly cà phê buổi sáng, ngừng đột ngột lại dễ gây hội chứng cai caffeine làm nặng triệu chứng.</li>
+      <li><strong>Muối (natri):</strong> Ăn quá mặn làm tăng huyết áp và giữ dịch, có thể làm nặng triệu chứng ở người ù tai kèm <a href="/kien-thuc-dinh-duong/benh-meniere-giam-muoi-va-theo-doi-chong-mat">bệnh Ménière</a> hoặc tăng huyết áp, nhưng không cần kiêng muối cực đoan gây hạ natri máu nếu không có chỉ định bác sĩ.</li>
+      <li><strong>Rượu bia và bỏ bữa:</strong> Rượu làm rối loạn chất lượng giấc ngủ sâu và giãn mạch tạm thời; để bụng quá đói gây mệt mỏi, hạ đường huyết nhẹ cũng dễ khiến nhiều người thấy tiếng ù rõ hơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Bữa ăn đều giờ, đủ nhóm chất để giữ đường huyết và năng lượng ổn định; thực phẩm tốt cho sức khỏe mạch máu nhỏ nuôi tai trong như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, rau xanh đậm, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>; nước lọc uống rải đều trong ngày.</li>
+      <li><strong>Cần hạn chế:</strong> Thực phẩm rất mặn (mì gói, dưa cà muối mặn, mắm kho đặc, đồ hộp, xúc xích); nước tăng lực, cà phê pha đặc uống sau 14 giờ chiều; rượu bia buổi tối; khói thuốc lá (nicotine gây co mạch nuôi ốc tai).</li>
+      <li><strong>Thận trọng với thực phẩm chức năng:</strong> Các hướng dẫn của AAO-HNS và NICE đều nhấn mạnh <em>Ginkgo biloba</em>, kẽm liều cao hay melatonin chưa có bằng chứng mạnh để khuyến cáo thường quy chữa ù tai — đặc biệt <em>Ginkgo biloba</em> có thể tăng nguy cơ chảy máu khi dùng cùng thuốc chống đông/chống kết tập tiểu cầu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần muối, caffeine và theo dõi nhật ký tham khảo</h2>
+    <ul>
+      <li><strong>Muối ăn:</strong> Duy trì mức lành mạnh <strong>dưới 5 g muối/ngày</strong> (~2.000 mg natri, tương đương 1 thìa cà phê muối từ mọi nguồn gia vị và thực phẩm chế biến). Kiểm tra lượng muối ẩn bằng <a href="/cong-cu/nuoc-muoi-mon-an">Ước tính muối món ăn</a>.</li>
+      <li><strong>Caffeine:</strong> Nếu muốn thử giảm để kiểm chứng, hãy <strong>giảm từ từ trong 1–2 tuần</strong> (ví dụ từ 2 ly xuống 1 ly cà phê loãng vào buổi sáng, tránh dùng sau 14 giờ) và ghi lại phản ứng tại <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–2 lít/ngày</strong> chia đều (cá thể hóa nếu có bệnh tim/thận). Tra nhanh tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ổn định mạch máu, ngủ ngon hơn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn</th>
+            <th>Lợi ích thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít nước dùng mặn + 1 ly cà phê sữa nhạt (nếu đã quen) trước 9 giờ sáng</td>
+            <td>Hạn chế muối ẩn từ nước dùng, không gây cai caffeine đột ngột</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/chuoi">chuối</a> hoặc 1 quả <a href="/thuc-pham/tao">táo</a> + 1 ly nước lọc</td>
+            <td>Giữ đường huyết ổn định, cung cấp kali tự nhiên</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-thu">cá thu</a> áp chảo hoặc sốt cà chua nhạt, <a href="/thuc-pham/rau-muong">rau muống</a> luộc, canh bí nấu nhạt</td>
+            <td>Tốt cho tuần hoàn vi mạch, hạn chế nước chấm quá mặn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường + vài hạt <a href="/thuc-pham/hanh-nhan">hạnh nhân</a> không tẩm muối</td>
+            <td>Không chứa caffeine buổi chiều, hỗ trợ giấc ngủ tối</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> hấp hoặc <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> nhạt, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Nhẹ bụng, không rượu bia giúp ngủ sâu và giảm chú ý vào tiếng ù</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm cách cắt giảm muối khéo léo tại <a href="/kien-thuc-dinh-duong/giam-muoi-mon-ngon">Giảm muối mà vẫn ngon miệng</a> và <a href="/kien-thuc-dinh-duong/thuc-pham-giac-ngu">Thực phẩm và giấc ngủ</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo theo dõi và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Mang theo danh sách toàn bộ thuốc đang dùng (kể cả thuốc giảm đau NSAID, aspirin, lợi tiểu, kháng sinh) khi đi khám để bác sĩ rà soát thuốc có thể gây độc tai; bảo vệ tai khỏi tiếng ồn lớn và dùng âm thanh nền dịu nhẹ (như tiếng quạt/tiếng mưa nhỏ) nếu tiếng ù làm khó ngủ.</li>
+      <li>Quản lý căng thẳng và giờ ngủ đều đặn thường mang lại cải thiện cảm nhận ù tai rõ rệt hơn việc kiêng khem thực phẩm hà khắc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Ù tai xuất hiện đột ngột một bên kèm giảm thính lực đột ngột (cần khám Tai Mũi Họng khẩn trong vòng 24–72 giờ để tối ưu cơ hội phục hồi thính lực); ù tai đập theo nhịp tim (ù tai dạng mạch đập); chóng mặt xoay tròn dữ dội, mất thăng bằng; yếu liệt nửa mặt hoặc tay chân, nói khó; hoặc ù tai kèm lo âu nặng, mất ngủ kéo dài hay ý nghĩ tự hại.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAO-HNS Clinical Practice Guideline: Tinnitus, NICE NG155 (Tinnitus: assessment and management), NHS (Tinnitus) và Viện Dinh dưỡng Quốc gia Việt Nam (Khuyến nghị giảm muối phòng bệnh tim mạch).</p>
+  </section>
 </ArticleLayout>
