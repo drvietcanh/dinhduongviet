@@ -1,17 +1,106 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bu-nuoc-tap-luyen-troi-nong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["bu-nuoc-tap-luyen-troi-nong"];
+if (!article) throw new Error("Article not found: bu-nuoc-tap-luyen-troi-nong");
 ---
 
 <ArticleLayout article={article}>
-<p>Trời nóng làm tăng nguy cơ mất nước và bệnh do nhiệt khi tập. Lượng uống phụ thuộc thời gian, cường độ, mồ hôi, thời tiết và bệnh nền; không nên ép uống thật nhiều trong thời gian ngắn.</p>
-  <h2>Chuẩn bị và theo dõi</h2>
-  <ul>
-    <li>Uống đều trước và trong buổi tập theo khát, điều kiện thời tiết và kế hoạch huấn luyện; buổi dài hoặc ra mồ hôi nhiều có thể cần tư vấn điện giải.</li>
-    <li>Chọn quần áo thoáng, nghỉ ở nơi mát và giảm cường độ khi chóng mặt, đau đầu, buồn nôn hoặc yếu bất thường.</li>
-    <li>Không dùng nước tăng lực, viên muối hay bột điện giải không rõ thành phần để thay nước hằng ngày.</li>
-    <li>Người bệnh tim, thận, gan hoặc đang dùng thuốc lợi tiểu cần hỏi bác sĩ về giới hạn dịch và điện giải.</li>
-  </ul>
-  <p>Lú lẫn, ngất, da nóng, co giật hoặc không thể uống là cấp cứu do nhiệt; dừng tập và gọi cấp cứu.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Sáng Chủ nhật trời nắng 35°C, độ ẩm cao tại Hà Nội, anh Quân (33 tuổi) chạy bộ ngoài công viên hơn 75 phút mà chỉ mang một chai nước nhỏ 300 ml. Đến km thứ 10 anh bắt đầu vã mồ hôi lạnh, đau đầu, chuột rút bắp chân rồi dừng lại uống liền một mạch 1,5 lít nước lọc rất nhanh khiến bụng khó chịu và buồn nôn. Tập luyện trong thời tiết nóng ẩm Việt Nam vừa tiềm ẩn nguy cơ mất nước – say nóng, vừa có nguy cơ hạ natri máu nếu uống dồn quá nhiều nước trắng không hợp lý.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Bắt đầu buổi tập ở trạng thái <strong>đủ nước</strong> (nước tiểu màu vàng rơm nhạt); uống chia ngụm đều trước, trong và sau buổi tập thay vì đợi thật khát mới uống dồn.</li>
+        <li>Tập dưới 60 phút trong trời nóng vừa thường chỉ cần <strong>nước lọc mát</strong>; tập kéo dài trên 60 phút hoặc ra rất nhiều mồ hôi mặn nên có kế hoạch bổ sung thêm <strong>natri (điện giải)</strong> và một lượng nhỏ carbohydrate.</li>
+        <li><strong>Lú lẫn, ngất, da nóng đỏ/khô, nói lắp hoặc co giật là cấp cứu sốc nhiệt</strong> — dừng tập ngay, hạ nhiệt tích cực và gọi cấp cứu 115.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế mất nước và cân bằng điện giải khi vận động trời nóng ẩm</h2>
+    <p>Khi nhiệt độ môi trường và độ ẩm đều cao, mồ hôi khó bay hơi hơn khiến cơ thể phải tiết nhiều mồ hôi hơn để tỏa nhiệt, tốc độ mất dịch có thể đạt <strong>0,8–1,5 lít/giờ</strong> (thậm chí hơn ở người chạy bền cường độ cao). Theo <strong>ACSM</strong> và <strong>CDC</strong>, mất nước vượt quá <strong>2% trọng lượng cơ thể</strong> đã bắt đầu làm tăng nhịp tim, tăng thân nhiệt lõi, giảm sức bền và tăng nguy cơ kiệt sức do nhiệt.</p>
+    <p>Ngược lại, việc cố uống quá nhiều nước lọc vượt xa lượng mồ hôi mất đi (nhất là trong các buổi chạy dài trên 2–3 giờ) có thể làm loãng nồng độ natri trong máu, gây <strong>hạ natri máu liên quan gắng sức (EAH)</strong> rất nguy hiểm. Vì vậy, uống nước đều đặn theo kế hoạch và cân đối điện giải khi tập dài là nguyên tắc then chốt.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Đồ uống và thực phẩm nên ưu tiên — nhóm cần tránh khi tập trời nóng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc mát (10–15°C dễ uống và hỗ trợ giải nhiệt); dung dịch điện giải chuẩn có natri rõ ràng hoặc oresol pha đúng chuẩn khi tập trên 60–90 phút ra nhiều mồ hôi; thực phẩm giàu nước và khoáng sau tập như <a href="/thuc-pham/nuoc-dua">nước dừa</a> tự nhiên, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, canh rau nấu vừa miệng (<a href="/mon-an/canh-chua-ca">canh chua cá</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>).</li>
+      <li><strong>Nên hạn chế và cần tránh:</strong> Nước tăng lực chứa nhiều caffeine và đường đậm đặc (dễ gây hồi hộp, kích ứng dạ dày và không phù hợp để bù nước nền); nước ngọt có ga; rượu bia trước hoặc ngay sau buổi tập; tự uống viên muối không rõ hàm lượng hoặc bột điện giải trôi nổi không có nhãn dinh dưỡng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng bù nước trước, trong và sau buổi tập theo ACSM</h2>
+    <ul>
+      <li><strong>Trước tập (2–4 giờ):</strong> Uống chậm khoảng <strong>5–7 ml/kg cân nặng</strong> (khoảng 300–450 ml với người 60 kg); nếu nước tiểu vẫn sẫm màu, uống thêm 3–5 ml/kg trước tập 1–2 giờ.</li>
+      <li><strong>Trong buổi tập:</strong> Nhấp từng ngụm nhỏ mỗi 15–20 phút (khoảng <strong>150–250 ml/lần</strong>, tương đương 400–800 ml/giờ tùy mức ra mồ hôi và khả năng dung nạp của dạ dày — không ép uống khi bụng đang óc ách).</li>
+      <li><strong>Sau buổi tập:</strong> Cân trước và sau tập để ước lượng lượng mồ hôi mất; bù dần khoảng <strong>1,25–1,5 lít dịch cho mỗi 1 kg cân nặng giảm</strong> trong 2–4 giờ tiếp theo, kết hợp bữa ăn có muối vừa phải. Kiểm tra nhu cầu nền tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+      <li><strong>Mẹo giảm nguy cơ sốc nhiệt:</strong> Chọn khung giờ mát (sáng sớm trước 7 giờ hoặc chiều muộn sau 17 giờ), mặc quần áo sáng màu thấm hút, giảm 15–20% cường độ trong tuần đầu làm quen nắng nóng. Xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-suc-ben-marathon">Dinh dưỡng sức bền &amp; marathon</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch bù nước và ăn uống cho ngày có buổi tập ngoài trời 60–90 phút</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời điểm</th>
+            <th>Nước uống và món ăn gợi ý</th>
+            <th>Mục tiêu thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trước tập 1,5–2 giờ</td>
+            <td>350–450 ml nước lọc + 1 quả chuối hoặc 1 lát bánh mì</td>
+            <td>Đạt trạng thái đủ dịch và năng lượng nhẹ trước khi ra nắng</td>
+          </tr>
+          <tr>
+            <td>Trong buổi tập (mỗi 15–20 phút)</td>
+            <td>150–200 ml nước mát (thêm điện giải chuẩn nếu tập &gt;60 phút mồ hôi nhiều)</td>
+            <td>Duy trì tuần hoàn và điều hòa thân nhiệt ổn định</td>
+          </tr>
+          <tr>
+            <td>Ngay sau tập (0–30 phút)</td>
+            <td>300–500 ml nước lọc hoặc nước dừa tươi pha thêm một nhúm nhỏ muối</td>
+            <td>Bù nhanh nước, kali và natri mất qua mồ hôi</td>
+          </tr>
+          <tr>
+            <td>Bữa chính sau tập (1–2 giờ)</td>
+            <td>1 bát cơm, 100 g thịt/cá nạc, bát <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, tráng miệng cam/dưa</td>
+            <td>Hoàn thiện bù dịch, điện giải, đạm và glycogen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Cá thể hóa theo bệnh lý:</strong> Người bệnh tim mạch, suy tim, bệnh thận mạn, xơ gan cổ trướng hoặc đang dùng thuốc lợi tiểu, thuốc chẹn beta cần hỏi bác sĩ về giới hạn nước uống và lượng natri an toàn trước khi tập luyện ngoài trời nắng.
+    </div>
+    <ul>
+      <li><strong>Gọi cấp cứu ngay (115)</strong> nếu xuất hiện dấu hiệu sốc nhiệt hoặc hạ natri máu nặng: lú lẫn, nói nhảm, kích động, ngất xỉu, da nóng bừng, thân nhiệt rất cao, nôn ói liên tục không uống được nước hoặc co giật. Trong khi chờ cấp cứu, đưa vào bóng râm, nới lỏng quần áo và làm mát tích cực (chườm lạnh cổ, nách, bẹn, xịt nước mát kèm quạt).</li>
+      <li><strong>Dừng tập ngay</strong> khi thấy đau đầu tăng dần, chóng mặt, buồn nôn, nổi da gà dù trời nóng, chuột rút lan rộng hoặc tim đập rất nhanh không hạ sau khi nghỉ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM) — Position Stand: Exercise and Fluid Replacement &amp; Exertional Heat Illness.</li>
+      <li>American Academy of Pediatrics / HealthyChildren.org — Climatic Heat Stress and Exercising Children and Adolescents.</li>
+      <li>CDC (Centers for Disease Control and Prevention) — Warning Signs and Symptoms of Heat-Related Illness.</li>
+    </ul>
+  </section>
 </ArticleLayout>

@@ -1,16 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['cdc-giam-ngoi-lau-tang-van-dong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["cdc-giam-ngoi-lau-tang-van-dong"];
+if (!article) throw new Error("Article not found: cdc-giam-ngoi-lau-tang-van-dong");
 ---
 
 <ArticleLayout article={article}>
-<p>CDC khuyến khích người lớn giảm thời gian ngồi và tăng vận động theo khả năng. Không cần bắt đầu bằng buổi tập dài; các đoạn đi bộ ngắn, leo cầu thang hoặc bài tăng cơ đều có thể ghép vào ngày.</p>
-  <h2>Lịch mẫu dễ làm</h2>
-  <ul>
-    <li>Đứng dậy đi lại sau mỗi khoảng ngồi dài, đi bộ khi nghe điện thoại hoặc làm việc nhà.</li>
-    <li>Chọn hai buổi mỗi tuần tập sức mạnh nhẹ; thêm bài thăng bằng nếu lớn tuổi.</li>
-    <li>Tăng dần thời lượng, dừng lại khi đau ngực, khó thở bất thường, choáng hoặc đau khớp tăng rõ.</li>
-  </ul>
-  <p>Người có bệnh tim phổi, bệnh thận, tiểu đường hoặc sau phẫu thuật nên hỏi nhóm điều trị về mức vận động an toàn.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Khoa (38 tuổi, lập trình viên) ngồi trước màn hình 9–10 tiếng mỗi ngày, tối về mệt chỉ muốn nằm xem điện thoại. Anh từng mua thẻ tập gym nhưng vì công việc bận rộn nên chỉ đi được vài buổi rồi bỏ hẳn với suy nghĩ “không tập được 1 tiếng mỗi ngày thì thôi”. Thực tế, theo <strong>CDC</strong> và <strong>WHO</strong>, mọi phút vận động đều có giá trị tích lũy: chỉ cần ngắt quãng thời gian ngồi lâu và ghép các đoạn đi bộ ngắn 5–10 phút vào sinh hoạt hằng ngày cũng đã mang lại lợi ích rõ rệt cho tim mạch, đường huyết và cột sống.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Mục tiêu chuẩn của CDC cho người trưởng thành:</strong> Tối thiểu <strong>150 phút/tuần</strong> vận động aerobic cường độ trung bình (như đi bộ nhanh 30 phút × 5 ngày) kết hợp <strong>ít nhất 2 ngày/tuần</strong> bài tập tăng cường sức mạnh cơ bắp.</li>
+        <li><strong>Ngồi ít hơn, di chuyển nhiều hơn:</strong> Ngắt quãng chuỗi ngồi liên tục mỗi 30–60 phút bằng 2–5 phút đứng dậy đi lại, vươn vai hoặc leo cầu thang.</li>
+        <li>Ghép vận động cùng bữa ăn hợp lý (đủ nước, đạm và tinh bột vừa phải) giúp duy trì sức bền tốt hơn; người có bệnh tim phổi, thận hoặc đái tháo đường cần hỏi bác sĩ về mức gắng sức an toàn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao ngồi lâu có hại ngay cả khi bạn thỉnh thoảng đi tập?</h2>
+    <p>Khi ngồi bất động nhiều giờ liền, các nhóm cơ lớn ở đùi và mông hầu như không co bóp, làm giảm tốc độ tiêu thụ glucose và hoạt tính men phân giải chất béo (lipoprotein lipase). Về lâu dài, lối sống tĩnh tại làm tăng kháng insulin, tăng triglycerid, đau mỏi cổ vai gáy – thắt lưng và tăng nguy cơ bệnh tim mạch.</p>
+    <p>Theo <strong>CDC Physical Activity Guidelines</strong> và <strong>WHO</strong>, tin vui là bạn không bắt buộc phải tập một mạch 30–60 phút. Các đợt vận động ngắn cộng dồn trong ngày (đi bộ sau bữa ăn, leo 2 tầng cầu thang, làm việc nhà tích cực) đều giúp cải thiện đường huyết sau ăn, huyết áp, giấc ngủ và sức khỏe tinh thần.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thói quen vận động – ăn uống nên ưu tiên và điều cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Đặt hẹn giờ đứng dậy đi lại 2–3 phút sau mỗi 45–60 phút ngồi; đi bộ nhẹ 10–15 phút sau bữa trưa hoặc bữa tối để hỗ trợ tiêu hóa và ổn định đường huyết; kết hợp bữa ăn giàu rau xanh (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-chua">cà chua</a>), đạm nạc (<a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>) và tinh bột vừa phải (<a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>); uống đủ nước lọc suốt ngày làm việc.</li>
+      <li><strong>Nên hạn chế:</strong> Ngồi liên tục 3–4 giờ không rời ghế; vừa làm việc vừa ăn vặt bánh kẹo ngọt, snack mặn hoặc uống trà sữa thay nước lọc; tăng đột ngột cường độ tập chạy hoặc nâng tạ nặng khi cơ thể chưa thích nghi; bỏ bữa hoàn toàn với hy vọng giảm cân nhanh mà không vận động.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng vận động và khẩu phần hỗ trợ cho người làm việc văn phòng</h2>
+    <ul>
+      <li><strong>Vận động hiếu khí (aerobic):</strong> Bắt đầu từ 10–15 phút/ngày rồi nâng dần lên <strong>150 phút/tuần</strong> mức trung bình (vẫn nói được câu ngắn nhưng không hát được khi đi bộ nhanh, đạp xe chậm) hoặc <strong>75 phút/tuần</strong> mức mạnh. Theo dõi năng lượng tiêu hao bằng <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+      <li><strong>Tăng cường sức mạnh cơ:</strong> <strong>2 buổi/tuần</strong> (mỗi buổi 15–20 phút) tập các nhóm cơ chính như đứng lên ngồi xuống (squat ghế), chống đẩy tường, kéo dây kháng lực. Người từ 65 tuổi trở lên bổ sung bài tập thăng bằng (đứng một chân có điểm tựa, thái cực quyền) 2–3 lần/tuần để phòng té ngã.</li>
+      <li><strong>Cân đối khẩu phần khi ít vận động:</strong> Kiểm tra chỉ số cơ thể qua <a href="/cong-cu/bmi">BMI &amp; vòng eo</a> và ước tính nhu cầu năng lượng tại <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a>; tránh cắt ăn quá thấp gây mệt mỏi và mất cơ (giữ khoảng 1,0–1,2 g đạm/kg cân nặng/ngày nếu không có bệnh thận hạn chế đạm).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ghép vận động và thực đơn 1 ngày cho người bận rộn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Hoạt động ngắt ngồi lâu</th>
+            <th>Gợi ý bữa ăn đồng hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00–08:00</td>
+            <td>Đi bộ nhanh 10 phút hoặc giãn cơ cổ – lưng 5 phút</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít bánh nhiều rau hoặc bánh mì trứng + nước lọc</td>
+          </tr>
+          <tr>
+            <td>10:00 &amp; 15:00</td>
+            <td>Đứng dậy lấy nước, đi cầu thang 2–3 phút, vươn vai</td>
+            <td>Uống 200 ml nước lọc; bữa phụ chiều 1 hộp sữa chua hoặc 1 quả <a href="/thuc-pham/oi">ổi</a></td>
+          </tr>
+          <tr>
+            <td>12:00–13:00</td>
+            <td>Đi bộ nhẹ 10–15 phút quanh văn phòng sau khi ăn</td>
+            <td>1 bát cơm, 100 g cá hấp/ức gà, đĩa rau xanh và <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+          </tr>
+          <tr>
+            <td>18:00–19:30</td>
+            <td>Đi bộ nhanh 20 phút hoặc tập sức mạnh tại nhà 15 phút (2–3 buổi/tuần)</td>
+            <td>1 bát cơm nhỏ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau luộc, trái cây nguyên miếng</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Hỏi bác sĩ trước khi tăng cường độ tập:</strong> Người có bệnh mạch vành, suy tim, tăng huyết áp chưa kiểm soát, bệnh phổi mạn tính (COPD/hen), bệnh thận, đái tháo đường có biến chứng thần kinh/bàn chân, thoái hóa khớp nặng hoặc mới phẫu thuật cần trao đổi với bác sĩ để chọn bài tập phù hợp. Xem thêm <a href="/kien-thuc-dinh-duong/tap-luyen-khi-co-benh-man-tinh">Tập luyện khi có bệnh mạn tính</a>.
+    </div>
+    <ul>
+      <li><strong>Dừng vận động và đi khám ngay</strong> khi xuất hiện đau thắt ngực, khó thở bất thường, chóng mặt hoặc choáng váng, đánh trống ngực kéo dài, tê yếu chân tay hoặc đau khớp sưng nóng tăng rõ sau tập.</li>
+      <li>Luôn khởi động 5 phút trước khi tập, mang giày êm vừa chân và tăng dần thời lượng từng chút một thay vì gắng sức quá mức ngay trong tuần đầu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>CDC (Centers for Disease Control and Prevention) — Physical Activity Basics and Your Health.</li>
+      <li>CDC (Centers for Disease Control and Prevention) — Physical Activity Guidelines for Americans (Adult &amp; Older Adult Activity).</li>
+      <li>World Health Organization (WHO) — Guidelines on Physical Activity and Sedentary Behaviour.</li>
+    </ul>
+  </section>
 </ArticleLayout>

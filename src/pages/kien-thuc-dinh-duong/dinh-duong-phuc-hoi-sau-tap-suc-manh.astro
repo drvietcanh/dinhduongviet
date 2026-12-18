@@ -1,17 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-phuc-hoi-sau-tap-suc-manh'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["dinh-duong-phuc-hoi-sau-tap-suc-manh"];
+if (!article) throw new Error("Article not found: dinh-duong-phuc-hoi-sau-tap-suc-manh");
 ---
 
 <ArticleLayout article={article}>
-<p>Sau buổi tập sức mạnh, bữa ăn cân bằng và giấc ngủ thường quan trọng hơn một sản phẩm bổ sung đắt tiền. Nhu cầu thay đổi theo khối lượng tập, mục tiêu, bệnh nền và tổng khẩu phần trong ngày.</p>
-  <h2>Ghép bữa phục hồi</h2>
-  <ul>
-    <li>Chọn một nguồn carbohydrate quen thuộc như cơm, khoai, bún hoặc yến mạch cùng nguồn đạm như trứng, cá, thịt nạc, sữa hoặc đậu phụ.</li>
-    <li>Uống theo khát và lượng mồ hôi; buổi tập dài, nóng hoặc ra mồ hôi nhiều có thể cần tư vấn về điện giải.</li>
-    <li>Không cần uống bột đạm nếu bữa ăn đã đáp ứng nhu cầu; không dùng sản phẩm không rõ thành phần hoặc quảng cáo tăng cơ cấp tốc.</li>
-    <li>Người bệnh thận, gan, đái tháo đường, phụ nữ mang thai hoặc người dùng thuốc nên hỏi chuyên gia trước khi tăng đạm hay dùng thực phẩm bổ sung.</li>
-  </ul>
-  <p>Đau ngực, ngất, khó thở bất thường, nước tiểu rất sẫm hoặc yếu cơ kéo dài sau tập cần được đánh giá y tế.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Đức (27 tuổi) tập tạ 4 buổi/tuần với mục tiêu tăng cơ, nên mỗi lần tập xong anh chỉ uống một bình bột đạm whey thật đậm đặc rồi nhịn luôn cơm tối vì sợ “tích mỡ”. Sau hai tháng, anh thường xuyên đau mỏi cơ kéo dài, ngủ kém và mức tạ chững lại. Theo <strong>Hiệp hội Y học Thể thao Hoa Kỳ (ACSM)</strong>, phục hồi cơ bắp sau tập sức mạnh không chỉ cần đạm mà còn đòi hỏi đủ tinh bột tái tạo glycogen, bù nước – điện giải và giấc ngủ chất lượng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Bữa phục hồi sau tập sức mạnh gồm 3 trụ cột: <strong>đạm chất lượng cao</strong> (sửa chữa sợi cơ), <strong>carbohydrate</strong> (nạp lại năng lượng dự trữ) và <strong>nước/điện giải</strong> (bù mồ hôi).</li>
+        <li>Tổng lượng đạm phân bố đều trong cả ngày (khoảng <strong>1,2–1,7 g/kg cân nặng/ngày</strong> ở người tập sức mạnh khỏe mạnh, chia 20–35 g/bữa) quan trọng hơn việc cố uống bột đạm trong vài phút ngay sau tập.</li>
+        <li><strong>Thực phẩm tự nhiên luôn là ưu tiên hàng đầu</strong>; người bệnh thận, gan, đái tháo đường hoặc đang dùng thuốc cần hỏi bác sĩ trước khi tăng đạm hoặc dùng thực phẩm bổ sung.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế phục hồi cơ bắp sau buổi tập kháng lực</h2>
+    <p>Tập sức mạnh tạo ra các vi tổn thương có lợi trên sợi cơ và làm giảm kho glycogen dự trữ trong cơ. Trong 24–48 giờ tiếp theo, cơ thể tăng tổng hợp protein cơ bắp (MPS) để xây dựng sợi cơ khỏe hơn. Theo tuyên bố chung của <strong>ACSM, Academy of Nutrition and Dietetics và Dietitians of Canada</strong>, nạp một bữa ăn chứa khoảng <strong>0,25–0,3 g đạm/kg cân nặng</strong> (khoảng 20–35 g đạm) giàu acid amin thiết yếu (đặc biệt là leucine) kết hợp với carbohydrate trong vòng 1–2 giờ sau tập giúp tối ưu quá trình hồi phục.</p>
+    <p>Nếu cắt bỏ hoàn toàn tinh bột sau tập, cơ thể khó tái tạo glycogen và thậm chí có thể huy động một phần đạm để tạo năng lượng thay vì xây cơ. Đồng thời, thiếu ngủ (ngủ dưới 7 giờ/đêm) làm giảm hormone tăng trưởng và kéo dài cảm giác mệt mỏi cơ bắp.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ăn và nhóm cần hạn chế sau buổi tập sức mạnh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nguồn đạm hoàn chỉnh giàu leucine như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a> và <a href="/thuc-pham/dau-phu">đậu phụ</a>; nguồn carbohydrate quen thuộc như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/chuoi">chuối</a>, bún/phở; rau xanh và trái cây giàu chất chống oxy hóa (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>).</li>
+      <li><strong>Nên hạn chế:</strong> Rượu bia ngay sau buổi tập (ức chế trực tiếp tổng hợp protein cơ và làm tăng mất nước); lạm dụng bột đạm thay toàn bộ bữa chính; sản phẩm quảng cáo “tăng cơ cấp tốc” không rõ nguồn gốc hoặc chứa chất kích thích/steroid ẩn; bữa ăn quá nhiều dầu mỡ chiên rán làm chậm tiêu hóa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần và định lượng thực hành cho người tập sức mạnh</h2>
+    <ul>
+      <li><strong>Đạm sau tập:</strong> Khoảng <strong>20–35 gram đạm</strong> trong bữa phục hồi — tương đương 100–130 g ức gà/cá/thịt bò nạc chín, hoặc 3 quả trứng + 1 ly sữa tươi 200 ml, hoặc 200 g đậu phụ + 1 bát cơm đậu. Tính tổng nhu cầu đạm hằng ngày tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Carbohydrate:</strong> Khoảng <strong>1–1,5 bát con cơm</strong> hoặc 1 củ khoai lang lớn (40–70 g tinh bột tùy cân nặng và tổng khối lượng tập). Kiểm tra cân bằng năng lượng với <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a> và <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+      <li><strong>Bù nước:</strong> Uống theo cảm giác khát và lượng mồ hôi (thường 500–750 ml nước sau buổi tập 60 phút, hoặc 1,25–1,5 lần lượng cân nặng giảm sau tập nặng kéo dài); tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hỗ trợ phục hồi cho người tập tạ (tập lúc 17:30)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ước tính vai trò</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:00)</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> thịt nạc + 1 quả trứng chần + rau giá</td>
+            <td>~25–30 g đạm + tinh bột nền khởi đầu ngày mới</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1,5 bát cơm, 120 g <a href="/mon-an/com-ga-uc-ga">ức gà</a> áp chảo, rau luộc, canh bí đỏ</td>
+            <td>~30–35 g đạm + glycogen cho buổi tập chiều</td>
+          </tr>
+          <tr>
+            <td>Trước tập (16:30)</td>
+            <td>1 quả chuối chín + 1 hộp sữa chua không đường</td>
+            <td>Năng lượng nhẹ bụng trước khi nâng tạ</td>
+          </tr>
+          <tr>
+            <td>Sau tập / Bữa tối (19:00)</td>
+            <td>1,5 bát cơm, 120 g cá thu/thịt nạc kho nhạt, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau xanh, 1 quả cam</td>
+            <td>~30–35 g đạm + tinh bột + vitamin C tối ưu phục hồi cơ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Lưu ý cá thể hóa:</strong> Người bệnh thận mạn (kể cả giai đoạn sớm), bệnh gan mạn, gout/tăng acid uric, đái tháo đường hoặc phụ nữ mang thai cần trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng trước khi nâng mức đạm trên 1,2 g/kg/ngày hoặc dùng thực phẩm bổ sung.
+    </div>
+    <ul>
+      <li><strong>Đi khám cấp cứu ngay</strong> nếu sau buổi tập sức mạnh nặng xuất hiện <strong>nước tiểu sẫm màu như nước trà/xá xị</strong>, đau cơ sưng cứng dữ dội và yếu cơ tiến triển (dấu hiệu nghi tiêu cơ vân cấp — rhabdomyolysis), hoặc đau ngực, khó thở, chóng mặt ngất xỉu.</li>
+      <li>Nếu đau nhức khớp kéo dài nhiều tuần, giảm sút sức mạnh liên tục dù vẫn tập đều, hãy kiểm tra lại kỹ thuật tập, giấc ngủ và tổng năng lượng ăn vào thay vì tự ý uống thuốc giảm đau để tập tiếp.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM), Academy of Nutrition and Dietetics &amp; Dietitians of Canada — Nutrition and Athletic Performance Position Stand.</li>
+      <li>International Society of Sports Nutrition (ISSN) — Position Stand: Protein and Exercise.</li>
+      <li>ACSM — Proper Recovery: Hydration and Nutrition Guidance.</li>
+    </ul>
+  </section>
 </ArticleLayout>

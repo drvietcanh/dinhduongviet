@@ -1,16 +1,106 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-toan-thuc-pham-khi-mat-dien-mua-bao'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["an-toan-thuc-pham-khi-mat-dien-mua-bao"];
+if (!article) throw new Error("Article not found: an-toan-thuc-pham-khi-mat-dien-mua-bao");
 ---
 
 <ArticleLayout article={article}>
-<p>Khi mất điện, tủ lạnh không còn giữ nhiệt ổn định; nước và thực phẩm có thể nhiễm bẩn sau ngập. Ưu tiên an toàn hơn tiết kiệm: không nếm thử món đã để lâu để “kiểm tra”.</p>
-  <h2>Trong lúc mất điện</h2>
-  <ul>
-    <li>Hạn chế mở cửa tủ lạnh, chuyển thực phẩm dễ hỏng sang thùng đá nếu có và ghi lại thời điểm mất điện.</li>
-    <li>Dùng nước đóng chai hoặc nước đã xử lý; không dùng thực phẩm tiếp xúc nước ngập.</li>
-    <li>Bỏ món có mùi, màu hoặc bao bì phồng/rò rỉ; không rửa rồi dùng lại đồ đã nhiễm bẩn.</li>
-  </ul>
-  <p>Tiêu chảy nhiều, nôn, sốt, đau bụng dữ dội hoặc dấu mất nước sau ăn cần được khám.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Sau cơn bão lớn, khu phố nhà bác Hùng (62 tuổi, miền Trung) bị mất điện 18 giờ và ngập nước sân bếp. Khi điện có trở lại, tủ lạnh vẫn thấy hơi mát nên gia đình tiếc thịt cá, sữa tươi và nồi canh thừa bên trong, định đun sôi lại để ăn cho đỡ phí. Thực tế, một số vi khuẩn gây ngộ độc như <em>Staphylococcus aureus</em> hay <em>Bacillus cereus</em> có thể sinh độc tố bền nhiệt — đun sôi lại vẫn không phá hủy hết độc tố. Trong thiên tai, nguyên tắc vàng của <strong>CDC</strong> là “khi nghi ngờ, hãy bỏ đi”.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Hạn chế mở cửa tủ lạnh/tủ đông:</strong> Ngăn mát giữ lạnh an toàn khoảng <strong>4 giờ</strong>; ngăn đông giữ khoảng <strong>48 giờ</strong> nếu đầy và <strong>24 giờ</strong> nếu đầy một nửa.</li>
+        <li><strong>Không nếm thử để kiểm tra đồ ăn</strong> sau mất điện kéo dài: thực phẩm dễ hỏng ở nhiệt độ trên 4°C quá 2 giờ (thịt, cá, trứng, sữa, cơm canh đã nấu) cần bỏ ngay.</li>
+        <li><strong>Tuyệt đối không dùng thực phẩm hoặc đồ hộp rỉ sét/phồng/rò rỉ đã tiếp xúc nước ngập</strong>; ưu tiên nước đóng chai nguyên vẹn hoặc nước đun sôi kỹ trong 1 phút.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao mất điện và ngập lụt làm tăng vọt nguy cơ ngộ độc thực phẩm?</h2>
+    <p>Theo <strong>CDC</strong> và <strong>WHO</strong>, vi khuẩn gây bệnh tiêu hóa (như <em>Salmonella</em>, <em>E. coli</em>, <em>Vibrio</em>, <em>Campylobacter</em>) tăng sinh cực nhanh trong khoảng nhiệt độ <strong>4°C đến 60°C</strong>, đặc biệt ở khí hậu nóng ẩm Việt Nam. Khi tủ lạnh mất điện, thực phẩm nhanh chóng bước vào vùng nhiệt độ nguy hiểm mà mùi vị bề ngoài đôi khi chưa kịp thay đổi rõ rệt.</p>
+    <p>Khi có mưa bão ngập úng, nước lũ thường pha lẫn nước thải sinh hoạt, hóa chất và mầm bệnh đường ruột. Mọi thực phẩm tươi sống, rau củ, đồ ăn đóng gói giấy/nhựa hoặc nắp vặn không kín từng ngâm trong nước ngập đều có nguy cơ nhiễm bẩn không thể làm sạch chỉ bằng cách rửa sơ.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên dự trữ và thực phẩm cần bỏ ngay khi mất điện, ngập lụt</h2>
+    <ul>
+      <li><strong>Nên ưu tiên dự trữ trước bão (ít cần tủ lạnh):</strong> Nước uống đóng chai kín, gạo, bún/miến khô, <a href="/thuc-pham/banh-mi">bánh mì</a>, bánh quy lạt ít muối, đậu hạt khô (<a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>, <a href="/thuc-pham/dau-do-hat">đậu đỏ</a>), sữa tiệt trùng hộp nhỏ UHT dùng một lần, cá/thịt đóng hộp còn nguyên vẹn, trái cây có vỏ dày dễ bảo quản như <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/tao">táo</a>.</li>
+      <li><strong>Cần bỏ ngay (không tiếc, không nếm):</strong> Thịt, cá, hải sản, <a href="/thuc-pham/trung-ga">trứng</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, sữa tươi đã mở nắp, sữa chua, cơm và thức ăn nấu chín đã ở trên 4°C quá 2 giờ; hộp đồ ăn bị phồng, móp méo ở mép ghép, gỉ sét hoặc rò rỉ; mọi thực phẩm không nằm trong lon kim loại kín hoàn toàn đã tiếp xúc với nước ngập.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Mốc thời gian, định lượng nước dự phòng và cách xử lý tủ lạnh</h2>
+    <ul>
+      <li><strong>Dự trữ nước sạch:</strong> Theo <strong>CDC</strong> và khuyến nghị phòng chống thiên tai của <strong>Bộ Y tế</strong>, chuẩn bị tối thiểu <strong>3–4 lít nước sạch/người/ngày</strong> cho uống và vệ sinh cơ bản, đủ dùng ít nhất 3 ngày (ước tính nhu cầu uống nền tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>).</li>
+      <li><strong>Ghi mốc giờ mất điện:</strong> Nếu mất điện dưới 4 giờ và cửa tủ luôn đóng kín, thực phẩm trong ngăn mát thường vẫn an toàn. Nếu dự báo mất điện kéo dài, chuyển thịt cá, sữa và thuốc cần giữ lạnh (như insulin chưa mở) sang thùng giữ nhiệt có đá gel/đá cục (giữ ≤ 4°C).</li>
+      <li><strong>Thực phẩm ngăn đông khi có điện lại:</strong> Nếu thực phẩm vẫn còn tinh thể băng đá hoặc nhiệt độ đo được ≤ 4°C, có thể nấu ngay hoặc cấp đông lại an toàn (dù chất lượng có thể giảm nhẹ). Nếu đã rã đông hoàn toàn và ấm lên quá 2 giờ, phải bỏ.</li>
+      <li><strong>Vệ sinh bếp sau ngập:</strong> Khử trùng thớt, dao, bát đĩa, bề mặt bếp bằng dung dịch tẩy rửa an toàn và rửa lại bằng nước sạch đun sôi trước khi nấu; tham khảo thêm danh sách chuẩn bị thực phẩm tại <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a> và rà cân bằng bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày an toàn khi mất điện kéo dài (dùng bếp gas mini hoặc đồ ăn sẵn)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lưu ý vệ sinh và an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>Bánh mì + bơ đậu phộng hoặc trứng luộc nấu chín ăn ngay + 1 hộp sữa UHT 180 ml</td>
+            <td>Mở hộp sữa loại nhỏ uống hết 1 lần, không để dở ngoài trời nóng</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cơm nấu đủ ăn 1 bữa + cá hộp sốt cà chua hâm nóng + <a href="/thuc-pham/dua-leo">dưa leo</a> rửa bằng nước sạch gọt vỏ</td>
+            <td>Không nấu dư nhiều để tránh phải giữ cơm thừa ở nhiệt độ phòng</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ</td>
+            <td>1 quả chuối hoặc vài múi bưởi (trái cây vỏ dày) + nước lọc đóng chai</td>
+            <td>Rửa tay sạch bằng nước sạch và xà phòng hoặc dung dịch sát khuẩn trước khi bóc vỏ</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>Cháo gói hoặc mì nấu chín kỹ (dùng nửa gói gia vị) thêm đậu phụ tươi mới mua hoặc thịt hộp, tráng miệng cam</td>
+            <td>Dùng bếp gas ở nơi thông thoáng; tuyệt đối không dùng bếp than/máy phát điện trong phòng kín</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Nhóm nguy cơ cao cần bảo vệ đặc biệt:</strong> Trẻ nhỏ dưới 5 tuổi, phụ nữ mang thai, người cao tuổi, người bệnh thận/gan mạn hoặc suy giảm miễn dịch dễ mất nước và nhiễm khuẩn nặng khi ăn đồ bảo quản kém; người dùng insulin hoặc thuốc cần bảo quản lạnh cần hỏi bác sĩ/dược sĩ cách giữ thuốc an toàn khi mất điện dài ngày.
+    </div>
+    <ul>
+      <li><strong>Đi khám hoặc liên hệ cấp cứu ngay</strong> nếu sau ăn xuất hiện tiêu chảy nhiều lần/phân có máu, nôn ói liên tục không uống được nước, sốt trên 38,5°C, đau bụng dữ dội, dấu hiệu mất nước (khô miệng, tiểu rất ít, chóng mặt khi đứng, trẻ quấy khóc không có nước mắt hoặc li bì).</li>
+      <li>Nếu bị tiêu chảy nhẹ tại nhà và vẫn uống được, bù nước sớm bằng dung dịch oresol pha đúng tỷ lệ ghi trên gói với nước sạch đun sôi để nguội; không tự ý dùng thuốc cầm tiêu chảy khi có sốt cao hoặc phân có máu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>CDC (Centers for Disease Control and Prevention) — Food Safety During Power Outages.</li>
+      <li>CDC (Centers for Disease Control and Prevention) — Food and Water Safety After a Natural Disaster.</li>
+      <li>World Health Organization (WHO) — Five Keys to Safer Food &amp; Safe Drinking-Water in Emergencies.</li>
+    </ul>
+  </section>
 </ArticleLayout>

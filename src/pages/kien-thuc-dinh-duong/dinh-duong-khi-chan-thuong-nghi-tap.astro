@@ -1,16 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-khi-chan-thuong-nghi-tap'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["dinh-duong-khi-chan-thuong-nghi-tap"];
+if (!article) throw new Error("Article not found: dinh-duong-khi-chan-thuong-nghi-tap");
 ---
 
 <ArticleLayout article={article}>
-<p>Khi chấn thương phải nghỉ tập, nhu cầu năng lượng có thể thay đổi nhưng cơ thể vẫn cần nguyên liệu để sửa chữa mô. Nhịn ăn mạnh hoặc chỉ uống thực phẩm bổ sung có thể làm mất cơ và chậm hồi phục.</p>
-  <h2>Ăn uống trong giai đoạn hồi phục</h2>
-  <ul>
-    <li>Giữ các bữa đều đặn, có đạm từ cá, trứng, thịt nạc, sữa hoặc đậu; thêm rau quả và tinh bột theo mức vận động mới.</li>
-    <li>Uống đủ theo khát và bệnh nền; không tự dùng liều cao collagen, vitamin C, kẽm hoặc thuốc chống viêm.</li>
-    <li>Phối hợp kế hoạch ăn với bác sĩ, vật lý trị liệu và chuyên gia dinh dưỡng nếu chấn thương nặng, phẫu thuật hoặc sụt cân.</li>
-    <li>Đau tăng, sưng nóng, tê yếu, sốt hoặc không thể chịu lực cần tái khám thay vì cố tập bù.</li>
-  </ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Nam (32 tuổi) bị đứt bán phần dây chằng cổ chân khi chơi cầu lông và phải nẹp cố định, nghỉ tập hoàn toàn 6 tuần. Sợ nằm một chỗ sẽ “tăng mỡ bụng”, anh cắt giảm một nửa khẩu phần ăn hằng ngày, bỏ luôn thịt cá buổi tối và tự mua thêm viên collagen, kẽm liều cao uống với mong muốn nhanh liền dây chằng. Kết quả là chân đau teo cơ rất nhanh, người mệt mỏi và thời gian phục hồi chức năng kéo dài thêm. Khi chấn thương phải nghỉ tập, ăn quá ít là sai lầm phổ biến nhất làm chậm lành mô và mất khối cơ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Khi nghỉ tập do chấn thương, tiêu hao vận động giảm nhưng <strong>tốc độ chuyển hóa sửa chữa mô lại tăng lên</strong> — không được nhịn ăn mạnh hoặc cắt giảm năng lượng cực đoan.</li>
+        <li><strong>Ưu tiên duy trì đủ đạm chất lượng cao</strong> chia đều các bữa (khoảng 1,5–2,0 g/kg/ngày ở người trưởng thành khỏe mạnh không có bệnh thận, hoặc theo tư vấn chuyên gia) giúp hạn chế teo cơ vùng bất động.</li>
+        <li>Chú trọng thực phẩm giàu <strong>vitamin C, kẽm, canxi, vitamin D và omega-3</strong> từ bữa ăn thật; không tự dùng liều cao thực phẩm bổ sung hay thuốc chống viêm kéo dài mà chưa hỏi bác sĩ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao cơ thể vẫn cần đủ năng lượng và đạm khi phải bất động?</h2>
+    <p>Theo hướng dẫn dinh dưỡng cho vận động viên chấn thương của <strong>ACSM</strong> và tổng quan dinh dưỡng lâm sàng <strong>ESPEN/IOC</strong>, quá trình lành vết thương, gân, dây chằng hoặc xương gãy đòi hỏi năng lượng nền cao hơn 10–20% (thậm chí cao hơn sau phẫu thuật lớn hoặc đi nạng). Đồng thời, vùng chi bị bất động rơi vào trạng thái “kháng đồng hóa”, tức là cơ bắp đáp ứng kém hơn với đạm và dễ teo nhanh chỉ sau 1–2 tuần.</p>
+    <p>Do đó, mục tiêu dinh dưỡng trong giai đoạn này là điều chỉnh nhẹ lượng tinh bột và đồ ngọt theo mức vận động giảm xuống, nhưng <strong>giữ vững hoặc tăng nhẹ tỷ lệ đạm và vi chất tạo mô liên kết</strong> để bảo tồn khối cơ và rút ngắn thời gian quay lại tập luyện. Xem thêm <a href="/kien-thuc-dinh-duong/phuc-hoi-chan-thuong-the-thao">Phục hồi chấn thương thể thao</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và yếu tố cần hạn chế khi đang hồi phục chấn thương</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Đạm nạc giàu acid amin thiết yếu chia đều mỗi bữa như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; thực phẩm giàu <strong>vitamin C</strong> hỗ trợ tổng hợp collagen tự nhiên (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/ca-chua">cà chua</a>); nguồn <strong>canxi – vitamin D</strong> (<a href="/thuc-pham/sua-tuoi">sữa tươi</a>, cá béo, trứng) đặc biệt khi gãy xương; rau xanh giàu chất xơ (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>) giúp phòng táo bón do ít đi lại.</li>
+      <li><strong>Nên hạn chế:</strong> <strong>Rượu bia</strong> (làm tăng phản ứng viêm, giảm tổng hợp protein cơ và chậm liền xương); hút thuốc lá (co mạch, giảm oxy nuôi mô lành); đồ ngọt, nước ngọt, thức ăn chiên rán nhiều dầu mỡ gây tăng mỡ thừa khi ít vận động; tự ý mua liều cao vitamin C, kẽm, collagen hoặc dùng kéo dài thuốc chống viêm giảm đau (NSAIDs) không theo đơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng khẩu phần thực hành trong thời gian nghỉ tập</h2>
+    <ul>
+      <li><strong>Đạm chia đều 3–4 bữa:</strong> Khoảng <strong>25–35 gram đạm/bữa</strong> (tương đương 100–130 g thịt nạc/cá/ức gà chín hoặc kết hợp trứng – đậu phụ – sữa chua), giúp vượt ngưỡng kích thích tổng hợp cơ. Ước tính phù hợp tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Tinh bột và năng lượng:</strong> Giảm nhẹ phần tinh bột thêm của những ngày tập nặng xuống mức duy trì cân bằng (khoảng 1 bát con <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>/bữa tùy thể trạng), tránh cắt sạch tinh bột gây mệt mỏi. Rà nhu cầu năng lượng mới bằng <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a>.</li>
+      <li><strong>Nước và chất xơ:</strong> Uống đủ nước theo cảm giác khát (khoảng 1,5–2 lít/ngày ở người không hạn chế dịch; tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>) kết hợp 25–30 g chất xơ/ngày để tránh táo bón khi giảm vận động.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hỗ trợ bảo tồn cơ và liền mô khi nghỉ tập</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lợi ích phục hồi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>2 quả trứng ốp la ít dầu + 1 lát bánh mì + cà chua dưa leo + 1 ly sữa tươi không đường</td>
+            <td>~25 g đạm + canxi + vitamin C ngay đầu ngày</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm gạo lứt/trắng, 120 g cá hồi/cá thu áp chảo, rau luộc, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, 1 quả ổi</td>
+            <td>Omega-3 điều hòa viêm, giàu đạm, kẽm và vitamin C tạo collagen</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua không đường + nửa quả đu đủ chín</td>
+            <td>Duy trì dòng acid amin ổn định giữa các bữa và hỗ trợ tiêu hóa</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm nhỏ, 100 g ức gà hoặc thịt bò nạc, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, canh bí đỏ</td>
+            <td>Đủ đạm chống teo cơ ban đêm mà không thừa năng lượng</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Phối hợp đa chuyên khoa:</strong> Nếu chấn thương nặng, phải phẫu thuật chỉnh hình, sụt cân không chủ ý hoặc có bệnh nền (bệnh thận mạn cần kiểm soát đạm, đái tháo đường, gout, bệnh gan), hãy trao đổi cụ thể với bác sĩ điều trị, chuyên viên vật lý trị liệu và chuyên gia dinh dưỡng — tuyệt đối không tự tăng đạm quá mức hay tự bỏ thuốc kê đơn.
+    </div>
+    <ul>
+      <li><strong>Tái khám hoặc cấp cứu ngay</strong> nếu vùng chấn thương đau tăng dữ dội, sưng nóng đỏ lan rộng, vết mổ chảy dịch/có mùi, sốt, tê bì mất cảm giác hoặc lạnh tím đầu chi, hoặc xuất hiện <strong>sưng đau bắp chân một bên kèm khó thở/đau ngực</strong> (cảnh báo huyết khối tĩnh mạch sâu khi bất động kéo dài).</li>
+      <li>Không cố quay lại tập bù sớm khi chưa hết đau và chưa đạt mốc chịu lực an toàn theo hướng dẫn bác sĩ hoặc vật lý trị liệu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM) — Nutrition Recommendations for the Injured Athlete.</li>
+      <li>ACSM — Nutrition for Exercise Science &amp; Athletic Performance Position Stand.</li>
+      <li>ESPEN / International Olympic Committee (IOC) — Nutritional Support for Injury Rehabilitation and Muscle Preservation.</li>
+    </ul>
+  </section>
 </ArticleLayout>

@@ -1,16 +1,106 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['giu-bua-an-khi-lich-cuoi-tuan-thay-doi'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["giu-bua-an-khi-lich-cuoi-tuan-thay-doi"];
+if (!article) throw new Error("Article not found: giu-bua-an-khi-lich-cuoi-tuan-thay-doi");
 ---
 
 <ArticleLayout article={article}>
-<p>Đám giỗ, chuyến đi ngắn hoặc ngủ muộn có thể làm lệch giờ ăn. Chuẩn bị trước một phương án nhỏ giúp bạn không bỏ bữa, quên thuốc hoặc ăn quá nhanh khi đến nơi.</p>
-  <h2>Checklist trước khi ra ngoài</h2>
-  <ul>
-    <li>Mang nước, bữa nhẹ phù hợp và thuốc trong túi dễ lấy; ghi lại giờ dùng thuốc nếu lịch thay đổi.</li>
-    <li>Ăn một phần nhỏ trước khi đi nếu biết bữa chính sẽ muộn.</li>
-    <li>Đặt giờ thức dậy gần với ngày thường và tránh ngủ bù quá dài.</li>
-  </ul>
-  <p>Nếu có hạ đường huyết, nôn, tiêu chảy, khó thở hoặc đau ngực, cần xử trí theo kế hoạch bệnh nền và tìm hỗ trợ y tế.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cuối tuần gia đình cô Lan (58 tuổi, bị tăng huyết áp và đái tháo đường týp 2) về quê ăn giỗ. Do thức khuya chuẩn bị đồ và xuất phát sớm, cô bỏ bữa sáng, quên mang thuốc huyết áp theo túi xách rồi đến 1 giờ chiều mới ngồi vào mâm cỗ. Kết quả là cô chóng mặt trên xe, đến nơi lại ăn vội nhiều xôi và thịt kho mặn. Chuẩn bị trước một kế hoạch nhỏ cho cuối tuần giúp nhịp ăn uống, giấc ngủ và lịch uống thuốc không bị đảo lộn.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Giữ giờ thức dậy cuối tuần <strong>chỉ lệch tối đa 1–1,5 giờ</strong> so với ngày thường để tránh rối loạn đồng hồ sinh học (“lệch múi giờ xã hội”).</li>
+        <li>Luôn mang sẵn <strong>bộ 3 dự phòng</strong> khi ra ngoài: nước lọc, 1 phần bữa nhẹ gọn (chuối, sữa không đường, bánh mì nhỏ) và hộp thuốc chia liều cùng giờ uống.</li>
+        <li>Nếu biết bữa chính sẽ muộn hơn lịch thường lệ trên 2 giờ, hãy ăn lót dạ một phần nhỏ trước khi đi thay vì cố nhịn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao lịch cuối tuần thay đổi dễ ảnh hưởng chuyển hóa và giấc ngủ?</h2>
+    <p>Theo <strong>CDC</strong>, việc thức quá khuya rồi ngủ bù quá dài vào cuối tuần làm xáo trộn nhịp sinh học, kéo theo mệt mỏi đầu tuần, giảm chất lượng giấc ngủ và làm tăng cảm giác thèm đồ ngọt vào buổi chiều. Đồng thời, đồng hồ sinh học của ruột và tụy cũng hoạt động theo chu kỳ: ăn quá muộn hoặc bỏ bữa đột ngột dễ khiến đường huyết dao động mạnh, kích thích tiết acid dạ dày gây đau thượng vị và làm người bệnh dễ quên giờ uống thuốc.</p>
+    <p><strong>NHS</strong> và các hướng dẫn dinh dưỡng cộng đồng nhấn mạnh tính nhất quán vừa phải: bạn không cần ăn chính xác từng phút như ngày đi làm, nhưng duy trì khung bữa tương đối đều và đủ nhóm chất giúp cơ thể thích nghi êm ái mà không gây căng thẳng.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên mang theo và thói quen cần hạn chế khi đi xa cuối tuần</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm gọn, ít hỏng và dễ kiểm soát khẩu phần như <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/tao">táo</a>, hộp <a href="/thuc-pham/sua-tuoi">sữa tươi</a> tiệt trùng không đường, <a href="/thuc-pham/trung-ga">trứng gà</a> luộc chín kỹ còn vỏ, <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc hoặc bánh mì kẹp đơn giản. Khi đến nơi tụ họp, ưu tiên canh rau, cá hấp, thịt luộc, <a href="/mon-an/goi-cuon">gỏi cuốn</a> và nước lọc.</li>
+      <li><strong>Nên hạn chế:</strong> Ngủ nướng đến trưa rồi gộp hai bữa thành một; uống cà phê đậm, trà đặc hoặc đồ uống có cồn sau 15–16 giờ gây khó ngủ; dùng nhiều bánh kẹo, đồ ăn nhanh trên xe thay bữa chính; ăn dồn món mặn (giò chả, thịt kho, dưa muối) làm tăng huyết áp và giữ nước.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist chuẩn bị và định lượng cho ngày cuối tuần bận rộn</h2>
+    <ul>
+      <li><strong>Giờ giấc:</strong> Đặt báo thức cuối tuần trễ hơn ngày thường không quá 60–90 phút; tranh thủ chợp mắt trưa 15–20 phút nếu thiếu ngủ thay vì ngủ bù 3–4 tiếng.</li>
+      <li><strong>Bữa lót dạ trước khi di chuyển:</strong> Khoảng 150–250 kcal gồm 1 phần tinh bột + 1 phần đạm nhẹ (ví dụ 1 lát <a href="/thuc-pham/banh-mi">bánh mì</a> + 1 quả trứng luộc, hoặc 1 hộp sữa không đường 180 ml + 1 quả chuối vừa).</li>
+      <li><strong>Nước uống:</strong> Mang chai nước 500 ml và uống rải rác, nhắm mục tiêu khoảng 1,5–2 lít/ngày tùy cân nặng và thời tiết (trừ người suy tim hoặc bệnh thận có giới hạn dịch). Tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> để theo dõi lịch ăn – thuốc.</li>
+      <li><strong>Thuốc và lịch dùng:</strong> Dùng hộp chia thuốc có hẹn giờ trên điện thoại; xem thêm <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> nếu lịch ăn thay đổi gần giờ uống thuốc.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch bữa ăn 1 ngày cuối tuần khi có đám giỗ hoặc đi chơi xa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Gợi ý bữa ăn</th>
+            <th>Ghi chú thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00–07:30</td>
+            <td>1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> nhỏ + 1 quả trứng luộc + 1 ly nước lọc</td>
+            <td>Ăn gọn trước khi xuất phát, uống thuốc buổi sáng đúng chỉ định</td>
+          </tr>
+          <tr>
+            <td>10:00 (trên đường)</td>
+            <td>1 quả chuối hoặc 1 hộp sữa tươi không đường 180 ml</td>
+            <td>Tránh để tụt năng lượng nếu bữa trưa dọn muộn</td>
+          </tr>
+          <tr>
+            <td>13:00 (tiệc/đám giỗ)</td>
+            <td>1 phần canh rau, 100 g gà luộc/cá hấp, nửa chén cơm hoặc xôi, nhiều rau xanh</td>
+            <td>Chấm nước chấm nhẹ tay, ăn chậm, không cố ăn hết mọi món</td>
+          </tr>
+          <tr>
+            <td>18:30–19:00 (về nhà)</td>
+            <td>1 tô <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, 1 miếng đậu phụ hấp, nửa bát cơm nhỏ</td>
+            <td>Bữa tối nhẹ và sớm trước giờ ngủ ít nhất 2–3 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Nguyên tắc an toàn dùng thuốc:</strong> Không tự ý bỏ thuốc, dồn liều gấp đôi khi quên thuốc hoặc đổi giờ tiêm insulin khi đi xa; hãy trao đổi trước với bác sĩ điều trị để có kịch bản xử trí phù hợp.
+    </div>
+    <ul>
+      <li><strong>Tìm hỗ trợ y tế ngay</strong> nếu trên đường đi hoặc sau bữa ăn xuất hiện hạ đường huyết không cải thiện sau nạp đường nhanh, đau ngực, khó thở, chóng mặt dữ dội, yếu liệt nửa người, hoặc nôn nhiều – tiêu chảy liên tục kèm sốt.</li>
+      <li>Nếu thường xuyên mất ngủ kéo dài, mệt mỏi ban ngày hoặc đường huyết/huyết áp dao động mạnh sau mỗi cuối tuần, cần tái khám để bác sĩ rà lại thuốc và lối sống.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>CDC (Centers for Disease Control and Prevention) — About Sleep &amp; Healthy Sleep Habits.</li>
+      <li>NHS (National Health Service) — Eating a balanced diet.</li>
+      <li>American Diabetes Association (ADA) — Standards of Care: Facilitating Positive Health Behaviors &amp; Meal Timing Safety.</li>
+    </ul>
+  </section>
 </ArticleLayout>

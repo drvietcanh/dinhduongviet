@@ -1,16 +1,112 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nhs-bua-an-can-bang-thuc-hanh'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["nhs-bua-an-can-bang-thuc-hanh"];
+if (!article) throw new Error("Article not found: nhs-bua-an-can-bang-thuc-hanh");
 ---
 
 <ArticleLayout article={article}>
-<p>Eatwell của NHS là khung giáo dục cho dân số chung: ăn đa dạng theo tỷ lệ phù hợp trong ngày hoặc cả tuần. Người có bệnh lý cần điều chỉnh với bác sĩ hoặc chuyên gia dinh dưỡng.</p>
-  <h2>Ghép một bữa Việt</h2>
-  <ul>
-    <li>Cơm/gạo, khoai hoặc bún là phần tinh bột; thêm rau hoặc canh và một món đạm như cá, trứng, thịt nạc hay đậu phụ.</li>
-    <li>Dùng trái cây nguyên miếng, sữa hoặc sản phẩm thay thế phù hợp; ưu tiên nước lọc.</li>
-    <li>Thay đổi nguyên liệu theo mùa, khẩu vị và ngân sách; không cần mua sản phẩm “ăn kiêng” đắt tiền.</li>
-  </ul>
-  <p>Khẩu phần và lượng dịch không giống nhau ở mọi người, nhất là khi có bệnh thận, tim, gan hoặc đái tháo đường.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Khi muốn ăn uống lành mạnh hơn cho cả nhà, nhiều người Việt thường bối rối trước các bảng tính calo phức tạp hoặc tưởng rằng phải mua bánh mì đen, yến mạch ngoại, dầu ô liu đắt tiền mới đạt chuẩn. Thực tế, mô hình <strong>Eatwell Guide của Cơ quan Y tế Quốc gia Anh (NHS)</strong> được thiết kế rất trực quan: không cần cân đo từng gram ở mỗi bữa, chỉ cần phân chia tỷ lệ hợp lý giữa các nhóm thực phẩm quen thuộc trong suốt cả ngày hoặc cả tuần.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>NHS Eatwell Guide</strong> chia khẩu phần thành 5 nhóm chính: hơn 1/3 là rau củ quả, hơn 1/3 là tinh bột ưu tiên nhiều xơ, phần còn lại là đạm (đậu, cá, trứng, thịt nạc), sữa/chế phẩm thay thế ít đường và một lượng nhỏ dầu thực vật không bão hòa.</li>
+        <li>Áp dụng vào mâm cơm Việt cực kỳ dễ: <strong>rau luộc/canh + cơm/khoai/bún + cá/đậu phụ/trứng/thịt nạc + trái cây nguyên miếng + nước lọc</strong>.</li>
+        <li>Eatwell dành cho người khỏe mạnh từ 2 tuổi trở lên; người có bệnh thận, suy tim, xơ gan, đái tháo đường hoặc suy dinh dưỡng cần điều chỉnh tỷ lệ theo hướng dẫn bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>5 nhóm thực phẩm trong mô hình Eatwell và bản đồ quy đổi sang món Việt</h2>
+    <p>Theo <strong>NHS</strong>, bạn không bắt buộc mọi bữa đơn lẻ đều phải đạt tỷ lệ hoàn hảo — điều quan trọng là sự cân bằng tổng thể trong 1 ngày hoặc 1 tuần:</p>
+    <ul>
+      <li><strong>Nhóm 1 — Rau củ và trái cây (khoảng 1/3 khẩu phần trở lên):</strong> Cung cấp chất xơ, vitamin, khoáng chất; ưu tiên rau theo mùa và trái cây ăn nguyên múi thay vì nước ép lọc bỏ xác.</li>
+      <li><strong>Nhóm 2 — Thực phẩm giàu tinh bột (khoảng 1/3 khẩu phần):</strong> Là nguồn năng lượng chính gồm <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, bún, phở, <a href="/thuc-pham/banh-mi">bánh mì</a>; khuyến khích xen kẽ nguồn nhiều chất xơ hơn.</li>
+      <li><strong>Nhóm 3 — Đạm (đậu đỗ, cá, trứng, thịt):</strong> Ưu tiên đa dạng giữa <a href="/thuc-pham/dau-phu">đậu phụ</a>, đậu hạt, <a href="/thuc-pham/ca-thu">cá</a> (nhất là cá béo 1–2 bữa/tuần), <a href="/thuc-pham/trung-ga">trứng gà</a> và thịt nạc bỏ da/mỡ.</li>
+      <li><strong>Nhóm 4 — Sữa và chế phẩm thay thế:</strong> <a href="/thuc-pham/sua-tuoi">Sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a> không đường/ít đường hoặc sữa đậu nành có bổ sung canxi.</li>
+      <li><strong>Nhóm 5 — Dầu thực vật không bão hòa (một lượng nhỏ) &amp; Nước uống:</strong> Dầu thực vật để xào nấu nhẹ; uống chủ yếu nước lọc, trà nhạt không đường.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và nhóm cần tiết giảm theo NHS Eatwell</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm tươi theo mùa ở chợ truyền thống Việt Nam như <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>; chế biến kiểu luộc, hấp, canh, kho nhạt.</li>
+      <li><strong>Nên hạn chế:</strong> Nhóm thực phẩm giàu chất béo bão hòa, đường và muối nằm “ngoài vòng tròn chính” của Eatwell như bánh kẹo, kem, nước ngọt có ga, trà sữa, khoai tây chiên, thịt xông khói, xúc xích và đồ chiên ngập dầu. Không cần mua các sản phẩm gắn mác “eat clean” đắt tiền nếu nhãn vẫn nhiều đường hoặc muối.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần và định lượng thực hành hằng ngày</h2>
+    <ul>
+      <li><strong>Rau củ và trái cây:</strong> Tối thiểu <strong>5 phần/ngày</strong> (mỗi phần ~80 gram rau quả tươi, tổng ≥ 400 g/ngày; nếu uống nước ép trái cây thì giới hạn tối đa 150 ml/ngày).</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>6–8 cốc dịch/ngày</strong> (~1,5–2 lít ở người trưởng thành khỏe mạnh, điều chỉnh tăng khi trời nóng hoặc vận động; ước tính chi tiết tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>).</li>
+      <li><strong>Đạm và tinh bột mỗi bữa chính:</strong> Khoảng 1–1,5 bát con cơm/khoai/bún + 80–120 gram cá/thịt nạc/trứng/đậu phụ + 150–200 gram rau củ. Bạn có thể sắp trực quan bằng <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a> và tự kiểm tra tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Muối ăn:</strong> Giữ dưới 5–6 gram muối/ngày ở người lớn (trẻ em thấp hơn nữa theo tuổi).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cân bằng theo NHS Eatwell cho gia đình Việt</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Nhóm Eatwell đạt được</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> thịt nạc nhiều rau giá + nước lọc</td>
+            <td>Tinh bột + đạm + rau thơm, hạn chế húp hết nước dùng mặn</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm gạo lứt/trắng, 100 g <a href="/mon-an/ca-kho-to">cá kho</a> nhạt, rau luộc chấm nhẹ, canh rau, 1 quả cam</td>
+            <td>Đầy đủ 1/3 rau quả, 1/3 tinh bột, đạm cá và trái cây nguyên múi</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 hộp sữa chua không đường + nửa quả chuối</td>
+            <td>Nhóm sữa/canxi + thêm 1 phần trái cây</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, 1 quả trứng hấp hoặc thịt nạc luộc, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Cân bằng đạm thực vật – động vật, đủ xơ và dễ tiêu</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Lưu ý đối tượng cần điều chỉnh riêng:</strong> Mô hình Eatwell không áp dụng nguyên bản cho trẻ dưới 2 tuổi (nhu cầu năng lượng và chất béo khác biệt), người suy dinh dưỡng cần tăng năng lượng, hoặc người bệnh thận mạn, suy tim, xơ gan, đái tháo đường có giới hạn riêng về tinh bột, đạm, kali hoặc lượng dịch.
+    </div>
+    <ul>
+      <li><strong>Nên đi khám bác sĩ hoặc chuyên gia dinh dưỡng</strong> khi bạn tăng/giảm cân bất thường không rõ nguyên nhân, thường xuyên mệt mỏi, rối loạn tiêu hóa kéo dài sau ăn, hoặc mới được chẩn đoán bệnh mạn tính cần thiết kế thực đơn điều trị riêng.</li>
+      <li>Không tự ý bỏ bữa, cắt hoàn toàn nhóm tinh bột hoặc dùng thực phẩm bổ sung thay thế bữa ăn cân bằng hằng ngày.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>NHS (National Health Service) — The Eatwell Guide &amp; Eating a Balanced Diet.</li>
+      <li>NHS (National Health Service) — Eat Well: 8 Tips for Healthy Eating.</li>
+      <li>World Health Organization (WHO) — Healthy Diet Fact Sheet.</li>
+    </ul>
+  </section>
 </ArticleLayout>

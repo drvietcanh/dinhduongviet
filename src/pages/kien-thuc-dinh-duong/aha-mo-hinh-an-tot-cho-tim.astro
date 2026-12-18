@@ -1,16 +1,106 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['aha-mo-hinh-an-tot-cho-tim'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["aha-mo-hinh-an-tot-cho-tim"];
+if (!article) throw new Error("Article not found: aha-mo-hinh-an-tot-cho-tim");
 ---
 
 <ArticleLayout article={article}>
-<p>AHA nhấn mạnh mô hình ăn uống tổng thể thay vì một “siêu thực phẩm”. Với bữa cơm Việt, có thể bắt đầu từ rau quả đa dạng, cá/đậu/trứng, tinh bột ít tinh chế và dầu thực vật dùng vừa phải.</p>
-  <h2>Những thay đổi dễ thấy</h2>
-  <ul>
-    <li>Giảm nước mắm, muối, đồ chế biến sẵn và nước ngọt; nêm nhạt dần để vị giác thích nghi.</li>
-    <li>Thay một phần thịt đỏ hoặc thịt chế biến bằng cá, đậu phụ, đậu đỗ; chọn món luộc, hấp, kho ít dầu.</li>
-    <li>Đọc nhãn natri, đường bổ sung và chất béo bão hòa khi mua đồ đóng gói.</li>
-  </ul>
-  <p>Người suy tim, bệnh thận hoặc đang hạn chế dịch/kali cần hỏi bác sĩ trước khi tăng mạnh rau quả hay chất lỏng.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Bình (54 tuổi) vừa đi khám sức khỏe định kỳ phát hiện LDL-cholesterol tăng cao và huyết áp chớm 140/88 mmHg. Nghe bạn bè mách, chú mua dầu cá và hạt chia nhập khẩu uống hằng ngày, nhưng mâm cơm tối vẫn giữ nguyên thói quen ăn thịt ba chỉ kho mặn, chấm đậm nước mắm và uống 2–3 lon bia mỗi cuối tuần. Theo <strong>Hiệp hội Tim mạch Hoa Kỳ (AHA)</strong>, sức khỏe tim mạch được bảo vệ nhờ <em>mô hình ăn uống tổng thể</em> hằng ngày, không phải nhờ một loại “siêu thực phẩm” hay viên uống đơn lẻ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Hướng dẫn dinh dưỡng của <strong>AHA</strong> tập trung vào bức tranh tổng thể: tăng rau quả đa dạng, ngũ cốc nguyên hạt, nguồn đạm tốt cho tim (đậu đỗ, cá, gia cầm bỏ da) và dầu thực vật không bão hòa.</li>
+        <li>Thay đổi tạo tác động rõ nhất trên mâm cơm Việt là <strong>giảm muối/nước chấm</strong>, <strong>cắt đồ uống có đường</strong> và <strong>thay thịt mỡ – thịt chế biến bằng cá và đậu phụ</strong>.</li>
+        <li>Kiểm soát cân nặng hợp lý, vận động đều đặn và <strong>không tự ngưng thuốc huyết áp hay thuốc mỡ máu</strong> khi áp dụng chế độ ăn lành mạnh.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cốt lõi mô hình ăn tốt cho tim của AHA áp dụng vào ẩm thực Việt</h2>
+    <p>Hướng dẫn chế độ ăn và lối sống của <strong>AHA (Dietary Guidance to Improve Cardiovascular Health)</strong> nhấn mạnh 10 nguyên tắc thực hành, trong đó trọng tâm là cân bằng năng lượng để duy trì cân nặng khỏe mạnh, ưu tiên thực phẩm ít chế biến thay vì đồ siêu chế biến, thay thế chất béo bão hòa (mỡ lợn, da, bơ, dầu dừa/dầu cọ dùng nhiều) bằng chất béo không bão hòa (dầu đậu nành, dầu hướng dương, dầu ô liu, dầu mè, cá béo) và giảm tối đa muối cũng như đường bổ sung.</p>
+    <p>Điểm thuận lợi là ẩm thực truyền thống Việt Nam vốn rất giàu rau xanh, canh thanh đạm, đậu phụ và các món hấp – luộc – kho nhạt. Chỉ cần điều chỉnh cách nêm nếm, giảm dầu chiên rán và hạn chế nước chấm đậm là bạn đã đi rất gần chuẩn tim mạch quốc tế mà không cần mua thực phẩm ngoại đắt đỏ.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và thực phẩm cần hạn chế cho tim mạch</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Rau lá xanh và củ quả đa màu sắc (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>); trái cây nguyên miếng (<a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/tao">táo</a>); nguồn đạm thân thiện tim mạch như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>, <a href="/thuc-pham/dau-do-hat">đậu đỏ</a>, <a href="/thuc-pham/uc-ga">ức gà</a> bỏ da; tinh bột giàu xơ như <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>; dầu thực vật lỏng dùng lượng nhỏ.</li>
+      <li><strong>Nên hạn chế:</strong> Thịt chế biến sẵn (xúc xích, lạp xưởng, thịt xông khói, chả lụa ăn thường xuyên); thịt đỏ nhiều mỡ, nội tạng động vật, da gà/da vịt; thực phẩm chiên ngập dầu và bánh ngọt công nghiệp; nước mắm – bột nêm – đồ muối chua mặn (cà pháo, dưa muối, cá khô mặn); nước ngọt, trà sữa và rượu bia.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng thực hành theo khuyến nghị AHA và Bộ Y tế</h2>
+    <ul>
+      <li><strong>Natri (muối):</strong> AHA khuyến nghị dưới <strong>2.300 mg natri/ngày</strong> và hướng tới mục tiêu lý tưởng khoảng <strong>1.500 mg natri/ngày</strong> ở người tăng huyết áp (tương đương dưới 4–5 g muối/ngày theo WHO/Bộ Y tế). Kiểm tra lượng muối ẩn bằng <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>.</li>
+      <li><strong>Cá và đạm thực vật:</strong> Ăn tối thiểu <strong>2 bữa cá/tuần</strong> (mỗi phần 100–120 gram cá chín, ưu tiên cá béo giàu omega-3 như cá thu, cá nục, cá hồi) và xen kẽ ít nhất 3–4 bữa có đậu phụ hoặc các loại đậu mỗi tuần.</li>
+      <li><strong>Chất béo và đường bổ sung:</strong> Giữ chất béo bão hòa dưới 6% tổng năng lượng ở người cần hạ LDL-cholesterol; hạn chế đường bổ sung (dưới 25 g/ngày với nữ, dưới 36 g/ngày với nam theo AHA). Kiểm tra thêm với <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a> và <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Đọc nhãn thực phẩm:</strong> Khi mua đồ đóng gói, so sánh cột natri, chất béo bão hòa (saturated fat) và đường bổ sung (added sugars) trên 100 g để chọn sản phẩm ít mặn – ít ngọt hơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tốt cho tim theo phong cách cơm Việt</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Điểm cộng cho tim mạch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 quả trứng luộc + 1 ly sữa không đường ít béo hoặc đậu nành không đường</td>
+            <td>Giàu chất xơ hòa tan, ít natri và chất béo bão hòa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, 100 g <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt ít dầu, rau muống luộc, <a href="/mon-an/canh-chua-ca">canh chua cá</a> nấu nhạt</td>
+            <td>Cung cấp omega-3 từ cá, chất xơ rau củ và giảm lượng muối chấm</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>2–3 múi bưởi (chú ý tương tác thuốc statin/huyết áp nếu có) hoặc 1 quả ổi</td>
+            <td>Bổ sung kali tự nhiên và chất chống oxy hóa từ trái cây tươi</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm nhỏ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> ít muối, 80 g ức gà áp chảo, cải luộc</td>
+            <td>Tăng đạm thực vật, nhẹ chất béo bão hòa buổi tối</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Lưu ý cá thể hóa &amp; tương tác thuốc:</strong> Người suy tim, bệnh thận mạn hoặc đang dùng thuốc lợi tiểu giữ kali cần hỏi bác sĩ trước khi tăng mạnh trái cây giàu kali hay lượng dịch uống. Đặc biệt, người đang dùng một số thuốc hạ mỡ máu (statin) hoặc thuốc chẹn kênh canxi cần kiểm tra tương tác với bưởi qua <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> — tuyệt đối <strong>không tự ý ngưng thuốc tim mạch</strong>.
+    </div>
+    <ul>
+      <li><strong>Gọi cấp cứu hoặc đi khám ngay</strong> nếu xuất hiện đau thắt ngực, đè nặng sau xương ức, khó thở khi nằm hoặc khi gắng sức nhẹ, chóng mặt ngất xỉu, yếu liệt mặt – tay chân đột ngột, nói khó (dấu hiệu đột quỵ), hoặc huyết áp tăng vọt trên 180/120 mmHg kèm đau đầu dữ dội/nhìn mờ.</li>
+      <li>Theo dõi định kỳ huyết áp, bộ mỡ máu (LDL-C, HDL-C, triglycerid) và đường huyết cùng bác sĩ để đánh giá hiệu quả điều chỉnh lối sống.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American Heart Association (AHA) — 2021 Dietary Guidance to Improve Cardiovascular Health (Circulation).</li>
+      <li>American Heart Association (AHA) — Diet and Lifestyle Recommendations &amp; Healthy Food Facts.</li>
+      <li>World Health Organization (WHO) — Cardiovascular Diseases &amp; Sodium Reduction Guidelines.</li>
+    </ul>
+  </section>
 </ArticleLayout>

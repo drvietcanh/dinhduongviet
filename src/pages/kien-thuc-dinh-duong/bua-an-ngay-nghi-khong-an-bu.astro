@@ -1,16 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-an-ngay-nghi-khong-an-bu'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["bua-an-ngay-nghi-khong-an-bu"];
+if (!article) throw new Error("Article not found: bua-an-ngay-nghi-khong-an-bu");
 ---
 
 <ArticleLayout article={article}>
-<p>Ngày nghỉ có thể linh hoạt hơn, nhưng nhịn cả ngày rồi ăn rất nhiều vào tối muộn thường khiến khó chịu và khó duy trì mục tiêu sức khỏe.</p>
-  <h2>Cách giữ cân bằng</h2>
-  <ul>
-    <li>Giữ ít nhất hai bữa chính tương đối đúng giờ, thêm bữa phụ nếu thực sự đói.</li>
-    <li>Chọn một món mình thích, ăn chậm và dùng nước lọc xen kẽ thay vì lấy tất cả món cùng lúc.</li>
-    <li>Đi bộ, chơi cùng trẻ hoặc làm việc nhà nhẹ; không cần tập bù để “đốt” bữa ăn.</li>
-  </ul>
-  <p>Người đái tháo đường, đang dùng insulin hoặc thuốc hạ đường huyết không nên tự bỏ bữa; hãy theo kế hoạch điều trị.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Minh (36 tuổi, nhân viên văn phòng) cả tuần ăn uống khá kỷ luật nhưng cứ đến Chủ nhật lại ngủ dậy lúc 10 giờ, bỏ bữa sáng để “để bụng” cho bữa lẩu hoặc buffet tối cùng gia đình. Kết quả là đến chiều anh đói cồn cào, ăn rất nhanh và quá no, tối đầy bụng khó ngủ rồi sáng thứ Hai lại áy náy muốn nhịn ăn hoặc tập kiệt sức để bù lại. Vòng lặp “nhịn – ăn bù – tự trách” này là nguyên nhân phổ biến khiến nhiều người khó giữ cân nặng và đường huyết ổn định.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ngày nghỉ hoàn toàn có thể thư giãn và thưởng thức món ngon, nhưng <strong>đừng bỏ bữa cả ngày để dồn vào một bữa tối quá lớn</strong>.</li>
+        <li>Giữ ít nhất <strong>2–3 khung bữa ổn định</strong> có đủ rau xanh và đạm nạc giúp kiểm soát cảm giác đói, tránh ăn mất kiểm soát khi vào bàn tiệc.</li>
+        <li>Sau một bữa ăn nhiều hơn thường ngày, chỉ cần quay lại nhịp ăn bình thường và vận động nhẹ nhàng — <strong>không nhịn đói cực đoan hay tập bù quá sức</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nhịn ăn ngày nghỉ dễ dẫn tới ăn bù quá mức?</h2>
+    <p>Khi khoảng cách giữa các bữa kéo dài trên 6–8 giờ, đường huyết hạ dần và hormone kích thích đói (ghrelin) tăng mạnh. Lúc này, não bộ có xu hướng ưu tiên các món nhiều năng lượng, nhiều đường, chất béo và ăn với tốc độ nhanh hơn trước khi tín hiệu no từ ruột kịp truyền về (thường cần khoảng 15–20 phút). Theo khuyến nghị của <strong>NHS</strong> và <strong>WHO</strong>, duy trì nhịp ăn đều kết hợp vận động hằng ngày mang lại hiệu quả bền vững hơn hẳn so với chu kỳ siết chặt rồi buông thả.</p>
+    <p>Với người có bệnh chuyển hóa như đái tháo đường, gan nhiễm mỡ hoặc trào ngược dạ dày thực quản, bữa ăn dồn năng lượng vào tối muộn còn làm đường huyết sau ăn tăng vọt, tăng tích mỡ nội tạng và dễ gây ợ nóng, rối loạn giấc ngủ.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và thói quen cần hạn chế vào ngày nghỉ</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Khởi đầu ngày bằng bữa gọn đủ đạm và chất xơ như <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/sua-chua">sữa chua</a> không đường, <a href="/thuc-pham/chuoi">chuối</a> hoặc <a href="/mon-an/pho-ga">phở gà</a> ít bánh nhiều rau; khi đi ăn tiệc, gắp trước nửa đĩa rau xanh (rau luộc, salad, rau nhúng lẩu) và món đạm nạc như <a href="/thuc-pham/ca-thu">cá</a>, <a href="/thuc-pham/tom-tuoi">tôm tươi</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/uc-ga">ức gà</a>; uống nước lọc xen kẽ trong bữa.</li>
+      <li><strong>Nên hạn chế:</strong> Nhịn đói hoàn toàn từ sáng đến tối để “chừa bụng”; uống nhiều nước ngọt, trà sữa hoặc rượu bia lúc bụng rỗng; lấy quá nhiều món chiên rán, da mỡ và nước chấm đậm đặc cùng một lượt; ăn tráng miệng quá ngọt khi đã cảm thấy no khoảng 80%.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần gợi ý và cách ước lượng khi ăn ngày nghỉ</h2>
+    <ul>
+      <li><strong>Quy tắc đĩa ăn linh hoạt:</strong> Giữ khoảng 1/2 đĩa là rau củ quả, 1/4 là nguồn đạm (80–120 gram thịt nạc, cá, hải sản hoặc đậu phụ chín/bữa), và 1/4 là tinh bột (khoảng 1 bát con <a href="/thuc-pham/com-trang">cơm trắng</a>, bún hoặc khoai). Bạn có thể rà lại bằng <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a> hoặc <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Chọn món yêu thích có chủ đích:</strong> Cho phép bản thân thưởng thức 1–2 món khoái khẩu với khẩu phần vừa đủ (ví dụ 1 phần nhỏ bánh ngọt hoặc 1–2 miếng thịt nướng) và ăn chậm trong 20 phút thay vì thử tất cả món trên bàn.</li>
+      <li><strong>Vận động thư giãn:</strong> Đi bộ nhẹ 15–30 phút sau bữa ăn, dọn nhà hoặc chơi cùng con; kiểm tra thêm nhu cầu năng lượng thực tế tại <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nghỉ cân bằng khi có tiệc tối</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mục tiêu giữ nhịp ăn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng muộn (08:30–09:00)</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> bỏ da nhiều rau giá, hoặc 2 quả trứng luộc + 1 lát bánh mì + dưa leo</td>
+            <td>Ổn định năng lượng nền, không để đói lả về trưa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:30)</td>
+            <td>1 bát cơm nhỏ, 100 g cá hấp hoặc <a href="/mon-an/goi-ga">gỏi gà</a> bắp cải, canh rau thanh đạm</td>
+            <td>Đủ đạm và chất xơ, nhẹ bụng trước buổi tụ họp tối</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều (16:00)</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường + 1 quả <a href="/thuc-pham/oi">ổi</a> hoặc nửa quả táo</td>
+            <td>Lót dạ nhẹ để không ăn quá nhanh khi vào tiệc</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:30–19:30)</td>
+            <td>Lẩu hải sản/gà nấm nhiều rau xanh, 1 chén nhỏ bún/mì, uống nước lọc hoặc trà nhạt</td>
+            <td>Ăn rau và đạm trước, dừng khi no vừa khoảng 80%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Cảnh báo cho người bệnh mạn tính:</strong> Người đái tháo đường đang tiêm insulin hoặc uống thuốc nhóm sulfonylurea tuyệt đối không tự bỏ bữa ngày nghỉ vì nguy cơ hạ đường huyết nặng; không tự ý chỉnh liều thuốc để ăn tiệc mà chưa có hướng dẫn của bác sĩ.
+    </div>
+    <ul>
+      <li><strong>Đi khám ngay</strong> nếu xuất hiện dấu hiệu hạ đường huyết (run tay, vã mồ hôi lạnh, choáng váng, lú lẫn), đau thượng vị dữ dội lan ra sau lưng sau bữa tiệc nhiều dầu mỡ và rượu bia (nghi viêm tụy cấp), đau ngực, khó thở hoặc nôn ói kéo dài.</li>
+      <li>Nếu thường xuyên rơi vào các cơn ăn mất kiểm soát kèm cảm giác tội lỗi nặng nề hoặc tự gây nôn/nhịn ăn kéo dài sau ngày nghỉ, hãy trao đổi với bác sĩ hoặc chuyên gia tâm lý – dinh dưỡng để được hỗ trợ sớm.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>NHS (National Health Service) — Eating a balanced diet &amp; healthy eating tips.</li>
+      <li>World Health Organization (WHO) — Guidelines on physical activity and sedentary behaviour &amp; Healthy diet fact sheet.</li>
+      <li>Viện Dinh dưỡng Quốc gia Việt Nam — Khuyến nghị chế độ ăn hợp lý và phòng ngừa thừa cân béo phì.</li>
+    </ul>
+  </section>
 </ArticleLayout>

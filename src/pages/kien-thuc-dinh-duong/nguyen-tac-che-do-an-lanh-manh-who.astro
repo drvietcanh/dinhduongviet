@@ -1,17 +1,110 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nguyen-tac-che-do-an-lanh-manh-who'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["nguyen-tac-che-do-an-lanh-manh-who"];
+if (!article) throw new Error("Article not found: nguyen-tac-che-do-an-lanh-manh-who");
 ---
 
 <ArticleLayout article={article}>
-<p>WHO mô tả chế độ ăn lành mạnh dựa trên đủ chất, cân bằng, điều độ và đa dạng. Đây là khung suy nghĩ, không phải thực đơn cứng; tuổi, bệnh nền, văn hóa và thực phẩm sẵn có đều cần được tính đến.</p>
-  <h2>Chuyển thành bữa cơm Việt</h2>
-  <ul>
-    <li><strong>Đủ chất:</strong> có năng lượng, đạm, chất béo, chất xơ và vi chất phù hợp.</li>
-    <li><strong>Cân bằng:</strong> không để một nhóm như tinh bột, nước ép hoặc thực phẩm bổ sung chiếm toàn bộ khẩu phần.</li>
-    <li><strong>Điều độ:</strong> giảm món nhiều đường, muối, chất béo bão hòa và đồ uống có cồn.</li>
-    <li><strong>Đa dạng:</strong> thay đổi rau, quả, đậu, cá, trứng, thịt và nguồn tinh bột.</li>
-  </ul>
-  <p>Người bệnh thận, tim, đái tháo đường hoặc đang điều trị đặc biệt cần cá thể hóa, không áp dụng một khung chung máy móc.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Mỗi tuần đọc mạng xã hội, chị Nga (40 tuổi) lại thấy một trào lưu ăn kiêng mới: lúc thì cắt sạch cơm, lúc thì chỉ uống nước ép cần tây, lúc lại kiêng hoàn toàn dầu mỡ. Càng cố làm theo những quy tắc cực đoan, cả gia đình càng mệt mỏi và nhanh bỏ cuộc. Thực tế, theo <strong>Tổ chức Y tế Thế giới (WHO)</strong> và <strong>FAO</strong>, một chế độ ăn lành mạnh không đòi hỏi thực phẩm đắt tiền hay thực đơn cứng nhắc, mà xoay quanh bốn nguyên tắc cốt lõi có thể áp dụng ngay trên mâm cơm Việt hằng ngày.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Theo tuyên bố chung <strong>FAO/WHO</strong>, chế độ ăn lành mạnh dựa trên 4 trụ cột: <strong>Đủ chất (Adequacy), Cân bằng (Balance), Điều độ (Moderation) và Đa dạng (Diversity)</strong>.</li>
+        <li>Các mốc định lượng thực hành của WHO cho người lớn: ăn tối thiểu <strong>400 g rau và trái cây/ngày</strong>, giữ muối <strong>dưới 5 g/ngày</strong> (dưới 2.000 mg natri), đường tự do <strong>dưới 10% tổng năng lượng</strong> (lý tưởng dưới 5%) và chất béo bão hòa dưới 10%.</li>
+        <li>Đây là khung tham chiếu cho dân số chung — người có bệnh thận mạn, suy tim, đái tháo đường hoặc bệnh lý đặc biệt cần cá thể hóa cùng bác sĩ và chuyên gia dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Giải thích 4 nguyên tắc của WHO khi chuyển thành bữa cơm Việt</h2>
+    <ul>
+      <li><strong>Đủ chất (Adequacy):</strong> Cung cấp đủ năng lượng, đạm, chất béo thiết yếu, chất xơ, vitamin và khoáng chất phù hợp với độ tuổi, giới tính và mức vận động — không bỏ đói cơ thể và không để thiếu vi chất tiềm ẩn.</li>
+      <li><strong>Cân bằng (Balance):</strong> Phân bổ hài hòa giữa tinh bột (ưu tiên tinh bột ít tinh chế), đạm (cá, đậu, trứng, thịt nạc) và chất béo tốt (dầu thực vật, cá béo, hạt), không để nước ngọt, đồ ăn nhanh hay thực phẩm bổ sung lấn át bữa chính.</li>
+      <li><strong>Điều độ (Moderation):</strong> Chủ động kiểm soát các yếu tố làm tăng nguy cơ bệnh mạn tính như muối, đường tự do, chất béo bão hòa, chất béo chuyển hóa công nghiệp và đồ uống có cồn.</li>
+      <li><strong>Đa dạng (Diversity):</strong> Thay đổi thường xuyên giữa các nhóm thực phẩm và ngay trong cùng một nhóm (rau lá xanh, củ quả nhiều màu, đậu đỗ, cá đồng – cá biển, thịt nạc, trứng) để tận dụng trọn vẹn phổ vi chất và chất chống oxy hóa tự nhiên.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và nhóm cần hạn chế theo khuyến nghị WHO</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Rau củ quả tươi đa dạng màu sắc (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>); ngũ cốc nguyên hạt và tinh bột ít tinh chế (<a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, đậu đỗ); nguồn đạm đa dạng gồm <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/uc-ga">ức gà</a>; dầu thực vật dùng ở mức vừa phải và nước lọc.</li>
+      <li><strong>Nên hạn chế:</strong> Thực phẩm siêu chế biến (mì ăn liền, xúc xích, thịt nguội, đồ hộp mặn); nêm quá nhiều nước mắm, bột canh, hạt nêm; nước ngọt đóng chai, trà sữa, bánh kẹo nhiều đường; mỡ động vật, da gia cầm, dầu chiên đi chiên lại nhiều lần (chứa chất béo chuyển hóa) và rượu bia.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng tham chiếu hằng ngày của WHO dễ áp dụng</h2>
+    <ul>
+      <li><strong>Rau và trái cây:</strong> Tối thiểu <strong>400 gram/ngày</strong> (tương đương khoảng 5 phần 80 g, ví dụ 3 phần rau chín/sống + 2 phần trái cây nguyên miếng — không tính khoai củ giàu tinh bột).</li>
+      <li><strong>Muối ăn:</strong> Dưới <strong>5 gram muối/ngày</strong> (khoảng 1 thìa cà phê gạt, tương đương dưới 2.000 mg natri, tính cả nước mắm, hạt nêm và muối ẩn trong thực phẩm đóng gói). Kiểm tra nhanh bằng <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>.</li>
+      <li><strong>Đường tự do:</strong> Dưới <strong>10% tổng năng lượng</strong> (khoảng dưới 50 g/ngày với khẩu phần 2.000 kcal), lý tưởng dưới 5% (~25 g/ngày). Rà nhanh bằng <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a>.</li>
+      <li><strong>Chất béo và chất xơ:</strong> Tổng chất béo không vượt quá 30% năng lượng, chất béo bão hòa dưới 10%, chất béo chuyển hóa công nghiệp dưới 1% (tiến tới loại bỏ); chất xơ tối thiểu <strong>25 gram/ngày</strong> ở người lớn. Xem thêm <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a> và <a href="/kien-thuc-dinh-duong/thap-dinh-duong-viet-nam">Tháp dinh dưỡng Việt Nam</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày chuẩn 4 nguyên tắc WHO kiểu Việt</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Đáp ứng nguyên tắc WHO</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> bỏ da, nhiều rau giá, ít nước dùng + 1 ly nước lọc</td>
+            <td>Đủ chất, giảm muối và mỡ bão hòa từ nước dùng đậm</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> (hoặc gạo trắng trộn đậu), 100 g cá hấp, đĩa rau luộc lớn, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Đa dạng màu sắc rau củ, tinh bột ít tinh chế, đạm cá tốt cho tim</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>1 quả ổi hoặc 2–3 múi bưởi + 1 hộp sữa chua không đường</td>
+            <td>Bổ sung trái cây nguyên miếng, chất xơ và canxi không đường tự do</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau muống luộc vắt chanh, canh chua nấu nhạt</td>
+            <td>Xen kẽ đạm thực vật, nêm nhạt và nhẹ bụng buổi tối</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Không áp dụng máy móc cho mọi bệnh lý:</strong> Khuyến nghị chung của WHO không thay thế chế độ ăn điều trị. Người bệnh thận mạn (cần kiểm soát đạm, kali, phốt pho), suy tim (hạn chế dịch và natri), đái tháo đường, xơ gan, ung thư đang điều trị, phụ nữ mang thai hoặc trẻ nhỏ suy dinh dưỡng cần kế hoạch cá thể hóa từ bác sĩ hoặc chuyên gia dinh dưỡng.
+    </div>
+    <ul>
+      <li><strong>Đi khám bác sĩ sớm</strong> nếu bạn có tình trạng sụt cân không chủ ý trên 5% trong 3–6 tháng, mệt mỏi kéo dài, phù chân, khát nhiều tiểu nhiều, tăng huyết áp liên tục hoặc kết quả mỡ máu – đường huyết – chức năng thận bất thường.</li>
+      <li>Không tin vào các chế độ ăn hứa hẹn “chữa khỏi” bệnh mạn tính bằng một loại thực phẩm hay nước ép đơn lẻ, và tuyệt đối không tự ý ngưng thuốc điều trị khi thay đổi cách ăn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>World Health Organization (WHO) — Healthy Diet Fact Sheet.</li>
+      <li>FAO &amp; WHO — What Are Healthy Diets? Joint Statement (Adequacy, Balance, Moderation, Diversity).</li>
+      <li>Viện Dinh dưỡng Quốc gia Việt Nam — Tháp dinh dưỡng hợp lý và Hướng dẫn chế độ ăn cho người Việt Nam.</li>
+    </ul>
+  </section>
 </ArticleLayout>
