@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['benh-meniere-giam-muoi-va-theo-doi-chong-mat'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["benh-meniere-giam-muoi-va-theo-doi-chong-mat"];
+if (!art) throw new Error("Article not found: benh-meniere-giam-muoi-va-theo-doi-chong-mat");
 ---
-<ArticleLayout article={article}>
-<p>Chóng mặt từng cơn cần được chẩn đoán; ăn uống chỉ hỗ trợ và không thay thế thuốc hoặc phục hồi tiền đình.</p><ul><li>Giảm thực phẩm rất mặn, ăn tương đối đều bữa và uống nước đều thay vì dồn nhiều một lúc.</li><li>Ghi thời điểm cơn, giấc ngủ, caffeine, rượu bia và món ăn để trao đổi với bác sĩ.</li><li>Yếu liệt, nói khó, đau đầu dữ dội hoặc mất thính lực đột ngột là cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Hằng (43 tuổi) thỉnh thoảng lên cơn chóng mặt quay cuồng kéo dài 1–2 giờ, kèm đầy nặng một bên tai, ù tai và nghe kém thoáng qua. Sau khi được bác sĩ Tai Mũi Họng chẩn đoán <strong>bệnh Ménière</strong>, chị nhận thấy cứ hôm nào ăn mì gói, lẩu mắm hoặc uống cà phê đậm kèm thức khuya thì vài ngày sau cơn chóng mặt dễ tái phát hơn. Điều chỉnh muối, nước và thói quen ăn uống đều đặn là phần hỗ trợ rất hữu ích bên cạnh thuốc và phục hồi tiền đình.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Chóng mặt từng cơn cần được bác sĩ Tai Mũi Họng/Thần kinh chẩn đoán chính xác; chế độ ăn chỉ hỗ trợ giảm tần suất cơn chứ <strong>không thay thế thuốc điều trị hay bài tập phục hồi tiền đình</strong>.</li>
+        <li>Nguyên tắc cốt lõi là <strong>ăn nhạt ổn định mỗi ngày (tránh bữa ăn quá mặn đột ngột), ăn đều giờ và uống nước rải đều</strong> thay vì nhịn uống hoặc uống dồn một lúc quá nhiều.</li>
+        <li>Ghi nhật ký cơn chóng mặt kèm lượng muối, caffeine, rượu bia và giấc ngủ giúp tìm đúng yếu tố kích hoạt của riêng bạn thay vì kiêng khem mù quáng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao muối, dịch và nhịp bữa ăn liên quan đến cơn chóng mặt Ménière?</h2>
+    <p>Bệnh Ménière gắn liền với tình trạng ứ dịch nội dịch ở tai trong (<em>endolymphatic hydrops</em>), làm rối loạn cân bằng áp lực tại ốc tai và cơ quan tiền đình. Khi bạn ăn một bữa quá nhiều natri (như bún mắm, mì ăn liền, đồ muối chua), lượng dịch giữ lại trong cơ thể dao động mạnh, có thể kích thích sự thay đổi áp lực nội dịch ở một số người nhạy cảm. Tương tự, bỏ bữa kéo dài, mất nước rồi uống dồn nhiều nước một lúc, hoặc dùng quá nhiều rượu bia và caffeine (tác động lên giấc ngủ và mạch máu) có thể làm cơn chóng mặt dễ khởi phát hơn. Hướng dẫn của <strong>AAO-HNS (2020)</strong> nhấn mạnh cá thể hóa: nhận diện tác nhân kích hoạt qua nhật ký và duy trì lượng natri, dịch ổn định mỗi ngày.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế ở người bệnh Ménière</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm tươi nguyên, tự nấu tại nhà để kiểm soát lượng gia vị như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, rau xanh luộc/hấp và trái cây tươi (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/du-du">đu đủ</a>). Nêm vị bằng hành, tỏi, gừng, tiêu, chanh, rau thơm để món ăn vẫn ngon khi giảm muối.</li>
+      <li><strong>Cần hạn chế:</strong> Thực phẩm chứa nhiều muối ẩn và natri cao như mì gói, phở/bún ăn tiệm húp hết nước dùng mặn, mắm ruốc, cá khô, mắm kho, dưa cà muối, xúc xích, chả lụa, thịt nguội, đồ hộp, snack mặn và chấm nhiều <a href="/thuc-pham/nuoc-mam">nước mắm</a>/xì dầu; hạn chế rượu bia, nước ngọt nhiều đường và đồ uống giàu caffeine (cà phê đậm, trà đặc, nước tăng lực) nếu nhật ký cho thấy làm tăng ù tai hoặc chóng mặt.</li>
+      <li><strong>Lưu ý tránh cực đoan:</strong> Không nhịn uống nước vì sợ “tích nước trong tai” — thiếu nước ngược lại làm rối loạn điện giải và mệt mỏi; không cắt bỏ hoàn toàn muối đến mức gây hạ natri máu, nhất là khi bạn đang dùng thuốc lợi tiểu bác sĩ kê cho bệnh Ménière (cần theo dõi điện giải máu định kỳ).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần natri, nước và cách ghi nhật ký tham khảo</h2>
+    <ul>
+      <li><strong>Natri / muối ăn:</strong> Mục tiêu thường được bác sĩ khuyến nghị là <strong>1.500–2.000 mg natri/ngày</strong> (tương đương khoảng <strong>3,7–5 g muối/ngày</strong>), chia đều giữa các bữa để tránh “đỉnh muối” đột ngột. Kiểm tra muối trong món Việt bằng <a href="/cong-cu/nuoc-muoi-mon-an">Ước tính muối món ăn</a>.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–2 lít/ngày</strong> (cá thể hóa nếu có bệnh tim/thận), uống từng ngụm đều đặn mỗi 1–2 giờ thay vì uống 500 ml cùng lúc. Xem gợi ý tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Nhật ký triệu chứng:</strong> Ghi lại giờ ăn, món mặn/caffeine/rượu, giờ ngủ, mức căng thẳng và thời điểm cơn chóng mặt kéo dài bao lâu bằng <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> trong ít nhất 4 tuần để mang đi tái khám.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ít muối, ổn định dịch cho người bệnh Ménière</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn kiểm soát muối</th>
+            <th>Lưu ý phân bổ natri &amp; nước</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc + 1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> không đường</td>
+            <td>Gần như không có muối ẩn; tránh phở/bún nước dùng mặn đậm</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/chuoi">chuối</a> chín + 1 ly nước lọc 200 ml</td>
+            <td>Giữ đều năng lượng và kali (hữu ích nếu đang dùng thuốc lợi tiểu thải kali)</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-basa">cá basa</a> hấp gừng hành (nêm rất nhạt), rau muống luộc, canh bí nấu nhạt</td>
+            <td>Tạo hương bằng gừng, hành, thì là; hạn chế chấm thêm nước mắm</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường + 1 quả <a href="/thuc-pham/tao">táo</a> nhỏ + 200 ml nước</td>
+            <td>Không dùng cà phê hoặc trà đặc buổi chiều để giữ giấc ngủ ổn định</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo tiêu chanh, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> nấu nhạt, <a href="/thuc-pham/dua-leo">dưa leo</a> tươi</td>
+            <td>Đều khẩu phần muối như bữa trưa, tránh ăn quá muộn hoặc uống rượu bia</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm mẹo nấu ăn nhạt ngon miệng tại <a href="/kien-thuc-dinh-duong/giam-muoi-mon-ngon">Giảm muối mà vẫn ngon miệng</a> và bài liên quan <a href="/kien-thuc-dinh-duong/roi-loan-tien-dinh-chong-mat">Rối loạn tiền đình và chóng mặt</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo an toàn khi lên cơn và dấu hiệu cấp cứu cần đến viện ngay</h2>
+    <ul>
+      <li>Nếu đang dùng thuốc lợi tiểu, thuốc chống chóng mặt hoặc betahistine, hãy tuân thủ đúng đơn và báo bác sĩ nếu xuất hiện chuột rút, mệt lả (dấu hiệu rối loạn điện giải) hoặc cơn xảy ra dày hơn.</li>
+      <li>Khi bắt đầu thấy quay cuồng, hãy ngồi hoặc nằm yên ở nơi an toàn, nhìn cố định vào một điểm, tránh lái xe hoặc leo cầu thang; sau cơn, bù nước từng ngụm nhỏ nếu có nôn ói.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Chóng mặt kèm bất kỳ dấu hiệu thần kinh trung ương nào (nguy cơ đột quỵ): yếu hoặc tê liệt một bên mặt/tay/chân, nói ngọng hoặc khó nói, nhìn đôi hoặc mờ mắt đột ngột, đau đầu dữ dội khác thường, không đứng vững được dù mở mắt, ngất xỉu, đau ngực; hoặc mất thính lực đột ngột một bên tai, nôn ói liên tục không giữ được nước.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAO-HNS Clinical Practice Guideline: Ménière's Disease (2020), NICE CKS (Ménière's disease), NHS (Ménière's disease) và Hướng dẫn chẩn đoán, điều trị bệnh Tai Mũi Họng của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

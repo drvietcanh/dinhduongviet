@@ -1,7 +1,104 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['tre-an-chon-loc-va-cach-mo-rong-thuc-pham'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tre-an-chon-loc-va-cach-mo-rong-thuc-pham"];
+if (!art) throw new Error("Article not found: tre-an-chon-loc-va-cach-mo-rong-thuc-pham");
 ---
-<ArticleLayout article={article}>
-<p>Ăn chọn lọc thường cần nhiều lần tiếp xúc và cách tiếp cận bình tĩnh, không phải ép trẻ ăn thật nhiều trong một bữa.</p><ul><li>Giữ giờ ăn, cho trẻ chọn giữa hai món phù hợp và để trẻ quyết định lượng ăn.</li><li>Giới thiệu món mới cạnh món quen, bắt đầu lượng nhỏ và không phạt khi trẻ từ chối.</li><li>Sụt cân, táo bón kéo dài, mệt hoặc chỉ ăn vài nhóm thực phẩm cần khám dinh dưỡng.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Mít (3 tuổi) chỉ chịu ăn cơm trắng với trứng rán và uống sữa; cứ thấy rau xanh hay miếng cá mới trên đĩa là bé quay mặt, đẩy bát và khóc ré lên. Lo con thiếu chất, cả nhà thay phiên dỗ dành, mở điện thoại cho xem hoạt hình rồi đút ép từng thìa, biến mỗi bữa cơm thành “cuộc chiến” căng thẳng kéo dài cả tiếng. Thực tế, <strong>ăn chọn lọc (kén ăn) là giai đoạn phát triển rất phổ biến ở trẻ 1–5 tuổi</strong> và chìa khóa để trẻ chịu thử món mới là <strong>tiếp xúc lặp lại không áp lực</strong>, chứ không phải ép ăn thật nhiều trong một bữa.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Áp dụng nguyên tắc <strong>phân chia trách nhiệm trong bữa ăn</strong> (được <strong>AAP</strong> và <strong>NHS</strong> ủng hộ): <em>Cha mẹ quyết định ăn GÌ, ăn KHI NÀO và Ở ĐÂU; trẻ quyết định CÓ ĂN HAY KHÔNG và ĂN BAO NHIÊU</em>.</li>
+        <li>Một trẻ nhỏ thường cần <strong>10–15 lần tiếp xúc bình tĩnh</strong> (nhìn, chạm, ngửi, nếm thử một mẩu nhỏ) mới chấp nhận một thực phẩm mới — không ép, không phạt và không lấy bánh kẹo làm phần thưởng “đổi lấy rau”.</li>
+        <li>Giữ <strong>lịch bữa đều đặn</strong> (3 bữa chính + 2 bữa phụ), không cho ăn vặt hoặc uống quá nhiều sữa/nước ngọt sát bữa chính; khám Nhi – Dinh dưỡng sớm nếu trẻ sụt cân, chững tăng trưởng hoặc chỉ ăn quá ít loại thực phẩm.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao trẻ nhỏ hay ăn chọn lọc và vì sao ép ăn càng phản tác dụng?</h2>
+    <p>Từ sau 1 tuổi, tốc độ tăng trưởng của trẻ chậm lại tự nhiên so với năm đầu đời nên nhu cầu năng lượng tương đối theo cân nặng giảm bớt — đây là lý do trẻ ăn ít hơn khiến cha mẹ lo lắng. Đồng thời, trẻ bước vào giai đoạn <em>sợ thức ăn lạ (food neophobia)</em> và muốn khẳng định quyền tự chủ. Khi cha mẹ la mắng, ép mở miệng, năn nỉ hoặc dùng màn hình đánh lạc hướng để đút, não bộ trẻ gắn cảm giác căng thẳng trực tiếp với bàn ăn và món mới, đồng thời làm mờ tín hiệu đói – no tự nhiên. Ngược lại, một không khí ăn uống ấm áp, nhất quán giúp trẻ cảm thấy an toàn để tò mò khám phá dần.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Cách chọn món và chiến lược mở rộng thực phẩm hiệu quả</h2>
+    <ul>
+      <li><strong>Nguyên tắc “món mới đi kèm món quen”:</strong> Trên khay/đĩa ăn của trẻ luôn có ít nhất 1–2 món trẻ đã ăn thoải mái (như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/chuoi">chuối</a>) đặt cạnh chỉ <strong>1–2 thìa cà phê món mới</strong> (như <a href="/thuc-pham/ca-rot">cà rốt</a> hấp mềm, <a href="/thuc-pham/bi-do">bí đỏ</a> nghiền, <a href="/thuc-pham/dau-phu">đậu phụ</a> áp chảo hoặc miếng nhỏ <a href="/thuc-pham/ca-basa">cá basa</a> gỡ sạch xương) để trẻ không bị choáng ngợp.</li>
+      <li><strong>Mở rộng theo “chuỗi thực phẩm” (food chaining):</strong> Đi từng bước nhỏ từ món trẻ thích sang món có hình dáng, màu sắc hoặc kết cấu gần giống (ví dụ từ khoai tây chiên → <a href="/thuc-pham/khoai-lang">khoai lang</a> nướng thanh mềm → <a href="/thuc-pham/ca-rot">cà rốt</a> hấp thanh; từ trứng rán → <a href="/thuc-pham/trung-ga">trứng gà</a> đúc thịt băm rau thái nhuyễn → <a href="/thuc-pham/dau-phu">đậu phụ</a> áp chảo vàng mềm).</li>
+      <li><strong>Trao quyền lựa chọn trong khuôn khổ:</strong> Cho trẻ chọn giữa 2 lựa chọn lành mạnh do cha mẹ định sẵn (“Hôm nay con thích ăn <a href="/thuc-pham/du-du">đu đủ</a> hay <a href="/thuc-pham/tao">táo</a>?”, “Con muốn ăn <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> hay <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>?”).</li>
+      <li><strong>Cần hạn chế tuyệt đối:</strong> Cho trẻ uống quá nhiều sữa bò, sữa hộp có đường, nước ép hoặc ăn bánh quy rải rác suốt cả ngày (làm trẻ ngang dạ, mất cảm giác đói khi vào bữa chính và dễ gây thiếu máu thiếu sắt); mặc cả kiểu “ăn hết rau mẹ mới cho ăn bánh” (vô tình khiến trẻ coi rau là hình phạt, bánh là phần thưởng); tắt TV/điện thoại khi ăn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần gợi ý và nhịp bữa ăn khoa học cho trẻ 1–5 tuổi</h2>
+    <ul>
+      <li><strong>Lịch ăn cố định:</strong> Duy trì <strong>3 bữa chính + 2 bữa phụ</strong> cách nhau khoảng <strong>2,5–3 giờ</strong>; mỗi bữa chính chỉ kéo dài <strong>20–30 phút</strong>, giữa các bữa chỉ uống nước lọc để trẻ đến bàn ăn với cảm giác đói lành mạnh.</li>
+      <li><strong>Giới hạn lượng sữa sau 1 tuổi:</strong> Theo khuyến nghị của <strong>AAP</strong> và <strong>Viện Dinh dưỡng Quốc gia</strong>, trẻ 1–5 tuổi chỉ nên dùng khoảng <strong>350–500 ml sữa và chế phẩm sữa/ngày</strong> (gồm <a href="/thuc-pham/sua-tuoi">sữa tươi</a> không đường, <a href="/thuc-pham/sua-chua">sữa chua</a>) — không dùng sữa thay cơm kéo dài.</li>
+      <li><strong>Định lượng thực tế theo kích thước bàn tay trẻ:</strong> Một phần ăn của trẻ nhỏ nhỏ hơn người lớn nghĩ rất nhiều (khoảng 1 thìa canh mỗi món cho mỗi năm tuổi); kiểm tra nhu cầu chuẩn tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ghép món quen + món mới cho trẻ 2–4 tuổi</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món quen tạo an toàn</th>
+            <th>1–2 thìa nhỏ món mới (không ép ăn hết)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (7h30)</td>
+            <td>1 chén <a href="/mon-an/chao-ga">cháo gà</a> hoặc 1 lát <a href="/thuc-pham/banh-mi">bánh mì</a> mềm + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a></td>
+            <td>2 lát nhỏ <a href="/thuc-pham/ca-chua">cà chua</a> bi cắt tư hoặc vài miếng <a href="/thuc-pham/chuoi">chuối</a></td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10h00)</td>
+            <td>1 hộp nhỏ <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường</td>
+            <td>2 miếng nhỏ <a href="/thuc-pham/du-du">đu đủ</a> chín cắt hình vui mắt</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12h00)</td>
+            <td>1/2 chén <a href="/thuc-pham/com-trang">cơm trắng</a> + 40 g <a href="/thuc-pham/uc-ga">ức gà</a> hoặc <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> rim mềm</td>
+            <td>2–3 thanh nhỏ <a href="/thuc-pham/ca-rot">cà rốt</a> hấp mềm + 2 thìa <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15h30)</td>
+            <td>150 ml <a href="/thuc-pham/sua-tuoi">sữa tươi</a> không đường + 1/2 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> hấp</td>
+            <td>2 lát nhỏ <a href="/thuc-pham/tao">táo</a> gọt vỏ (cắt mỏng an toàn tránh hóc)</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18h00)</td>
+            <td>1/2 chén cơm + 40 g <a href="/thuc-pham/ca-basa">cá basa</a> áp chảo gỡ sạch xương (hoặc thịt quen)</td>
+            <td>2 miếng nhỏ <a href="/thuc-pham/dau-phu">đậu phụ</a> áp chảo + 2 thìa <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm cách tạo không khí bàn ăn tích cực tại <a href="/kien-thuc-dinh-duong/bua-an-gia-dinh-khong-ap-luc">Bữa ăn gia đình không áp lực</a>, <a href="/kien-thuc-dinh-duong/nau-an-cung-tre-an-toan">Nấu ăn cùng trẻ an toàn</a> và <a href="/kien-thuc-dinh-duong/tre-bieng-an-me-can-lam-gi">Trẻ biếng ăn: cha mẹ cần làm gì</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo đồng hành cùng trẻ và dấu hiệu cần khám Nhi – Dinh dưỡng sớm</h2>
+    <ul>
+      <li>Cho trẻ ăn cùng mâm cơm gia đình để quan sát cha mẹ ăn ngon miệng các món rau, cá; rủ trẻ tham gia việc nhỏ phù hợp tuổi như nhặt rau, rửa quả, chọn rau ở chợ để tăng sự tò mò tự nhiên.</li>
+      <li>Khen ngợi nỗ lực khám phá của trẻ (“Con đã dám ngửi/chạm thử miếng cà rốt rồi!”) thay vì chỉ khen khi ăn hết bát; tuyệt đối không tự mua siro ăn ngon không rõ thành phần (nhiều loại chứa corticoid hoặc cyproheptadine gây tích nước và ảnh hưởng phát triển).</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đưa trẻ đi khám Nhi / chuyên gia Dinh dưỡng sớm:</strong> Trẻ sụt cân, đứng cân nhiều tháng hoặc tụt kênh trên biểu đồ tăng trưởng; trẻ chỉ ăn dưới 15–20 loại thực phẩm hoặc loại bỏ hoàn toàn một nhóm chất (ví dụ không ăn bất kỳ nguồn đạm hay rau quả nào); thường xuyên ọe, nôn, ho sặc hoặc từ chối nhai nuốt thức ăn đặc; táo bón kéo dài, da xanh xao, mệt mỏi (nguy cơ thiếu máu thiếu sắt); hoặc phản ứng hoảng loạn dữ dội mỗi khi nhìn thấy món mới (cần đánh giá rối loạn ăn uống chọn lọc/cảm giác).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAP (HealthyChildren — 10 Tips for Parents of Picky Eaters &amp; Responsive Feeding), NHS (Fussy eaters), WHO (Guideline for Complementary Feeding &amp; Responsive Feeding) và Viện Dinh dưỡng Quốc gia Việt Nam.</p>
+  </section>
 </ArticleLayout>

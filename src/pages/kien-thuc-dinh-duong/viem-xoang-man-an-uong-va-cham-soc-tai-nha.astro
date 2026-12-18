@@ -1,16 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['viem-xoang-man-an-uong-va-cham-soc-tai-nha'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["viem-xoang-man-an-uong-va-cham-soc-tai-nha"];
+if (!art) throw new Error("Article not found: viem-xoang-man-an-uong-va-cham-soc-tai-nha");
 ---
 
-<ArticleLayout article={article}>
-<p>Ăn uống không chữa khỏi viêm xoang mạn, nhưng nghỉ ngơi, uống đủ theo bệnh nền và tránh khói thuốc có thể giúp chăm sóc tổng thể. Điều trị chính vẫn cần theo hướng dẫn tai mũi họng.</p>
-  <h2>Việc có thể làm tại nhà</h2>
-  <ul>
-    <li>Uống đều theo khát và tình trạng tim, thận; không ép uống quá nhiều nếu bác sĩ đã giới hạn dịch.</li>
-    <li>Rửa mũi bằng dung dịch an toàn theo hướng dẫn, dùng nước đã đun sôi để nguội hoặc sản phẩm phù hợp; không dùng nước máy chưa xử lý.</li>
-    <li>Tránh khói thuốc, bụi và tác nhân dị ứng đã biết; không tự dùng kháng sinh hoặc thực phẩm chức năng “thông xoang”.</li>
-    <li>Khám nếu triệu chứng kéo dài, tái phát nhiều, đau mặt tăng, sốt hoặc giảm ngửi rõ.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Hòa (48 tuổi) bị nghẹt mũi, chảy dịch mũi sau và nặng vùng gò má suốt hơn 4 tháng nay. Tin theo quảng cáo trên mạng, chú chi tiền mua nhiều hộp thảo dược “thông xoang dứt điểm” và kiêng hẳn thịt bò, hải sản, nhưng tình trạng nặng mặt vẫn tái diễn mỗi khi mệt hoặc trời lạnh. Với <strong>viêm mũi xoang mạn tính (kéo dài từ 12 tuần trở lên)</strong>, chế độ ăn uống giúp nâng thể trạng và hỗ trợ niêm mạc khỏe hơn, nhưng không thể thay thế đánh giá và phác đồ tai mũi họng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ăn uống không chữa khỏi viêm xoang mạn tính; điều trị cốt lõi là rửa mũi đúng cách, thuốc xịt mũi kháng viêm và xử trí nguyên nhân nền (dị ứng, polyp mũi, lệch vách ngăn) theo bác sĩ tai mũi họng.</li>
+        <li>Giữ đủ nước theo bệnh nền, ăn đủ đạm và rau quả giàu chất chống oxy hóa giúp niêm mạc hô hấp phục hồi tốt hơn và hỗ trợ loãng dịch tiết.</li>
+        <li>Khi rửa mũi tại nhà, <strong>chỉ dùng nước muối sinh lý đóng sẵn hoặc nước đã đun sôi để nguội/nước cất</strong> — tuyệt đối không dùng nước máy chưa xử lý; không tự mua kháng sinh hay thực phẩm chức năng “chữa khỏi xoang”.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Dinh dưỡng hỗ trợ gì cho người viêm xoang mạn?</h2>
+    <p>Viêm mũi xoang mạn tính là tình trạng viêm kéo dài của niêm mạc mũi và các xoang cạnh mũi, làm suy giảm hoạt động lông chuyển dẫn lưu dịch nhầy. Cơ thể thiếu nước khiến dịch tiết đặc quánh, khó thoát qua lỗ thông xoang hơn. Bên cạnh đó, một chế độ ăn nhiều đường tinh luyện, rượu bia và thiếu rau quả có thể làm trầm trọng phản ứng viêm hệ thống và dễ kích hoạt trào ngược dạ dày – thực quản (yếu tố có thể góp phần gây kích ứng vùng mũi họng sau). Ngược lại, chế độ ăn cân bằng kiểu Việt giàu rau xanh, cá béo và đủ nước hỗ trợ sức đề kháng chung.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nguồn đạm lành mạnh giàu omega-3 và kẽm như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ quả giàu vitamin A, C và flavonoid như <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/du-du">đu đủ</a>; các món ấm có nước như <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/mon-an/chao-ga">cháo gà</a> để giữ ẩm đường thở.</li>
+      <li><strong>Cần hạn chế:</strong> Rượu bia (dễ gây sung huyết cuốn mũi và làm nặng triệu chứng ở người có polyp mũi hoặc nhạy cảm aspirin/NSAID); nước ngọt, bánh kẹo, thực phẩm siêu chế biến; món ăn quá nhiều dầu mỡ vào sát giờ ngủ nếu bạn có kèm trào ngược dạ dày; tuyệt đối tránh thuốc lá và khói bụi.</li>
+      <li><strong>Lưu ý an toàn với thực phẩm chức năng:</strong> Tránh tự ý dùng các chế phẩm “thông xoang”, thảo dược không rõ nguồn gốc hoặc liều cao vitamin/tỏi/nghệ vì chưa có bằng chứng chữa khỏi viêm xoang mạn và có thể gây tương tác thuốc (đặc biệt ở người đang dùng thuốc chống đông máu).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước và nguyên tắc ăn uống tham khảo</h2>
+    <ul>
+      <li><strong>Lượng nước hằng ngày:</strong> Khoảng <strong>1,8–2,2 lít/ngày</strong> (bao gồm nước lọc, canh, súp) với người không có bệnh lý hạn chế dịch; nếu bạn bị suy tim hoặc bệnh thận mạn, cần giữ đúng hạn mức dịch bác sĩ chỉ định. Xem ước lượng tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Rau quả và cá:</strong> Đặt mục tiêu <strong>300–400 g rau xanh/củ</strong> và <strong>200 g trái cây nguyên quả mỗi ngày</strong>, kết hợp <strong>2–3 bữa cá/tuần</strong> (~100 g/bữa). Kiểm tra cân đối bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Muối ăn:</strong> Giữ dưới <strong>5 g muối/ngày</strong> (~1 thìa cà phê) theo khuyến nghị WHO, đặc biệt quan trọng nếu bạn có kèm tăng huyết áp hoặc đang dùng corticoid kéo dài.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hỗ trợ chăm sóc viêm xoang mạn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn</th>
+            <th>Điểm cộng cho người viêm xoang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/pho-ga">phở gà</a> ít béo, nhiều hành lá, không thêm nhiều tương ớt cay gắt</td>
+            <td>Ấm bụng, hỗ trợ loãng dịch mũi buổi sáng</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>Vài múi <a href="/thuc-pham/buoi">bưởi</a> hoặc 1 quả <a href="/thuc-pham/cam">cam</a> tươi + 1 ly nước lọc ấm</td>
+            <td>Cung cấp vitamin C, chất xơ và bù dịch giữa buổi</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-hoi">cá hồi</a> áp chảo hoặc <a href="/thuc-pham/ca-basa">cá basa</a> kho nhạt, <a href="/thuc-pham/ca-rot">cà rốt</a> hấp, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Giàu omega-3, beta-carotene và đạm chất lượng cao</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường hoặc 1 nắm nhỏ <a href="/thuc-pham/hanh-nhan">hạnh nhân</a> (nếu không dị ứng)</td>
+            <td>Cung cấp vitamin E và lợi khuẩn mà không tăng đường thừa</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> rim gừng nhẹ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau muống luộc</td>
+            <td>Ít dầu mỡ, kết thúc bữa trước ngủ 2–3 giờ để tránh trào ngược</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Đọc thêm <a href="/kien-thuc-dinh-duong/viem-mui-xoang-dot-bung-phat-an-uong">Viêm mũi xoang đợt bùng phát nên ăn uống thế nào</a> để xử trí khi triệu chứng nặng lên.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Chăm sóc tại nhà an toàn và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li><strong>Rửa mũi an toàn:</strong> Chỉ dùng nước muối sinh lý đóng chai vô khuẩn, nước cất hoặc nước đã đun sôi ít nhất 1 phút rồi để nguội ấm; vệ sinh và phơi khô bình rửa sau mỗi lần dùng để phòng nhiễm khuẩn nguy hiểm.</li>
+      <li>Tránh tiếp xúc khói thuốc lá, bụi mịn, nấm mốc trong nhà; tuân thủ thuốc xịt mũi corticoid theo đơn (không tự ngưng giữa chừng khi mới đỡ vài ngày).</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sưng đỏ quanh hốc mắt, nhìn mờ, nhìn đôi hoặc đau khi liếc mắt; đau đầu dữ dội, sốt cao, cứng cổ hoặc lơ mơ; sưng phồng vùng trán hoặc má; chảy máu mũi một bên lặp lại; hoặc triệu chứng kéo dài trên 12 tuần kèm mất mùi rõ cần khám chuyên khoa Tai Mũi Họng để nội soi đánh giá.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> EPOS 2020 (European Position Paper on Rhinosinusitis and Nasal Polyps), AAO-HNS Clinical Practice Guideline (Adult Sinusitis), CDC (Sinus Infection &amp; Safe Nasal Rinsing) và Hướng dẫn chẩn đoán, điều trị Viêm mũi xoang của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

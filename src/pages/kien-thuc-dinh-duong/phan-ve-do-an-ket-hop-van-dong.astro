@@ -1,7 +1,98 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['phan-ve-do-an-ket-hop-van-dong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["phan-ve-do-an-ket-hop-van-dong"];
+if (!art) throw new Error("Article not found: phan-ve-do-an-ket-hop-van-dong");
 ---
-<ArticleLayout article={article}>
-<p>Phản vệ có thể xuất hiện khi ăn một dị nguyên rồi vận động trong khoảng thời gian liên quan.</p><ul><li>Ghi món ăn, thời điểm và cường độ vận động để bác sĩ dị ứng đánh giá.</li><li>Không tự thử lại dị nguyên trước khi có kế hoạch chuyên môn; mang thuốc cấp cứu nếu được kê.</li><li>Khó thở, khàn tiếng, chóng mặt hoặc tụt huyết áp cần dùng adrenaline theo kế hoạch và gọi 115.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Tuấn (31 tuổi) rất thích ăn bánh mì buổi sáng và thường xuyên chạy bộ buổi chiều mà không hề sao. Thế nhưng tuần trước, sau khi ăn một ổ bánh mì kẹp thịt rồi ra sân chạy bộ sau khoảng 1 giờ, chỉ mới chạy được 15 phút anh bỗng thấy ngứa râm ran toàn thân, nổi mảng đỏ trên ngực, sưng mi mắt, thở hụt hơi và choáng váng. Bác sĩ chuyên khoa Dị ứng nghi ngờ <strong>phản vệ do thức ăn kết hợp vận động (FDEIA)</strong> — một tình trạng hiếm gặp nhưng dễ bị bỏ sót vì người bệnh vẫn ăn được món đó khi nghỉ ngơi.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Phản vệ do thức ăn kết hợp vận động (FDEIA)</strong> chỉ bùng phát khi người bệnh ăn một thực phẩm kích hoạt rồi vận động thể lực trong khoảng thời gian gần nhau (thường trong vòng 2–4 giờ, đôi khi tới 4–6 giờ).</li>
+        <li>Thủ phạm thường gặp nhất là <strong>lúa mì (bánh mì, mì sợi, mì gói), hải sản giáp xác (tôm, cua), đậu phộng, hạt cây, đậu nành</strong>; các yếu tố đồng kích hoạt như <strong>thuốc giảm đau NSAID (aspirin, ibuprofen), rượu bia và trời nóng ẩm</strong> làm cơn dễ xảy ra hơn.</li>
+        <li><strong>Không tự thử ăn lại dị nguyên rồi tập luyện để kiểm chứng</strong>; cần khám chuyên khoa Dị ứng, mang thuốc cấp cứu theo chỉ định và nắm rõ xử trí gọi 115 khi có triệu chứng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế vì sao ăn riêng không sao nhưng kết hợp vận động lại phản vệ?</h2>
+    <p>Trong FDEIA (<em>Food-Dependent Exercise-Induced Anaphylaxis</em>), vận động gắng sức làm tăng tính thấm thành ruột (khiến các mảnh protein gây dị ứng hấp thu vào máu nhiều hơn), đồng thời làm thay đổi lưu lượng máu và hạ ngưỡng hoạt hóa tế bào mast. Vì vậy, khi chỉ ăn món đó rồi ngồi làm việc, lượng dị nguyên chưa đủ để kích hoạt phản ứng; nhưng khi kết hợp chạy bộ, đá bóng, tập gym — đặc biệt có thêm yếu tố đồng kích hoạt như uống aspirin/ibuprofen giảm đau cơ, uống rượu bia, đang nhiễm virus hoặc thời tiết nóng bức — phản vệ toàn thân có thể khởi phát rất nhanh. Theo hướng dẫn của <strong>EAACI</strong> và <strong>WAO</strong>, việc nhận diện đúng chuỗi sự kiện “món ăn + khung giờ + cường độ tập + thuốc dùng kèm” là chìa khóa chẩn đoán.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm cần lưu ý và nguyên tắc ăn trước tập an toàn</h2>
+    <ul>
+      <li><strong>Nhóm thực phẩm hay liên quan đến FDEIA (cần đánh giá chuyên khoa, không tự kiêng tất cả):</strong> Các sản phẩm từ lúa mì (như <a href="/thuc-pham/banh-mi">bánh mì</a>, mì tôm, mì sợi, bánh ngọt — liên quan kháng nguyên omega-5 gliadin), hải sản giáp xác (<a href="/thuc-pham/tom-tuoi">tôm tươi</a>, cua, ghẹ), đậu phộng, hạt cây, đậu nành, cần tây hoặc một số trái cây tùy từng người.</li>
+      <li><strong>Thực phẩm nên ưu tiên cho bữa trước tập (khi đã xác nhận bạn không dị ứng với chúng):</strong> Nhóm tinh bột lành tính ít gây dị ứng chéo như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc, <a href="/thuc-pham/chuoi">chuối</a> chín, <a href="/thuc-pham/tao">táo</a>, kết hợp đạm đơn giản đã dung nạp tốt như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> hoặc <a href="/thuc-pham/trung-ga">trứng gà</a>. Luôn ưu tiên thực phẩm đơn thành phần trước khi tập để dễ truy vết.</li>
+      <li><strong>Cần hạn chế tuyệt đối quanh giờ tập:</strong> Không dùng thực phẩm đã xác định (hoặc đang nghi ngờ mạnh) là dị nguyên; tránh <strong>NSAID/aspirin</strong> và <strong>rượu bia</strong> trong vòng 6–12 giờ trước khi vận động; tránh ăn quá no ngay sát buổi tập cường độ cao.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khung thời gian cách ly món ăn và nhật ký theo dõi tham khảo</h2>
+    <ul>
+      <li><strong>Khoảng cách an toàn trước vận động:</strong> Khi đã xác định thực phẩm kích hoạt FDEIA, các hiệp hội dị ứng (EAACI, AAAAI) thường khuyến cáo <strong>tránh hoàn toàn thực phẩm đó ít nhất 4–6 giờ trước khi tập</strong> và <strong>1–2 giờ sau khi kết thúc buổi tập</strong> (một số ca nhạy cảm cao có thể được bác sĩ khuyên kiêng hoàn toàn thực phẩm đó).</li>
+      <li><strong>Nạp năng lượng và nước đúng cách:</strong> Vẫn cần đảm bảo đủ nước (uống 300–500 ml trước tập 1–2 giờ và bù từng ngụm khi tập) và đủ năng lượng từ món an toàn — không nhịn ăn kéo dài gây hạ đường huyết. Tham khảo nhu cầu tại <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a> và <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Ghi nhật ký truy vết:</strong> Ghi đầy đủ món ăn trong 6 giờ trước cơn, thời điểm bắt đầu tập, loại bài tập, thời tiết và mọi thuốc/thực phẩm bổ sung đã dùng tại <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> để mang tới bác sĩ dị ứng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn uống an toàn trong ngày có tập luyện (ví dụ người nghi FDEIA do lúa mì/hải sản)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Gợi ý bữa ăn đơn giản, dễ truy vết</th>
+            <th>Mục tiêu an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (7h00)</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu từ gạo hoặc cơm trắng + <a href="/thuc-pham/trung-ga">trứng gà</a> luộc</td>
+            <td>Tránh bánh mì/mì sợi nếu nghi dị ứng lúa mì</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12h00)</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo, rau luộc, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Cách giờ tập chiều tối &gt;4–5 giờ, không có hải sản/lúa mì ẩn</td>
+          </tr>
+          <tr>
+            <td>Trước tập 1,5 giờ (15h30)</td>
+            <td>1 quả <a href="/thuc-pham/chuoi">chuối</a> chín hoặc 1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> + 300 ml nước lọc</td>
+            <td>Cung cấp carb gọn nhẹ, đơn thành phần, an toàn cho buổi tập 17h00</td>
+          </tr>
+          <tr>
+            <td>Sau tập 1–2 giờ (19h00)</td>
+            <td>1 bát cơm trắng, 100 g <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> rim nhạt, <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp, rau xanh</td>
+            <td>Phục hồi cơ bắp mà không cần dùng thanh năng lượng/bột đạm pha trộn nhiều dị nguyên ẩn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nắm chắc quy trình cấp cứu tại <a href="/kien-thuc-dinh-duong/phan-ve-do-an-xu-tri-khan-cap">Phản vệ do thức ăn: nhận biết và xử trí khẩn cấp</a> và lưu ý nhãn phụ gia ở <a href="/kien-thuc-dinh-duong/thuc-pham-bo-sung-o-nguoi-co-di-ung">Thực phẩm bổ sung ở người có cơ địa dị ứng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Nguyên tắc tập luyện an toàn và dấu hiệu cấp cứu cần ngừng ngay</h2>
+    <ul>
+      <li>Luôn tập cùng bạn đồng hành đã biết cách xử trí phản vệ; mang theo điện thoại và thuốc adrenaline tiêm bắp (nếu được bác sĩ kê); tránh chạy bộ một mình ở nơi vắng vẻ hoặc giữa trời nắng nóng gay gắt.</li>
+      <li>Dừng tập ngay lập tức ngay khi xuất hiện dấu hiệu báo trước như nóng bừng bất thường, ngứa lòng bàn tay/bàn chân, nổi mẩn đỏ hoặc cảm giác mệt lạ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần xử trí cấp cứu / gọi 115 ngay:</strong> Đang hoặc vừa vận động xuất hiện nổi mày đay lan nhanh, sưng môi/lưỡi/mi mắt, khàn tiếng, ho rít, khò khè, khó thở, đau quặn bụng, nôn ói, chóng mặt hoặc choáng váng tụt huyết áp. Hãy <strong>ngừng vận động ngay lập tức, tiêm bắp adrenaline theo kế hoạch cấp cứu (nếu có), nằm ngửa nâng cao chân (hoặc ngồi tựa nếu khó thở) và gọi 115</strong>.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> EAACI (Anaphylaxis &amp; Food-Dependent Exercise-Induced Anaphylaxis Guidelines), WAO Anaphylaxis Guidance (2020), AAAAI (Exercise-Induced Anaphylaxis) và Thông tư 51/2017/TT-BYT của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

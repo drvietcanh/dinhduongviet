@@ -1,15 +1,104 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['viem-tai-giua-an-uong-ho-tro-hoi-phuc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["viem-tai-giua-an-uong-ho-tro-hoi-phuc"];
+if (!art) throw new Error("Article not found: viem-tai-giua-an-uong-ho-tro-hoi-phuc");
 ---
 
-<ArticleLayout article={article}>
-<p>Viêm tai giữa không có món ăn chữa khỏi. Mục tiêu của ăn uống là giữ đủ nước và năng lượng trong lúc đau, sốt hoặc trẻ ăn kém; thuốc và theo dõi cần theo hướng dẫn cơ sở y tế.</p>
-  <ul>
-    <li>Cho trẻ ăn món mềm, quen thuộc, chia nhỏ nếu đau khi nhai hoặc sốt; không ép ăn.</li>
-    <li>Uống đều theo khát, theo dõi tiểu tiện; trẻ nhỏ, người bệnh thận hoặc tim cần hướng dẫn riêng.</li>
-    <li>Không tự nhỏ thuốc tai, dùng kháng sinh hoặc mẹo dân gian khi chưa được khám.</li>
-    <li>Sưng sau tai, sốt cao kéo dài, đau tăng, chảy dịch tai, lừ đừ hoặc khó uống cần khám sớm.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Bin (2 tuổi) bị sổ mũi vài hôm rồi bất ngờ quấy khóc lúc nửa đêm, kéo tai, sốt 38,5°C và sáng hôm sau chỉ ngậm thìa cháo chứ không chịu nhai. Cha mẹ rất lo bé sụt cân nên cố ép ăn từng miếng, khiến bé càng khóc và nôn trớ. Với <strong>viêm tai giữa cấp</strong>, động tác nhai hoặc mút bình khi nằm có thể làm thay đổi áp lực tai giữa và khiến cơn đau nhói lên — hiểu đúng cơ chế sẽ giúp gia đình chăm sóc nhẹ nhàng và an toàn hơn.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Không có món ăn hay mẹo dân gian nào chữa khỏi viêm tai giữa; đánh giá y tế, giảm đau phù hợp và dùng kháng sinh đúng chỉ định (khi cần) mới là yếu tố quyết định.</li>
+        <li>Mục tiêu của dinh dưỡng là <strong>giữ đủ nước và năng lượng bằng món mềm, quen thuộc, chia nhiều cữ nhỏ</strong> — tuyệt đối không ép trẻ ăn khi đang đau hoặc sốt.</li>
+        <li><strong>Không tự nhỏ dầu, nước ép thảo mộc hay thuốc nhỏ tai</strong> khi chưa được bác sĩ soi màng nhĩ; cho trẻ bú hoặc uống ở tư thế đầu cao, tránh bú bình nằm ngửa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao người bị viêm tai giữa thường biếng ăn và ngại nhai?</h2>
+    <p>Tai giữa nối thông với vùng mũi họng qua vòi nhĩ (vòi Eustachian). Khi viêm tai giữa, dịch viêm ứ đọng sau màng nhĩ làm tăng áp lực trong hòm nhĩ. Động tác nhai thức ăn dai cứng, nuốt miếng lớn hoặc mút bình sữa quá mạnh trong tư thế nằm ngửa làm thay đổi áp lực vòi nhĩ và khuếch đại cảm giác đau tai. Đồng thời, sốt làm tăng nhu cầu dịch và năng lượng nền nhưng lại làm giảm cảm giác thèm ăn tạm thời. Do đó, giữ đủ nước luôn là ưu tiên số một trong 24–48 giờ đầu.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong giai đoạn đau tai</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món mềm, ít phải nhai mạnh, dễ tiêu và quen vị với trẻ hoặc người lớn bệnh như <a href="/mon-an/chao-ga">cháo gà</a> ninh nhừ, <a href="/mon-an/chao-ca-loc">cháo cá lóc</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/sua-chua">sữa chua</a>, <a href="/thuc-pham/chuoi">chuối</a> chín hoặc <a href="/thuc-pham/du-du">đu đủ</a> chín nghiền. Với trẻ đang bú mẹ, tiếp tục cho bú mẹ thường xuyên hơn theo nhu cầu (sữa mẹ vừa bù dịch vừa cung cấp kháng thể bảo vệ).</li>
+      <li><strong>Cần hạn chế:</strong> Thực phẩm dai, cứng phải dùng lực hàm nhiều (thịt nướng dai, gân, đồ chiên cứng, kẹo dẻo, hạt cứng); nước ngọt có gas, trà sữa hoặc đồ ăn vặt nhiều đường dễ gây no ảo mà ít dưỡng chất; đồ quá cay nóng làm khó chịu vùng mũi họng.</li>
+      <li><strong>Cảnh báo về tư thế ăn uống ở trẻ nhỏ:</strong> Không để trẻ nằm ngửa tự cầm bình bú sữa vì sữa dễ chảy ngược vào lỗ vòi nhĩ, làm tăng đau và tăng nguy cơ tái phát viêm tai giữa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước và chia bữa tham khảo</h2>
+    <ul>
+      <li><strong>Chia nhỏ bữa:</strong> Chuyển sang <strong>5–6 cữ nhỏ/ngày</strong> thay vì 3 bữa chính lớn; mỗi lần chỉ cần vài thìa cháo đặc dinh dưỡng hoặc 100–150 ml sữa/nước canh, ăn bù dần khi cơn đau và sốt đã dịu nhờ thuốc giảm đau đúng liều.</li>
+      <li><strong>Theo dõi đủ dịch:</strong> Với trẻ nhỏ, đảm bảo trẻ đi tiểu đều (ít nhất 4–6 lần/ngày hoặc tã ướt đều, nước tiểu vàng nhạt). Với người lớn khỏe mạnh, uống khoảng <strong>1,8–2 lít dịch/ngày</strong>; người có bệnh tim hoặc thận cần tuân theo mức dịch bác sĩ chỉ định. Tham khảo thêm <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Đạm phục hồi:</strong> Duy trì nguồn đạm mềm ở mỗi bữa (trứng, cá gỡ kỹ xương, thịt băm nhuyễn, đậu phụ, sữa) để hỗ trợ đáp ứng miễn dịch và tránh sụt cân sau đợt bệnh.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày mềm dịu khi đang viêm tai giữa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý cho trẻ ăn dặm / trẻ nhỏ</th>
+            <th>Gợi ý cho người lớn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 chén nhỏ <a href="/mon-an/chao-ga">cháo gà</a> xay/băm nhuyễn + 1 thìa cà phê dầu ăn</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nóng vừa hoặc <a href="/mon-an/pho-ga">phở gà</a> mềm</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1/2 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> hoặc 100–150 ml sữa (uống tư thế ngồi cao)</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> + nửa quả <a href="/thuc-pham/chuoi">chuối</a> chín</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cháo/cơm nát + <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm + <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, 100 g <a href="/thuc-pham/ca-basa">cá basa</a> hấp, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>Vài miếng <a href="/thuc-pham/du-du">đu đủ</a> chín mềm hoặc nước lọc từng ngụm</td>
+            <td>1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> ấm hoặc 1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> mềm</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 chén nhỏ <a href="/mon-an/chao-ca-loc">cháo cá lóc</a> gỡ sạch xương + rau băm mềm</td>
+            <td>2/3 bát cơm mềm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu trẻ ăn kém kéo dài sau khi hết ốm, xem thêm <a href="/kien-thuc-dinh-duong/tre-an-chon-loc-va-cach-mo-rong-thuc-pham">Trẻ ăn chọn lọc và cách mở rộng thực phẩm</a> hoặc <a href="/kien-thuc-dinh-duong/dinh-duong-tre-em">Dinh dưỡng trẻ em</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý chăm sóc an toàn và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Cho người bệnh uống thuốc giảm đau/hạ sốt (paracetamol hoặc ibuprofen theo đúng tuổi và cân nặng) theo hướng dẫn bác sĩ khoảng 30 phút trước bữa ăn nếu đau tai làm khó ăn uống.</li>
+      <li>Nếu bác sĩ kê kháng sinh, hãy cho uống đủ liều và đủ ngày (không tự ngừng khi thấy hết sốt); tuyệt đối không dùng các mẹo dân gian như thổi bột, nhỏ nước tỏi hay dầu vào tai.</li>
+      <li>Giữ môi trường hoàn toàn không khói thuốc lá và tiêm chủng đầy đủ (phế cầu, cúm) giúp giảm đáng kể nguy cơ viêm tai giữa tái phát ở trẻ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Trẻ dưới 6 tháng tuổi có sốt hoặc nghi đau tai; sưng đỏ, đau ấn vùng xương sau tai hoặc vành tai bị đẩy vểnh ra trước (nguy cơ viêm xương chũm); sốt cao kéo dài không hạ, đau tai tăng dữ dội; chảy mủ hoặc dịch lẫn máu từ tai; trẻ lừ đừ, bỏ uống hoàn toàn, nôn liên tục, cổ cứng hoặc dấu hiệu mất nước rõ.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AAP Clinical Practice Guideline (Diagnosis and Management of Acute Otitis Media), NICE NG91 (Otitis media acute: antimicrobial prescribing), WHO (Childhood Ear Care) và Hướng dẫn chẩn đoán, điều trị Viêm tai giữa của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

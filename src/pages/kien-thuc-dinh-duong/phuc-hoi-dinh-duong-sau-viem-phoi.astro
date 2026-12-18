@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['phuc-hoi-dinh-duong-sau-viem-phoi'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["phuc-hoi-dinh-duong-sau-viem-phoi"];
+if (!art) throw new Error("Article not found: phuc-hoi-dinh-duong-sau-viem-phoi");
 ---
-<ArticleLayout article={article}>
-<p>Sau viêm phổi, mệt và chán ăn có thể kéo dài. Mục tiêu là ăn đủ từng bước và theo dõi tiến triển.</p><ul><li>Chia 4–6 bữa nhỏ, mỗi bữa có nguồn đạm và món giàu năng lượng phù hợp.</li><li>Đánh giá nuốt nếu ho sặc, giọng ướt hoặc viêm phổi tái diễn khi ăn.</li><li>Sốt trở lại, khó thở tăng, lú lẫn, tím môi hoặc không uống được cần khám ngay.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Sau 10 ngày điều trị viêm phổi tại bệnh viện và được xuất viện về nhà, bà Hoa (68 tuổi) đã hết sốt nhưng vẫn mệt rã rời, ăn chỉ được lưng bát cơm là thấy chán và yếu chân khi đứng dậy. Nhiều gia đình nghĩ rằng hết sốt là đã khỏi hẳn và chỉ cần cho ăn cháo trắng cho “nhẹ bụng”, nhưng thực tế <strong>giai đoạn phục hồi sau viêm phổi thường kéo dài 4–8 tuần</strong>. Nếu không bù lại năng lượng và chất đạm bị tiêu hao, người bệnh (đặc biệt là người cao tuổi) rất dễ mất cơ, suy nhược kéo dài và tái nhập viện.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Cơn viêm phổi, sốt và nằm nghỉ kéo dài làm tiêu hao mạnh năng lượng và khối cơ; mục tiêu sau xuất viện là <strong>tăng dần lượng ăn qua 4–6 bữa nhỏ giàu đạm, mềm dễ tiêu</strong> thay vì ép ăn một bữa thật no.</li>
+        <li>Uống đủ nước theo bệnh nền giúp làm loãng đờm tồn dư và phục hồi thể lực; theo dõi cân nặng mỗi tuần để phát hiện sớm sụt cân kéo dài.</li>
+        <li><strong>Đặc biệt cảnh giác rối loạn nuốt:</strong> Nếu người bệnh ho sặc khi uống nước/ăn, giọng khàn ướt sau nuốt hoặc từng bị viêm phổi tái diễn nhiều lần, cần được bác sĩ đánh giá chức năng nuốt sớm để phòng viêm phổi hít.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao sau viêm phổi cơ thể mệt kéo dài và cần ưu tiên chất đạm?</h2>
+    <p>Trong đợt viêm phổi cấp, phản ứng viêm toàn thân, sốt và công thở tăng cao khiến tốc độ dị hóa (phân giải cơ bắp để lấy axit amin cho hệ miễn dịch) tăng vọt. Chỉ 7–10 ngày nằm giường kèm ăn uống kém có thể khiến người lớn tuổi mất đi một lượng đáng kể khối cơ tứ chi và cơ hô hấp. Theo khuyến nghị dinh dưỡng lâm sàng của <strong>ESPEN</strong> cho người bệnh sau nhiễm trùng cấp và người cao tuổi, việc cung cấp đủ đạm chất lượng cao kết hợp phục hồi vận động nhẹ nhàng (tập thở, đi lại tăng dần trong nhà) giúp tái tạo khối cơ, củng cố miễn dịch và giảm nguy cơ tái phát.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong giai đoạn hồi phục</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (mềm, giàu đạm và đậm đặc năng lượng):</strong> Nguồn đạm dễ hấp thu trong từng bữa như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a> hầm mềm, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> băm, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; các món ấm dễ ăn khi còn mệt như <a href="/mon-an/chao-ga">cháo gà</a> nấu đặc, <a href="/mon-an/chao-ca-loc">cháo cá lóc</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>; rau củ và trái cây giàu vitamin C, A, kali như <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>.</li>
+      <li><strong>Tăng cường năng lượng khéo léo nếu người bệnh ăn ít:</strong> Không để người bệnh chỉ ăn cháo trắng với muối/nước mắm loãng; hãy bổ sung thịt/cá băm, trứng đánh tan, đậu phụ nghiền và thêm 1 thìa cà phê dầu thực vật (<a href="/thuc-pham/dau-o-liu">dầu ô liu</a>/dầu ăn) vào mỗi bát cháo hoặc súp; có thể trao đổi bác sĩ về sữa dinh dưỡng y học đường uống (ONS) nếu lượng ăn hằng ngày chưa đạt 50–75% nhu cầu.</li>
+      <li><strong>Cần hạn chế:</strong> Thức ăn quá nhiều dầu mỡ chiên rán khó tiêu, đồ ngọt rỗng năng lượng (nước ngọt có gas gây đầy bụng, bánh kẹo ngọt làm ngang dạ trước bữa chính), thức ăn quá mặn (nhất là nếu có tăng huyết áp, suy tim hoặc đang dùng corticoid), rượu bia và tuyệt đối tránh khói thuốc lá.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần đạm, năng lượng và nước tham khảo để phục hồi</h2>
+    <ul>
+      <li><strong>Chất đạm:</strong> Khoảng <strong>1,2–1,5 g đạm/kg cân nặng/ngày</strong> (phân bố đều 20–25 g đạm mỗi bữa chính và 8–10 g mỗi bữa phụ; cá thể hóa nếu có bệnh thận mạn chưa lọc máu). Ước lượng nhanh bằng <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và tầm soát nguy cơ tại <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Năng lượng:</strong> Khoảng <strong>30–35 kcal/kg/ngày</strong> chia thành <strong>4–6 bữa nhỏ</strong> (3 bữa chính vừa phải + 2–3 bữa phụ giàu đạm) giúp giảm cảm giác mệt khi nhai.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–2 lít/ngày</strong> (trừ khi bác sĩ giới hạn dịch do suy tim hoặc suy thận), uống rải đều giữa các bữa để làm loãng dịch tiết phế quản. Tra cứu tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày phục hồi sức lực sau viêm phổi</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn đậm đặc dinh dưỡng</th>
+            <th>Mục tiêu phục hồi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu đặc + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> + 1 thìa cà phê dầu ăn</td>
+            <td>Cung cấp ~22–25 g đạm và năng lượng dễ tiêu ngay buổi sáng</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> + nửa quả <a href="/thuc-pham/chuoi">chuối</a> chín hoặc 1 ly sữa dinh dưỡng</td>
+            <td>Hỗ trợ phục hồi hệ vi sinh đường ruột sau đợt dùng kháng sinh</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>3/4–1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, 100 g <a href="/thuc-pham/ca-hoi">cá hồi</a> hoặc <a href="/thuc-pham/ca-basa">cá basa</a> hấp, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Bổ sung omega-3, đạm mềm và tiền vitamin A</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> ấm + vài miếng <a href="/thuc-pham/du-du">đu đủ</a> hoặc 1 quả <a href="/thuc-pham/cam">cam</a></td>
+            <td>Bù vitamin C, nước và đạm nhẹ giữa chiều</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>3/4 bát cơm mềm, 90 g <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> rim mềm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Đủ đạm bảo vệ cơ qua đêm, dễ tiêu trước khi ngủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu người bệnh còn khó thở lúc ăn hoặc nghi có vấn đề nuốt, xem thêm <a href="/kien-thuc-dinh-duong/kho-tho-khi-an-chia-bua-va-tu-the">Khó thở khi ăn: chia bữa và tư thế an toàn</a> và <a href="/kien-thuc-dinh-duong/roi-loan-nuot-dysphagia">Rối loạn nuốt (dysphagia)</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý theo dõi tại nhà và dấu hiệu tái phát cần đi khám ngay</h2>
+    <ul>
+      <li>Uống đủ liều kháng sinh theo toa bác sĩ (không tự ngưng sớm khi mới đỡ sốt); giữ tư thế ngồi thẳng 90 độ khi ăn uống và ngồi nghỉ thêm 30 phút sau bữa để phòng trào ngược, hít sặc.</li>
+      <li>Trao đổi với bác sĩ về lịch tiêm phòng cúm hằng năm và vắc xin phế cầu sau khi hồi phục để giảm nguy cơ tái mắc viêm phổi.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sốt quay trở lại hoặc ớn lạnh; khó thở tăng lên, thở nhanh, đau tức ngực khi hít sâu; ho ra máu hoặc đờm đặc tăng nhiều; lú lẫn, nói lẫn, ngủ gà hoặc mệt lả bất thường (rất hay gặp ở người cao tuổi khi nhiễm trùng tái nặng hoặc thiếu oxy); môi/đầu ngón tay tím tái; hoặc nôn ói, không uống được nước, ho sặc nặng mỗi khi ăn uống.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Guidelines on Clinical Nutrition (Hospitalized &amp; Geriatric Patients), NICE NG138 / British Thoracic Society (Community-Acquired Pneumonia Guidelines), NHS (Recovering from pneumonia) và Hướng dẫn chẩn đoán, điều trị Viêm phổi của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

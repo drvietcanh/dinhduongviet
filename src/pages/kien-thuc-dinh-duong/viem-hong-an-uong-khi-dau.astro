@@ -1,16 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['viem-hong-an-uong-khi-dau'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["viem-hong-an-uong-khi-dau"];
+if (!art) throw new Error("Article not found: viem-hong-an-uong-khi-dau");
 ---
 
-<ArticleLayout article={article}>
-<p>Đau họng thường tự cải thiện. Uống đủ theo khả năng, chọn món mềm/mát hoặc ấm vừa và tránh khói thuốc giúp dễ chịu hơn.</p>
-  <h2>Món dễ dùng</h2>
-  <ul>
-    <li>Cháo, súp, sữa chua, trứng mềm, mì/bún mềm và nước lọc; chia nhỏ nếu nuốt đau.</li>
-    <li>Tránh đồ quá nóng, cay hoặc cứng nếu làm tăng đau; không ép trẻ ăn khi đang khó chịu.</li>
-  </ul>
-  <h2>Khi cần khám</h2>
-  <p>Khó thở, không nuốt được nước bọt, mất nước, đau nặng một bên, sốt kéo dài hoặc triệu chứng không cải thiện cần được đánh giá. Không tự dùng kháng sinh.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Mỗi khi trở trời, chị Lan (34 tuổi) hoặc bé nhà chị bắt đầu rát cổ họng, nuốt nước bọt thấy vướng và ngại ăn cơm. Nhiều gia đình vội kiêng đủ thứ món hoặc mua ngay kháng sinh về uống, trong khi phần lớn cơn đau họng cấp do virus và tự cải thiện sau vài ngày nếu chăm sóc đúng cách. Điều quan trọng nhất lúc này là giữ cổ họng đủ ẩm, đảm bảo nước và năng lượng bằng những món mềm dễ nuốt.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Phần lớn đau họng cấp do virus và tự lui trong 5–7 ngày; dinh dưỡng giúp giảm cọ xát niêm mạc, giữ đủ nước và năng lượng chứ không thay thế khám bệnh khi có dấu hiệu nặng.</li>
+        <li>Ưu tiên món <strong>mềm, trơn, ấm vừa hoặc mát nhẹ</strong> như cháo, súp, sữa chua, trứng mềm; chia nhỏ bữa nếu nuốt đau.</li>
+        <li><strong>Không tự ý mua kháng sinh</strong>; tuyệt đối <strong>không dùng mật ong cho trẻ dưới 12 tháng tuổi</strong> vì nguy cơ ngộ độc botulinum.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao cách chọn món ảnh hưởng đến cảm giác đau họng?</h2>
+    <p>Khi niêm mạc hầu họng đang sung huyết và phù nề, thức ăn khô cứng, sắc cạnh, quá nóng hoặc nhiều gia vị cay mặn sẽ cọ xát trực tiếp vào vùng viêm, làm tăng cảm giác bỏng rát và kích thích ho. Ngược lại, nước ấm vừa hoặc đồ ăn mềm mát giúp làm dịu bề mặt niêm mạc, giảm khô rát và hỗ trợ loãng dịch tiết. Với trẻ nhỏ và người lớn tuổi, đau khi nuốt dễ dẫn đến bỏ ăn, uống ít và nhanh mất nước nếu không chuyển sớm sang kết cấu mềm mượt.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi đau họng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món mềm, ẩm, dễ trượt qua họng như <a href="/mon-an/chao-ga">cháo gà</a> nấu loãng, <a href="/mon-an/chao-ca-loc">cháo cá lóc</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/sua-chua">sữa chua</a> không quá lạnh, <a href="/thuc-pham/chuoi">chuối</a> chín nghiền hoặc <a href="/thuc-pham/du-du">đu đủ</a> chín. Nước lọc ấm, nước canh nhạt hoặc nước trà gừng loãng ấm vừa giúp giữ ẩm họng liên tục; người lớn và trẻ từ 1 tuổi trở lên có thể dùng 1 thìa cà phê <a href="/thuc-pham/mat-ong">mật ong</a> pha nước ấm để dịu ho.</li>
+      <li><strong>Cần hạn chế:</strong> Món chiên giòn, bánh quy khô, các loại hạt cứng dễ làm trầy niêm mạc họng; đồ ăn quá nóng bốc khói, quá cay (ớt, tiêu nhiều), quá chua hoặc quá mặn; rượu bia, đồ uống có gas và hoàn toàn tránh khói thuốc lá (kể cả hút thuốc thụ động).</li>
+      <li><strong>Lưu ý không kiêng quá mức:</strong> Không cần kiêng thịt, cá hay trứng khi đau họng vì cơ thể vẫn cần chất đạm để phục hồi niêm mạc; chỉ cần băm nhỏ, hầm nhừ hoặc hấp mềm để dễ nuốt.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước và bữa ăn tham khảo</h2>
+    <ul>
+      <li><strong>Tổng lượng dịch:</strong> Người trưởng thành khỏe mạnh khoảng <strong>1,8–2,2 lít/ngày</strong> (tính cả nước lọc, canh, súp, sữa), uống từng ngụm nhỏ rải đều trong ngày; người bệnh suy tim hoặc bệnh thận mạn cần tuân thủ giới hạn dịch của bác sĩ. Ước lượng nhanh tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Nhịp bữa ăn:</strong> Chia <strong>4–5 bữa nhỏ/ngày</strong> thay vì ép ăn một bữa cơm lớn. Mỗi bữa nên có đủ 1 phần đạm mềm (50–70 g thịt băm/cá nạc hoặc 1 quả trứng/1 bìa đậu phụ) và tinh bột dễ nuốt để tránh tụt sức.</li>
+      <li><strong>Với trẻ nhỏ:</strong> Không ép trẻ ăn hết bát khi đang đau rát; ưu tiên theo dõi số lần đi tiểu (nước tiểu vàng nhạt là dấu hiệu đủ nước) và kiểm tra nhu cầu nền tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày dịu họng, dễ nuốt</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn</th>
+            <th>Lưu ý nhiệt độ &amp; kết cấu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> xé sợi nhuyễn, hành lá ít</td>
+            <td>Để nguội bớt còn ấm vừa, không rắc nhiều tiêu</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường + nửa quả <a href="/thuc-pham/chuoi">chuối</a> chín mềm</td>
+            <td>Mát nhẹ giúp dịu rát, không dùng quá buốt nếu dễ ho</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>2/3 bát <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, 1 bìa <a href="/thuc-pham/dau-phu">đậu phụ</a> sốt nhạt, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Nêm nhạt, chan thêm canh để nuốt trơn hơn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm hoặc 1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> ấm</td>
+            <td>Bổ sung đạm nhẹ bụng nếu bữa chính ăn ít</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát <a href="/mon-an/chao-ca-loc">cháo cá lóc</a> gỡ kỹ xương + rau băm mềm, tráng miệng <a href="/thuc-pham/du-du">đu đủ</a> chín</td>
+            <td>Ăn xong trước giờ ngủ ít nhất 2 giờ để tránh trào ngược làm rát họng</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu đau họng tái phát nhiều đợt trong năm, xem thêm <a href="/kien-thuc-dinh-duong/viem-hong-amidan-tai-phat">Viêm họng amidan tái phát</a> hoặc <a href="/kien-thuc-dinh-duong/trao-nguoc-thanh-quan-an-uong-giam-kich-ung">Trào ngược thanh quản và ăn uống giảm kích ứng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo dễ chịu tại nhà và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Súc họng bằng nước muối sinh lý 0,9% ấm 2–3 lần/ngày (ở người lớn và trẻ đã biết súc họng không nuốt); giữ ấm vùng cổ và hạn chế nói to kéo dài.</li>
+      <li>Nếu dùng thuốc giảm đau, hạ sốt (như paracetamol), hãy dùng đúng liều theo cân nặng và hướng dẫn của bác sĩ/dược sĩ để người bệnh có thể uống nước và ăn uống thoải mái hơn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Khó thở, thở rít, khàn tiếng nặng dần; không nuốt được nước bọt hoặc chảy dãi nhiều; há miệng khó hoặc đau lệch dữ dội một bên họng; sốt cao kéo dài không hạ, phát ban toàn thân; dấu hiệu mất nước (khô môi, tiểu rất ít, trẻ lừ đừ); hoặc đau họng kéo dài trên 7 ngày không thuyên giảm.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NICE NG84 (Sore throat acute: antimicrobial prescribing), CDC (Sore Throat &amp; Appropriate Antibiotic Use), NHS (Sore throat self-care guidance) và Hướng dẫn chẩn đoán, điều trị bệnh Tai Mũi Họng của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

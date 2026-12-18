@@ -1,17 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['viem-mui-di-ung-an-uong-khi-nghet-mui'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["viem-mui-di-ung-an-uong-khi-nghet-mui"];
+if (!art) throw new Error("Article not found: viem-mui-di-ung-an-uong-khi-nghet-mui");
 ---
 
-<ArticleLayout article={article}>
-<p>Viêm mũi dị ứng chủ yếu cần tránh tác nhân, rửa mũi và dùng thuốc theo kế hoạch chuyên môn; không có một nhóm thực phẩm nào chữa khỏi bệnh. Ăn uống chỉ hỗ trợ cảm giác dễ chịu và đủ nước.</p>
-  <h2>Thói quen có thể giúp dễ chịu hơn</h2>
-  <ul>
-    <li>Uống đều theo khát và tình trạng tim, thận; súp hoặc món có nước cũng góp phần vào tổng dịch.</li>
-    <li>Chọn món ấm, mềm nếu họng khô; tránh món từng gây ngứa miệng, khò khè hoặc phản ứng dị ứng rõ ràng.</li>
-    <li>Không tự loại bỏ sữa, trứng, hải sản hay nhiều nhóm thực phẩm chỉ vì nghẹt mũi nếu chưa có đánh giá dị ứng.</li>
-    <li>Giảm khói thuốc, bụi và mùi kích thích; thuốc xịt hoặc kháng histamine dùng đúng hướng dẫn.</li>
-  </ul>
-  <p>Khó thở, sưng môi/lưỡi, sốt kéo dài, đau mặt một bên hoặc triệu chứng ảnh hưởng giấc ngủ cần được khám; không tự tăng liều thuốc.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Minh (29 tuổi) sáng nào thức dậy cũng hắt hơi từng tràng, chảy mũi trong và nghẹt mũi cả buổi làm việc. Nghe lời khuyên truyền miệng, anh bỏ hẳn sữa, trứng, tôm cua và cả thịt gà suốt hai tháng nhưng mũi vẫn nghẹt mỗi khi vào phòng điều hòa bụi bặm, còn cân nặng thì sụt và người luôn mệt mỏi. Thực tế, <strong>viêm mũi dị ứng chủ yếu khởi phát từ dị nguyên đường thở</strong> (bụi nhà, mạt nhà, phấn hoa, lông thú), không phải do đồ ăn thông thường.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Không có thực phẩm hay thực đơn nào chữa khỏi viêm mũi dị ứng; trụ cột điều trị vẫn là tránh dị nguyên hô hấp, rửa mũi nước muối sinh lý và dùng thuốc xịt mũi/kháng histamine theo chỉ định bác sĩ.</li>
+        <li>Ăn uống đóng vai trò hỗ trợ: <strong>uống đủ nước giúp loãng dịch mũi</strong>, chọn món ấm mềm khi khô rát họng do thở miệng và duy trì chế độ ăn cân bằng chống viêm nền.</li>
+        <li><strong>Không tự ý kiêng đồng loạt sữa, trứng, hải sản</strong> nếu chưa được bác sĩ dị ứng xác nhận có dị ứng thực phẩm đi kèm.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao dinh dưỡng liên quan đến cảm giác nghẹt mũi nhưng không thay thế thuốc?</h2>
+    <p>Trong viêm mũi dị ứng, hệ miễn dịch giải phóng histamine và các chất trung gian gây viêm tại niêm mạc mũi khi tiếp xúc dị nguyên đường thở, dẫn đến phù nề cuốn mũi, tăng tiết dịch và nghẹt mũi. Khi mũi bị tắc, người bệnh thường phải thở bằng miệng (đặc biệt lúc ngủ), làm khô họng và giảm khứu giác khiến ăn kém ngon. Uống đủ nước và dùng các món ấm có hơi nước (cháo, phở, canh nóng) có thể tạo cảm giác dễ chịu tạm thời và làm loãng dịch tiết. Một tỷ lệ nhỏ người dị ứng phấn hoa có thể gặp <em>hội chứng dị ứng miệng (OAS)</em> gây ngứa nhẹ môi hoặc vòm họng khi ăn một số trái cây/hạt sống do phản ứng chéo — trường hợp này cần phân biệt rõ thay vì kiêng cữ lan rộng.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi đang nghẹt mũi</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm giàu chất chống oxy hóa và omega-3 hỗ trợ kiểm soát phản ứng viêm nền như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, rau xanh đậm, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; các món ấm dễ ăn khi khô họng như <a href="/mon-an/pho-ga">phở gà</a> ít béo, <a href="/mon-an/chao-ga">cháo gà</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Món ăn hoặc đồ uống đã từng gây ngứa miệng, nổi mề đay, khò khè rõ ràng ở chính bạn; rượu bia (có thể làm giãn mạch niêm mạc mũi và tăng nghẹt mũi ở nhiều người); thực phẩm siêu chế biến nhiều đường và chất béo bão hòa; đồ ăn quá cay nếu khiến chảy mũi ồ ạt gây khó chịu.</li>
+      <li><strong>Điều cần tránh làm sai:</strong> Không cắt bỏ sữa bò, trứng hay hải sản chỉ vì tin rằng chúng “tạo đờm” — bằng chứng lâm sàng cho thấy sữa không làm tăng tiết chất nhầy đường thở ở người không dị ứng đạm sữa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước và dinh dưỡng tham khảo hằng ngày</h2>
+    <ul>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,8–2,2 lít/ngày</strong> (hoặc ~30–35 ml/kg cân nặng ở người khỏe mạnh), ưu tiên nước lọc ấm, nước canh nhạt, trà thảo mộc không đường; người bệnh tim mạch hoặc thận cần tuân thủ lượng dịch bác sĩ dặn. Tra nhanh tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Cá giàu omega-3:</strong> Duy trì <strong>2–3 bữa cá/tuần</strong> (mỗi bữa khoảng 100–120 g thịt cá) kết hợp ít nhất <strong>300–400 g rau củ và 200 g trái cây tươi/ngày</strong> để cung cấp vitamin C, folate và polyphenol.</li>
+      <li><strong>Ghi nhật ký triệu chứng:</strong> Nếu nghi ngờ món ăn nào đó gây ngứa miệng hoặc tăng nghẹt mũi, hãy ghi chép trong 7–14 ngày bằng <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> để trao đổi với bác sĩ chuyên khoa dị ứng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nhẹ mũi, dễ chịu</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn</th>
+            <th>Mục tiêu hỗ trợ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít váng mỡ, nhiều hành lá và rau thơm</td>
+            <td>Hơi ấm giúp dễ chịu khoang mũi, cung cấp đủ nước và đạm nhẹ</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả <a href="/thuc-pham/cam">cam</a> tươi hoặc 1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường</td>
+            <td>Bổ sung vitamin C hoặc lợi khuẩn đường ruột (nếu không dị ứng)</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a>, 100 g <a href="/thuc-pham/ca-thu">cá thu</a> sốt cà chua nhạt, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, rau luộc</td>
+            <td>Bổ sung omega-3, đủ đạm và rau củ cân bằng</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 củ nhỏ <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 ly nước ấm</td>
+            <td>Giữ ẩm cổ họng, tránh ăn vặt nhiều đường tinh luyện</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp, canh bí xanh nấu tôm (nếu không dị ứng tôm)</td>
+            <td>Nhẹ bụng buổi tối giúp ngủ sâu hơn, giảm trào ngược kích thích họng</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm cách phân biệt bệnh tại <a href="/kien-thuc-dinh-duong/viem-mui-di-ung-va-viem-xoang-khac-nhau">Viêm mũi dị ứng và viêm xoang khác nhau thế nào</a> và <a href="/kien-thuc-dinh-duong/hoi-chung-di-ung-mieng-phan-hoa-thuc-pham">Hội chứng dị ứng miệng phấn hoa – thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo sinh hoạt tại nhà và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Rửa mũi bằng dung dịch nước muối sinh lý đẳng trương bằng bình rửa sạch, sử dụng nước vô khuẩn hoặc nước đun sôi để nguội; vệ sinh chăn ga gối bằng nước nóng định kỳ và tránh khói thuốc, hương liệu nồng.</li>
+      <li>Dùng thuốc xịt mũi corticoid hoặc thuốc kháng histamine đúng liều, đúng kỹ thuật xịt theo toa; không lạm dụng thuốc xịt co mạch quá 3–5 ngày liên tiếp vì dễ gây nghẹt mũi dội ngược.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sưng môi, lưỡi, mi mắt hoặc nổi mày đay lan nhanh sau ăn; khó thở, khò khè hoặc nặng ngực (cần loại trừ hen suyễn kèm theo hoặc phản vệ); sốt kéo dài, dịch mũi đục hôi kèm đau nhức mặt một bên; chảy máu mũi tái diễn một bên; hoặc nghẹt mũi làm rối loạn giấc ngủ kéo dài.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ARIA Guidelines (Allergic Rhinitis and its Impact on Asthma), AAAAI (Allergic Rhinitis &amp; Pollen Food Allergy Syndrome), NHS (Allergic Rhinitis) và Hướng dẫn chẩn đoán, điều trị Viêm mũi dị ứng của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

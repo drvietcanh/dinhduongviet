@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['vay-nen-an-uong-va-kiem-soat-can-nang'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["vay-nen-an-uong-va-kiem-soat-can-nang"];
+if (!art) throw new Error("Article not found: vay-nen-an-uong-va-kiem-soat-can-nang");
 ---
-<ArticleLayout article={article}>
-<p>Vảy nến là bệnh viêm mạn tính cần điều trị da liễu. Ăn uống chỉ hỗ trợ sức khỏe và bệnh kèm.</p><ul><li>Ưu tiên rau, đậu, cá, ngũ cốc nguyên hạt và chất béo không bão hòa.</li><li>Nếu thừa cân, giảm cân từ từ cùng chuyên gia có thể hỗ trợ đáp ứng điều trị.</li><li>Không tự kiêng gluten hoặc dùng thảo dược nếu chưa đánh giá bệnh celiac, tương tác thuốc và dinh dưỡng.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Dũng (41 tuổi) sống chung với bệnh vảy nến mảng ở khuỷu tay và da đầu suốt 5 năm. Hai năm gần đây, công việc áp lực khiến anh tăng thêm 9 kg (vòng bụng 98 cm) và thường uống bia tiếp khách mỗi cuối tuần; các mảng vảy nến dày hơn và đáp ứng chậm hơn với thuốc bôi. Khi đến khám Da liễu, bác sĩ giải thích rằng <strong>mô mỡ thừa và rượu bia chính là “nhiên liệu” nuôi tình trạng viêm hệ thống trong bệnh vảy nến</strong> — kiểm soát cân nặng khoa học cùng chế độ ăn lành mạnh sẽ giúp thuốc điều trị phát huy hiệu quả rõ rệt hơn.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Vảy nến là bệnh viêm mạn tính qua trung gian miễn dịch; dinh dưỡng giúp giảm viêm nền và bảo vệ tim mạch – chuyển hóa nhưng <strong>không thay thế thuốc bôi, quang trị liệu hay thuốc toàn thân/sinh học</strong> của bác sĩ Da liễu.</li>
+        <li>Bằng chứng mạnh nhất từ <strong>Hội đồng Y khoa Quỹ Vảy nến Quốc gia Hoa Kỳ (NPF)</strong> cho thấy <strong>giảm cân bền vững ở người thừa cân, béo phì giúp giảm độ nặng tổn thương da và tăng hiệu quả thuốc điều trị</strong>.</li>
+        <li>Ưu tiên mô hình ăn giàu rau xanh, đậu, cá béo, ngũ cốc nguyên hạt, dầu thực vật lành mạnh; <strong>hạn chế tối đa rượu bia</strong> và không tự ý kiêng gluten nếu không được chẩn đoán bệnh celiac.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao cân nặng và chế độ ăn tác động trực tiếp đến bệnh vảy nến?</h2>
+    <p>Vảy nến không chỉ là vấn đề ngoài da mà là tình trạng viêm mạn tính toàn thân, đi kèm nguy cơ cao hơn về hội chứng chuyển hóa, tăng huyết áp, đái tháo đường type 2, gan nhiễm mỡ và bệnh tim mạch. Mô mỡ nội tạng tiết ra nhiều cytokine tiền viêm (như TNF-alpha, IL-6), làm khuếch đại vòng xoáy viêm ở da và khớp, đồng thời làm giảm đáp ứng với nhiều thuốc điều trị vảy nến. Các thử nghiệm lâm sàng ngẫu nhiên cho thấy giảm 5–10% cân nặng một cách an toàn ở người bệnh vảy nến thừa cân có thể cải thiện đáng kể chỉ số độ nặng PASI và chất lượng sống.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế cho người bệnh vảy nến</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (mô hình chống viêm kiểu Địa Trung Hải Việt hóa):</strong> Cá giàu omega-3 như <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>; đạm thực vật và đạm nạc như <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh">đậu xanh</a>, <a href="/thuc-pham/dau-den">đậu đen</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>; rau xanh đậm, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, trái cây nguyên quả (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/buoi">bưởi</a>); chất béo không bão hòa như <a href="/thuc-pham/dau-o-liu">dầu ô liu</a>, <a href="/thuc-pham/hanh-nhan">hạnh nhân</a>, <a href="/thuc-pham/hat-chia">hạt chia</a>.</li>
+      <li><strong>Cần hạn chế:</strong> <strong>Rượu bia</strong> (kích hoạt đợt bùng phát vảy nến, làm giảm đáp ứng thuốc và cực kỳ nguy hại cho gan nếu bạn đang dùng methotrexate hoặc acitretin); nước ngọt có đường, trà sữa, bánh kẹo ngọt; thịt chế biến sẵn (xúc xích, thịt nguội, ba rọi nhiều mỡ), đồ chiên ngập dầu và đồ ăn quá mặn.</li>
+      <li><strong>Hiểu đúng về gluten và thảo dược:</strong> Theo khuyến nghị của <strong>NPF</strong> và <strong>AAD</strong>, chỉ cần kiêng gluten nếu bạn có chẩn đoán bệnh celiac hoặc xét nghiệm kháng thể nhạy cảm gluten dương tính — không nên tự kiêng cực đoan gây thiếu chất. Tuyệt đối không tự uống thuốc nam/thảo dược không rõ nguồn gốc vì nhiều chế phẩm chứa corticoid trộn lén gây bùng phát vảy nến mụn mủ toàn thân rất nguy hiểm khi ngưng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần kiểm soát cân nặng và chỉ số theo dõi tham khảo</h2>
+    <ul>
+      <li><strong>Kiểm soát năng lượng an toàn:</strong> Nếu BMI &ge;23 kg/m² (hoặc vòng eo nam &ge;90 cm, nữ &ge;80 cm theo chuẩn châu Á), đặt mục tiêu giảm <strong>300–500 kcal/ngày</strong> để giảm đều <strong>0,25–0,5 kg/tuần</strong> — tuyệt đối không nhịn ăn khắc nghiệt. Kiểm tra thể trạng tại <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a> và tính mức năng lượng tại <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a>.</li>
+      <li><strong>Định lượng thực phẩm hằng ngày:</strong> Ít nhất <strong>400 g rau củ và 200 g trái cây nguyên quả/ngày</strong>; <strong>2–3 bữa cá béo/tuần</strong> (~100–120 g/bữa); chất đạm đủ <strong>1,0–1,2 g/kg cân nặng lý tưởng/ngày</strong> để giữ khối cơ khi giảm mỡ; muối dưới <strong>5 g/ngày</strong>.</li>
+      <li><strong>Lưu ý thuốc đang dùng:</strong> Nếu bác sĩ kê <strong>methotrexate</strong>, tuân thủ bổ sung axit folic đúng ngày bác sĩ dặn và kiêng hoàn toàn rượu bia để bảo vệ gan; kiểm tra thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày chống viêm, hỗ trợ kiểm soát cân nặng</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Gợi ý món ăn kiểu Việt</th>
+            <th>Mục tiêu dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ vừa <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc + 1 đĩa nhỏ <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a></td>
+            <td>Giàu chất xơ, no lâu, không tăng đường huyết đột ngột</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường + 1 thìa <a href="/thuc-pham/hat-chia">hạt chia</a> hoặc vài múi <a href="/thuc-pham/buoi">bưởi</a></td>
+            <td>Cung cấp chất béo thực vật tốt và vitamin C</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>2/3 bát <a href="/thuc-pham/com-trang">cơm trắng</a> (hoặc trộn đậu), 100 g <a href="/thuc-pham/ca-thu">cá thu</a> áp chảo ít dầu, 1 đĩa lớn <a href="/thuc-pham/rau-muong">rau muống</a> luộc, canh bí nấu nhạt</td>
+            <td>Bổ sung omega-3 chống viêm, thu gọn tinh bột tinh chế</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả <a href="/thuc-pham/oi">ổi</a> hoặc 1 quả <a href="/thuc-pham/tao">táo</a> nhỏ + 1 nắm nhỏ <a href="/thuc-pham/hanh-nhan">hạnh nhân</a> không muối</td>
+            <td>Tránh ăn vặt bánh ngọt, trà sữa buổi chiều</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1/2–2/3 bát cơm, 90 g <a href="/thuc-pham/uc-ga">ức gà</a> áp chảo hoặc <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> ít dầu</td>
+            <td>Nhẹ năng lượng buổi tối, hỗ trợ giảm mỡ nội tạng bền vững</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chuyên sâu tại <a href="/kien-thuc-dinh-duong/vay-nen-thua-can-dinh-duong-thuc-hanh">Vảy nến thừa cân: dinh dưỡng thực hành</a> và <a href="/kien-thuc-dinh-duong/che-do-an-chong-viem">Chế độ ăn chống viêm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo kết hợp lối sống và dấu hiệu cần đi khám Da liễu ngay</h2>
+    <ul>
+      <li>Kết hợp vận động thể lực vừa phải (đi bộ nhanh, đạp xe, bơi lội 150 phút/tuần), bỏ thuốc lá hoàn toàn, dưỡng ẩm da hằng ngày và khám tầm soát định kỳ huyết áp, mỡ máu, đường huyết mỗi năm.</li>
+      <li>Không tự ý ngừng đột ngột thuốc điều trị toàn thân hoặc thuốc bôi corticoid mạnh mà không trao đổi với bác sĩ Da liễu.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Da đỏ rực, bong vảy lan rộng gần như toàn thân kèm ớn lạnh hoặc sốt (nguy cơ vảy nến đỏ da toàn thân); xuất hiện nhiều mụn mủ đau rát trên nền da đỏ kèm sốt cao, mệt lả (nguy cơ vảy nến mụn mủ toàn thân — cần nhập viện khẩn); tổn thương da chảy dịch mủ, sưng nóng đau nghi nhiễm trùng; hoặc xuất hiện sưng đau khớp ngón tay/chân, đau lưng cứng khớp buổi sáng trên 30 phút (cần tầm soát sớm viêm khớp vảy nến).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> National Psoriasis Foundation (NPF) Medical Board Dietary Recommendations (JAMA Dermatology), AAD-NPF Guidelines of Care for the Management of Psoriasis, NICE CG153 (Psoriasis: assessment and management) và Hướng dẫn chẩn đoán, điều trị bệnh Vảy nến của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

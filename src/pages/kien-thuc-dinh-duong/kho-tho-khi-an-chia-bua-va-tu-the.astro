@@ -1,7 +1,109 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['kho-tho-khi-an-chia-bua-va-tu-the'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["kho-tho-khi-an-chia-bua-va-tu-the"];
+if (!art) throw new Error("Article not found: kho-tho-khi-an-chia-bua-va-tu-the");
 ---
-<ArticleLayout article={article}>
-<p>Người bệnh phổi thường dễ no và mệt khi ăn. Nghỉ trước bữa và chia nhỏ khẩu phần có thể giúp giảm gánh nặng.</p><ul><li>Ngồi thẳng, ăn chậm, miếng nhỏ; nghỉ giữa các miếng và thở theo kỹ thuật đã học.</li><li>Ăn bữa chính lúc còn nhiều năng lượng, tránh món gây đầy hơi nếu thấy làm khó thở hơn.</li><li>Sụt cân liên tục hoặc khó thở cả khi nghỉ cần liên hệ bác sĩ, không tự dùng ống uống bổ sung.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Ông Sơn (69 tuổi, mắc bệnh phổi mạn tính) cứ ngồi vào mâm cơm ăn được 5–6 thìa là bắt đầu thở dốc, ngực tức nặng và phải buông đũa nghỉ. Vì sợ hụt hơi, ông ăn ngày càng ít, chỉ húp ít nước canh cho xong bữa rồi dần sụt cân và yếu sức rõ rệt. <strong>Khó thở khi ăn là rào cản rất phổ biến ở người bệnh COPD, xơ phổi hay suy tim</strong>, nhưng hoàn toàn có thể giảm nhẹ nhờ chiến lược chia nhỏ bữa, chọn tư thế đúng và phối hợp nhịp thở khi nhai nuốt.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ăn bữa lớn khiến dạ dày căng phồng <strong>đẩy cơ hoành lên cao</strong>, đồng thời động tác nhai – nuốt buộc người bệnh tạm nín thở từng nhịp ngắn nên rất dễ hụt hơi.</li>
+        <li>Áp dụng quy tắc <strong>“nghỉ trước ăn – ngồi thẳng lưng – chia 5–6 bữa nhỏ – ăn chậm, thở chúm môi giữa các miếng”</strong> giúp nạp đủ năng lượng mà ít mệt hơn.</li>
+        <li>Ưu tiên bữa chính vào <strong>buổi sáng hoặc trưa khi sức thở tốt nhất</strong>; tránh đồ uống có gas và món dễ sinh hơi; không tự ý dùng ống uống dinh dưỡng hay sữa y học đặc biệt khi chưa trao đổi với bác sĩ (nhất là nếu có đái tháo đường, suy tim, bệnh thận).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao ăn uống lại gây khó thở ở người bệnh phổi mạn?</h2>
+    <p>Cơ hoành là cơ hô hấp chính nằm ngay phía trên dạ dày. Khi bạn ăn một bữa quá no hoặc ăn thức ăn sinh nhiều khí, dạ dày giãn căng sẽ đẩy cơ hoành lên trên, làm thu hẹp không gian nở của hai lá phổi. Ngoài ra, động tác nhai thức ăn dai cứng tiêu tốn thêm oxy, còn lúc nuốt nắp thanh quản phải đóng lại làm gián đoạn nhịp thở trong giây lát. Theo hướng dẫn của <strong>GOLD</strong> và <strong>Hiệp hội Phổi Hoa Kỳ (American Lung Association)</strong>, điều chỉnh cơ học bữa ăn (tư thế, kích thước bữa, độ mềm thực phẩm và nhịp thở) là biện pháp thiết yếu để cắt đứt vòng xoáy “khó thở → ăn ít → suy dinh dưỡng → yếu cơ thở”.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế để dễ thở hơn khi ăn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (mềm, ít tốn sức nhai, gọn thể tích nhưng giàu đạm và năng lượng):</strong> <a href="/mon-an/chao-ga">Cháo gà</a> nấu đặc, <a href="/mon-an/chao-ca-loc">cháo cá lóc</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a> hấp/sốt mềm, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp hoặc ốp la mềm, <a href="/thuc-pham/uc-ga">ức gà</a> băm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/sua-chua">sữa chua</a>, <a href="/thuc-pham/chuoi">chuối</a> chín, <a href="/thuc-pham/du-du">đu đủ</a>. Có thể thêm 1 thìa cà phê <a href="/thuc-pham/dau-o-liu">dầu ô liu</a> hoặc dầu thực vật vào cháo/cơm mềm để tăng calo mà không tăng thể tích dạ dày.</li>
+      <li><strong>Cần hạn chế:</strong> Thức ăn và đồ uống dễ gây đầy hơi chướng bụng (nước ngọt có gas, bia, nhai kẹo cao su, đồ chiên ngập dầu quá béo làm chậm rỗng dạ dày, ăn quá nhiều bắp cải/đậu nguyên vỏ trong một lúc nếu cơ thể bạn hay chướng bụng); thực phẩm quá dai cứng phải nhai lâu (thịt nướng dai, gân, đồ khô cứng); món quá mặn nếu có kèm suy tim hoặc phù chân.</li>
+      <li><strong>Mẹo tách thời điểm uống nước:</strong> Hạn chế uống nhiều nước lọc hoặc húp nhiều nước canh loãng ngay trước và trong bữa ăn vì chất lỏng nhanh làm đầy dạ dày trước khi bạn kịp nạp đủ đạm và calo — hãy uống nước rải đều <strong>giữa các bữa hoặc sau ăn 30 phút</strong> (tuân thủ giới hạn dịch nếu có suy tim/bệnh thận).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần chia bữa, tư thế ngồi và kỹ thuật thở an toàn</h2>
+    <ul>
+      <li><strong>Chia bữa và định lượng:</strong> Chia thành <strong>5–6 bữa nhỏ/ngày</strong> (cách nhau 2,5–3 giờ). Đặt mục tiêu đủ đạm khoảng <strong>1,2–1,5 g/kg cân nặng lý tưởng/ngày</strong> (cá thể hóa nếu có bệnh thận mạn) để bảo vệ cơ hô hấp. Kiểm tra nhu cầu tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và tầm soát sụt cân tại <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Chuẩn bị 15–30 phút trước bữa:</strong> Nghỉ ngơi yên tĩnh, vỗ rung/khạc sạch đờm trước khi ngồi vào bàn; nếu bác sĩ có chỉ định dùng thuốc giãn phế quản tác dụng ngắn trước ăn hoặc đeo gọng oxy liên tục, hãy thực hiện đúng hướng dẫn.</li>
+      <li><strong>Tư thế ăn chuẩn:</strong> Ngồi thẳng lưng 90 độ trên ghế có tựa, hai bàn chân đặt vững trên sàn, cẳng tay tựa nhẹ lên bàn để thả lỏng vai cổ (giúp lồng ngực mở rộng tối đa). Sau khi ăn xong, tiếp tục <strong>ngồi thẳng ít nhất 30–45 phút</strong>, tuyệt đối không nằm ngay.</li>
+      <li><strong>Kỹ thuật ăn kết hợp thở:</strong> Cắt thức ăn thành miếng nhỏ, đặt đũa/thìa xuống giữa các miếng để nhai chậm; thực hành <strong>thở chúm môi</strong> (hít vào bằng mũi 2 giây, chúm môi thổi ra chậm 4 giây) khi thấy hơi thở gấp; tránh vừa ăn vừa nói chuyện.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch chia 6 bữa nhỏ nhẹ bụng, dễ thở trong 1 ngày</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung bữa</th>
+            <th>Gợi ý món ăn mềm, gọn thể tích</th>
+            <th>Lưu ý nhịp thở &amp; dịch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (bữa năng lượng tốt)</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu đặc + 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> + 1 thìa cà phê dầu ăn</td>
+            <td>Ăn lúc sáng còn khỏe, nghỉ giữa chừng nếu mệt</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10h)</td>
+            <td>1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> + nửa quả <a href="/thuc-pham/chuoi">chuối</a> chín mềm</td>
+            <td>Uống nước lọc sau bữa khoảng 30 phút</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12h30)</td>
+            <td>2/3 bát <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, 90 g <a href="/thuc-pham/ca-thu">cá thu</a> sốt nhạt, rau nấu mềm, ít nước canh</td>
+            <td>Ưu tiên ăn phần cá và cơm trước, không húp nhiều nước canh trước bữa</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15h30)</td>
+            <td>1 chén <a href="/thuc-pham/dau-phu">đậu phụ</a> non hấp mềm hoặc 1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> ấm</td>
+            <td>Bổ sung đạm nhanh, ít tốn công nhai</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18h30)</td>
+            <td>2/3 bát cơm mềm, 80 g <a href="/thuc-pham/uc-ga">ức gà</a> băm sốt cà chua, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> đặc</td>
+            <td>Ăn lượng nhẹ hơn bữa trưa để tối dễ thở khi nằm</td>
+          </tr>
+          <tr>
+            <td>Phụ tối sớm (20h30, nếu gầy yếu)</td>
+            <td>1/2 ly sữa ấm hoặc vài miếng <a href="/thuc-pham/du-du">đu đủ</a> chín (cách giờ ngủ ít nhất 1,5–2 giờ)</td>
+            <td>Tránh ăn quá sát giờ ngủ gây trào ngược và chèn cơ hoành</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tham khảo thêm <a href="/kien-thuc-dinh-duong/copd-kho-mieng-oxy-an-uong-de-de-chiu">COPD và khô miệng khi thở oxy</a> và <a href="/kien-thuc-dinh-duong/copd-suy-dinh-duong-beo-phi-thuc-don">COPD: thực đơn theo thể trạng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo tiết kiệm sức khi nấu ăn và dấu hiệu cần liên hệ bác sĩ ngay</h2>
+    <ul>
+      <li>Nấu sẵn khẩu phần mềm cho 2–3 bữa rồi chia hộp bảo quản mát để hâm nhanh khi mệt, hoặc nhờ người thân chuẩn bị giúp; dùng nồi cơm điện, nồi áp suất giúp giảm đứng nấu lâu trong bếp nhiều khói mùi.</li>
+      <li>Theo dõi cân nặng định kỳ mỗi tuần 1 lần vào cùng thời điểm; nếu muốn bổ sung sữa dinh dưỡng y học hoặc sản phẩm đậm đặc năng lượng, hãy hỏi bác sĩ/chuyên gia dinh dưỡng để chọn loại phù hợp với bệnh nền.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Khó thở ngay cả khi đang ngồi nghỉ hoặc khó thở tăng đột ngột hơn mức bình thường; môi, lưỡi hoặc đầu ngón tay tím tái; đau ngực, vã mồ hôi, lơ mơ hoặc đau đầu nhiều vào buổi sáng; ho sặc liên tục mỗi khi ăn uống (nguy cơ hít sặc vào phổi); hoặc sụt cân liên tục không chủ ý (&gt;5% cân nặng trong 3 tháng) kèm ăn uống giảm mạnh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> GOLD (Global Initiative for Chronic Obstructive Lung Disease) Report, American Lung Association (Nutrition and COPD — Tips for Easier Breathing While Eating), ESPEN Nutrition in Pulmonary Disease Recommendations và Hướng dẫn phục hồi chức năng hô hấp của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

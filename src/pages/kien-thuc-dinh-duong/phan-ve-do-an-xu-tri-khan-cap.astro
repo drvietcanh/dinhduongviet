@@ -1,14 +1,100 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['phan-ve-do-an-xu-tri-khan-cap'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["phan-ve-do-an-xu-tri-khan-cap"];
+if (!art) throw new Error("Article not found: phan-ve-do-an-xu-tri-khan-cap");
 ---
-<ArticleLayout article={article}>
-<p>Phản vệ có thể tiến triển nhanh và không thể xử trí bằng đồ ăn, nước uống hay thuốc dân gian. Hãy làm theo kế hoạch cấp cứu cá nhân.</p>
-  <ul>
-    <li>Nếu có adrenaline tự tiêm hoặc thuốc cấp cứu được kê, dùng theo hướng dẫn ngay khi có dấu hiệu phản vệ.</li>
-    <li>Gọi 115, nói rõ nghi phản vệ; không để người bệnh tự đi lại hoặc tự lái xe.</li>
-    <li>Đặt nằm, nâng chân nếu phù hợp; nếu khó thở có thể ngồi tư thế dễ thở. Không cho ăn uống khi lơ mơ.</li>
-    <li>Dù đỡ triệu chứng vẫn cần theo dõi tại cơ sở y tế vì phản ứng có thể tái diễn.</li>
-  </ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chỉ 10 phút sau khi ăn một miếng bánh có chứa đậu phộng ẩn, bé Nam (9 tuổi) bắt đầu nổi mẩn đỏ ngứa quanh miệng, sưng môi nhanh, ho khan từng cơn, thở khò khè và kêu đau bụng buồn nôn. Nhiều người xung quanh cuống cuồng định cho bé uống nước chanh hoặc đợi mua thuốc chống dị ứng uống tại nhà. Đây là sai lầm cực kỳ nguy hiểm: <strong>phản vệ do thức ăn là tình huống cấp cứu tối khẩn cấp</strong> có thể đe dọa tính mạng trong vài phút nếu không xử trí đúng bằng adrenaline tiêm bắp và gọi cấp cứu 115 ngay lập tức.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Phản vệ không thể xử trí bằng thức ăn, nước uống, mẹo dân gian hay chỉ dùng thuốc kháng histamine đường uống.</strong></li>
+        <li><strong>Adrenaline (epinephrine) tiêm bắp</strong> vào mặt trước ngoài đùi là thuốc đầu tay duy nhất cứu mạng khi có dấu hiệu phản vệ; tiêm ngay theo kế hoạch cấp cứu nếu được kê sẵn, đồng thời <strong>gọi 115 ngay lập tức</strong>.</li>
+        <li>Đặt người bệnh <strong>nằm ngửa, kê cao chân</strong> (hoặc ngồi tựa nếu khó thở nặng); <strong>không cho tự đứng dậy đi lại</strong> và luôn cần theo dõi tại cơ sở y tế dù triệu chứng tạm đỡ (nguy cơ phản vệ hai pha).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Nhận biết sớm dấu hiệu phản vệ do thức ăn</h2>
+    <p>Theo <strong>Thông tư 51/2017/TT-BYT của Bộ Y tế Việt Nam</strong> và hướng dẫn của <strong>Tổ chức Dị ứng Thế giới (WAO)</strong>, phản vệ thường khởi phát trong vài phút đến 2 giờ sau ăn dị nguyên (như tôm cua hải sản, đậu phộng, hạt cây, trứng, sữa bò, cá, lúa mì, đậu nành, mè) và ảnh hưởng từ 2 cơ quan trở lên hoặc gây tụt huyết áp/co thắt đường thở ngay lập tức:</p>
+    <ul>
+      <li><strong>Da – niêm mạc:</strong> Mày đay lan nhanh, đỏ bừng toàn thân, ngứa dữ dội, sưng môi, sưng lưỡi, sưng mi mắt (lưu ý: tới 10–20% ca phản vệ có thể <em>không</em> nổi ban da rõ ràng).</li>
+      <li><strong>Hô hấp (rất nguy hiểm):</strong> Khàn tiếng đột ngột, cảm giác nghẹn cổ, ho liên tục, thở khò khè, thở rít, khó thở, tím môi.</li>
+      <li><strong>Tim mạch – thần kinh:</strong> Chóng mặt, choáng váng, da tái lạnh, mạch nhanh yếu, tụt huyết áp, lơ mơ hoặc ngất xỉu.</li>
+      <li><strong>Tiêu hóa:</strong> Đau quặn bụng dữ dội, nôn ói liên tục hoặc tiêu chảy đột ngột ngay sau ăn dị nguyên.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thứ tự xử trí khẩn cấp và sai lầm tuyệt đối cần tránh</h2>
+    <ul>
+      <li><strong>Bước 1 — Ngừng ngay thực phẩm nghi ngờ và tiêm adrenaline (nếu có bút tiêm tự động được kê):</strong> Tiêm bắp sâu vào mặt trước ngoài giữa đùi (có thể tiêm xuyên qua một lớp quần áo mỏng nếu cần khẩn cấp), giữ đúng số giây theo hướng dẫn của bút tiêm và ghi nhớ giờ tiêm.</li>
+      <li><strong>Bước 2 — Gọi cấp cứu 115 ngay lập tức:</strong> Thông báo rõ “nghi phản vệ do thức ăn” và địa chỉ chính xác. Nếu không có sẵn adrenaline tại nhà, đưa ngay đến cơ sở y tế gần nhất bằng phương tiện an toàn có người đi cùng — tuyệt đối không để người bệnh tự lái xe hay tự đi bộ.</li>
+      <li><strong>Bước 3 — Đặt tư thế an toàn:</strong> Cho người bệnh <strong>nằm ngửa và nâng cao hai chân</strong> để dồn máu về tim não (nếu khó thở nặng, cho ngồi dựa lưng nhưng vẫn giữ hai chân duỗi thẳng; nếu nôn hoặc bất tỉnh, đặt nằm nghiêng an toàn). Không ép đứng dậy đột ngột vì có thể gây tụt huyết áp trầm trọng dẫn tới ngừng tim.</li>
+      <li><strong>Điều tuyệt đối cần tránh:</strong> Không móc họng gây nôn; không ép uống nước chanh, nước đường hay thuốc uống khi người bệnh đang khó thở, sưng họng hoặc lơ mơ; không trì hoãn tiêm adrenaline để “chờ thuốc kháng histamine xem có đỡ không”.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Phòng ngừa tái diễn, đọc nhãn và quản lý khẩu phần an toàn</h2>
+    <ul>
+      <li><strong>Tránh tuyệt đối dị nguyên đã xác định:</strong> Sau khi xuất viện, người bệnh cần khám chuyên khoa Dị ứng – Miễn dịch lâm sàng để xác định chính xác dị nguyên và nhận <em>Kế hoạch hành động xử trí phản vệ bằng văn bản</em>. Tra cứu lọc thành phần thực phẩm tại <a href="/cong-cu/loc-thuc-pham">Lọc thực phẩm</a> và rà soát cân đối dinh dưỡng bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Đọc kỹ nhãn thực phẩm mỗi lần mua:</strong> Công thức sản phẩm có thể thay đổi; kiểm tra kỹ danh sách thành phần và cảnh báo lây nhiễm chéo (“có thể chứa vết đậu phộng/hải sản/sữa/trứng”). Không ăn đồ không rõ thành phần tại tiệc tùng hoặc hàng quán nếu chưa hỏi kỹ nguyên liệu và nước dùng/nước chấm (ví dụ <a href="/thuc-pham/nuoc-mam">nước mắm</a>, mắm tôm, dầu lạc, bơ sữa ẩn).</li>
+      <li><strong>Phòng lây nhiễm chéo tại bếp:</strong> Dùng thớt, dao, chảo riêng hoặc rửa sạch kỹ bằng xà phòng trước khi nấu món cho người dị ứng; đảm bảo khẩu phần hằng ngày vẫn đủ đạm và vi chất từ các nguồn thay thế an toàn (ví dụ người dị ứng <a href="/thuc-pham/tom-tuoi">tôm tươi</a> có thể thay bằng <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> nếu đã kiểm chứng an toàn).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Bảng tóm tắt hành động khẩn cấp và kế hoạch ăn uống an toàn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tình huống</th>
+            <th>Hành động ưu tiên</th>
+            <th>Lưu ý an toàn bắt buộc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nghi phản vệ (khó thở, khàn tiếng, sưng lưỡi, choáng, nôn nhiều sau ăn)</td>
+            <td>Tiêm bắp adrenaline ngay (nếu có) và gọi 115 lập tức</td>
+            <td>Đặt nằm nâng chân (hoặc ngồi tựa nếu khó thở), không cho tự đi lại</td>
+          </tr>
+          <tr>
+            <td>Sau khi triệu chứng tạm giảm</td>
+            <td>Vẫn đến bệnh viện theo dõi ít nhất 4–6 giờ (hoặc lâu hơn theo chỉ định)</td>
+            <td>Phản ứng hai pha có thể bùng phát trở lại sau vài giờ mà không ăn thêm dị nguyên</td>
+          </tr>
+          <tr>
+            <td>Đi ăn ngoài, đi học, du lịch</td>
+            <td>Thông báo dị ứng rõ với người nấu/nhà trường; mang sẵn thuốc cấp cứu và thẻ ghi rõ dị nguyên</td>
+            <td>Đem theo món dự phòng an toàn như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a> đã xác nhận an toàn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn cụ thể theo từng nhóm dị nguyên: <a href="/kien-thuc-dinh-duong/di-ung-hai-san">Dị ứng hải sản</a>, <a href="/kien-thuc-dinh-duong/di-ung-dau-phong-hat-cay">Dị ứng đậu phộng và hạt cây</a>, và <a href="/kien-thuc-dinh-duong/di-ung-thuc-pham-o-truong-ke-hoach-an-toan">Kế hoạch an toàn dị ứng thực phẩm ở trường học</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý thực hành cho gia đình và dấu hiệu gọi 115 ngay</h2>
+    <ul>
+      <li>Hướng dẫn tất cả người thân, giáo viên và bạn bè thân cách nhận biết phản vệ và vị trí để thuốc cấp cứu; kiểm tra hạn sử dụng bút tiêm adrenaline định kỳ.</li>
+      <li>Không tự ý thử ăn lại một ít món từng gây phản vệ tại nhà để “kiểm tra xem đã hết dị ứng chưa” — mọi test thử thức ăn đường miệng chỉ được thực hiện tại bệnh viện dưới giám sát chuyên khoa.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần gọi 115 / cấp cứu ngay lập tức:</strong> Bất kỳ dấu hiệu nghi ngờ phản vệ nào sau ăn: khó thở, khò khè, thở rít, khàn tiếng, nghẹn cổ họng, sưng môi hoặc sưng lưỡi, chóng mặt, choáng váng, ngất xỉu, da tái xanh, nổi mày đay lan nhanh kèm đau quặn bụng hoặc nôn ói liên tục. <strong>Khi còn phân vân có phải phản vệ hay không ở người có tiền sử dị ứng nặng, nguyên tắc an toàn là xử trí khẩn cấp ngay lập tức.</strong>
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> Thông tư 51/2017/TT-BYT của Bộ Y tế Việt Nam (Hướng dẫn phòng, chẩn đoán và xử trí phản vệ), WAO Anaphylaxis Guidance (2020), EAACI Anaphylaxis Guidelines và AAAAI Anaphylaxis Practice Parameter.</p>
+  </section>
 </ArticleLayout>
