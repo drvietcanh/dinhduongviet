@@ -315,23 +315,71 @@ const breadcrumbs = [
   </style>
 
   <script>
-    import { calculateGlycemicLoadMeal, matchQualityLabel } from "../../lib/glycemic-load-calculator";
+    import { calculateGlycemicLoadMeal, matchQualityLabel, type GlycemicIndexInput } from "../../lib/glycemic-load-calculator";
     import { calculateCarbMeal } from "../../lib/carb-calculator";
     import { findGlycemicIndexMapping } from "../../data/glycemic-index";
 
-    let foods = [];
-    let quickRefs = [];
-    let filteredFoods = [];
+    interface RawGlFood {
+      id?: string;
+      slug: string;
+      name: string;
+      aliases?: string[];
+      category?: string;
+      carb?: number;
+      availableCarbG?: number | null;
+      basis?: string;
+      edibleNote?: string;
+      source?: string;
+      confidence?: string;
+      sourceConfidence?: string;
+      dataQuality?: string;
+    }
+
+    interface RawGlRecipe {
+      slug: string;
+      name: string;
+      aliases?: string[];
+      servingWeightG?: number;
+      servingName?: string;
+      carb?: number;
+      availableCarbPer100g?: number | null;
+      portionNote?: string;
+      source?: string;
+      confidence?: string;
+    }
+
+    type GlPayload = GlycemicIndexInput & {
+      appliesTo?: string;
+      notFor?: string;
+    };
+
+    type GlItem = ReturnType<typeof buildGlItems>[number];
+
+    let foods: GlItem[] = [];
+    let quickRefs: GlItem[] = [];
+    let filteredFoods: GlItem[] = [];
     let isLoading = true;
     let loadError = false;
-    let selected = [];
+    let selected: Array<{
+      rowId: number;
+      foodId: string;
+      slug: string;
+      name: string;
+      grams: number;
+      carbPer100g: number | null;
+      availableCarbPer100g: number | null;
+      glycemicIndex: GlPayload;
+      sourceConfidence: string;
+      dataQuality?: string;
+      icon: string;
+    }> = [];
     let nextId = 0;
     let currentFilter = "all";
     let currentGiFilter = "all";
     let currentSearch = "";
     let currentTab = "gl";
 
-    function groupFor(category, name) {
+    function groupFor(category: string, name: string) {
       const text = `${category} ${name}`.toLowerCase();
       if (text.includes("đồ uống") || text.includes("sữa") || text.includes("trà") || text.includes("cà phê") || text.includes("bia")) return "do-uong";
       if (text.includes("trái cây") || text.includes("quả")) return "trai-cay";
@@ -340,7 +388,7 @@ const breadcrumbs = [
       return "khac";
     }
 
-    function iconFor(group, type) {
+    function iconFor(group: string, type: string) {
       if (type === "recipe") return "🍲";
       if (group === "tinh-bot") return "🍚";
       if (group === "trai-cay") return "🍎";
@@ -349,7 +397,7 @@ const breadcrumbs = [
       return "🥗";
     }
 
-    function giPayload(slug, name) {
+    function giPayload(slug: string, name: string): GlPayload {
       const mapping = findGlycemicIndexMapping(slug, name);
       if (!mapping) {
         return {
@@ -373,7 +421,7 @@ const breadcrumbs = [
       };
     }
 
-    function buildGlItems(rawFoods, rawRecipes) {
+    function buildGlItems(rawFoods: RawGlFood[], rawRecipes: RawGlRecipe[]) {
       const foodOptions = (Array.isArray(rawFoods) ? rawFoods : []).map((food) => {
         const group = groupFor(food.category || "", food.name || "");
         return {
@@ -437,7 +485,7 @@ const breadcrumbs = [
         });
     }
 
-    function normalize(value) {
+    function normalize(value: unknown) {
       return String(value || "")
         .toLowerCase()
         .normalize("NFD")
@@ -445,7 +493,7 @@ const breadcrumbs = [
         .replace(/đ/g, "d");
     }
 
-    function escapeHtml(value) {
+    function escapeHtml(value: unknown) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -453,26 +501,26 @@ const breadcrumbs = [
         .replace(/"/g, "&quot;");
     }
 
-    function formatNumber(value) {
+    function formatNumber(value: number | null | undefined) {
       if (value == null || !Number.isFinite(value)) return "-";
       return Number.isInteger(value) ? String(value) : value.toFixed(1).replace(/\.0$/, "");
     }
 
-    function categoryLabel(value) {
+    function categoryLabel(value: string | null | undefined) {
       if (value === "low") return "GI thấp";
       if (value === "medium") return "GI vừa";
       if (value === "high") return "GI cao";
       return "Chưa có GI";
     }
 
-    function glCategoryText(value) {
+    function glCategoryText(value: string | null | undefined) {
       if (value === "low") return "GL thấp";
       if (value === "medium") return "GL trung bình";
       if (value === "high") return "GL cao";
       return "Chưa tính GL";
     }
 
-    function estimateFoodGL(food, grams) {
+    function estimateFoodGL(food: GlItem, grams: number) {
       const result = calculateGlycemicLoadMeal([{
         name: food.name,
         slug: food.slug,
@@ -484,7 +532,7 @@ const breadcrumbs = [
       return result.items[0];
     }
 
-    function scoreFood(food, normalizedQuery) {
+    function scoreFood(food: GlItem, normalizedQuery: string) {
       if (!normalizedQuery) return 0;
       const names = [food.name, ...(food.aliases || [])].map(normalize).filter(Boolean);
       const haystack = normalize([food.name, food.category, food.basis, food.edibleNote, ...(food.aliases || [])].join(" "));
@@ -498,7 +546,7 @@ const breadcrumbs = [
       return 5;
     }
 
-    function renderFoods(list) {
+    function renderFoods(list: GlItem[]) {
       const el = document.getElementById("food-list");
       if (!el) return;
       if (isLoading) {
@@ -516,7 +564,7 @@ const breadcrumbs = [
       }
       el.innerHTML = list.slice(0, 80).map((food, idx) => {
         const estimate = estimateFoodGL(food, food.defaultGrams);
-        const gi = food.glycemicIndex || {};
+        const gi: Partial<GlPayload> = food.glycemicIndex || {};
         const searchText = [food.name, food.category, food.basis, ...(food.aliases || [])].join(" ");
         return `
           <div class="food-item" data-idx="${idx}" data-search="${escapeHtml(normalize(searchText))}">
@@ -740,7 +788,7 @@ const breadcrumbs = [
       const body = document.getElementById("quick-ref-body");
       if (!body) return;
       body.innerHTML = quickRefs.map((food) => {
-        const gi = food.glycemicIndex || {};
+        const gi: Partial<GlPayload> = food.glycemicIndex || {};
         return `
           <tr>
             <td>${escapeHtml(food.name)}</td>
@@ -790,7 +838,7 @@ const breadcrumbs = [
     const glGuide = document.getElementById("gl-guide");
     const carbGuide = document.getElementById("carb-guide");
     const modeTabs = Array.from(document.querySelectorAll(".gl-mode-tab"));
-    function setGlTab(tab, syncUrl = true) {
+    function setGlTab(tab: string, syncUrl = true) {
       const target = tab === "carb" ? "carb" : "gl";
       currentTab = target;
       modeTabs.forEach((btn) => {

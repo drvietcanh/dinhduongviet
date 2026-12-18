@@ -195,10 +195,37 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </div>
 
   <script>
+    interface RecipeIngredient {
+      foodId: string;
+      amountG?: number;
+      note?: string;
+    }
+
+    interface ShoppingRecipe {
+      id: string;
+      slug: string;
+      name: string;
+      aliases?: string[];
+      category?: string;
+      mealType?: string;
+      ingredients?: RecipeIngredient[];
+      nutrients?: { energyKcal?: number };
+    }
+
+    interface ShoppingFood {
+      id: string;
+      name: string;
+      category?: string;
+    }
+
+    interface WeekPlanDay {
+      recipeSlugs?: string[];
+    }
+
     // Data
-    let recipes = [];
-    let foods = [];
-    let selectedCounts = {};
+    let recipes: ShoppingRecipe[] = [];
+    let foods: ShoppingFood[] = [];
+    let selectedCounts: Record<string, number> = {};
     const PAGE_SIZE = 20;
     let visibleLimit = PAGE_SIZE;
     let activeCategory = "all";
@@ -222,7 +249,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       } catch (e) {}
     }
 
-    function showStatus(message, isWarn = false) {
+    function showStatus(message: string, isWarn = false) {
       const el = document.getElementById("shop-status");
       if (!el) return;
       el.textContent = message;
@@ -236,7 +263,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       "Tinh bột", "Đậu", "Hạt", "Gia vị", "Dầu mỡ", "Đồ uống", "Nước dùng", "Bánh kẹo"
     ];
 
-    function normalizeText(value) {
+    function normalizeText(value: string) {
       return (value || "")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
@@ -244,7 +271,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         .trim();
     }
 
-    function formatWeight(totalG) {
+    function formatWeight(totalG: number) {
       if (!Number.isFinite(totalG) || totalG <= 0) {
         return "—";
       }
@@ -254,11 +281,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         : `${Math.round(totalG)} g`;
     }
 
-    function clearNode(node) {
+    function clearNode(node: Element) {
       node.replaceChildren();
     }
 
-    function buildHintLine(text, center = false) {
+    function buildHintLine(text: string, center = false) {
       const line = document.createElement("p");
       line.style.marginTop = "16px";
       line.style.fontSize = "0.85rem";
@@ -268,7 +295,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       return line;
     }
 
-    function renderRecipeEmpty(container, query) {
+    function renderRecipeEmpty(container: Element, query: string) {
       clearNode(container);
       const box = document.createElement("div");
       box.style.textAlign = "center";
@@ -280,7 +307,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       container.appendChild(box);
     }
 
-    function renderListEmpty(content) {
+    function renderListEmpty(content: Element) {
       clearNode(content);
       const wrapper = document.createElement("div");
       wrapper.className = "empty-list";
@@ -306,7 +333,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       fetch("/api-foods.json").then(r => r.json())
     ]).then(([r, f]) => {
       // Only recipes with ingredients
-      recipes = r.filter(rec => rec.ingredients && rec.ingredients.length > 0);
+      recipes = r.filter((rec: ShoppingRecipe) => rec.ingredients && rec.ingredients.length > 0);
       foods = f;
       renderCategoryChips();
       maybeLoadWeekPlan();
@@ -329,7 +356,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       container.firstChild.textContent = "Chưa tải được dữ liệu món ăn. Hãy thử tải lại trang.";
     });
 
-    function getRecipeCategory(r) {
+    function getRecipeCategory(r: ShoppingRecipe) {
       return (r && (r.category || r.mealType)) ? String(r.category || r.mealType) : "Món khác";
     }
 
@@ -400,7 +427,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
       clearNode(container);
 
-      const groups = {};
+      const groups: Record<string, ShoppingRecipe[]> = {};
       shown.forEach(r => {
         const letter = r.name.charAt(0).toUpperCase();
         if (!groups[letter]) groups[letter] = [];
@@ -499,7 +526,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       }
     }
 
-    function loadWeekPlanSelection(showMessage) {
+    function loadWeekPlanSelection(showMessage: boolean) {
       let plan = null;
       try {
         plan = JSON.parse(localStorage.getItem(WEEK_PLAN_KEY) || localStorage.getItem(WEEK_PLAN_LEGACY_KEY) || "null");
@@ -509,10 +536,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         return false;
       }
 
-      const slugCounts = {};
+      const slugCounts: Record<string, number> = {};
       let totalSlots = 0;
-      plan.days.forEach(function(day) {
-        (day.recipeSlugs || []).forEach(function(slug) {
+      plan.days.forEach(function(day: WeekPlanDay) {
+        (day.recipeSlugs || []).forEach(function(slug: string) {
           slugCounts[slug] = (slugCounts[slug] || 0) + 1;
           totalSlots++;
         });
@@ -567,10 +594,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       clearBtn.style.display = "";
 
       // Aggregate ingredients
-      const foodMap = {};
+      const foodMap: Record<string, ShoppingFood> = {};
       foods.forEach(f => foodMap[f.id] = f);
 
-      const agg = {}; // foodId -> { id, name, category, totalG, recipes: [] }
+      const agg: Record<string, { id: string; name: string; category: string; totalG: number; recipes: string[] }> = {}; // foodId -> { id, name, category, totalG, recipes: [] }
       let totalServings = 0;
       selectedIds.forEach(rid => {
         const rec = recipes.find(r => r.id === rid);

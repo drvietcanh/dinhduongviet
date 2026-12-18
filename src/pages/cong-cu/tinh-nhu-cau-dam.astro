@@ -179,6 +179,9 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       calculateProteinRequirement,
       PROTEIN_FOOD_EXAMPLES,
       PROTEIN_GLOBAL_SAFETY_NOTE,
+      type ProteinRequirementCalculation,
+      type ProteinRequirementMode,
+      type ProteinRequirementProfile,
     } from "../../lib/protein-requirement";
     import { readProfile, hasClinicalRedFlags } from "../../lib/user-store";
 
@@ -230,22 +233,22 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
     const notFor = document.getElementById("not-for");
     const inputError = document.getElementById("input-error");
 
-    function round(value) {
+    function round(value: number) {
       return Math.round(value);
     }
 
-    function rangeText(min, max) {
+    function rangeText(min: number, max: number) {
       if (min === max) return String(min) + " g";
       return String(min) + "–" + String(max) + " g";
     }
 
-    function getModeLabel(mode) {
+    function getModeLabel(mode: ProteinRequirementMode) {
       if (mode === "auto") return "Tự động tính";
       if (mode === "caution") return "Tham khảo có cảnh báo";
       return "Cần cá thể hóa lâm sàng";
     }
 
-    function setModeClass(mode) {
+    function setModeClass(mode: ProteinRequirementMode) {
       resultCard.className = "result-card";
       modeBadge.className = "mode-badge";
       if (mode === "caution") {
@@ -258,7 +261,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }
     }
 
-    function renderMeals(low, high) {
+    function renderMeals(low: number, high: number) {
       const meals = [
         { label: "Sáng", pct: 0.25 },
         { label: "Trưa", pct: 0.30 },
@@ -275,7 +278,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }).join("");
     }
 
-    function renderFoods(target) {
+    function renderFoods(target: number) {
       foodEquiv.innerHTML = PROTEIN_FOOD_EXAMPLES.map((food) => {
         const amount = Math.max(0.25, Math.round((target / food.proteinG) * 100) / 100);
         const percent = Math.round((food.proteinG / target) * 100);
@@ -286,7 +289,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }).join("");
     }
 
-    function renderProteinSafetyCard(profileId, reasonText) {
+    function renderProteinSafetyCard(profileId: string, reasonText: string) {
       if (!proteinSafetyCard) return;
       proteinSafetyCard.replaceChildren();
 
@@ -379,7 +382,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       proteinSafetyCard.append(s1, s2, s3);
     }
 
-    function renderClinical(profile, overrideReason?: string) {
+    function renderClinical(profile: ProteinRequirementProfile, overrideReason?: string) {
       mealCard.hidden = true;
       foodCard.hidden = true;
       resultMain.innerHTML = '<span class="clinical-title">Không tự động tính mục tiêu cá nhân</span>' +
@@ -392,7 +395,7 @@ const desc = "Ước tính nhu cầu protein ban đầu theo cân nặng và tì
       }
     }
 
-    function renderCalculated(calc, weight) {
+    function renderCalculated(calc: ProteinRequirementCalculation, weight: number) {
       if (proteinSafetyCard) proteinSafetyCard.hidden = true;
       const { profile, minGPerDay: low, maxGPerDay: high } = calc;
       const mid = round((low + high) / 2);

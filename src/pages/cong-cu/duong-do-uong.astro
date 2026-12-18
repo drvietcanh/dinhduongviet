@@ -344,7 +344,9 @@ const breadcrumbs = [
         { icon: "🍸", name: "Cocktail Mojito", portion: "1 ly 300 ml", sugar: 20 }
       ];
 
-      function normalizeText(value) {
+      type DrinkItem = (typeof drinks)[number];
+
+      function normalizeText(value: string) {
         return String(value || "")
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
@@ -352,7 +354,7 @@ const breadcrumbs = [
           .trim();
       }
 
-      function createDrinkCard(drink) {
+      function createDrinkCard(drink: DrinkItem) {
         var card = document.createElement("article");
         card.className = "drink-card";
 
@@ -388,7 +390,7 @@ const breadcrumbs = [
         return card;
       }
 
-      function createState(titleText, bodyText) {
+      function createState(titleText: string, bodyText: string) {
         var empty = document.createElement("div");
         empty.className = "empty-state";
 
@@ -403,7 +405,7 @@ const breadcrumbs = [
         return empty;
       }
 
-      function renderResults(list) {
+      function renderResults(list: DrinkItem[]) {
         var container = document.getElementById("drink-results");
         if (!container) return;
 

@@ -263,9 +263,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       cm: 1, m: 100, in: 2.54, ft: 30.48
     },
     temp: {
-      c: { toBase: v => v, fromBase: v => v },
-      f: { toBase: v => (v - 32) * 5/9, fromBase: v => v * 9/5 + 32 },
-      k: { toBase: v => v - 273.15, fromBase: v => v + 273.15 }
+      c: { toBase: (v: number) => v, fromBase: (v: number) => v },
+      f: { toBase: (v: number) => (v - 32) * 5/9, fromBase: (v: number) => v * 9/5 + 32 },
+      k: { toBase: (v: number) => v - 273.15, fromBase: (v: number) => v + 273.15 }
     }
   };
 
@@ -273,7 +273,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   const panelName = { weight:'w', energy:'e', volume:'v', length:'l', temp:'t' };
   const maxAbs = 1e9;
 
-  function parseLocalizedNumber(raw) {
+  function parseLocalizedNumber(raw: unknown) {
     if (typeof raw !== 'string') return Number.NaN;
     const normalized = raw.trim().replace(',', '.');
     if (!normalized) return Number.NaN;

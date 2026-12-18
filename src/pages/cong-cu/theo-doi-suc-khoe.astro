@@ -155,9 +155,16 @@ const prepItems = [
 
   <script>
     (function () {
+      type HealthField = [string, string, string];
+      type HealthEntry = {
+        id: string;
+        date: string;
+        note: string;
+        [key: string]: string | number | null;
+      };
       var STORAGE_KEY = "health-track-v1";
-      var entries = [];
-      var fields = [
+      var entries: HealthEntry[] = [];
+      var fields: HealthField[] = [
         ["weight", "Cân nặng", "kg"],
         ["sys", "HA tâm thu", ""],
         ["dia", "HA tâm trương", ""],
@@ -168,7 +175,7 @@ const prepItems = [
         ["tg", "Triglyceride", ""],
       ];
 
-      function $(id) {
+      function $(id: string) {
         return document.getElementById(id);
       }
 
@@ -180,7 +187,7 @@ const prepItems = [
         return y + "-" + m + "-" + d;
       }
 
-      function readNumber(id) {
+      function readNumber(id: string) {
         var raw = $(id).value;
         if (raw === "") return null;
         var value = Number(raw);
@@ -212,7 +219,7 @@ const prepItems = [
         $("ht-note").value = "";
       }
 
-      function setMessage(text, tone) {
+      function setMessage(text: string, tone: string) {
         var el = $("ht-summary");
         el.textContent = text;
         el.className = "summary-strip" + (tone ? " is-" + tone : "");
@@ -246,7 +253,7 @@ const prepItems = [
         setMessage("Đã lưu nhật ký. Trang không diễn giải chỉ số hoặc đưa khuyến nghị cá nhân.", "ok");
       }
 
-      function deleteEntry(id) {
+      function deleteEntry(id: string) {
         entries = entries.filter(function (entry) {
           return entry.id !== id;
         });
@@ -255,7 +262,7 @@ const prepItems = [
         setMessage("Đã xóa một dòng nhật ký.", "ok");
       }
 
-      function formatMetric(entry, field) {
+      function formatMetric(entry: HealthEntry, field: HealthField) {
         var value = entry[field[0]];
         if (value === null || value === undefined) return "";
         return String(value) + (field[2] ? " " + field[2] : "");
@@ -323,15 +330,6 @@ const prepItems = [
         setMessage(entries.length + " dòng nhật ký. Trang chỉ lưu dữ liệu bạn nhập.", "ok");
       }
 
-      function escapeHtml(value) {
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#039;");
-      }
-
       function exportCSV() {
         if (!entries.length) {
           setMessage("Chưa có dữ liệu để xuất CSV.", "warn");
@@ -342,7 +340,7 @@ const prepItems = [
           return [entry.date]
             .concat(fields.map(function (field) {
               var value = entry[field[0]];
-              return value === null || value === undefined ? "" : value;
+              return value === null || value === undefined ? "" : String(value);
             }))
             .concat([entry.note || ""]);
         });
