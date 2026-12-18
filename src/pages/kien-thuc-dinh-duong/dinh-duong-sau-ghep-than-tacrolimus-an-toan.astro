@@ -1,7 +1,109 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-sau-ghep-than-tacrolimus-an-toan'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-sau-ghep-than-tacrolimus-an-toan"];
+if (!art) throw new Error("Article not found: dinh-duong-sau-ghep-than-tacrolimus-an-toan");
 ---
-<ArticleLayout article={article}>
-<p>Sau ghép thận, thuốc ức chế miễn dịch và chức năng thận mới quyết định nhiều giới hạn ăn uống.</p><ul><li>Dùng tacrolimus đúng giờ và cùng cách với bữa ăn; tránh bưởi, nước bưởi và sản phẩm bổ sung chưa được duyệt.</li><li>Tuân thủ an toàn thực phẩm, theo dõi huyết áp, đường huyết, cân nặng và xét nghiệm.</li><li>Sốt, tiêu chảy kéo dài, nôn, tiểu ít hoặc run tay nhiều cần gọi đội ghép thận.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Sơn (47 tuổi) vừa ghép thận thành công được 4 tháng và đang duy trì thuốc chống thải ghép tacrolimus ngày 2 lần. Thấy chức năng thận mới hoạt động tốt, ăn uống không còn phải kiêng chặt như lúc chạy thận, anh bắt đầu ăn lại nhiều múi bưởi mỗi tối và mua thêm trà nấm linh chi cùng đông trùng hạ thảo uống cho “bồi bổ thận ghép”. Tại lần đo nồng độ thuốc định kỳ, nồng độ tacrolimus trong máu tăng vọt vượt ngưỡng an toàn kèm run tay, huyết áp tăng và creatinin nhích lên — bác sĩ ghép thận lập tức yêu cầu ngưng bưởi và mọi thảo dược ngay.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Tacrolimus</strong> (và cyclosporine) có khoảng điều trị rất hẹp: nồng độ thấp gây <strong>thải ghép cấp</strong>, nồng độ quá cao gây <strong>độc thận ghép, run tay, tăng huyết áp và nhiễm trùng</strong>.</li>
+        <li><strong>Tuyệt đối tránh bưởi chùm, bưởi (pomelo), nước ép bưởi, cam đắng (Seville orange), quả lựu lượng lớn và thảo dược cỏ ban Âu (St. John’s wort), nấm/thuốc nam không rõ nguồn gốc</strong> vì chúng phá vỡ men CYP3A4 chuyển hóa tacrolimus.</li>
+        <li>Uống tacrolimus <strong>đúng một giờ cố định mỗi ngày và nhất quán cùng cách với bữa ăn</strong> (tốt nhất lúc bụng đói trước ăn 1 giờ hoặc sau ăn 2 giờ, theo đúng hướng dẫn đội ghép thận), đồng thời tuân thủ nghiêm <strong>an toàn thực phẩm</strong> suốt đời.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao dinh dưỡng sau ghép thận lại thay đổi theo từng giai đoạn?</h2>
+    <p>Sau ghép thận, quả thận mới giúp người bệnh thoát khỏi nhiều giới hạn ngặt nghèo của giai đoạn chạy thận nhân tạo, nhưng cơ thể lại đối mặt với các thách thức mới từ <strong>thuốc ức chế miễn dịch</strong> (tacrolimus, mycophenolate, corticoid): dễ nhiễm trùng qua thực phẩm, tăng đường huyết sau ghép (PTDM), tăng huyết áp, tăng cân, rối loạn mỡ máu, mất xương và rối loạn điện giải (kali cao hoặc magie, phốt pho thấp do tacrolimus).</p>
+    <p>Theo hướng dẫn của <strong>KDIGO</strong> và <strong>KDOQI/NKF</strong>, chiến lược dinh dưỡng chia làm 2 mốc chính: <strong>giai đoạn sớm (4–6 tuần đầu sau ghép)</strong> cần đạm cao hơn để lành vết mổ và chống dị hóa do corticoid liều cao; <strong>giai đoạn duy trì dài hạn</strong> chuyển sang đạm vừa phải, giảm muối, kiểm soát đường – mỡ và bảo vệ an toàn thực phẩm bền vững.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và nhóm bắt buộc tránh tuyệt đối</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (nấu chín kỹ, ăn nóng, nhạt muối):</strong> Đạm nạc an toàn nấu chín hoàn toàn như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> chín kỹ (lòng đỏ đông đặc), <a href="/thuc-pham/dau-phu">đậu phụ</a> nấu sôi; tinh bột lành mạnh ổn định đường huyết như <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/com-trang">cơm trắng</a> lượng kiểm soát, <a href="/thuc-pham/khoai-lang">khoai lang</a>; rau củ nấu chín kỹ (<a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>) và trái cây an toàn rửa sạch vỏ dưới vòi nước rồi gọt vỏ (<a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/chuoi">chuối</a> — điều chỉnh nếu kali máu cao).</li>
+      <li><strong>Bắt buộc TRÁNH TUYỆT ĐỐI vì tương tác tacrolimus:</strong> <a href="/thuc-pham/buoi">Bưởi</a> các loại (kể cả bưởi ta, bưởi da xanh, bưởi năm roi, bưởi chùm và nước ép/mứt có thành phần bưởi), cam đắng, nước ép lựu cô đặc, quả khế (cực độc cho thận ghép nếu chức năng thận giảm), cỏ ban Âu (St. John’s wort), chiết xuất trà xanh liều cao, nhân sâm, nấm linh chi, đông trùng hạ thảo và mọi thuốc nam/thực phẩm chức năng chưa được bác sĩ ghép thận phê duyệt.</li>
+      <li><strong>Bắt buộc TRÁNH về an toàn thực phẩm:</strong> Thịt tái, gỏi cá, sushi, hàu/sò sống, tiết canh, trứng lòng đào, sữa/phô mai chưa tiệt trùng, thịt nguội/pate nguội chưa hâm sôi, giá đỗ sống và thức ăn để ngoài quá 1–2 giờ (xem chi tiết tại <a href="/kien-thuc-dinh-duong/an-toan-thuc-pham-khi-suy-giam-mien-dich">An toàn thực phẩm khi suy giảm miễn dịch</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo và kỷ luật giờ thuốc tacrolimus</h2>
+    <ul>
+      <li><strong>Giờ uống tacrolimus (cách nhau đúng 12 giờ với dạng phóng thích tức thời, ví dụ 07:00 và 19:00):</strong> Thức ăn (đặc biệt bữa nhiều chất béo) làm giảm và chậm hấp thu tacrolimus. Cách an toàn nhất là <strong>luôn giữ cùng một thói quen cố định mỗi ngày</strong> (ví dụ uống lúc bụng đói trước ăn 1 giờ hoặc sau ăn 2 giờ) và tuyệt đối <strong>không uống cữ sáng trước khi lấy máu đo nồng độ đáy (trough level C0)</strong> vào ngày tái khám. Tra cứu thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+      <li><strong>Muối ăn và đường:</strong> Giữ dưới <strong>5 g muối/ngày</strong> (&lt;2.000 mg natri, kiểm tra tại <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>) để chống giữ nước và tăng huyết áp do tacrolimus/corticoid; hạn chế nước ngọt, bánh kẹo để phòng đái tháo đường sau ghép.</li>
+      <li><strong>Chất đạm và nước:</strong> Giai đoạn 4–6 tuần đầu thường cần khoảng <strong>1,2–1,4 g đạm/kg/ngày</strong> để liền vết mổ; giai đoạn ổn định dài hạn thường giảm về khoảng <strong>0,8–1,0 g/kg/ngày</strong> tùy chức năng thận ghép (eGFR). Khi thận ghép hoạt động tốt và không có chỉ định hạn chế dịch, uống đủ <strong>2–2,5 lít nước đun sôi để nguội/ngày</strong> theo hướng dẫn đội ghép thận (xem <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch uống tacrolimus và thực đơn 1 ngày an toàn sau ghép thận (giai đoạn ổn định)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Thuốc &amp; món ăn gợi ý</th>
+            <th>Nguyên tắc bảo vệ thận ghép</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00</td>
+            <td>Uống cữ sáng tacrolimus với 200 ml nước lọc đun sôi để nguội</td>
+            <td>Cố định đúng giờ mỗi ngày; không dùng nước ép trái cây hay sữa để uống thuốc</td>
+          </tr>
+          <tr>
+            <td>Bữa sáng (08:00)</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> mới nấu sôi nóng + 1 quả trứng gà luộc chín kỹ</td>
+            <td>Nêm nhạt; không ăn rau sống hay trứng lòng đào</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1 bát cơm trắng hoặc gạo lứt, 80–90 g cá hồi hấp chín kỹ, rau cải ngọt luộc</td>
+            <td>Ít muối, không dùng muối ăn kiêng chứa kali (KCl) nếu kali máu hay cao</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 quả táo rửa sạch gọt vỏ hoặc 1 hộp sữa chua tiệt trùng ít đường (nếu bác sĩ cho phép)</td>
+            <td>Tuyệt đối không ăn bưởi, khế hoặc trái cây gọt sẵn ngoài hàng</td>
+          </tr>
+          <tr>
+            <td>19:00</td>
+            <td>Uống cữ tối tacrolimus với nước lọc (cách cữ sáng đúng 12 giờ)</td>
+            <td>Giữ đúng khoảng cách với bữa ăn tối như lịch đã thống nhất</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (20:00 — hoặc ăn lúc 17:00)</td>
+            <td>1 bát cơm nóng, 80 g ức gà áp chảo chín kỹ, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nấu nhạt</td>
+            <td>Ăn ngay khi mới nấu nóng; bảo quản đúng quy tắc 1–2 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm lộ trình theo dõi dài hạn tại <a href="/theo-benh/benh-than">Lộ trình bệnh thận</a> và bài <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">11 tương tác thuốc và thực phẩm thường gặp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi hằng ngày và khi nào cần gọi đội ghép thận NGAY</h2>
+    <ul>
+      <li>Tự đo huyết áp, cân nặng và lượng nước tiểu hằng ngày theo sổ ghép thận; không tự ý mua thuốc giảm đau NSAID (ibuprofen, diclofenac) hay bất kỳ kháng sinh/thuốc kháng nấm nào mà chưa thông qua bác sĩ ghép thận vì rất nhiều thuốc tương tác mạnh với tacrolimus.</li>
+      <li>Theo dõi sát các xét nghiệm định kỳ: nồng độ tacrolimus đáy, creatinin/eGFR, kali, magie, phốt pho, đường huyết đói/HbA1c và mỡ máu.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ đội ghép thận / đi cấp cứu NGAY:</strong> Sốt từ 38°C trở lên hoặc ớn lạnh; tiêu chảy nhiều lần hoặc nôn ói kéo dài (tiêu chảy làm thay đổi mạnh hấp thu tacrolimus và gây mất nước tổn thương thận ghép); tiểu ít rõ rệt, tiểu buốt, tiểu ra máu hoặc đau tức vùng hố chậu nơi đặt thận ghép; phù tăng nhanh hoặc tăng trên 1–2 kg trong vài ngày; run tay dữ dội, đau đầu nặng, nhìn mờ hoặc huyết áp tăng vọt bất thường; hoặc bỏ lỡ cữ thuốc chống thải ghép và không rõ cách xử trí.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> KDIGO Clinical Practice Guideline for the Care of Kidney Transplant Recipients, KDOQI Clinical Practice Guideline for Nutrition in CKD (Kidney Transplant), MedlinePlus (Tacrolimus Drug Information) và FDA/USDA (Food Safety for Transplant Recipients).</p>
+  </section>
 </ArticleLayout>

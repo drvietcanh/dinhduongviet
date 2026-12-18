@@ -1,7 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['thieu-sat-tre-nho-thuc-pham-va-bo-sung'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["thieu-sat-tre-nho-thuc-pham-va-bo-sung"];
+if (!art) throw new Error("Article not found: thieu-sat-tre-nho-thuc-pham-va-bo-sung");
 ---
-<ArticleLayout article={article}>
-<p>Thiếu sắt cần được xác nhận và tìm nguyên nhân, không chỉ dựa vào biểu hiện xanh xao hoặc biếng ăn.</p><ul><li>Đưa vào khẩu phần thịt/cá/trứng hoặc đậu phù hợp tuổi, kết hợp rau quả giàu vitamin C.</li><li>Không tự dùng sắt liều cao; quá liều có thể nguy hiểm và gây rối loạn tiêu hóa.</li><li>Trẻ mệt, khó thở, tim nhanh, tăng trưởng kém hoặc ăn đất cần được khám.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Bin (18 tháng tuổi) rất thích uống sữa tươi, mỗi ngày uống gần 900 ml sữa bò nhưng ăn rất ít cháo thịt cá. Thấy con da hơi xanh và chậm lên cân, mẹ lo con thiếu sắt nên định tự mua siro sắt người lớn chia nhỏ cho con uống mà chưa đi xét nghiệm máu. Khi đưa bé khám nhi, bác sĩ giải thích việc uống quá nhiều sữa bò đã khiến bé no bụng không chịu ăn thức ăn giàu sắt đồng thời cản trở hấp thu sắt — và việc tự bổ sung sắt không có xét nghiệm có thể vừa bỏ sót bệnh thiếu máu bẩm sinh (như Thalassemia) vừa gây nguy cơ ngộ độc sắt ở trẻ nhỏ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Thiếu sắt ở trẻ nhỏ cần được <strong>bác sĩ xác nhận qua xét nghiệm máu</strong> (công thức máu, ferritin, loại trừ Thalassemia hoặc nguyên nhân mất máu) — <strong>không tự ý bổ sung sắt liều điều trị</strong> chỉ vì thấy trẻ xanh xao hay biếng ăn.</li>
+        <li>Xây dựng bữa ăn giàu <strong>sắt heme dễ hấp thu</strong> (thịt đỏ nạc, thịt gia cầm, cá, lòng đỏ trứng nấu chín mềm phù hợp tuổi) kết hợp <strong>rau quả giàu vitamin C</strong> (cam, quýt, đu đủ, bông cải) và <strong>giới hạn sữa bò dưới 500 ml/ngày</strong> ở trẻ trên 1 tuổi.</li>
+        <li><strong>Cảnh báo an toàn tối quan trọng:</strong> Luôn cất viên/lọ sắt xa tầm tay trẻ em vì <strong>quá liều sắt là một trong những nguyên nhân ngộ độc cấp nguy hiểm tính mạng hàng đầu ở trẻ nhỏ</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao trẻ 6–36 tháng tuổi rất dễ thiếu sắt?</h2>
+    <p>Trẻ sơ sinh đủ tháng có kho dự trữ sắt từ mẹ đủ dùng khoảng 4–6 tháng đầu đời (trẻ sinh non hoặc nhẹ cân cạn kho sắt sớm hơn nhiều). Từ 6 tháng trở đi, tốc độ tăng trưởng nhanh khiến nhu cầu sắt tăng vọt trong khi sữa mẹ chứa ít sắt (dù hấp thu rất tốt) và sữa bò tươi lại rất nghèo sắt, giàu canxi cản trở hấp thu sắt và thậm chí có thể gây kích ứng mất máu vi thể ở ruột nếu dùng cho trẻ dưới 12 tháng tuổi hoặc uống quá nhiều ở trẻ 1–3 tuổi.</p>
+    <p>Theo hướng dẫn của <strong>Học viện Nhi khoa Hoa Kỳ (AAP)</strong>, <strong>WHO</strong> và <strong>Viện Dinh dưỡng Quốc gia Việt Nam</strong>, thiếu sắt kéo dài không chỉ gây thiếu máu mà còn ảnh hưởng đến phát triển trí tuệ, vận động, tập trung và miễn dịch của trẻ. Vì vậy cần kết hợp ăn dặm giàu sắt đúng thời điểm, kiểm soát lượng sữa hợp lý và bổ sung sắt đúng liều chỉ định khi đã xác nhận thiếu.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và thói quen cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (chế biến băm/nghiền mềm an toàn theo độ tuổi):</strong> Nhóm giàu <strong>sắt heme</strong> hấp thu tốt nhất gồm <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, thịt bò nạc băm nhuyễn, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a> (gỡ thật sạch xương); nhóm <strong>sắt không heme</strong> gồm <a href="/thuc-pham/trung-ga">trứng gà</a> (chín kỹ), <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a> nấu nhừ, <a href="/thuc-pham/rau-ngot">rau ngót</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, ngũ cốc ăn dặm tăng cường sắt; luôn ghép kèm nguồn <strong>vitamin C</strong> tự nhiên (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/du-du">đu đủ</a> chín, <a href="/thuc-pham/ca-rot">cà rốt</a>, cà chua) trong cùng bữa để tăng hấp thu sắt thực vật gấp 2–3 lần.</li>
+      <li><strong>Cần hạn chế:</strong> Cho trẻ dưới 12 tháng uống sữa bò tươi; cho trẻ 1–5 tuổi uống <strong>quá 400–500 ml sữa bò/ngày</strong> (gây no giả và giảm hấp thu sắt); cho trẻ uống trà, cà phê hay nước ngọt; cho trẻ dưới 5 tuổi ăn nguyên hạt cứng (đậu phộng, hạt điều, hạt bí nguyên hạt) hoặc hải sản sống tái do nguy cơ hóc sặc và nhiễm khuẩn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo theo tuổi và nguyên tắc uống thuốc sắt an toàn</h2>
+    <ul>
+      <li><strong>Nhu cầu sắt tham khảo theo tuổi:</strong> Trẻ 7–12 tháng cần khoảng <strong>11 mg sắt/ngày</strong>; trẻ 1–3 tuổi cần khoảng <strong>7 mg/ngày</strong>; trẻ 4–8 tuổi cần khoảng <strong>10 mg/ngày</strong> (tra cứu đầy đủ theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a>).</li>
+      <li><strong>Khẩu phần bữa ăn cho trẻ 1–3 tuổi:</strong> Mỗi bữa chính gồm khoảng 1/2–3/4 bát con cháo đặc hoặc cơm nát + <strong>30–40 g thịt/cá băm mềm</strong> (hoặc 1 quả trứng/40 g đậu phụ) + 2–3 thìa rau băm nhuyễn; sữa bò/sữa công thức giới hạn khoảng <strong>300–450 ml/ngày</strong> và đặt ở bữa phụ cách bữa chính 1,5–2 giờ.</li>
+      <li><strong>Nếu bác sĩ kê bổ sung sắt (siro/giọt):</strong> Dùng đúng ống đong/xi-lanh chia vạch theo cân nặng bác sĩ kê; tốt nhất uống cùng chút nước cam hoặc cách sữa/sữa chua/canxi <strong>ít nhất 1–2 giờ</strong>; dùng ống hút hoặc lau sạch răng sau uống để giảm xỉn màu răng tạm thời; báo bác sĩ nếu trẻ táo bón hay đau bụng (phân có màu xanh đen khi uống sắt là bình thường, nhưng phân đen hắc ín kèm mệt lả khi không uống sắt là dấu hiệu bất thường). <strong>Khóa chặt nắp và cất trên cao ngoài tầm với của trẻ.</strong></li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày giàu sắt, dễ ăn cho trẻ 1–3 tuổi</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mẹo tăng hấp thu sắt an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:30)</td>
+            <td>1 bát nhỏ <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ với bí đỏ + 1 thìa nhỏ dầu ăn trẻ em</td>
+            <td>Không uống sữa bò ngay sát bữa sáng để tránh cản trở hấp thu sắt</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>2–3 múi cam ngọt bỏ sạch hạt và xơ dai (hoặc miếng đu đủ chín nghiền)</td>
+            <td>Cung cấp vitamin C tự nhiên, dễ nuốt không lo hóc</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>Cơm nát hoặc cháo đặc thịt bò/heo nạc băm (35 g) + <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót</a> nấu mềm</td>
+            <td>Kết hợp sắt heme từ thịt và rau xanh nấu chín mềm</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:00)</td>
+            <td>150 ml sữa tươi tiệt trùng ít đường (hoặc 1 hũ sữa chua nhỏ) + 1/2 quả chuối chín cắt nhỏ</td>
+            <td>Tách sữa cách xa bữa chính và cữ uống thuốc sắt (nếu có đơn)</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:00)</td>
+            <td>Cơm nát + 35 g cá hồi hấp gỡ sạch xương kỹ + cà rốt và đậu phụ hấp mềm</td>
+            <td>Kiểm tra kỹ xương cá; tắt màn hình điện thoại và ăn trong 25–30 phút</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chăm sóc bữa ăn cho bé tại <a href="/kien-thuc-dinh-duong/tre-bieng-an-me-can-lam-gi">Trẻ biếng ăn mẹ cần làm gì</a> và công cụ <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý đặc biệt và khi nào cần đưa trẻ đi khám ngay</h2>
+    <ul>
+      <li>Trẻ sinh non, nhẹ cân, trẻ bú mẹ hoàn toàn quá 6 tháng chưa ăn dặm giàu sắt, hoặc trẻ uống trên 500–700 ml sữa bò/ngày là nhóm nguy cơ cao cần được bác sĩ nhi khoa tầm soát thiếu sắt sớm.</li>
+      <li>Tại Việt Nam, tỷ lệ mang gen <strong>Thalassemia</strong> (tan máu bẩm sinh) khá phổ biến — nếu xét nghiệm hồng cầu nhỏ (MCV thấp) nhưng ferritin bình thường/cao, việc tự uống sắt kéo dài có thể gây thừa sắt rất có hại.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đưa trẻ đi khám ngay / cấp cứu:</strong> Trẻ mệt lả, li bì, khó thở, thở nhanh hoặc tim đập rất nhanh; da, lòng bàn tay và niêm mạc mắt nhợt nhạt rõ; bỏ bú/bỏ ăn, chậm tăng cân hoặc đứng cân nhiều tháng; có hành vi ăn những thứ không phải thức ăn (như ăn đất, giấy, đá lạnh — hội chứng pica); đi ngoài phân có máu hoặc phân đen không liên quan thuốc sắt; hoặc <strong>nghi ngờ trẻ uống nhầm viên/siro sắt của người lớn hay quá liều</strong> (đưa đi cấp cứu ngay lập tức cùng vỏ lọ thuốc).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> American Academy of Pediatrics (AAP — Diagnosis and Prevention of Iron Deficiency and Iron-Deficiency Anemia in Infants and Young Children), World Health Organization (WHO — Daily Iron Supplementation in Infants and Children), CDC (Infant and Toddler Nutrition — Iron) và Viện Dinh dưỡng Quốc gia Việt Nam.</p>
+  </section>
 </ArticleLayout>

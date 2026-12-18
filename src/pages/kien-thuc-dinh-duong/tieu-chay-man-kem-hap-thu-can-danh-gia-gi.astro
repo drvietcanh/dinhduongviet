@@ -1,7 +1,108 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['tieu-chay-man-kem-hap-thu-can-danh-gia-gi'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tieu-chay-man-kem-hap-thu-can-danh-gia-gi"];
+if (!art) throw new Error("Article not found: tieu-chay-man-kem-hap-thu-can-danh-gia-gi");
 ---
-<ArticleLayout article={article}>
-<p>Tiêu chảy kéo dài có thể do thuốc, nhiễm trùng, bệnh ruột hoặc phẫu thuật; cần tìm nguyên nhân thay vì kiêng nhiều nhóm thực phẩm.</p><ul><li>Ghi số lần đi ngoài, phân mỡ/máu, món ăn, thuốc và cân nặng để đưa bác sĩ.</li><li>Bù dịch phù hợp; người bệnh thận/tim cần hỏi giới hạn dịch và điện giải.</li><li>Sốt, máu trong phân, đau dữ dội, mất nước hoặc sụt cân cần khám sớm.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Hà (41 tuổi) bị đi ngoài phân lỏng, đôi khi có váng mỡ nổi và đầy bụng suốt gần 3 tháng, sụt 5 kg dù vẫn ăn uống khá đều. Lo sợ “dị ứng thức ăn”, chị lần lượt tự cắt bỏ sữa, lúa mì, dầu mỡ, trái cây và cả thịt cá mà chưa từng đi xét nghiệm chuyên khoa tiêu hóa. Khi đi khám vì chóng mặt và rụng tóc nhiều, bác sĩ phát hiện chị bị thiếu máu thiếu sắt, hạ vitamin D và cần tầm soát nguyên nhân kém hấp thu ruột non – tụy thay vì kiêng mù quáng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Tiêu chảy mạn tính</strong> (đi ngoài phân lỏng kéo dài trên 4 tuần) kèm sụt cân, mệt mỏi hoặc phân nhờn mỡ là tín hiệu cần <strong>đánh giá y khoa tìm đúng nguyên nhân</strong> — không nên tự kiêng quá nhiều nhóm thực phẩm kéo dài.</li>
+        <li>Nguyên nhân rất đa dạng: <strong>tác dụng phụ của thuốc</strong> (như metformin, thuốc ức chế bơm proton, thuốc nhuận tràng, kháng sinh), nhiễm ký sinh trùng/vi khuẩn kéo dài, bất dung nạp lactose/fructose, bệnh ruột viêm (IBD), bệnh celiac, suy tụy ngoại tiết, tăng sinh vi khuẩn ruột non (SIBO), cường giáp hoặc hậu quả sau phẫu thuật cắt ruột/túi mật.</li>
+        <li>Trong lúc chờ chẩn đoán: ưu tiên <strong>bù nước – điện giải, ghi nhật ký phân – món ăn – thuốc</strong>, ăn chia bữa nhỏ dễ tiêu và sàng lọc thiếu vi chất (sắt, B12, folate, vitamin D, kẽm, canxi, albumin).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cần đánh giá y khoa những gì khi tiêu chảy mạn và nghi kém hấp thu?</h2>
+    <p>Kém hấp thu xảy ra khi niêm mạc ruột non bị tổn thương, thiếu men tiêu hóa (từ tụy, mật hoặc bờ bàn chải ruột) hoặc nhu động ruột quá nhanh khiến đạm, chất béo, tinh bột và vi chất trôi ra ngoài theo phân. Theo hướng dẫn của <strong>Hiệp hội Tiêu hóa Hoa Kỳ (AGA)</strong> và <strong>Hiệp hội Tiêu hóa Anh (BSG)</strong>, đánh giá bài bản thường gồm:</p>
+    <ul>
+      <li><strong>Rà soát toàn bộ thuốc và tiền sử:</strong> Thuốc kê đơn, thực phẩm chức năng (magie, vitamin C liều cao), chất tạo ngọt (sorbitol, xylitol), tiền sử phẫu thuật dạ dày – ruột – túi mật hoặc xạ trị vùng bụng.</li>
+      <li><strong>Xét nghiệm cơ bản tìm nguyên nhân &amp; thiếu hụt:</strong> Công thức máu, ferritin, vitamin B12, folate, albumin, điện giải đồ, chức năng gan – thận – tuyến giáp (TSH), CRP; xét nghiệm phân (tìm ký sinh trùng, hồng cầu/bạch cầu, calprotectin phân phân biệt viêm ruột, elastase phân đánh giá suy tụy); huyết thanh học bệnh celiac (lưu ý: <strong>không tự kiêng gluten trước khi làm xét nghiệm celiac</strong> vì có thể cho kết quả âm tính giả).</li>
+      <li><strong>Nội soi hoặc chẩn đoán hình ảnh</strong> khi có chỉ định chuyên khoa tiêu hóa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế có chọn lọc</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (nhẹ ruột, bảo toàn dinh dưỡng trong lúc theo dõi):</strong> Tinh bột dễ hấp thu như <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, <a href="/mon-an/chao-ga">cháo gà</a>, <a href="/thuc-pham/khoai-tay">khoai tây</a> luộc; đạm nạc ít béo chế biến hấp/luộc như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> chín kỹ, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ giàu chất xơ hòa tan nấu nhừ giúp tạo khuôn phân (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>) và trái cây mềm như <a href="/thuc-pham/chuoi">chuối</a> chín, táo gọt vỏ hấp.</li>
+      <li><strong>Nên giảm thử có mục tiêu (và ghi nhật ký đáp ứng):</strong> Món chiên ngập dầu, thịt nhiều mỡ, nước hầm béo (đặc biệt nếu phân bóng mỡ, mùi rất khắm — cần khám xem có suy tụy ngoại tiết để dùng men tụy theo đơn); cà phê đặc, rượu bia, đồ cay nóng; nước ngọt có gas, nước trái cây đóng hộp nhiều đường fructose và kẹo/đồ ăn kiêng chứa sorbitol, mannitol; thử giảm tạm sữa tươi nguyên kem nếu thấy bụng sôi và lỏng ngay sau uống sữa (có thể đổi sang sữa tách lactose hoặc <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường nếu dung nạp).</li>
+      <li><strong>Tránh sai lầm nguy hiểm:</strong> Không tự ý cắt bỏ đồng loạt nhiều nhóm thực phẩm nhiều tuần liền khiến suy dinh dưỡng nặng thêm; chỉ áp dụng chế độ ăn đặc biệt (không gluten, ít FODMAP, chất béo chuỗi trung bình MCT) khi có chẩn đoán và đồng hành của bác sĩ/chuyên gia dinh dưỡng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo, bù dịch và nhật ký mang đi khám</h2>
+    <ul>
+      <li><strong>Chia bữa nhỏ giàu đạm:</strong> Ăn <strong>5–6 bữa nhỏ/ngày</strong> thay vì 2–3 bữa lớn để giảm tải cho đoạn ruột đang kém hấp thu, hướng tới <strong>1,2–1,5 g đạm/kg/ngày</strong> nếu có sụt cân (cá thể hóa nếu có bệnh thận). Đánh giá nhanh nguy cơ suy dinh dưỡng tại <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a> và <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Bù nước – điện giải:</strong> Uống rải đều từng ngụm nhỏ nước lọc, nước canh nhạt hoặc oresol pha chuẩn (thường <strong>2–2,5 lít/ngày</strong> tùy số lần đi ngoài; người có suy tim hoặc bệnh thận phải hỏi bác sĩ định mức dịch và kali riêng). Tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Nhật ký 7 ngày mang theo gặp bác sĩ:</strong> Ghi số lần đi tiêu/ngày, có đi tiêu ban đêm đánh thức giấc ngủ không, tính chất phân (lỏng nước, sệt, có váng mỡ khó dội hay có nhầy máu), món ăn, thuốc đang uống và cân nặng mỗi tuần.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày dễ hấp thu, hạn chế kích thích ruột</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú theo dõi dung nạp</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> bỏ da nấu nhừ + 1 quả trứng gà luộc</td>
+            <td>Không dùng cà phê đặc hay sữa tươi nguyên kem ngay lúc bụng đói nếu dễ sôi bụng</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả chuối chín mềm + 1 cốc nước ấm hoặc oresol uống từng ngụm</td>
+            <td>Ghi lại xem bụng có đầy hơi hoặc đau quặn trong 2 giờ sau ăn không</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm trắng nấu mềm, 90 g cá basa hấp gừng (ít dầu), <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Ưu tiên hấp, luộc thay vì xào nhiều mỡ</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 củ khoai tây hấp mềm hoặc 1 hộp sữa chua ít đường (nếu dung nạp)</td>
+            <td>Bổ sung năng lượng đều đặn chống sụt cân</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm trắng mềm, 90 g ức gà luộc xé hoặc đậu phụ hấp, cà rốt luộc mềm</td>
+            <td>Ăn tối trước khi ngủ ít nhất 2–3 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tham khảo thêm bài <a href="/kien-thuc-dinh-duong/tieu-chay-sau-khang-sinh-an-uong-an-toan">Tiêu chảy sau kháng sinh</a> và công cụ <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> để lưu dữ liệu mang theo tái khám.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý quan trọng và khi nào cần đi khám sớm / cấp cứu</h2>
+    <ul>
+      <li>Không tự dùng thuốc cầm tiêu chảy (loperamide) kéo dài để “che triệu chứng” trước khi xác định nguyên nhân vì có thể bỏ sót bệnh lý viêm ruột, nhiễm trùng hoặc u đại trực tràng.</li>
+      <li>Nếu bác sĩ xác định thiếu vi chất (sắt, B12, vitamin D, kẽm), hãy bổ sung đúng liều và tái xét nghiệm kiểm tra đáp ứng.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám sớm / cấp cứu ngay:</strong> Sụt cân nhanh không chủ ý (&gt;5% cân nặng trong 3–6 tháng); đi ngoài ra máu đỏ tươi, phân đen hoặc nhầy mủ; tiêu chảy đánh thức giấc ngủ ban đêm; sốt kéo dài hoặc sốt cao; đau bụng dữ dội tăng dần; dấu hiệu mất nước nặng (khô miệng, tiểu rất ít, choáng váng, tụt huyết áp); phù chân (nghi hạ albumin máu nặng); hoặc khởi phát tiêu chảy mạn mới ở người trên 50 tuổi.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> American Gastroenterological Association (AGA) Clinical Practice Guidelines on the Laboratory Evaluation of Functional Diarrhea and Diarrhea-Predominant IBS, British Society of Gastroenterology (BSG) Guidelines for the Investigation of Chronic Diarrhoea in Adults, ESPEN Clinical Nutrition in Inflammatory Bowel Disease / Malabsorption và NIDDK (Chronic Diarrhea).</p>
+  </section>
 </ArticleLayout>

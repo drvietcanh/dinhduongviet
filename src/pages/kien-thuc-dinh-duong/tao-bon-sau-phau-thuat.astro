@@ -1,15 +1,109 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['tao-bon-sau-phau-thuat'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tao-bon-sau-phau-thuat"];
+if (!art) throw new Error("Article not found: tao-bon-sau-phau-thuat");
 ---
 
-<ArticleLayout article={article}>
-<p>Táo bón sau mổ có thể liên quan thuốc giảm đau, ít vận động, nhịn ăn hoặc thay đổi khẩu phần. Hãy hỏi nhóm phẫu thuật trước khi tăng chất xơ nếu vừa mổ đường tiêu hóa.</p>
-  <h2>Hỗ trợ an toàn</h2>
-  <ul>
-    <li>Uống theo hướng dẫn, ăn rau/quả và chất xơ từ từ khi đã được phép.</li>
-    <li>Đi lại nhẹ theo kế hoạch phục hồi; không rặn mạnh hoặc tự dùng thuốc xổ kéo dài.</li>
-    <li>Báo bác sĩ nếu không trung tiện, bụng chướng, đau tăng, nôn hoặc sốt.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Minh (52 tuổi) sau ca mổ thoát vị bẹn được xuất viện với đơn thuốc giảm đau uống tại nhà. Vì đau vết mổ, anh gần như nằm yên trên giường cả ngày, ngại uống nước vì sợ phải đứng dậy đi tiểu và 4 ngày liền chưa đi đại tiện. Nghĩ mình bị táo bón thông thường, anh định tự mua thuốc xổ thảo dược uống và ăn ngay một đĩa rau sống thật to — nhưng lại chưa hỏi bác sĩ xem bụng chướng hiện tại có an toàn để tăng xơ đột ngột hay không.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Táo bón sau phẫu thuật rất hay gặp do <strong>thuốc mê, thuốc giảm đau nhóm opioid, giảm vận động và uống ít nước</strong> — nhưng cần phân biệt kỹ với liệt ruột hoặc tắc ruột sau mổ.</li>
+        <li>Nếu mới <strong>phẫu thuật đường tiêu hóa</strong> (dạ dày, ruột non, đại trực tràng), <strong>tuyệt đối không tự nạp nhiều chất xơ thô</strong> trước khi có sự đồng ý của phẫu thuật viên.</li>
+        <li>Ưu tiên kết hợp 4 trụ cột an toàn: uống đủ nước ấm, tăng dần chất xơ mềm hòa tan khi được phép, đi lại nhẹ sớm theo hướng dẫn và dùng thuốc làm mềm phân đúng đơn thay vì rặn mạnh.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao dễ táo bón sau mổ và cần lưu ý điều gì?</h2>
+    <p>Thuốc gây mê toàn thân và đặc biệt là thuốc giảm đau nhóm opioid (như tramadol, codein, morphin) gắn vào thụ thể ở thành ruột, làm chậm nhu động ruột và tăng tái hấp thu nước, khiến phân khô cứng. Cộng thêm tình trạng nhịn ăn quanh mổ, nằm lâu trên giường và tâm lý sợ đau vết mổ khi rặn, vòng xoắn táo bón càng nặng lên.</p>
+    <p>Theo hướng dẫn phục hồi sớm sau phẫu thuật <strong>ERAS</strong> và <strong>NHS</strong>, việc xử trí táo bón sau mổ cần đi song song với kiểm tra dấu hiệu lưu thông ruột (đã trung tiện được chưa, bụng có mềm không). Rặn mạnh quá sức có thể làm tăng áp lực ổ bụng, đau vết mổ hoặc thậm chí bục chỉ khâu ở các ca mổ bụng, sản phụ khoa hay hậu môn trực tràng.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (khi đã trung tiện tốt và được bác sĩ cho ăn đường miệng):</strong> Nhóm thực phẩm giàu chất xơ hòa tan, mềm, dễ đi qua ruột như <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc chín mềm, <a href="/thuc-pham/du-du">đu đủ</a> chín, <a href="/thuc-pham/chuoi">chuối</a> chín kỹ, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/rau-day">rau đay</a>, <a href="/thuc-pham/rau-muong">rau muống</a> nấu canh mềm; bổ sung <a href="/thuc-pham/sua-chua">sữa chua</a> và các món súp, <a href="/mon-an/chao-ga">cháo gà</a> nấu loãng có thêm rau băm nhỏ; duy trì đủ đạm nạc (<a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>) để vết mổ mau liền.</li>
+      <li><strong>Cần hạn chế tạm thời:</strong> Đồ ăn quá khô, nhiều dầu mỡ chiên rán, bánh kẹo ngọt tinh chế, thức ăn nhanh; trà đặc, rượu bia và trái cây chát nhiều tanin (ổi xanh, chuối xanh, hồng xiêm còn chát).</li>
+      <li><strong>Lưu ý riêng cho người mổ đường tiêu hóa:</strong> Trong 2–4 tuần đầu, tránh rau sống, măng, nấm dai, ngô hạt, đậu nguyên vỏ và các loại hạt cứng; chỉ tăng chất xơ theo lộ trình trong bài <a href="/kien-thuc-dinh-duong/an-uong-sau-phau-thuat-tieu-hoa">Ăn uống sau phẫu thuật tiêu hóa</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước, chất xơ và vận động tham khảo</h2>
+    <ul>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–2 lít/ngày</strong> (ưu tiên nước lọc ấm, nước canh loãng, chia từng ngụm nhỏ đều trong ngày; cá thể hóa nếu có suy tim hoặc bệnh thận mạn). Tham khảo ước tính tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Chất xơ tăng từ từ:</strong> Khi bác sĩ cho ăn lại bình thường (không có chỉ định ăn ít xơ sau mổ ruột), tăng dần lên khoảng <strong>20–25 g chất xơ/ngày</strong> trong 1–2 tuần, luôn đi kèm đủ nước để tránh đầy bụng. Theo dõi lượng xơ thực phẩm tại <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>.</li>
+      <li><strong>Vận động và tư thế đi vệ sinh:</strong> Đi lại nhẹ trong phòng vài phút mỗi 2–3 giờ theo phép của bác sĩ để kích thích nhu động ruột; khi đi vệ sinh có thể kê ghế nhỏ dưới bàn chân (tư thế ngồi xổm nhẹ) và thở đều, tuyệt đối không nín thở rặn mạnh.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hỗ trợ đi tiêu nhẹ nhàng sau mổ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mẹo hỗ trợ tiêu hóa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sáng sớm</td>
+            <td>1 cốc nước lọc ấm (200 ml) sau khi thức dậy</td>
+            <td>Giúp kích thích phản xạ dạ dày – đại tràng nhẹ nhàng</td>
+          </tr>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu mềm thêm cà rốt băm nhừ + 1/2 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a></td>
+            <td>Nhai kỹ, ăn chậm; tránh uống trà đặc ngay sau ăn</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 miếng đu đủ chín mềm (100–150 g)</td>
+            <td>Nguồn chất xơ mềm dễ dung nạp sau mổ</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm nấu mềm, 80 g cá basa hấp, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Vừa đủ đạm liền vết mổ vừa bổ sung nước và chất xơ</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp sữa chua ít đường + 1/2 quả chuối chín</td>
+            <td>Uống thêm 1 cốc nước lọc giữa buổi</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm mềm, 80 g đậu phụ sốt cà chua nhạt, canh bí đỏ nấu mềm</td>
+            <td>Đi bộ nhẹ 10 phút sau ăn (nếu được phép) và không nằm ngay</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tham khảo thêm bài <a href="/kien-thuc-dinh-duong/tao-bon-kinh-nien-an-rau-gi">Thực phẩm giàu xơ hỗ trợ táo bón</a> khi đã qua giai đoạn hậu phẫu.</p>
+  </section>
+
+  <section class="section card">
+    <h2>An toàn thuốc nhuận tràng và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Nếu đang dùng thuốc giảm đau opioid, hãy hỏi bác sĩ về thuốc làm mềm phân hoặc nhuận tràng thẩm thấu (như macrogol/PEG, lactulose) đúng liều thay vì tự mua thuốc xổ kích thích mạnh hoặc tự thụt tháo tại nhà.</li>
+      <li>Không tự ý ngừng thuốc giảm đau khi vết mổ còn đau nhiều làm bạn không đi lại hay hít thở sâu được; hãy báo bác sĩ điều chỉnh phác đồ phù hợp.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ bác sĩ phẫu thuật / đi cấp cứu ngay:</strong> Không trung tiện và không đi tiêu kèm bụng chướng căng tăng dần; đau bụng từng cơn dữ dội; buồn nôn hoặc nôn ói liên tục (đặc biệt nôn dịch xanh vàng hoặc có mùi phân); sốt từ 38°C trở lên; vết mổ đau tăng, sưng đỏ hoặc rỉ dịch; đi tiêu ra máu đỏ tươi hoặc phân đen.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ERAS Society Guidelines for Perioperative Care, NHS (Constipation &amp; Recovery After Surgery), NIDDK (Eating, Diet, &amp; Nutrition for Constipation) và Hướng dẫn chăm sóc người bệnh sau phẫu thuật của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

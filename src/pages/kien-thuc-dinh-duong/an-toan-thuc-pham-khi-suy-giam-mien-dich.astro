@@ -1,17 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-toan-thuc-pham-khi-suy-giam-mien-dich'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-toan-thuc-pham-khi-suy-giam-mien-dich"];
+if (!art) throw new Error("Article not found: an-toan-thuc-pham-khi-suy-giam-mien-dich");
 ---
 
-<ArticleLayout article={article}>
-<p>Người suy giảm miễn dịch dễ bị bệnh nặng hơn từ thực phẩm nhiễm khuẩn. Mức hạn chế cụ thể phụ thuộc bệnh và điều trị; hãy xin hướng dẫn của nhóm điều trị thay vì tự kiêng mọi rau quả.</p>
-  <h2>Bốn bước an toàn</h2>
-  <ul>
-    <li>Rửa tay, dụng cụ và bề mặt; tách thực phẩm sống khỏi món đã nấu.</li>
-    <li>Nấu chín kỹ thịt, trứng, hải sản; tránh sữa/phô mai chưa tiệt trùng và món sống khi được khuyến cáo.</li>
-    <li>Rửa rau quả dưới vòi nước sạch, bảo quản lạnh đúng cách và bỏ món để ngoài quá lâu.</li>
-    <li>Đọc hướng dẫn riêng khi hóa trị, ghép tạng, HIV, bệnh gan/thận hoặc dùng thuốc ức chế miễn dịch.</li>
-  </ul>
-  <p>Sốt, nôn, tiêu chảy hoặc đau bụng sau món nghi nhiễm cần liên hệ cơ sở điều trị sớm.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Đức (49 tuổi) đang trong đợt hóa trị ung thư hạch và có giai đoạn bạch cầu trung tính giảm sâu. Một lần vì thèm ăn nhẹ, anh mua một hộp salad rau sống trộn trứng lòng đào bán sẵn để ở quầy mát siêu thị và ăn kèm chút thịt nguội cắt lát. Đêm hôm đó anh sốt cao 38,8°C, tiêu chảy liên tục và phải nhập viện cấp cứu vì nhiễm khuẩn đường ruột nguy hiểm trên nền giảm bạch cầu.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người suy giảm miễn dịch (đang hóa trị, ghép tạng, dùng corticoid/thuốc ức chế miễn dịch liều cao, HIV giai đoạn tiến triển, suy gan/thận nặng) dễ bị <strong>nhiễm trùng nặng từ vi khuẩn, nấm, ký sinh trùng trong thực phẩm</strong> như <em>Listeria</em>, <em>Salmonella</em>, <em>E. coli</em>.</li>
+        <li>Nguyên tắc cốt lõi là <strong>4 bước an toàn thực phẩm</strong>: Rửa sạch – Tách riêng sống/chín – Nấu chín kỹ hoàn toàn – Bảo quản lạnh đúng nhiệt độ và ăn ngay sau khi nấu.</li>
+        <li><strong>Không cần tự kiêng sạch mọi rau quả tươi</strong> nếu không có yêu cầu riêng của bác sĩ huyết học/ghép tạng — chỉ cần chọn loại rửa sạch, gọt vỏ được hoặc nấu chín kỹ để tránh suy dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao an toàn thực phẩm quan trọng sống còn khi miễn dịch yếu?</h2>
+    <p>Ở người khỏe mạnh, acid dạ dày và hệ miễn dịch niêm mạc ruột dễ dàng tiêu diệt lượng nhỏ vi khuẩn có trong món ăn để nguội hay thịt hơi tái. Khi bạch cầu trung tính giảm hoặc người bệnh đang uống thuốc ức chế miễn dịch, cùng một lượng vi khuẩn đó có thể xâm nhập vào máu gây nhiễm khuẩn huyết đe dọa tính mạng.</p>
+    <p>Theo hướng dẫn của <strong>CDC Hoa Kỳ</strong>, <strong>FDA</strong>, <strong>ESPEN</strong> và <strong>WHO</strong>, thay vì áp dụng “chế độ ăn vô trùng tuyệt đối” quá khắt khe khiến người bệnh chán ăn và sụt cân, phương pháp chuẩn hiện nay là tuân thủ nghiêm ngặt vệ sinh thực phẩm từ khâu chọn mua, sơ chế, nấu nướng đến bảo quản và cá thể hóa mức hạn chế theo đúng phác đồ điều trị.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và thực phẩm nguy cơ cao cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (nhóm an toàn, dễ kiểm soát):</strong> Thịt, cá, gia cầm và trứng nấu chín hoàn toàn (không còn màu hồng, lòng đỏ trứng đông đặc) như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> luộc chín kỹ; <a href="/thuc-pham/dau-phu">đậu phụ</a> đóng hộp/bao bì sạch nấu sôi kỹ; <a href="/thuc-pham/sua-tuoi">sữa tươi</a> tiệt trùng và <a href="/thuc-pham/sua-chua">sữa chua</a> tiệt trùng hộp nhỏ dùng hết một lần (hỏi bác sĩ nếu đang ghép tủy/giảm bạch cầu rất sâu); tinh bột nóng mới nấu như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/mon-an/chao-ga">cháo gà</a>; rau củ nấu chín kỹ (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>) và trái cây vỏ dày rửa sạch bằng nước chảy rồi mới gọt vỏ (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/tao">táo</a> gọt vỏ).</li>
+      <li><strong>Cần tránh tuyệt đối trong giai đoạn suy giảm miễn dịch:</strong> Thịt tái, gỏi cá, sushi sống, hàu/sò sống, tiết canh, trứng lòng đào hoặc sốt mayonnaise tự đánh từ trứng sống; sữa tươi vắt trực tiếp chưa tiệt trùng, phô mai mềm chưa tiệt trùng; thịt nguội, giò chả, pate cắt sẵn để quầy lạnh không hâm nóng bốc khói; giá đỗ sống và các loại rau mầm sống; đồ ăn buffet, thức ăn đường phố bày hở, trái cây cắt sẵn ngoài hàng và thực phẩm có dấu hiệu dập nát, mốc (không cắt phần mốc rồi ăn phần còn lại).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Quy tắc định lượng nhiệt độ, thời gian và khẩu phần an toàn</h2>
+    <ul>
+      <li><strong>Nhiệt độ nấu và hâm nóng:</strong> Nấu chín kỹ thịt gia cầm đến tối thiểu <strong>74°C</strong>, thịt băm 71°C, cá và hải sản chín trắng đục hoàn toàn; thức ăn thừa (nếu có) chỉ giữ trong tủ lạnh dưới 4°C tối đa <strong>24 giờ</strong> và phải hâm nóng sôi bốc khói (trên 74°C) một lần duy nhất rồi bỏ phần dư.</li>
+      <li><strong>Quy tắc 2 giờ (và 1 giờ khi trời nóng &gt;32°C):</strong> Không ăn bất kỳ món nấu chín nào đã để ở nhiệt độ phòng quá 2 giờ (tại Việt Nam mùa nóng chỉ nên để tối đa 1 giờ).</li>
+      <li><strong>Đủ đạm và năng lượng:</strong> Người đang điều trị bệnh nặng dễ sụt cân, thường cần <strong>1,2–1,5 g đạm/kg/ngày</strong> (cá thể hóa nếu có bệnh thận). Kiểm tra nhu cầu tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nấu chín ăn nóng, an toàn vệ sinh</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Kiểm soát an toàn thực phẩm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> mới nấu sôi nóng + 1 quả trứng gà luộc chín kỹ (lòng đỏ đặc)</td>
+            <td>Không cho rau thơm sống lên mặt cháo nếu đang giảm bạch cầu sâu</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 hộp sữa tiệt trùng 180 ml (uống hết ngay sau khi mở) + 1 quả chuối chín rửa vỏ rồi bóc</td>
+            <td>Kiểm tra kỹ hạn sử dụng và độ nguyên vẹn của hộp sữa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm trắng mới nấu, 90 g thịt heo nạc kho nhạt chín kỹ, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> nấu sôi</td>
+            <td>Dùng thớt và dao riêng cho thịt sống và thức ăn chín; rửa tay 20 giây trước khi ăn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 miếng đu đủ chín nguyên quả tự rửa sạch dưới vòi nước rồi gọt vỏ bằng dao sạch</td>
+            <td>Không mua trái cây gọt sẵn đóng hộp ngoài chợ</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm nóng, 90 g cá basa hấp chín kỹ, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Nấu lượng vừa đủ ăn hết trong bữa, hạn chế tích trữ thức ăn thừa nhiều ngày</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chuyên biệt theo tình trạng bệnh tại <a href="/kien-thuc-dinh-duong/dinh-duong-sau-ghep-than-tacrolimus-an-toan">Sau ghép thận và tacrolimus</a>, <a href="/kien-thuc-dinh-duong/hiv-an-toan-thuc-pham-va-tuong-tac-thuoc">HIV và an toàn thực phẩm</a> và <a href="/theo-benh/ung-thu">Lộ trình ung thư</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist bếp sạch và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Rửa tay bằng xà phòng trước khi nấu, sau khi chạm thịt sống và trước khi ăn; rã đông thịt trong ngăn mát tủ lạnh hoặc lò vi sóng, <strong>không rã đông ngoài nhiệt độ phòng</strong>.</li>
+      <li>Sử dụng nước uống đun sôi để nguội hoặc nước đóng chai đạt chuẩn; tránh đá viên không rõ nguồn nước ngoài hàng quán.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ bệnh viện / đi cấp cứu NGAY:</strong> Sốt từ 38°C trở lên (đặc biệt ở người đang hóa trị hoặc ghép tạng — đây là tình huống cấp cứu sốt giảm bạch cầu, không chờ qua đêm), ớn lạnh rét run; tiêu chảy nhiều lần hoặc phân có máu; nôn ói liên tục không uống được nước và thuốc; đau bụng dữ dội; lú lẫn, mệt lả hoặc nhịp tim rất nhanh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (Food Safety for People with a Weakened Immune System), FDA/USDA (Food Safety for People with Cancer &amp; Transplant Recipients), ESPEN Practical Guideline: Clinical Nutrition in Cancer và WHO Five Keys to Safer Food.</p>
+  </section>
 </ArticleLayout>

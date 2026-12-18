@@ -1,16 +1,104 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nhiem-trung-tiet-nieu-uong-nuoc-theo-benh-nen'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nhiem-trung-tiet-nieu-uong-nuoc-theo-benh-nen"];
+if (!art) throw new Error("Article not found: nhiem-trung-tiet-nieu-uong-nuoc-theo-benh-nen");
 ---
 
-<ArticleLayout article={article}>
-<p>Nhiễm trùng tiết niệu cần được chẩn đoán và điều trị đúng; nước uống không thay thế kháng sinh khi bác sĩ đã kê. Lượng dịch phù hợp phụ thuộc tuổi, sốt, chức năng thận, tim và thuốc đang dùng.</p>
-  <h2>Điều chỉnh an toàn</h2>
-  <ul>
-    <li>Uống đều theo khát và hướng dẫn, không cố uống quá nhiều để “rửa sạch” vi khuẩn.</li>
-    <li>Người suy tim, bệnh thận, đang lọc máu hoặc bị hạn chế dịch cần hỏi bác sĩ trước khi tăng nước.</li>
-    <li>Nước ép nam việt quất không thay điều trị nhiễm trùng và có thể không phù hợp với một số thuốc/bệnh nền.</li>
-    <li>Sốt cao, đau hông lưng, nôn, rét run, lú lẫn hoặc đang mang thai cần khám sớm.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bà Lan (71 tuổi) có tiền sử suy tim và bệnh thận mạn giai đoạn 3, gần đây bị tiểu buốt, tiểu rắt. Nghe lời hàng xóm bảo “viêm đường tiết niệu chỉ cần uống thật nhiều nước râu ngô, nước dừa và nước ép nam việt quất cho ra hết vi khuẩn, khỏi cần uống kháng sinh”, bà cố ép mình uống hơn 3 lít nước một ngày. Chỉ sau 2 ngày, tiểu buốt không đỡ mà hai chân bà phù to, đêm khó thở phải ngồi dậy mới thở được và sốt rét run.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Nhiễm trùng đường tiết niệu (UTI) cần được <strong>xét nghiệm nước tiểu và điều trị bằng kháng sinh đúng đơn bác sĩ</strong> — uống nhiều nước hay nước lá thảo dược <strong>không thể thay thế kháng sinh</strong>.</li>
+        <li>Lượng nước uống mỗi ngày phải <strong>cá thể hóa theo bệnh nền</strong>: người khỏe mạnh có thể tăng nhẹ lượng nước để làm loãng nước tiểu, nhưng người <strong>suy tim, bệnh thận mạn, xơ gan có cổ trướng hoặc đang lọc máu</strong> tuyệt đối không tự ép uống nhiều nước.</li>
+        <li>Tránh nhịn tiểu kéo dài, giảm đồ uống kích thích bàng quang (cà phê đặc, rượu bia, đồ uống nhiều đường) và kiểm tra tương tác thuốc trước khi dùng các sản phẩm từ nam việt quất (cranberry).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vai trò thực sự của nước uống trong nhiễm trùng tiết niệu</h2>
+    <p>Uống đủ nước giúp tạo dòng nước tiểu đều đặn, giảm độ cô đặc và hỗ trợ cơ thể tống bớt vi khuẩn khỏi bàng quang, đồng thời giảm cảm giác nóng rát khi đi tiểu. Tuy nhiên, theo hướng dẫn của <strong>Hiệp hội Tiết niệu Châu Âu (EAU)</strong>, <strong>NICE</strong> và <strong>CDC</strong>, khi đã có nhiễm trùng tiết niệu cấp có triệu chứng, chỉ dùng kháng sinh phù hợp mới tiêu diệt được vi khuẩn và ngăn nhiễm trùng ngược dòng lên thận (viêm đài bể thận).</p>
+    <p>Đặc biệt ở người cao tuổi hoặc người có bệnh nền tim – thận, uống quá nhiều nước trong thời gian ngắn có thể gây <strong>quá tải dịch, phù phổi cấp hoặc hạ natri máu</strong> nguy hiểm tính mạng. Vì vậy, lời khuyên “càng uống nhiều nước càng tốt” không áp dụng cho tất cả mọi người.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Đồ uống, thực phẩm nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc đun sôi để nguội chia đều từng ngụm nhỏ trong ngày; bữa ăn mềm nhẹ đủ đạm và rau củ nấu chín như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>; trái cây tươi giàu nước vừa phải như <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/cam">cam</a> (điều chỉnh lượng kali nếu có bệnh thận mạn).</li>
+      <li><strong>Cần hạn chế khi đang tiểu buốt, tiểu rắt:</strong> Rượu bia, cà phê đặc, trà đặc, nước tăng lực, nước ngọt có gas và đồ ăn quá cay nóng vì dễ kích thích niêm mạc bàng quang đang viêm làm tăng cảm giác mót tiểu và nóng rát; đồ ăn quá mặn (dưa muối, mì gói, đồ kho mặn) vì gây khát và giữ nước ở người bệnh tim – thận.</li>
+      <li><strong>Lưu ý về nước ép nam việt quất (cranberry) và nước thảo dược:</strong> Sản phẩm từ nam việt quất <strong>không chữa khỏi nhiễm trùng đang diễn tiến</strong>, thường chứa nhiều đường hoặc oxalat (bất lợi cho người dễ sỏi thận oxalat) và có thể tương tác với thuốc chống đông warfarin. Không tự sắc rễ cây, nước lợi tiểu dân gian thay cho thuốc kê đơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng nước uống tham khảo theo từng nhóm bệnh nền</h2>
+    <ul>
+      <li><strong>Người trưởng thành khỏe mạnh (không suy tim, không suy thận):</strong> Thường khoảng <strong>1,8–2,2 lít dịch/ngày</strong> (tính cả nước lọc và canh), điều chỉnh theo thời tiết và sốt sao cho nước tiểu có màu vàng nhạt, không cần cố ép uống 3–4 lít/ngày. Tham khảo ước tính cơ bản tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Người suy tim, bệnh thận mạn giai đoạn nặng, đang chạy thận hoặc xơ gan cổ trướng:</strong> Phải tuân thủ đúng <strong>giới hạn tổng lượng dịch</strong> bác sĩ tim mạch/thận học đã đặt ra (thường từ 1,0–1,5 lít/ngày hoặc bằng lượng nước tiểu 24 giờ cộng thêm 500 ml). Tuyệt đối không tự tăng nước khi chưa hỏi bác sĩ.</li>
+      <li><strong>Người đái tháo đường:</strong> Kiểm soát đường huyết ổn định (xem <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>) là yếu tố then chốt vì đường niệu cao nuôi vi khuẩn phát triển mạnh và làm nặng nhiễm trùng tiết niệu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch uống nước và thực đơn 1 ngày nhẹ nhàng (cho người không bị hạn chế dịch)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ / Bữa</th>
+            <th>Món ăn &amp; lượng nước gợi ý</th>
+            <th>Lưu ý thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sáng (07:00)</td>
+            <td>1 cốc nước lọc (200 ml) + 1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu nhạt</td>
+            <td>Uống kháng sinh đúng giờ (trước hoặc sau ăn tùy loại thuốc kê đơn)</td>
+          </tr>
+          <tr>
+            <td>Giữa sáng (10:00)</td>
+            <td>250 ml nước lọc chia 2–3 lần uống + 1/2 quả táo</td>
+            <td>Đi tiểu ngay khi buồn tiểu, không nhịn tiểu</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1 bát cơm trắng, 80 g cá basa hấp, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nấu nhạt</td>
+            <td>Tránh nước mắm chấm quá mặn hoặc ớt cay</td>
+          </tr>
+          <tr>
+            <td>Giữa chiều (15:30)</td>
+            <td>250 ml nước lọc + 1 hộp sữa chua ít đường</td>
+            <td>Tránh trà sữa, nước ngọt có gas hoặc cà phê đặc</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:30)</td>
+            <td>1 bát cơm trắng, 80 g ức gà luộc bỏ da, rau cải ngọt luộc + 1 bát canh loãng</td>
+            <td>Giảm uống nước sát giờ ngủ nếu hay phải dậy tiểu đêm gây mất ngủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn phòng ngừa tái phát tại <a href="/kien-thuc-dinh-duong/nhiem-trung-tieu-tai-dien-phong-ngua">Nhiễm trùng tiểu tái diễn</a> và công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> (lưu ý một số kháng sinh như ciprofloxacin cần uống cách sữa, canxi, sắt ít nhất 2–4 giờ).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thói quen bảo vệ đường tiểu và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Uống đủ đợt kháng sinh bác sĩ kê dù triệu chứng tiểu buốt đã giảm sau 1–2 ngày; không dùng lại đơn thuốc cũ của lần trước hoặc đơn của người khác.</li>
+      <li>Phụ nữ đang mang thai, nam giới bị tiểu buốt, trẻ nhỏ hoặc người cao tuổi suy nhược có triệu chứng tiết niệu cần đi khám sớm để được cấy nước tiểu và chọn thuốc an toàn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sốt cao từ 38°C trở lên kèm ớn lạnh, rét run; đau tức vùng hông lưng một hoặc hai bên (nghi viêm thận bể thận); buồn nôn hoặc nôn ói không uống được thuốc và nước; tiểu ra máu rõ hoặc bí tiểu hoàn toàn; lú lẫn, mệt lả đột ngột (thường là dấu hiệu nhiễm trùng tiết niệu nặng ở người cao tuổi); khó thở hoặc phù chân tăng nhanh ở người bệnh tim – thận; hoặc đang mang thai kèm tiểu buốt, đau bụng dưới.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> European Association of Urology (EAU) Guidelines on Urological Infections, NICE Guideline (Urinary Tract Infection: Antimicrobial Prescribing), CDC (Urinary Tract Infection Basics) và Hướng dẫn chẩn đoán và điều trị nhiễm khuẩn đường tiết niệu của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

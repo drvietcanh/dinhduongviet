@@ -1,7 +1,99 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dai-thao-duong-bien-chung-mat-than-kinh-an-uong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dai-thao-duong-bien-chung-mat-than-kinh-an-uong"];
+if (!art) throw new Error("Article not found: dai-thao-duong-bien-chung-mat-than-kinh-an-uong");
 ---
-<ArticleLayout article={article}>
-<p>Biến chứng mắt hoặc thần kinh không có thực đơn riêng chữa khỏi; mục tiêu là đường huyết an toàn và phòng hạ đường huyết.</p><ul><li>Ăn đều, đo đường huyết và chỉnh insulin theo kế hoạch; không bỏ bữa vì nhìn kém hoặc chán ăn.</li><li>Tê chân cần kiểm tra bàn chân hằng ngày; giảm cảm giác đói, đầy bụng hoặc tiêu chảy kéo dài cần báo bác sĩ.</li><li>Nhìn mờ đột ngột, yếu liệt, lú lẫn hoặc hạ đường huyết không cải thiện cần cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bác Bình (64 tuổi) mắc đái tháo đường tuýp 2 hơn 12 năm, gần đây mắt nhìn mờ hơn và hai bàn chân tê rần như kiến bò, thỉnh thoảng ăn xong lại đầy chướng bụng rất lâu mới tiêu. Nghe quảng cáo một loại sữa hạt và thực đơn “tuyệt đối không tinh bột chữa khỏi biến chứng mắt và thần kinh”, bác tự cắt hết cơm vào bữa tối nhưng vẫn giữ nguyên liều insulin đang tiêm. Đêm hôm đó bác vã mồ hôi lạnh, run tay, lơ mơ phải đưa đi cấp cứu vì hạ đường huyết nặng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Không có thực đơn hay thực phẩm chức năng nào “chữa khỏi” biến chứng võng mạc hay thần kinh đái tháo đường</strong> — mục tiêu cốt lõi là <strong>giữ đường huyết, huyết áp và mỡ máu ổn định trong ngưỡng an toàn</strong>, đồng thời <strong>phòng hạ đường huyết</strong> và xử lý sớm các triệu chứng tiêu hóa đi kèm.</li>
+        <li><strong>Tuyệt đối không bỏ bữa hay tự cắt đột ngột tinh bột</strong> khi đang tiêm insulin hoặc uống thuốc hạ đường huyết nhóm sulfonylurea; cần chỉnh bữa ăn song song với kế hoạch chỉnh liều của bác sĩ nội tiết.</li>
+        <li>Nếu có <strong>liệt dạ dày do biến chứng thần kinh tự chủ</strong> (nhanh no, đầy bụng kéo dài, buồn nôn, đường huyết lên xuống thất thường sau ăn), cần chuyển sang <strong>5–6 bữa nhỏ, ít béo, ít chất xơ thô</strong> và đi khám đánh giá chuyên khoa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao biến chứng mắt và thần kinh đòi hỏi cách ăn uống an toàn hơn?</h2>
+    <p>Đường huyết tăng cao kéo dài làm tổn thương các vi mạch máu nuôi võng mạc (bệnh võng mạc đái tháo đường) và bao sợi thần kinh ngoại biên – thần kinh tự chủ. Theo khuyến cáo của <strong>Hiệp hội Đái tháo đường Hoa Kỳ (ADA Standards of Care)</strong> và <strong>WHO</strong>, kiểm soát tốt HbA1c, huyết áp và lipid máu giúp làm chậm tiến triển biến chứng, nhưng <strong>hạ đường huyết đột ngột</strong> lại cực kỳ nguy hiểm vì có thể gây té ngã (đặc biệt ở người nhìn kém, tê chân), rối loạn nhịp tim và tổn thương thần kinh nặng thêm.</p>
+    <p>Ngoài ra, người dùng <strong>metformin kéo dài</strong> có nguy cơ thiếu <strong>vitamin B12</strong> — yếu tố có thể làm nặng thêm tình trạng tê bì chân tay nếu không được xét nghiệm kiểm tra định kỳ và bổ sung đúng chỉ định.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế theo từng tình trạng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (nền tảng ổn định đường huyết – mạch máu):</strong> Tinh bột chia đều lượng vừa phải giữa các bữa như <a href="/thuc-pham/com-trang">cơm trắng</a> lượng kiểm soát, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> hoặc <a href="/thuc-pham/khoai-lang">khoai lang</a>; đạm nạc chất lượng cao giúp giữ khối cơ và cung cấp B12 tự nhiên như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau xanh giàu lutein, zeaxanthin bảo vệ võng mạc (<a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>) và trái cây ít ngọt nguyên quả vừa lượng (<a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/cam">cam</a>).</li>
+      <li><strong>Điều chỉnh nếu nghi liệt dạ dày (đầy bụng kéo dài, buồn nôn sau ăn):</strong> Ưu tiên món <strong>mềm, nấu nhừ, ít dầu mỡ và ít xơ thô</strong> (như <a href="/mon-an/chao-ga">cháo gà</a>, súp cá, rau củ gọt vỏ nấu chín mềm) chia 5–6 bữa nhỏ; tránh rau sống nhiều xơ dai, đồ chiên ngập dầu và nước có gas vì làm dạ dày rỗng chậm hơn nữa.</li>
+      <li><strong>Cần hạn chế:</strong> Nước ngọt, trà sữa, bánh kẹo ngọt, rượu bia (rượu uống lúc đói rất dễ gây hạ đường huyết muộn ban đêm và làm nặng tổn thương thần kinh ngoại biên); thức ăn mặn nhiều natri (giữ muối dưới 5 g/ngày để bảo vệ mạch máu mắt và thận).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo, giờ ăn đều đặn và dự phòng hạ đường huyết</h2>
+    <ul>
+      <li><strong>Tinh bột ổn định mỗi bữa:</strong> Khoảng <strong>2/3–1 bát con cơm/bữa chính</strong> (hoặc tương đương, điều chỉnh theo cân nặng, vận động và phác đồ insulin), ăn kèm rau và đạm để đường huyết sau ăn tăng êm. Ước tính nhanh bằng <a href="/cong-cu/tinh-gl-bua-an">Tính GL &amp; carb bữa ăn</a> và <a href="/cong-cu/chi-so-gi">Tra chỉ số GI</a>.</li>
+      <li><strong>Giờ ăn khớp giờ thuốc:</strong> Ăn đúng khung giờ hằng ngày; nếu thị lực giảm khó nấu nướng hoặc đọc vạch tiêm insulin, hãy nhờ người nhà chuẩn bị sẵn khay phần ăn định lượng rõ, bút tiêm dễ nhìn và máy đo đường huyết màn hình lớn.</li>
+      <li><strong>Quy tắc 15–15 phòng hạ đường huyết (khi đường huyết &lt;3,9 mmol/L hay &lt;70 mg/dL mà người bệnh còn tỉnh):</strong> Luôn để sẵn bên người 15 g đường hấp thu nhanh (3–4 viên đường glucose hoặc 150 ml nước trái cây/nước đường), đo lại đường huyết sau 15 phút và lặp lại nếu vẫn dưới 3,9 mmol/L; sau khi ổn định, ăn thêm bữa nhẹ có tinh bột – đạm nếu còn lâu mới đến bữa chính.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đều bữa, dễ chuẩn bị cho người có biến chứng mắt/thần kinh</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú an toàn biến chứng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô phở gà/bò ít bánh nhiều rau giá hoặc 1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu vừa + 1 trứng luộc</td>
+            <td>Ăn đúng giờ sau khi tiêm/uống thuốc theo hướng dẫn, không bỏ bữa sáng</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát con cơm gạo lứt hoặc cơm trắng, 90 g cá hồi áp chảo nhạt, rau cải ngọt luộc</td>
+            <td>Rau lá xanh đậm và cá béo tốt cho vi mạch võng mạc và tim mạch</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp sữa chua không đường hoặc 1/2 quả táo</td>
+            <td>Giúp tránh tụt đường huyết cuối chiều nếu đang dùng insulin/sulfonylurea</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3–1 bát con cơm trắng, 80 g ức gà luộc/áp chảo nhạt, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Nếu có triệu chứng liệt dạ dày, ăn tối sớm, ít dầu mỡ và ngồi thẳng sau ăn 1–2 giờ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn chăm sóc bàn chân bắt buộc cho người tê chân tại <a href="/kien-thuc-dinh-duong/cham-soc-ban-chan-dai-thao-duong">Chăm sóc bàn chân đái tháo đường</a>, bài <a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong">Người tiểu đường ăn cơm thế nào</a> và <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi định kỳ và khi nào cần đi khám ngay / cấp cứu</h2>
+    <ul>
+      <li>Khám đáy mắt định kỳ theo lịch bác sĩ nhãn khoa (ít nhất mỗi năm hoặc sát hơn khi đã có bệnh võng mạc); kiểm tra bàn chân mỗi tối và hỏi bác sĩ xét nghiệm vitamin B12 nếu dùng metformin lâu năm.</li>
+      <li>Theo dõi đường huyết mao mạch đều đặn và báo bác sĩ ngay nếu hay tụt đường huyết không rõ nguyên nhân hoặc đầy bụng, buồn nôn, tiêu chảy về đêm kéo dài.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Nhìn mờ đột ngột, xuất hiện màn đen/chớp sáng hoặc nhiều đốm đen bay trước mắt (nghi xuất huyết dịch kính/bong võng mạc); hạ đường huyết dưới 3,9 mmol/L không cải thiện sau xử trí 15–15 hoặc kèm lơ mơ, co giật, không nuốt được; yếu liệt tay chân, méo miệng, nói khó; nôn ói liên tục không giữ được thức ăn và nước (nghi liệt dạ dày nặng hoặc nhiễm toan ceton); hoặc bất kỳ vết loét, đỏ nóng, sưng mủ nào ở bàn chân.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> American Diabetes Association (ADA) Standards of Care in Diabetes — Retinopathy, Neuropathy, and Foot Care, WHO (Diabetes Fact Sheet &amp; Complications Management), NICE Guideline (Type 2 Diabetes in Adults: Management) và Hướng dẫn chẩn đoán và điều trị đái tháo đường của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

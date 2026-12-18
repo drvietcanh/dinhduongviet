@@ -1,7 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dong-kinh-thuoc-va-thuc-pham-tuong-tac'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dong-kinh-thuoc-va-thuc-pham-tuong-tac"];
+if (!art) throw new Error("Article not found: dong-kinh-thuoc-va-thuc-pham-tuong-tac");
 ---
-<ArticleLayout article={article}>
-<p>Thuốc chống co giật cần dùng đều và không tự ngừng. Một số thuốc có thể bị ảnh hưởng bởi thức ăn, bưởi hoặc thảo dược.</p><ul><li>Giữ cách dùng cùng hoặc không cùng bữa nhất quán theo hướng dẫn thuốc.</li><li>Chế độ ketogenic chỉ thực hiện với đội ngũ thần kinh–dinh dưỡng; vẫn phải dùng thuốc và theo dõi xét nghiệm.</li><li>Báo bác sĩ mọi vitamin, sản phẩm bổ sung và thuốc không kê đơn.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Khoa (32 tuổi) đang điều trị động kinh ổn định nhiều năm bằng carbamazepine. Mùa bưởi vừa rồi, anh ăn gần nửa quả bưởi mỗi sáng kèm uống trà thảo dược chứa bạch quả (ginkgo) và thỉnh thoảng bỏ bữa sáng uống thuốc muộn khi bận việc. Hai tuần sau anh thấy chóng mặt, nhìn đôi, buồn ngủ bất thường và suýt tái phát cơn co giật — khi khám thần kinh mới biết bưởi chùm/bưởi và thảo dược có thể làm dao động mạnh nồng độ thuốc chống động kinh trong máu.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Nguyên tắc số 1 trong động kinh là <strong>uống thuốc chống co giật (ASM) đúng liều, đúng giờ, đều đặn mỗi ngày và tuyệt đối không tự ngừng thuốc đột ngột</strong> (có thể kích hoạt trạng thái động kinh nguy hiểm tính mạng).</li>
+        <li>Giữ <strong>nhất quán cách uống thuốc với bữa ăn</strong> theo từng hoạt chất; tránh rượu bia, thiếu ngủ, bỏ bữa và kiểm tra tương tác với <strong>bưởi/nước bưởi chùm, thảo dược (bạch quả, cỏ ban Âu, tinh dầu kích thích) và thuốc bổ sung</strong>.</li>
+        <li><strong>Chế độ ăn ketogenic (KDT)</strong> chỉ là liệu pháp y khoa chuyên sâu cho một số thể động kinh kháng thuốc, <strong>bắt buộc có bác sĩ thần kinh và chuyên gia dinh dưỡng theo dõi sát</strong> — không tự làm theo mạng và không tự bỏ thuốc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Thuốc chống động kinh tương tác với thực phẩm và vi chất như thế nào?</h2>
+    <p>Theo hướng dẫn của <strong>Epilepsy Foundation</strong>, <strong>NICE</strong> và <strong>MedlinePlus</strong>, nhiều thuốc chống động kinh có khoảng điều trị hẹp: nồng độ quá thấp dễ tái phát cơn co giật, còn quá cao gây ngộ độc (chóng mặt, buồn ngủ, mất thăng bằng, nhìn đôi). Một số tương tác dinh dưỡng quan trọng cần biết:</p>
+    <ul>
+      <li><strong>Bưởi chùm / bưởi (grapefruit/pomelo):</strong> Ức chế men CYP3A4 ở ruột, có thể làm tăng nồng độ <strong>carbamazepine</strong> (và một số thuốc khác như diazepam, midazolam) gây độc tính.</li>
+      <li><strong>Bữa ăn và công thức nuôi ăn:</strong> Giữ cách uống ổn định (ví dụ valproate hoặc carbamazepine thường dung nạp êm dạ dày hơn khi uống cùng bữa ăn; <strong>phenytoin</strong> có thể giảm hấp thu khi dùng sát công thức dinh dưỡng qua sonde hoặc canxi/thuốc kháng acid — cần tách giờ theo hướng dẫn dược sĩ).</li>
+      <li><strong>Ảnh hưởng vi chất dài hạn:</strong> Một số thuốc cảm ứng men gan dùng lâu năm (phenytoin, carbamazepine, phenobarbital, primidone) có thể làm giảm <strong>vitamin D, canxi</strong> (tăng nguy cơ loãng xương) và <strong>folate</strong> — cần được bác sĩ theo dõi định kỳ, đặc biệt ở phụ nữ trong độ tuổi sinh đẻ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và yếu tố cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Bữa ăn đều đặn giúp giữ đường huyết ổn định (hạ đường huyết và bỏ bữa có thể làm giảm ngưỡng co giật ở một số người) với tinh bột giải phóng chậm như <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/com-trang">cơm trắng</a> ăn kèm rau và đạm, <a href="/thuc-pham/khoai-lang">khoai lang</a>; đạm nạc như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; thực phẩm giàu canxi và folate tự nhiên như <a href="/thuc-pham/sua-chua">sữa chua</a>, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a> và trái cây tươi an toàn (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/du-du">đu đủ</a>).</li>
+      <li><strong>Cần tránh hoặc hỏi bác sĩ trước khi dùng:</strong> Rượu bia (vừa tương tác thuốc vừa gây mất ngủ và tăng mạnh nguy cơ cơn co giật khi cai rượu/tỉnh rượu); nước tăng lực, cà phê đậm đặc quá mức gây mất ngủ; <strong>bưởi / nước bưởi</strong> nếu đang uống carbamazepine hoặc thuốc có cảnh báo tương tác; thảo dược có thể hạ ngưỡng co giật hoặc phá nồng độ thuốc như <strong>cỏ ban Âu (St. John’s wort), hạt/lá bạch quả (ginkgo), hoa anh thảo (evening primrose), ma hoàng (ephedra), thuốc nam không rõ thành phần</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo, nhịp sinh hoạt và theo dõi vi chất</h2>
+    <ul>
+      <li><strong>Nhịp ăn và giấc ngủ:</strong> Ăn đủ <strong>3 bữa chính đều giờ</strong> (thêm 1–2 bữa phụ nhỏ nếu hay đói giữa buổi), tránh nhịn ăn gián đoạn khắc nghiệt hoặc ăn kiêng cực đoan làm tụt đường huyết và rối loạn điện giải. Theo dõi tổng thể khẩu phần tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Nước uống:</strong> Duy trì <strong>1,5–2 lít nước lọc/ngày</strong>; đặc biệt lưu ý người uống <strong>topiramate hoặc zonisamide</strong> cần uống đủ nước hơn theo tư vấn bác sĩ để phòng sỏi thận (tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>).</li>
+      <li><strong>Kiểm tra tương tác &amp; vi chất:</strong> Tra cứu nhanh tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>; hỏi bác sĩ về việc kiểm tra <strong>vitamin D, canxi, mật độ xương và acid folic</strong> (đặc biệt phụ nữ có kế hoạch mang thai cần dùng acid folic theo chỉ định chuyên khoa thần kinh – sản khoa, không tự ý bổ sung liều cao bừa bãi vì acid folic liều cao cũng có thể tương tác làm giảm nồng độ phenytoin).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đều bữa, ổn định đường huyết cho người động kinh</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú an toàn thuốc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:00)</td>
+            <td>1 tô <a href="/mon-an/chao-ga">cháo gà</a> hoặc bánh mì trứng ốp la chín kỹ + 1 cốc sữa ít đường</td>
+            <td>Uống cữ thuốc sáng đúng giờ cố định; tránh nước ép bưởi</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>1 quả chuối chín hoặc 1 quả táo</td>
+            <td>Giữ đường huyết ổn định, không để bụng quá đói</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1 bát cơm gạo lứt hoặc cơm trắng, 90 g cá hồi áp chảo nhạt, rau cải ngọt luộc</td>
+            <td>Bổ sung vitamin D tự nhiên, omega-3 và folate từ rau xanh</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 hộp sữa chua ít đường + 1/2 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a></td>
+            <td>Tránh nước tăng lực hay cà phê chiều muộn gây khó ngủ tối</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:30)</td>
+            <td>1 bát cơm trắng, 80 g thịt heo nạc hoặc đậu phụ sốt cà chua, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Uống cữ thuốc tối đều giờ; ngủ đủ giấc, tránh rượu bia</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm tổng quan về tương tác tại <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">11 tương tác thuốc – thực phẩm thường gặp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý an toàn tại nhà và khi nào cần đi khám / cấp cứu ngay</h2>
+    <ul>
+      <li>Dùng hộp chia thuốc theo ngày và đặt báo thức điện thoại để không quên liều; nếu quên liều, hỏi sẵn bác sĩ cách xử trí cho từng loại thuốc (không tự gấp đôi liều bừa bãi).</li>
+      <li>Nếu đang được cân nhắc <strong>chế độ ăn ketogenic</strong> cho động kinh kháng thuốc (thường ở trẻ em hoặc một số ca đặc biệt), chỉ thực hiện theo phác đồ bệnh viện có theo dõi xét nghiệm máu, đường huyết, mỡ máu, sỏi thận và bổ sung vi chất đầy đủ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi cấp cứu NGAY:</strong> Cơn co giật kéo dài trên 5 phút hoặc hai cơn liên tiếp mà người bệnh không tỉnh lại giữa các cơn (trạng thái động kinh); khó thở hoặc tím tái sau cơn; chấn thương đầu hoặc chấn thương nặng trong cơn; co giật xảy ra dưới nước hoặc ở phụ nữ mang thai; hoặc dấu hiệu ngộ độc thuốc / phản ứng dị ứng nặng sau khi đổi thuốc (nổi ban đỏ lan rộng kèm sốt, loét miệng mắt, vàng da, chóng mặt nhìn đôi nặng, lơ mơ không tỉnh táo).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NICE Guideline (Epilepsies in Children, Young People and Adults), Epilepsy Foundation (Nutrition, Ketogenic Diet &amp; Drug Interactions), MedlinePlus (Seizure Medicines &amp; Carbamazepine/Phenytoin Drug Information) và WHO (Epilepsy Fact Sheet).</p>
+  </section>
 </ArticleLayout>
