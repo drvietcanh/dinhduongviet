@@ -88,6 +88,25 @@ const catData = [
       if (count) count.textContent = 'Chưa tải được dữ liệu';
     });
 
+  interface IngredientOption {
+    id: string;
+    name: string;
+    recipeCount?: number;
+  }
+
+  interface IngredientCategory {
+    name: string;
+    items?: IngredientOption[];
+  }
+
+  interface ScoredRecipe {
+    slug: string;
+    score: number;
+    matchRatio: number;
+    totalIngs: number;
+    matched: string[];
+  }
+
   function initApp() {
     const data = (window as any).recipeData;
     const grid = document.getElementById('ing-grid');
@@ -128,8 +147,8 @@ const catData = [
 
       // Score each recipe
       const scored = allRecipes.map(slug => {
-        const ings = data.recipeToIngs[slug] || [];
-        const matched = ings.filter(id => selected.includes(id));
+        const ings: string[] = data.recipeToIngs[slug] || [];
+        const matched = ings.filter((id) => selected.includes(id));
         const score = matched.length;
         const matchRatio = ings.length > 0 ? (matched.length / ings.length) : 0;
         return { slug, score, matchRatio, totalIngs: ings.length, matched };
@@ -154,7 +173,7 @@ const catData = [
       renderResults(top);
     }
 
-    function renderIngredientGroups(categories) {
+    function renderIngredientGroups(categories: IngredientCategory[]) {
       const fragment = document.createDocumentFragment();
 
       categories.forEach(cat => {
@@ -200,7 +219,7 @@ const catData = [
       grid.replaceChildren(fragment);
     }
 
-    function renderResults(items) {
+    function renderResults(items: ScoredRecipe[]) {
       const fragment = document.createDocumentFragment();
 
       items.forEach(r => {
@@ -246,7 +265,7 @@ const catData = [
       results.replaceChildren(fragment);
     }
 
-    function renderEmptyState(message) {
+    function renderEmptyState(message: string) {
       const box = document.createElement('div');
       box.className = 'empty-state';
       const p = document.createElement('p');

@@ -232,6 +232,8 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       WATER_WEIGHT_MAX_KG,
       WATER_GLOBAL_SAFETY_NOTE,
       WATER_ACUTE_SAFETY_NOTE,
+      type WaterMode,
+      type WaterRedFlags,
     } from "../../lib/water-intake-calculator";
     import { readProfile } from "../../lib/user-store";
 
@@ -311,7 +313,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
     const appliesTo = document.getElementById("applies-to");
     const notFor = document.getElementById("not-for");
 
-    function escapeHtml(value) {
+    function escapeHtml(value: unknown) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -319,23 +321,23 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
         .replace(/"/g, "&quot;");
     }
 
-    function formatLiters(value) {
+    function formatLiters(value: number | null | undefined) {
       if (value == null || !Number.isFinite(value)) return "-";
       return value.toFixed(2).replace(/0$/, "").replace(/\.0$/, "");
     }
 
-    function rangeText(min, max, unit) {
+    function rangeText(min: number | null | undefined, max: number | null | undefined, unit: string) {
       if (min == null || max == null) return "—";
       return `${formatLiters(min)}–${formatLiters(max)} ${unit}`;
     }
 
-    function modeLabel(mode) {
+    function modeLabel(mode: WaterMode) {
       if (mode === "auto") return "Tự động tính";
       if (mode === "caution") return "Tham khảo có cảnh báo";
       return "Cần cá thể hóa lâm sàng";
     }
 
-    function setModeClass(mode) {
+    function setModeClass(mode: WaterMode) {
       resultCard.className = "result-card";
       modeBadge.className = "mode-badge";
       if (mode === "caution") {
@@ -355,7 +357,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       }, {});
     }
 
-    function renderWarnings(warnings) {
+    function renderWarnings(warnings: string[]) {
       if (!warnings.length) {
         warningCard.hidden = true;
         warningsEl.innerHTML = "";
@@ -392,7 +394,7 @@ const desc = "Ước tính ban đầu nhu cầu nước cho người trưởng t
       foodWaterNote.textContent = result.foodWaterNote;
       renderWarnings(result.warnings);
 
-      function renderWaterSafetyCard(flagsObj) {
+      function renderWaterSafetyCard(flagsObj: WaterRedFlags) {
         if (!waterSafetyCard) return;
         waterSafetyCard.replaceChildren();
 

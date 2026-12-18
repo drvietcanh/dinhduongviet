@@ -118,10 +118,10 @@ const prepItems = [
   </style>
 
   <script>
-    import { calculatePregnancyNutrition } from "../../lib/pregnancy-nutrition";
+    import { calculatePregnancyNutrition, type PregnancyNutritionResult, type PregnancyRange } from "../../lib/pregnancy-nutrition";
     import { readProfile } from "../../lib/user-store";
 
-    const get = (id) => document.getElementById(id);
+    const get = (id: string) => document.getElementById(id);
     const ageEl = get("pregnancy-age"); const heightEl = get("pregnancy-height"); const preWeightEl = get("pregnancy-pre-weight"); const weekEl = get("pregnancy-week"); const typeEl = get("pregnancy-type"); const currentWeightEl = get("pregnancy-current-weight"); const riskEl = get("pregnancy-risk"); const errorEl = get("pregnancy-input-error"); const resultEl = get("pregnancy-result"); const modeEl = get("pregnancy-mode"); const bodyEl = get("pregnancy-result-body");
     const savedProfile = readProfile();
     if (savedProfile) {
@@ -129,12 +129,12 @@ const prepItems = [
       if (savedProfile.heightCm && heightEl) (heightEl as HTMLInputElement).value = String(savedProfile.heightCm);
       if (savedProfile.weightKg && preWeightEl) (preWeightEl as HTMLInputElement).value = String(savedProfile.weightKg);
     }
-    const fmt = (value, digits = 1) => Number(value).toLocaleString("vi-VN", { maximumFractionDigits: digits });
-    const range = (item) => item ? `${fmt(item.min)}–${fmt(item.max)} ${item.unit}` : "Chưa hiển thị";
-    const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
+    const fmt = (value: number | string, digits = 1) => Number(value).toLocaleString("vi-VN", { maximumFractionDigits: digits });
+    const range = (item?: PregnancyRange | null) => item ? `${fmt(item.min)}–${fmt(item.max)} ${item.unit}` : "Chưa hiển thị";
+    const clear = (el: Element) => { while (el.firstChild) el.removeChild(el.firstChild); };
     const addText = (tag: string, text: string, parent: Element, className?: string) => { const node = document.createElement(tag); if (className) node.className = className; node.textContent = text; parent.appendChild(node); return node; };
-    function metric(parent, label, value, note) { const card = document.createElement("div"); card.className = "pregnancy-metric"; addText("small", label, card); addText("strong", value, card); if (note) addText("span", note, card); parent.appendChild(card); }
-    function render(result) {
+    function metric(parent: Element, label: string, value: string, note?: string) { const card = document.createElement("div"); card.className = "pregnancy-metric"; addText("small", label, card); addText("strong", value, card); if (note) addText("span", note, card); parent.appendChild(card); }
+    function render(result: PregnancyNutritionResult) {
       clear(bodyEl); resultEl.classList.toggle("clinical", result.mode === "clinical_no_auto"); modeEl.className = "pregnancy-mode " + (result.mode === "clinical_no_auto" ? "clinical" : ""); modeEl.textContent = result.mode === "clinical_no_auto" ? "Cần cá thể hóa" : "Khoảng tham khảo";
       const metrics = document.createElement("div"); metrics.className = "pregnancy-metric-grid"; metric(metrics, "BMI trước thai kỳ", result.prePregnancyBmi ? fmt(result.prePregnancyBmi) : "—", result.prePregnancyBmiLabel || ""); metric(metrics, "Tam cá nguyệt", result.gestationalTrimesterLabel || "—", "Theo tuổi thai đã nhập"); if (result.currentGainKg !== undefined) metric(metrics, "Đã tăng cân", `${fmt(result.currentGainKg)} kg`, result.currentGainStatus === "within_reference" ? "Trong khoảng tham khảo tại tuần này" : result.currentGainStatus === "below_reference" ? "Thấp hơn khoảng tham khảo; nên trao đổi" : "Cao hơn khoảng tham khảo; nên trao đổi"); bodyEl.appendChild(metrics);
       const gain = document.createElement("div"); gain.className = "pregnancy-info-card"; addText("h3", "Khoảng tăng cân và năng lượng", gain); if (result.totalWeightGainKg) addText("p", `Tổng thai kỳ: ${range(result.totalWeightGainKg)}${result.firstTrimesterGainKg ? `. Tam cá nguyệt 1: ${range(result.firstTrimesterGainKg)}.` : "."}`, gain); else addText("p", "Không hiển thị mục tiêu tăng cân tự động vì có yếu tố cần cá thể hóa.", gain); if (result.secondThirdTrimesterRateKgPerWeek) addText("p", `Từ tam cá nguyệt 2–3: khoảng ${range(result.secondThirdTrimesterRateKgPerWeek)} mỗi tuần.`, gain); if (result.currentGainReferenceKg && result.currentGainKg !== undefined) addText("p", `Khoảng ước tính đến tuần ${fmt(Number(weekEl.value), 0)}: ${range(result.currentGainReferenceKg)}. Đây chỉ là cách đọc xu hướng, không phải “đạt/không đạt”.`, gain); if (result.extraCaloriesPerDay !== undefined) addText("p", result.extraCaloriesPerDay === 0 ? "Năng lượng bổ sung tham khảo: 0 kcal/ngày trong tam cá nguyệt 1 (nhu cầu mỗi người vẫn khác nhau)." : `Năng lượng bổ sung tham khảo: khoảng ${fmt(result.extraCaloriesPerDay, 0)} kcal/ngày trong ${result.gestationalTrimester === 2 ? "tam cá nguyệt 2" : "tam cá nguyệt 3"}.`, gain); bodyEl.appendChild(gain);

@@ -520,7 +520,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
     var items = Array.from(document.querySelectorAll(".faq-item"));
     var params = new URLSearchParams(window.location.search);
 
-    function normalize(value) {
+    function normalize(value: unknown) {
       return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     }
 
@@ -532,7 +532,7 @@ const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thư�
       window.history.replaceState({}, "", nextUrl);
     }
 
-    function toggleFaq(question) {
+    function toggleFaq(question: Element | null) {
       var answer = question && question.nextElementSibling;
       if (!answer) return;
       var isOpen = answer.classList.toggle("open");

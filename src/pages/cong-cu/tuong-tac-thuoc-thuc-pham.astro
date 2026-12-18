@@ -229,7 +229,7 @@ const interactionCards = [
             <p class="caution-copy"><strong>Cần nhớ:</strong> {item.caution}</p>
             <div class="card-sources" aria-label="Nguồn tham khảo">
               <strong>Nguồn tham khảo</strong>
-              {item.sources.map((source) => (
+              {item.sources.map((source: { readonly label: string; readonly url: string }) => (
                 <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>
               ))}
             </div>
