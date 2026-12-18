@@ -1,17 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['lam-viec-ngoai-troi-an-uong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["lam-viec-ngoai-troi-an-uong"];
+if (!art) throw new Error("Article not found: lam-viec-ngoai-troi-an-uong");
 ---
 
-<ArticleLayout article={article}>
-<p>Lao động ngoài trời làm cơ thể mất nhiệt và nước nhanh hơn, nhất là khi mặc đồ bảo hộ hoặc làm việc vào buổi trưa. Kế hoạch nghỉ mát và uống đều quan trọng không kém bữa ăn.</p>
-  <h2>Trước và trong ca</h2>
-  <ul>
-    <li>Ăn bữa có tinh bột, đạm và rau trước ca; chuẩn bị nước sạch trong bình cá nhân và uống từng ngụm đều.</li>
-    <li>Nghỉ ở nơi râm mát, đội mũ và giảm cường độ khi thấy đau đầu, chuột rút, buồn nôn hoặc yếu bất thường.</li>
-    <li>Không dùng bia rượu hoặc nước tăng lực để thay nước; người bệnh tim/thận cần hỏi bác sĩ về giới hạn dịch.</li>
-  </ul>
-  <h2>Dấu hiệu nguy hiểm</h2>
-  <p>Lú lẫn, ngất, da nóng, thở nhanh, nôn liên tục hoặc không thể uống là tình huống cần đưa ra khỏi nơi nóng và gọi trợ giúp y tế ngay.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Sơn (37 tuổi, thợ thi công điện lực ngoài trời) thường bỏ bữa sáng để kịp giờ tập trung, đến giữa trưa nắng gắt mới uống liên tiếp hai lon nước tăng lực ướp lạnh để “lấy sức”. Một hôm thi công giữa trưa 37°C mặc đầy đủ đồ bảo hộ, anh bỗng đau đầu dữ dội, chuột rút bắp chân, buồn nôn và choáng váng phải dừng việc gấp. Khi lao động ngoài trời, cơ thể mất nhiệt, nước và điện giải nhanh hơn rất nhiều so với làm việc trong văn phòng — nên ăn đủ trước ca, uống từng ngụm nước đều và nghỉ mát đúng nhịp là yếu tố bảo vệ tính mạng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ăn đủ bữa có <strong>tinh bột + đạm + rau</strong> trước khi vào ca; mang bình nước sạch cá nhân và <strong>uống từng ngụm nhỏ đều đặn</strong> thay vì đợi khát khô mới uống dồn.</li>
+        <li><strong>Không dùng nước tăng lực, nước ngọt có gas hay bia rượu</strong> để thay thế nước lọc; có thể bổ sung điện giải pha đúng chuẩn khi đổ mồ hôi nhiều kéo dài trên 1–2 giờ.</li>
+        <li>Nghỉ định kỳ ở nơi râm mát; dừng việc ngay nếu đau đầu, chuột rút, buồn nôn và gọi cấp cứu lập tức nếu lú lẫn, ngất hoặc da nóng rát.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ thể mất nước và kiệt sức vì nóng diễn ra thế nào khi lao động ngoài trời?</h2>
+    <p>Lao động thể lực dưới nắng hoặc trong môi trường hầm nóng kết hợp quần áo bảo hộ có thể làm cơ thể mất từ <strong>0,5 đến hơn 1 lít mồ hôi mỗi giờ</strong>, kéo theo lượng natri và kali đáng kể. Khi không được bù nước kịp thời và thiếu thời gian tản nhiệt trong bóng râm, lưu lượng máu nuôi cơ và não giảm, gây <strong>chuột rút do nóng</strong> rồi tiến triển thành <strong>kiệt sức vì nóng</strong> (choáng, buồn nôn, mệt lả) và nặng nhất là <strong>sốc nhiệt</strong> (rối loạn thân nhiệt, tổn thương đa cơ quan có thể đe dọa tính mạng) theo cảnh báo của WHO và CDC/NIOSH.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm và đồ uống nên ưu tiên – cần hạn chế cho người làm việc ngoài trời</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc mát sạch (khoảng 10–15°C dễ uống), dung dịch bù điện giải Oresol pha đúng hướng dẫn hoặc nước chanh pha chút muối loãng khi làm việc nặng ra mồ hôi nhiều trên 2 giờ; bữa chính giàu năng lượng bền từ <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/banh-mi">bánh mì</a> kèm đạm nạc như <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> và canh rau (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/mong-toi">mồng tơi</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>); bữa phụ giữa ca gọn sạch như <a href="/thuc-pham/chuoi">chuối</a> chín (giàu kali), <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/dua-hau">dưa hấu</a> hoặc <a href="/thuc-pham/sua-chua">sữa chua</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Nước tăng lực chứa caffeine và đường cao (làm tim đập nhanh, dễ gây rối loạn nhịp khi gắng sức dưới nắng); nước ngọt có gas; <a href="/thuc-pham/bia">bia</a>, <a href="/thuc-pham/ruou">rượu</a> cả trong và sau ca khi cơ thể còn thiếu nước; bữa ăn quá nhiều dầu mỡ chiên rán gây nặng bụng khi tiếp tục vận động; cơm hộp để trong cốp xe hay ngoài nắng quá 1–2 giờ dễ ôi thiu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng bù nước, cách chia bữa giữa ca và bảo vệ an toàn nhiệt</h2>
+    <ul>
+      <li><strong>Nhịp uống nước trong ca nóng (người khỏe mạnh):</strong> Theo hướng dẫn an toàn lao động nhiệt (CDC/NIOSH), uống khoảng <strong>1 cốc nhỏ 200–250 ml mỗi 15–20 phút</strong> khi lao động nặng dưới nắng, nhưng <strong>không uống vượt quá ~1,2–1,4 lít mỗi giờ</strong> để tránh nguy cơ hạ natri máu do uống quá nhiều nước trắng. Quan sát màu nước tiểu: vàng nhạt là đủ nước, vàng sẫm và ít là đang thiếu nước.</li>
+      <li><strong>Chia bữa hợp lý:</strong> Ăn sáng chắc bụng trước ca (tinh bột + đạm); bổ sung bữa phụ nhỏ giữa ca sáng/chiều (1 quả chuối + 1 nắm hạt hoặc 1 ổ bánh mì trứng nhỏ) để tránh tụt đường huyết; bữa trưa ăn vừa đủ (1,5–2 bát cơm tùy cường độ lao động, 100–120 g thịt/cá/trứng, 1 bát canh rau) và nghỉ trưa ở nơi râm mát ít nhất 30–45 phút.</li>
+      <li><strong>Nghỉ mát và trang bị:</strong> Đội mũ rộng vành/mũ bảo hộ thoáng, mặc áo dài tay thấm mồ hôi, dùng khăn ướt lau cổ – gáy trong giờ nghỉ và hạ ngay cường độ khi thấy người nóng bừng, đau đầu hoặc chuột rút.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn uống 1 ngày cho người lao động ngoài trời</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời điểm</th>
+            <th>Gợi ý bữa ăn &amp; bù dịch</th>
+            <th>Mục tiêu thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trước ca (06:00)</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> hoặc 1 ổ <a href="/mon-an/banh-mi-thit">bánh mì thịt trứng</a> + 300 ml nước lọc</td>
+            <td>Nạp năng lượng và dự trữ nước trước khi ra nắng</td>
+          </tr>
+          <tr>
+            <td>Trong ca sáng</td>
+            <td>Uống 200 ml nước lọc mỗi 20 phút; nghỉ giữa ca ăn 1 quả chuối chín (thêm Oresol nếu đổ mồ hôi đầm đìa)</td>
+            <td>Phòng tụt đường huyết và chuột rút do mất điện giải</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (11:30)</td>
+            <td>1,5–2 bát cơm, 100 g <a href="/mon-an/thit-kho-trung">thịt kho trứng</a> hoặc cá kho vừa vị, <a href="/mon-an/canh-chua-ca">canh chua</a>/canh rau, dưa leo</td>
+            <td>Bù đủ đạm, tinh bột và muối khoáng từ thức ăn tự nhiên</td>
+          </tr>
+          <tr>
+            <td>Trong ca chiều</td>
+            <td>Duy trì bình nước giữ nhiệt cá nhân; phụ chiều 1 quả cam hoặc 1 hộp <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> ít đường</td>
+            <td>Tránh lệ thuộc nước tăng lực gây hồi hộp, mất ngủ tối</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:30)</td>
+            <td>1–1,5 bát cơm, cá basa/đậu phụ, rau xanh luộc + canh rau; uống bù nước vừa đủ</td>
+            <td>Phục hồi cơ bắp và dịch thể sau ca làm việc</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước lượng nhu cầu dịch hằng ngày tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>, tính năng lượng vận động với <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a> và đọc thêm <a href="/kien-thuc-dinh-duong/an-uong-ngay-nang-nong">Ngày nắng nóng: uống và ăn để đỡ mệt</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cho người có bệnh nền và dấu hiệu cấp cứu sốc nhiệt</h2>
+    <ul>
+      <li>Người lao động ngoài trời có bệnh lý <strong>tăng huyết áp, bệnh tim mạch, bệnh thận mạn, đái tháo đường</strong> hoặc đang dùng thuốc lợi tiểu, thuốc chẹn beta cần hỏi bác sĩ về giới hạn nước – điện giải và mức gắng sức an toàn trong mùa nóng; tuyệt đối không tự ý ngưng thuốc điều trị.</li>
+      <li>Luôn làm việc theo cặp hoặc giữ liên lạc đồng đội trong những ngày nắng gay gắt để phát hiện sớm dấu hiệu kiệt sức vì nóng của nhau.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần dừng việc và gọi cấp cứu ngay:</strong> Lú lẫn, nói lắp, kích động hoặc ngất xỉu; da rất nóng (khô hoặc ướt mồ hôi), thân nhiệt tăng cao, thở nhanh nông, mạch đập rất nhanh; nôn ói liên tục không thể uống nước; hoặc đau ngực, khó thở. Hãy lập tức đưa nạn nhân vào chỗ râm mát, nới lỏng quần áo, chườm mát vùng cổ – nách – bẹn và gọi cấp cứu y tế ngay.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> World Health Organization (WHO — Heat and health), NHS (Dehydration &amp; Heat exhaustion and heatstroke), CDC/NIOSH (Heat Stress — Hydration &amp; Outdoor Workers) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

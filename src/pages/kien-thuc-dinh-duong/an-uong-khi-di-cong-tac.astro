@@ -1,19 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-khi-di-cong-tac'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-khi-di-cong-tac"];
+if (!art) throw new Error("Article not found: an-uong-khi-di-cong-tac");
 ---
 
-<ArticleLayout article={article}>
-<p>Đi công tác dễ làm lệch giờ ăn, thiếu ngủ và quên thuốc. Chuẩn bị trước vài điểm nhỏ giúp người có bệnh mạn tính duy trì an toàn mà vẫn linh hoạt.</p>
-  <h2>Trước khi khởi hành</h2>
-  <ul>
-    <li>Mang thuốc trong hành lý xách tay, kèm danh sách hoạt chất, liều dùng và số liên lạc cơ sở điều trị; không tự đổi giờ hoặc bỏ thuốc vì lịch họp.</li>
-    <li>Chuẩn bị món ăn gọn, an toàn như hạt không muối, bánh mì kèm trứng hoặc sữa phù hợp; không để thực phẩm dễ hỏng trong xe quá lâu.</li>
-    <li>Kiểm tra nơi mua nước sạch và bữa ăn gần điểm đến.</li>
-  </ul>
-  <h2>Khi ăn ngoài</h2>
-  <p>Gọi món có rau, đạm và tinh bột vừa phần; xin ít nước sốt hoặc nước chấm. Hạn chế rượu bia nếu đang dùng thuốc hoặc có bệnh gan, tim, gout, tăng huyết áp.</p>
-  <h2>Khi cần trợ giúp</h2>
-  <p>Mang theo thông tin bệnh nền để đồng nghiệp hỗ trợ nếu hạ đường huyết, đau ngực, khó thở, nôn nhiều hoặc tiêu chảy. Không tự xử trí kéo dài khi triệu chứng bất thường.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Hùng (46 tuổi, đang uống thuốc điều trị tăng huyết áp và đái tháo đường tuýp 2) có chuyến công tác bốn ngày liên tỉnh. Vì bận họp từ sáng đến chiều, anh thường bỏ bữa trưa, chiều ăn vội bánh ngọt ở phòng họp rồi tối tiếp khách uống bia và ăn muộn lúc 21 giờ. Đến ngày thứ ba, anh để quên vỉ thuốc trong hành lý ký gửi, đường huyết dao động mạnh, người mệt lả và đau dạ dày. Đi công tác khó giữ lịch ăn như ở nhà, nhưng chỉ cần chuẩn bị trước vài điểm cốt lõi về thuốc men, bữa đệm và cách gọi món ngoài, bạn vẫn giữ được an toàn và tỉnh táo.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Luôn mang <strong>thuốc điều trị trong hành lý xách tay</strong> (dự phòng thêm 2–3 ngày) kèm danh sách tên hoạt chất, liều dùng và số liên lạc cơ sở y tế; <strong>không tự đổi giờ hoặc bỏ thuốc</strong> vì lịch họp.</li>
+        <li>Chuẩn bị sẵn <strong>bữa phụ gọn an toàn</strong> (hạt không muối, trái cây nguyên vỏ, sữa hộp phù hợp, bánh mì nguyên cám) và chọn nước đóng chai/nước sạch đảm bảo vệ sinh.</li>
+        <li>Khi ăn ngoài, giữ cấu trúc <strong>rau + đạm nạc + tinh bột vừa phần</strong>, xin ít nước sốt/nước chấm và hạn chế rượu bia, đặc biệt khi có bệnh mạn tính hoặc đang dùng thuốc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao đi công tác dễ làm mất kiểm soát sức khỏe và tiêu hóa?</h2>
+    <p>Di chuyển nhiều giờ, đổi múi giờ hoặc giờ ngủ, họp kéo dài làm gián đoạn đồng hồ sinh học và giờ ăn – giờ thuốc. Ăn ngoài liên tục thường khiến lượng natri, dầu mỡ và đồ uống có cồn tăng vọt, trong khi rau xanh và chất xơ giảm mạnh dẫn đến táo bón, tăng huyết áp hoặc vọt đường huyết sau ăn. Theo CDC (Travelers’ Health), ăn thức ăn đường phố không bảo quản nóng/lạnh đúng chuẩn hoặc dùng đá/nước không rõ nguồn gốc cũng là nguyên nhân hàng đầu gây tiêu chảy khi đi công tác.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi di chuyển và ăn ngoài</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Bữa ăn nóng nấu chín kỹ tại quán sạch sẽ như <a href="/mon-an/pho-bo">phở bò</a>/<a href="/mon-an/pho-ga">phở gà</a> ít bánh nhiều rau chần, <a href="/mon-an/com-ga-uc-ga">cơm gà</a> bỏ da kèm rau luộc, cơm phần có cá hấp/kho nhạt và canh rau; bữa phụ mang theo an toàn như <a href="/thuc-pham/hat-dieu">hạt điều</a> hoặc <a href="/thuc-pham/dau-phong">đậu phộng</a> rang không muối, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/banh-mi">bánh mì</a> kèm <a href="/thuc-pham/trung-ga">trứng gà</a> luộc hoặc hộp <a href="/thuc-pham/sua-tuoi">sữa tươi</a>/<a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> không đường; nước lọc đóng chai còn nguyên niêm phong.</li>
+      <li><strong>Cần hạn chế:</strong> Thực phẩm sống tái (gỏi cá sống, tiết canh, hải sản tái chanh), rau sống chưa rõ nguồn rửa hoặc đồ ăn bày lâu ở nhiệt độ thường; để bánh mì thịt, cơm hộp hoặc sữa đã mở nắp quá 2 giờ trong xe hơi nóng; uống nhiều <a href="/thuc-pham/ca-phe-den">cà phê</a> đặc thay nước lọc, hoặc lạm dụng <a href="/thuc-pham/bia">bia</a>, <a href="/thuc-pham/ruou">rượu</a> trong tiệc tiếp khách.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist chuẩn bị thuốc men, khẩu phần và gọi món ngoài thông minh</h2>
+    <ul>
+      <li><strong>Hành lý y tế xách tay:</strong> Mang đủ thuốc cho cả chuyến + dư 2–3 ngày trong túi xách tay (không để trong hành lý ký gửi hay cốp xe nóng); chụp ảnh đơn thuốc mới nhất vào điện thoại. Nếu đang dùng insulin hoặc thuốc dễ gây hạ đường huyết, luôn mang kèm 2–3 viên đường glucose hoặc hộp nước trái cây nhỏ 150 ml để xử trí khi cần.</li>
+      <li><strong>Khẩu phần khi ăn quán/buffet khách sạn:</strong> Chọn 1/2 đĩa rau củ luộc/xào ít dầu, 1 lòng bàn tay đạm (80–100 g cá, ức gà, thịt nạc hoặc đậu phụ) và 1 bát cơm vừa (hoặc 1 phần bún/phở vừa); luôn dặn quán <strong>để riêng nước chấm/nước sốt</strong> để tự kiểm soát lượng muối và dầu mỡ.</li>
+      <li><strong>Giữ nhịp nước và vận động nhẹ:</strong> Uống đều 150–200 ml nước lọc mỗi 1–2 giờ di chuyển (điều chỉnh theo bệnh nền tim/thận); đứng dậy đi lại 5 phút giữa các phiên họp hoặc đi bộ 15 phút buổi tối giúp giảm táo bón và hỗ trợ tiêu hóa.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn uống 1 ngày công tác gọn gàng, an toàn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Lựa chọn thực tế tại khách sạn / quán ăn</th>
+            <th>Lưu ý giữ nhịp thuốc &amp; tiêu hóa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (khách sạn)</td>
+            <td>1 tô phở gà ít béo nhiều rau chần (hoặc 2 trứng ốp ít dầu + 1 lát bánh mì + dưa leo, cà chua)</td>
+            <td>Uống thuốc sáng đúng giờ quy định (trước hoặc sau ăn)</td>
+          </tr>
+          <tr>
+            <td>Giữa buổi họp</td>
+            <td>1 nắm nhỏ (20 g) hạt điều không muối + 1 chai nước lọc</td>
+            <td>Tránh ăn nhiều bánh ngọt teabreak và uống dồn cà phê sữa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (ăn quán)</td>
+            <td>Cơm phần: 1 bát cơm vừa, 90 g cá kho nhạt hoặc thịt luộc, 1 đĩa rau cải luộc, canh rau</td>
+            <td>Xin ít nước kho/nước chấm để kiểm soát natri</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (tiếp khách)</td>
+            <td>Ưu tiên món hấp/nướng/lẩu nhiều rau, phần đạm vừa đủ, tráng miệng trái cây tươi; xen kẽ nước lọc</td>
+            <td>Hạn chế tối đa rượu bia nếu có bệnh nền hoặc đang dùng thuốc</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể kiểm tra tương tác thuốc trước chuyến đi tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>, xem thêm <a href="/kien-thuc-dinh-duong/an-tiec-gap-go-van-giu-can-bang">Dự tiệc và gặp gỡ: chọn món giữ cân bằng</a> và <a href="/kien-thuc-dinh-duong/an-uong-khi-lai-xe-duong-dai">Lái xe đường dài: ăn uống và nghỉ an toàn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý an toàn khi có bệnh nền và dấu hiệu cần trợ giúp y tế ngay</h2>
+    <ul>
+      <li>Nếu đi công tác dài ngày hoặc di chuyển qua nhiều múi giờ, hãy hỏi bác sĩ trước chuyến đi cách chỉnh giờ thuốc (đặc biệt với insulin, thuốc chống đông hoặc thuốc tuyến giáp) chứ không tự thay đổi liều.</li>
+      <li>Nên thông báo ngắn gọn với đồng nghiệp đi cùng về bệnh nền quan trọng (đái tháo đường, hen suyễn, dị ứng nặng, bệnh tim) và vị trí để thuốc cấp cứu cá nhân.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / gọi cấp cứu:</strong> Đau tức ngực, khó thở, chóng mặt ngất hoặc tê yếu tay chân đột ngột; run tay, vã mồ hôi lạnh, lơ mơ nghi hạ đường huyết không cải thiện sau xử trí ban đầu; hoặc nôn ói dữ dội, tiêu chảy cấp liên tục kèm sốt cao, phân có máu hay dấu hiệu mất nước nặng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (Travelers’ Health: Food and Water Safety), NHS (Eating a balanced diet &amp; Travelling with medicines), World Health Organization (WHO — International travel and health) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

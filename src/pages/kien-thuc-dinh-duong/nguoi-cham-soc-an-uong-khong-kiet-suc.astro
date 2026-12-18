@@ -1,18 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nguoi-cham-soc-an-uong-khong-kiet-suc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nguoi-cham-soc-an-uong-khong-kiet-suc"];
+if (!art) throw new Error("Article not found: nguoi-cham-soc-an-uong-khong-kiet-suc");
 ---
 
-<ArticleLayout article={article}>
-<p>Người chăm sóc thường ưu tiên người bệnh hoặc trẻ nhỏ đến mức quên ăn, uống và nghỉ. Bỏ bữa kéo dài làm mệt hơn và khiến việc chăm sóc khó duy trì, vì vậy chăm sóc bản thân là một phần của kế hoạch gia đình.</p>
-  <h2>Chuẩn bị “bộ bữa nhanh”</h2>
-  <ul>
-    <li>Để sẵn món có đạm và năng lượng vừa phải: trứng, sữa chua, đậu phụ, cá hoặc thịt nạc đã chia phần.</li>
-    <li>Đặt bình nước ở nơi dễ thấy; dùng báo thức cho bữa chính nếu lịch chăm sóc thường xuyên bị gián đoạn.</li>
-    <li>Nhờ người thân thay ca để có ít nhất một bữa ngồi ăn bình tĩnh mỗi ngày.</li>
-  </ul>
-  <h2>Dấu hiệu cần hỗ trợ</h2>
-  <p>Sụt cân không chủ ý, chóng mặt, mất ngủ kéo dài, cáu gắt hoặc cảm giác không thể tiếp tục chăm sóc là lý do để trao đổi với gia đình và nhân viên y tế. Không nên tự dùng nước tăng lực, thuốc an thần hoặc thực phẩm bổ sung để “cố sức”.</p>
-  <p class="mt-6 text-sm text-slate-600">Nếu người được chăm sóc có bệnh thận, đái tháo đường hoặc nuốt khó, món ăn nhanh vẫn cần theo kế hoạch riêng.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Hạnh (44 tuổi) chăm mẹ sau đột quỵ tại nhà gần sáu tháng nay. Mỗi ngày chị lo chuẩn bị cháo xay, chia thuốc và tập vật lý trị liệu cho mẹ rất chu đáo, nhưng đến lượt mình thì chị thường ăn vội bát cơm nguội chan nước canh, nhiều hôm bỏ hẳn bữa trưa rồi uống cà phê sữa đặc cho qua cơn đói. Gần đây chị sụt 4 kg, hay choáng váng khi đứng dậy và cảm thấy kiệt sức, dễ cáu gắt. Trong chăm sóc gia đình, người chăm sóc quên ăn uống đều đặn không chỉ hại sức khỏe bản thân mà còn khiến việc chăm người thân khó duy trì lâu dài.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Chăm sóc bản thân là một phần thiết yếu của kế hoạch chăm sóc gia đình: <strong>đừng bỏ bữa kéo dài</strong> hoặc chỉ chống đói bằng cà phê, bánh ngọt, nước tăng lực.</li>
+        <li>Chuẩn bị sẵn <strong>“bộ bữa nhanh đủ đạm”</strong> (trứng, sữa chua, đậu phụ, thịt cá chia phần, trái cây rửa sẵn), đặt bình nước ở tầm mắt và nhờ người thân thay ca để có ít nhất một bữa ngồi ăn bình tĩnh mỗi ngày.</li>
+        <li>Không tự dùng nước tăng lực, thuốc an thần hoặc thực phẩm bổ sung để “cố sức”; đi khám sớm nếu sụt cân không chủ ý, chóng mặt hoặc kiệt quệ tinh thần.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao người chăm sóc rất dễ thiếu năng lượng và kiệt sức?</h2>
+    <p>Người chăm sóc bệnh nhân mạn tính, người cao tuổi hoặc trẻ nhỏ thường phải thức đêm nhiều lần, bữa ăn bị cắt ngang liên tục và chịu áp lực tâm lý kéo dài. Khi bỏ bữa hoặc ăn thiếu đạm – tinh bột phức tạp, đường huyết dao động mạnh dẫn đến mệt mỏi, giảm tập trung, đau đầu và tụt sức bền cơ bắp. Nếu tình trạng này kéo dài nhiều tuần kèm thiếu nước và thiếu ngủ, người chăm sóc dễ rơi vào hội chứng kiệt sức (caregiver burnout), giảm miễn dịch và tăng nguy cơ sai sót khi chia thuốc hoặc hỗ trợ di chuyển cho người bệnh.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong “bộ bữa nhanh” của người chăm sóc</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món giàu đạm chuẩn bị dưới 5 phút như <a href="/thuc-pham/trung-ga">trứng gà</a> luộc sẵn 4–6 quả để ngăn mát, <a href="/thuc-pham/sua-chua">sữa chua</a> không đường, <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp/áp chảo, <a href="/thuc-pham/uc-ga">ức gà</a> xé hoặc <a href="/thuc-pham/ca-thu">cá thu</a>/<a href="/thuc-pham/ca-basa">cá basa</a> chia phần; tinh bột tiện dụng như <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc, <a href="/thuc-pham/banh-mi">bánh mì</a> nguyên cám, <a href="/thuc-pham/com-trang">cơm trắng</a> chia hộp; rau quả ăn liền sạch như <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a> bi, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/cam">cam</a> và một nắm nhỏ <a href="/thuc-pham/hat-dieu">hạt điều</a> hoặc <a href="/thuc-pham/dau-phong">đậu phộng</a> rang không muối.</li>
+      <li><strong>Cần hạn chế:</strong> Dùng cà phê đặc, <a href="/thuc-pham/tra-sua">trà sữa</a>, nước ngọt hoặc nước tăng lực thay cho bữa ăn thật; ăn đồ ăn thừa nguội lạnh nhiều ngày; chỉ ăn tinh bột đơn (bánh quy ngọt, mì gói không rau không đạm) khiến nhanh đói lại và mệt lả sau 1–2 giờ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tối thiểu mỗi ngày và mẹo tổ chức nhịp ăn khi lịch bị gián đoạn</h2>
+    <ul>
+      <li><strong>Đủ 3 bữa chính + 1–2 bữa phụ gọn:</strong> Mỗi bữa chính cố gắng đạt tối thiểu 1 bát cơm (hoặc 1 ổ bánh mì vừa/1 củ khoai lang), <strong>80–100 g đạm</strong> (1 lòng bàn tay thịt/cá hoặc 2 quả trứng/150 g đậu phụ) và 1–1,5 bát rau củ. Nếu bị gọi giữa bữa, hãy cất phần còn lại vào hộp sạch để ăn tiếp sau 15–30 phút thay vì bỏ luôn.</li>
+      <li><strong>Uống nước chủ động:</strong> Đặt một bình nước cá nhân dung tích 500–750 ml ngay cạnh khu vực chăm sóc, đặt mục tiêu uống đều khoảng <strong>1,5–2 lít/ngày</strong> (điều chỉnh nếu bản thân người chăm sóc có bệnh tim hoặc bệnh thận).</li>
+      <li><strong>Tận dụng “nấu 1 lần – ăn 2 chế độ” và chia ca:</strong> Nấu một nồi <a href="/mon-an/chao-ga">cháo gà</a> hoặc <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nhạt chung cho cả nhà, rồi múc riêng phần mềm/nhạt cho người bệnh và thêm rau, gia vị vừa ăn cho người chăm sóc. Đặt báo thức giờ ăn và sắp xếp người thân thay ca ít nhất 30 phút mỗi ngày để bạn ngồi ăn yên tĩnh.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ít công nấu cho người chăm sóc bận rộn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gọn đủ chất</th>
+            <th>Mẹo tiết kiệm công sức</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu chung với người nhà + 1 quả trứng luộc + vài lát dưa leo</td>
+            <td>Tận dụng chung nồi cháo sáng, thêm trứng để tăng đạm no lâu</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>1 hũ sữa chua không đường + 1 quả chuối chín</td>
+            <td>Ăn gọn trong 3 phút khi người bệnh/trẻ đang ngủ</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm, 100 g <a href="/mon-an/thit-kho-trung">thịt kho trứng</a> (nấu sẵn chia phần 2 ngày), 1 đĩa rau cải luộc</td>
+            <td>Nhờ người nhà trông giúp 20 phút để ngồi ăn trọn bữa</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 nắm nhỏ (20 g) hạt điều không muối + 1 quả cam hoặc <a href="/thuc-pham/oi">ổi</a></td>
+            <td>Bổ sung năng lượng bền thay cho cà phê sữa đặc</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm, 100 g <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Nấu nhanh 15 phút, dễ ăn cho cả gia đình</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước lượng nhu cầu đạm tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>, rà nhanh nguy cơ thiếu dinh dưỡng với <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a> và xem thêm <a href="/kien-thuc-dinh-duong/nguoi-gia-rang-yeu-nau-chao-gi">Người già răng yếu: Cách nấu cháo, súp đủ chất</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý an toàn và dấu hiệu người chăm sóc cần được hỗ trợ y tế</h2>
+    <ul>
+      <li>Nếu người được chăm sóc mắc bệnh thận mạn, đái tháo đường, suy tim hoặc rối loạn nuốt, khẩu phần nhanh của họ vẫn phải tuân theo kế hoạch dinh dưỡng riêng của bác sĩ, không dùng chung hoàn toàn với người chăm sóc.</li>
+      <li>Nếu bản thân người chăm sóc cũng có bệnh nền và đang dùng thuốc, hãy duy trì đúng giờ thuốc và tái khám định kỳ; không tự bỏ thuốc hay dùng sản phẩm “tăng lực” không rõ nguồn gốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám hoặc tìm hỗ trợ ngay:</strong> Sụt cân không chủ ý trên 5% trọng lượng cơ thể trong 1–3 tháng; chóng mặt thường xuyên, choáng ngất, hồi hộp đau ngực hoặc khó thở; mất ngủ kéo dài nhiều tuần; hoặc cảm giác kiệt quệ, tuyệt vọng, cáu gắt mất kiểm soát đến mức không thể tiếp tục chăm sóc an toàn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Support for carers), WHO (Guidelines on physical activity and sedentary behaviour &amp; iSupport for caregivers) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

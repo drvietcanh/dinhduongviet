@@ -1,18 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-ngay-nang-nong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-ngay-nang-nong"];
+if (!art) throw new Error("Article not found: an-uong-ngay-nang-nong");
 ---
 
-<ArticleLayout article={article}>
-<p>Ngày nóng làm tăng mất nước qua mồ hôi, nhưng không phải ai cũng nên ép uống thật nhiều. Mục tiêu là uống đều theo khát và tình trạng sức khỏe, tránh để đến khi choáng hoặc tiểu rất ít mới bù.</p>
-  <h2>Lựa chọn thực tế</h2>
-  <ul>
-    <li>Ưu tiên nước lọc; canh, sữa hoặc trái cây cũng góp phần vào lượng dịch. Hạn chế nước ngọt, bia rượu và đồ uống năng lượng.</li>
-    <li>Ăn bữa nhỏ có rau, trái cây, đạm và tinh bột; không để thực phẩm chín ở nhiệt độ phòng quá lâu.</li>
-    <li>Mặc thoáng, nghỉ nơi mát và giảm vận động nặng vào thời điểm nóng nhất.</li>
-  </ul>
-  <h2>Ai cần hỏi bác sĩ về lượng nước?</h2>
-  <p>Người suy tim, bệnh thận, xơ gan hoặc đang được giới hạn dịch không tự áp dụng mục tiêu uống chung. Người lớn tuổi, trẻ nhỏ và người đang sốt/tiêu chảy cần được theo dõi sát dấu hiệu mất nước.</p>
-  <p class="mt-6 text-sm text-slate-600">Lú lẫn, ngất, khó thở, da nóng khô hoặc không uống được là dấu hiệu cần trợ giúp y tế khẩn cấp.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Đợt nắng nóng 38–39°C kéo dài khiến cô Thảo (56 tuổi, đang điều trị tăng huyết áp và suy tim nhẹ) thấy người oải, chán cơm và khát nước liên tục. Nghe hàng xóm mách “trời nóng phải uống 3–4 lít nước mới đỡ sốc nhiệt”, cô cố uống liền hai ca nước lớn kèm trà đá ngọt trong buổi chiều, tối đến thì thấy hai bàn chân sưng nặng hơn và khó thở nhẹ khi nằm. Ngày nắng nóng thực sự làm tăng mất nước qua mồ hôi, nhưng lượng dịch phù hợp phụ thuộc rất lớn vào cơ địa, mức ra mồ hôi và bệnh nền của từng người.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Uống nước <strong>đều từng ngụm trong ngày</strong> theo cảm giác khát, màu nước tiểu (vàng nhạt) và tình trạng sức khỏe — không đợi đến lúc choáng hay tiểu rất ít mới uống bù, nhưng cũng không ép uống quá tải.</li>
+        <li>Ưu tiên <strong>nước lọc</strong>, canh rau thanh mát và trái cây giàu nước; hạn chế nước ngọt nhiều đường, nước tăng lực và rượu bia.</li>
+        <li>Người <strong>suy tim, bệnh thận mạn, xơ gan</strong> hoặc đang có chỉ định giới hạn dịch <strong>không tự áp dụng mục tiêu uống nước chung</strong>; cần hỏi bác sĩ điều trị mức dịch an toàn trong mùa nóng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thời tiết nắng nóng dễ làm cơ thể mệt lả và dễ ngộ độc thực phẩm?</h2>
+    <p>Khi nhiệt độ môi trường cao, cơ thể tăng tiết mồ hôi để tỏa nhiệt, làm thất thoát cả nước và một phần điện giải (natri, kali), dẫn đến giảm thể tích tuần hoàn, đau đầu, uể oải và ăn kém ngon. Tuy nhiên, nếu uống dồn lượng nước lọc quá lớn trong thời gian ngắn mà không ăn hoặc đang có bệnh lý giữ nước, cơ thể có thể bị hạ natri máu hoặc quá tải dịch. Đồng thời, nhiệt độ trên 32°C là môi trường lý tưởng để vi khuẩn sinh sôi cực nhanh trên thức ăn đã nấu chín để ở nhiệt độ phòng quá 1 giờ, làm tăng mạnh nguy cơ tiêu chảy mùa hè.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm và đồ uống nên ưu tiên – cần hạn chế trong ngày nắng nóng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc mát vừa (không cần quá lạnh buốt); các món canh thanh mát dễ ăn như <a href="/mon-an/canh-chua-ca">canh chua cá</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, canh <a href="/thuc-pham/mong-toi">mồng tơi</a>, canh bí đao; rau củ và trái cây giàu nước như <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/dua-hau">dưa hấu</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/du-du">đu đủ</a>; đạm nhẹ dễ tiêu như <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/ca-basa">cá basa</a> hấp, <a href="/thuc-pham/uc-ga">ức gà</a> luộc, <a href="/thuc-pham/trung-ga">trứng gà</a> và <a href="/thuc-pham/sua-chua">sữa chua</a> không đường.</li>
+      <li><strong>Cần hạn chế:</strong> <a href="/thuc-pham/bia">Bia</a>, <a href="/thuc-pham/ruou">rượu</a> (làm giãn mạch và tăng mất nước qua tiểu tiện); nước ngọt có gas, <a href="/thuc-pham/tra-sua">trà sữa</a>, nước tăng lực nhiều đường và caffeine; món ăn quá nhiều dầu mỡ chiên rán, quá mặn hoặc quá cay nóng gây nặng bụng và tăng khát; thức ăn nấu sẵn bày ngoài trời lâu không che đậy lạnh.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước uống, cách ăn nhẹ bụng và an toàn thực phẩm mùa nóng</h2>
+    <ul>
+      <li><strong>Lượng nước thực tế cho người khỏe mạnh:</strong> Trung bình khoảng <strong>1,8–2,5 lít tổng dịch/ngày</strong> (tính cả nước lọc, canh, sữa, trái cây), tăng thêm từng chút khi ra mồ hôi nhiều ngoài trời. Chia nhỏ 150–200 ml mỗi 1–1,5 giờ thay vì uống dồn 1 lần. Nếu mất nhiều mồ hôi kéo dài hoặc tiêu chảy, có thể dùng dung dịch bù điện giải Oresol pha đúng tỷ lệ hướng dẫn trên gói.</li>
+      <li><strong>Chia bữa nhẹ, đủ 3 nhóm chất:</strong> Trời nóng thường chán ăn cơm nóng; bạn có thể chuyển sang các món dễ trôi nhưng vẫn đủ đạm – rau – tinh bột như <a href="/mon-an/goi-cuon">gỏi cuốn</a>, bún ăn kèm cá/thịt luộc và nhiều rau sống sạch, hoặc cơm chia phần nhỏ ăn cùng canh mát.</li>
+      <li><strong>Quy tắc 1 giờ trong ngày trên 32°C:</strong> Không để món ăn đã nấu chín ngoài nhiệt độ phòng quá <strong>1 giờ</strong> khi trời oi nóng; nhanh chóng chia hộp đậy kín cho vào ngăn mát tủ lạnh và hâm nóng kỹ trước bữa sau. Mặc trang phục thoáng mát, nghỉ nơi râm và giảm vận động nặng khung 11–15 giờ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày thanh mát, đủ chất cho ngày nắng nóng</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lưu ý bù dịch &amp; dễ tiêu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô bún hoặc <a href="/mon-an/pho-ga">phở gà</a> ít béo, nhiều rau giá + 1 ly nước lọc 250 ml</td>
+            <td>Ăn sáng sớm khi trời còn dịu mát</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả cam tươi hoặc 2 miếng dưa hấu (khoảng 150 g)</td>
+            <td>Bổ sung nước, vitamin C và kali tự nhiên</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> vừa, 90 g cá hấp gừng hành, canh mồng tơi nấu tôm, dưa leo</td>
+            <td>Món hấp và canh thanh giúp dễ nuốt, không ngấy dầu</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hũ sữa chua không đường hoặc 1 ly <a href="/thuc-pham/sua-dau-nanh">sữa đậu nanh</a> không đường mát vừa</td>
+            <td>Giảm mệt mỏi chiều nóng mà không nạp đường dư</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>3–4 cuốn <a href="/mon-an/goi-cuon">gỏi cuốn</a> tôm thịt nhiều rau + 1 bát canh rau ngót nhạt</td>
+            <td>Nhẹ bụng, dễ ngủ trong đêm oi bức</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước tính nhu cầu dịch cơ bản tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>, xem thêm hướng dẫn khi làm việc ngoài trời tại <a href="/kien-thuc-dinh-duong/lam-viec-ngoai-troi-an-uong">Làm việc ngoài trời: bù nước và phòng kiệt sức</a> và cách giữ món ăn an toàn ở <a href="/kien-thuc-dinh-duong/bao-quan-thuc-an-thua-dung-cach">Bảo quản thức ăn thừa đúng cách</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Nhóm đối tượng cần theo dõi sát và dấu hiệu cấp cứu say nắng</h2>
+    <ul>
+      <li>Người mắc <strong>suy tim, bệnh thận mạn, xơ gan</strong> hoặc đang dùng thuốc lợi tiểu cần trao đổi trực tiếp với bác sĩ về tổng lượng dịch tối đa mỗi ngày và theo dõi cân nặng, phù chân hằng ngày.</li>
+      <li><strong>Người cao tuổi</strong> (phản xạ khát giảm), <strong>trẻ nhỏ</strong> và người đang sốt/tiêu chảy cần được nhắc uống từng ngụm nhỏ đều đặn và kiểm tra số lần đi tiểu, màu nước tiểu.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / gọi cấp cứu:</strong> Lú lẫn, nói nhảm, ngất xỉu hoặc co giật; da nóng rát khô hoặc vã mồ hôi ướt sũng kèm sốt cao, mạch nhanh, thở gấp (nghi <strong>sốc nhiệt / say nắng</strong>); nôn liên tục không thể uống nước; tiểu rất ít hoặc không đi tiểu trên 6–8 giờ kèm nước tiểu sẫm màu; hoặc khó thở, phù chân tăng nhanh ở người bệnh tim/thận.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> World Health Organization (WHO — Heat and health), NHS (Dehydration &amp; Heat exhaustion and heatstroke), CDC (Extreme Heat &amp; Hydration) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

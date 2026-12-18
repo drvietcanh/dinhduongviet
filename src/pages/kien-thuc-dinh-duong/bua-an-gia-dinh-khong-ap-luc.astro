@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-an-gia-dinh-khong-ap-luc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["bua-an-gia-dinh-khong-ap-luc"];
+if (!art) throw new Error("Article not found: bua-an-gia-dinh-khong-ap-luc");
 ---
 
-<ArticleLayout article={article}>
-<p>Bữa ăn gia đình có thể có nhiều nhu cầu khác nhau. Mục tiêu là tạo món chung lành mạnh, sau đó điều chỉnh khẩu phần và cách chế biến cho từng người, thay vì ép tất cả ăn giống nhau.</p>
-  <h2>Cách tổ chức đơn giản</h2>
-  <ul>
-    <li>Đặt rau và món đạm trên bàn trước, để mỗi người tự chọn lượng phù hợp.</li>
-    <li>Không dùng phần thưởng, mắng mỏ hoặc bình luận cân nặng để ép trẻ hay người lớn tuổi ăn.</li>
-    <li>Người bệnh có thể dùng cùng món nhưng giảm nước chấm, tách phần ít muối hoặc thay nguyên liệu theo hướng dẫn.</li>
-  </ul>
-  <h2>Quan sát thay vì phán xét</h2>
-  <p>Trẻ sụt cân, người cao tuổi ăn kém, ho sặc khi ăn hoặc người bệnh bỏ bữa lặp lại cần được đánh giá. Bữa ăn thân thiện giúp gia đình nhận biết vấn đề sớm hơn.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Mâm cơm tối của gia đình chị Ngọc có ba thế hệ: ông nội bị tăng huyết áp và răng yếu, vợ chồng chị đang muốn kiểm soát cân nặng, còn bé út 4 tuổi lại hay kén rau. Trước đây bữa cơm nào cũng căng thẳng vì chị vừa phải giục con ăn hết bát bằng cách mở điện thoại hoặc dọa mắng, vừa phải nấu riêng hẳn hai mâm cơm cho ông nên ai cũng mệt mỏi. Bữa ăn gia đình không cần cầu kỳ hay ép mọi người ăn giống hệt nhau — chìa khóa là nấu một nền món chung lành mạnh rồi tinh chỉnh nhẹ khẩu phần, độ mềm và độ mặn cho từng thành viên trong không khí tôn trọng và thoải mái.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Xây dựng <strong>một mâm cơm chung ít muối – ít dầu mỡ</strong> làm nền, sau đó điều chỉnh khẩu phần, độ mềm hoặc tách phần nước chấm riêng cho từng người theo độ tuổi và bệnh nền.</li>
+        <li><strong>Không dùng phần thưởng, mắng mỏ, so sánh hay bình luận cân nặng</strong> để ép trẻ nhỏ hoặc người lớn tuổi ăn; giữ bàn ăn không màn hình để mọi người tập trung kết nối.</li>
+        <li>Quan sát dịu dàng thay vì phán xét giúp gia đình phát hiện sớm dấu hiệu ăn kém, sụt cân hay ho sặc để đưa đi khám kịp thời.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao áp lực trên bàn ăn lại phản tác dụng với cả trẻ em lẫn người lớn?</h2>
+    <p>Các hướng dẫn nhi khoa và dinh dưỡng gia đình (AAP, NHS) đều nhấn mạnh mô hình <strong>phân chia trách nhiệm trong bữa ăn</strong>: người lớn quyết định <em>nấu món gì, ăn vào giờ nào và ở đâu</em>, còn trẻ em và từng thành viên được tôn trọng quyền quyết định <em>ăn bao nhiêu theo cảm giác đói – no tự nhiên</em>. Khi bị quát mắng, ép ăn thêm miếng cuối hoặc bị chê bai ngoại hình trên bàn ăn, trẻ dễ hình thành tâm lý sợ bữa cơm và mất kết nối với tín hiệu no của cơ thể, còn người cao tuổi hoặc người bệnh mạn tính dễ thu mình, giấu bệnh hoặc bỏ bữa.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và hành vi cần hạn chế trên mâm cơm gia đình</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món chung dễ biến tấu độ mềm – độ mặn cho cả nhà như cá hấp/kho nhạt (<a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-ro-phi">cá rô phi</a>), <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp/chưng, thịt nạc băm mềm (<a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>); rau củ luộc chín mềm vừa (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/cai-thia">cải thìa</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>); đặt <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> và trái cây tươi (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/du-du">đu đủ</a>) sẵn sàng cho mọi người tự chọn lượng vừa sức.</li>
+      <li><strong>Cần hạn chế:</strong> Mở tivi, điện thoại hoặc máy tính bảng trong bữa ăn; dọa nạt, so sánh trẻ với bạn bè hoặc dùng bánh kẹo, nước ngọt làm phần thưởng “ăn hết rau mới được ăn kẹo”; bình luận tiêu cực về cân nặng của thành viên trong nhà; nêm chung toàn bộ mâm cơm quá mặn bằng nhiều <a href="/thuc-pham/nuoc-mam">nước mắm</a> và hạt nêm rồi mới tách phần cho người tăng huyết áp/bệnh thận.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách tổ chức một mâm cơm đáp ứng nhiều nhu cầu và khẩu phần khác nhau</h2>
+    <ul>
+      <li><strong>Quy tắc “nấu nhạt trước – nêm sau” và “mềm trước – giòn sau”:</strong> Khi nấu canh hoặc món kho, giữ vị nhạt vừa để múc riêng trước cho ông bà có tăng huyết áp/bệnh thận hoặc trẻ nhỏ; người lớn khỏe mạnh nếu cần có thể chấm nhẹ nước chấm pha loãng ở bát riêng. Với rau luộc, vớt trước một phần giòn cho người lớn rồi đun thêm 2–3 phút cho mềm hẳn cho ông bà và trẻ nhỏ.</li>
+      <li><strong>Đặt rau và món đạm ra bàn trước:</strong> Mọi người tự gắp khẩu phần phù hợp (người lớn khoảng 1 bát cơm + 80–100 g đạm + 1,5 bát rau; trẻ 2–5 tuổi chỉ khoảng 1/2–3/4 bát cơm nhỏ + 30–40 g đạm băm mềm + vài miếng rau cắt nhỏ vừa tay).</li>
+      <li><strong>Giữ thời lượng bữa ăn hợp lý:</strong> Mỗi bữa gia đình nên kéo dài khoảng <strong>20–30 phút</strong> trong không khí trò chuyện nhẹ nhàng; không kéo dài cả tiếng để ép ăn. Nếu trẻ từ chối một loại rau mới hôm nay, hãy nhẹ nhàng để đó và giới thiệu lại vào dịp khác thay vì tranh cãi.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý 1 mâm cơm tối chung linh hoạt cho gia đình 3 thế hệ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Món chung trên bàn</th>
+            <th>Cách chỉnh nhanh cho ông bà / người bệnh nền</th>
+            <th>Cách chỉnh nhanh cho trẻ nhỏ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cá basa hấp gừng hành (nêm nhạt)</td>
+            <td>Gỡ sạch xương, dùng nguyên vị hấp không chấm thêm mắm</td>
+            <td>Gỡ kỹ xương, xé tơi trộn cùng chút cơm mềm</td>
+          </tr>
+          <tr>
+            <td><a href="/mon-an/dau-phu-sot-ca-chua">Đậu phụ sốt cà chua</a> (ít dầu, nhạt)</td>
+            <td>Mềm dễ nhai, giàu đạm lành mạnh cho tim mạch</td>
+            <td>Cắt miếng vuông nhỏ dễ xúc bằng thìa</td>
+          </tr>
+          <tr>
+            <td><a href="/mon-an/canh-bi-do-thit-bam">Canh bí đỏ thịt băm</a> + rau cải luộc</td>
+            <td>Đun bí thật mềm; người bệnh thận hỏi bác sĩ nếu cần kiểm soát kali</td>
+            <td>Nghiền nhẹ 1–2 miếng bí đỏ, để trẻ tự gắp phần rau yêu thích</td>
+          </tr>
+          <tr>
+            <td>Cơm trắng + tráng miệng đu đủ chín</td>
+            <td>Đong 1 bát vừa (người tiểu đường đong chuẩn theo hướng dẫn)</td>
+            <td>1/2 bát cơm nhỏ; đu đủ cắt miếng mềm an toàn không hóc</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tham khảo cách chia đĩa ăn tại <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>, tính khẩu phần cho bé tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và đọc thêm <a href="/kien-thuc-dinh-duong/tre-bieng-an-me-can-lam-gi">Trẻ biếng ăn: Mẹ cần làm gì?</a> cùng <a href="/kien-thuc-dinh-duong/bua-phu-lanh-manh-cho-gia-dinh">Bữa phụ lành mạnh cho gia đình</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý theo dõi và dấu hiệu cần đưa thành viên đi khám</h2>
+    <ul>
+      <li>Người có bệnh lý chuyên biệt (suy thận giai đoạn tiến triển, đái tháo đường dùng insulin, dị ứng thực phẩm nặng, rối loạn nuốt sau đột quỵ) vẫn cần tuân thủ thực đơn và khẩu phần cá thể hóa theo chỉ định của bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+      <li>Giữ không khí bàn ăn ấm áp giúp các thành viên dễ chia sẻ khi bị đau răng, khó nuốt, đầy bụng hay chán ăn do tác dụng phụ của thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đưa đi khám sớm:</strong> Trẻ nhỏ sụt cân, đứng cân kéo dài nhiều tháng, nôn ói lặp lại hoặc sợ hãi dữ dội trước mọi bữa ăn; người cao tuổi ăn kém kéo dài, sụt cân nhanh hoặc thường xuyên <strong>ho sặc, nghẹn khi ăn uống</strong>; hoặc thành viên có bệnh nền bỏ bữa liên tục kèm mệt lả, chóng mặt.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Healthier Families recipes &amp; Eating a balanced diet), American Academy of Pediatrics (HealthyChildren.org — Family Meals &amp; Positive Feeding), World Health Organization (WHO — Healthy diet) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

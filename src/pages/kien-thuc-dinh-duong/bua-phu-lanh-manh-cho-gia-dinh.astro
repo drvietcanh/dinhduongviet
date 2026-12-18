@@ -1,17 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-phu-lanh-manh-cho-gia-dinh'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["bua-phu-lanh-manh-cho-gia-dinh"];
+if (!art) throw new Error("Article not found: bua-phu-lanh-manh-cho-gia-dinh");
 ---
 
-<ArticleLayout article={article}>
-<p>Bữa phụ phù hợp khi khoảng cách giữa hai bữa chính dài, người lớn tuổi ăn ít hoặc trẻ cần thêm năng lượng. Không phải ai cũng cần ăn phụ; hãy dựa vào đói, lịch sinh hoạt và bệnh nền.</p>
-  <h2>Gợi ý dễ chuẩn bị</h2>
-  <ul>
-    <li>Sữa chua không đường kèm quả, trứng luộc, khoai lang, bánh mì nhỏ kèm đậu phụ hoặc một nắm hạt không muối.</li>
-    <li>Chia phần trước, ăn ngồi tại bàn và tránh vừa xem màn hình vừa ăn.</li>
-    <li>Người đái tháo đường hoặc bệnh thận cần điều chỉnh loại và lượng theo kế hoạch riêng.</li>
-  </ul>
-  <h2>Nhận biết bữa phụ đang quá nhiều</h2>
-  <p>Ăn phụ liên tục, uống nhiều đồ ngọt hoặc không còn đói ở bữa chính là dấu hiệu nên xem lại giờ và khẩu phần, không cần cấm tuyệt đối một món riêng lẻ.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chiều nào đi học về lúc 16 giờ 30, hai bé nhà chị Hoa cũng đòi uống hộp sữa có đường cùng vài cái bánh quy ngọt, còn bà nội thì hay nhâm nhi bánh tráng trộn hoặc kẹo lạc trong lúc xem tivi. Đến 18 giờ dọn cơm tối, hai bé lắc đầu bảo “chưa đói” và bỏ rau thịt, trong khi bà nội (đang bị đái tháo đường tuýp 2) lại có đường huyết tối tăng cao. Bữa phụ vốn rất hữu ích để lấp khoảng trống năng lượng lành mạnh, nhưng nếu chọn sai món, quá sát giờ cơm hoặc ăn không kiểm soát phần thì dễ làm hỏng bữa chính và thừa đường – calo rỗng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Bữa phụ phù hợp nhất khi khoảng cách giữa hai bữa chính dài trên 4–5 giờ, trẻ nhỏ đang lớn, phụ nữ mang thai hoặc người cao tuổi ăn mỗi bữa chính ít — <strong>không bắt buộc mọi người đều phải ăn phụ</strong>.</li>
+        <li>Ưu tiên bữa phụ giàu <strong>đạm, chất xơ và vi chất</strong> (sữa chua không đường, trái cây nguyên quả, trứng luộc, khoai lang, hạt không muối) thay cho bánh kẹo, nước ngọt và đồ chiên.</li>
+        <li>Đặt bữa phụ cách bữa chính ít nhất <strong>1,5–2 giờ</strong>, chia phần sẵn ra chén và ngồi ăn tại bàn không xem màn hình; cá thể hóa riêng cho người đái tháo đường và bệnh thận.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao chọn đúng món và đúng giờ cho bữa phụ lại quan trọng?</h2>
+    <p>Theo NHS và Viện Dinh dưỡng Quốc gia, những món ăn vặt giàu đường tinh luyện và bột tinh chế (bánh quy kem, trà sữa, nước ngọt, snack mặn) làm đường huyết tăng vọt nhanh rồi tụt sớm, vừa gây no giả làm trẻ chán bữa chính giàu đạm – rau, vừa tích lũy năng lượng dư thừa và tăng nguy cơ sâu răng, thừa cân. Ngược lại, một bữa phụ nhỏ kết hợp <strong>chất xơ + đạm</strong> giúp ổn định đường huyết, duy trì sức tập trung cho trẻ học bài, bổ sung thêm năng lượng cho người cao tuổi ăn kém và giúp người lớn tránh đói cồn cào vào bữa tối.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế cho bữa phụ gia đình</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> <a href="/thuc-pham/sua-chua">Sữa chua</a> không đường hoặc ít đường kèm trái cây cắt miếng; trái cây tươi nguyên quả theo mùa như <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/du-du">đu đủ</a>; <a href="/thuc-pham/trung-ga">trứng gà</a> luộc; 1/2–1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> nhỏ; 1 lát <a href="/thuc-pham/banh-mi">bánh mì</a> kèm <a href="/thuc-pham/dau-phu">đậu phụ</a> hoặc bơ đậu phộng không đường; 1 ly <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a>/<a href="/thuc-pham/sua-tuoi">sữa tươi</a> không đường; 1 nắm nhỏ <a href="/thuc-pham/hat-dieu">hạt điều</a> hoặc <a href="/thuc-pham/dau-phong">đậu phộng</a> rang không muối (chỉ dành cho người lớn và trẻ trên 5 tuổi để tránh hóc).</li>
+      <li><strong>Cần hạn chế:</strong> Bánh kẹo ngọt, snack chiên nhiều muối, <a href="/thuc-pham/xuc-xich">xúc xích</a> ăn vặt liên tục, nước ngọt có gas, <a href="/thuc-pham/tra-sua">trà sữa</a>, sữa đặc pha ngọt; ăn trực tiếp từ túi lớn trước màn hình tivi/điện thoại; cho trẻ dưới 5 tuổi ăn nguyên hạt cứng, nho nguyên quả hoặc thạch dai vì nguy cơ hóc dị vật đường thở.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng bữa phụ vừa phải và dấu hiệu nhận biết đang ăn phụ quá nhiều</h2>
+    <ul>
+      <li><strong>Định lượng thực tế mỗi lần ăn phụ:</strong> Thường chỉ nên chiếm khoảng <strong>100–200 kcal</strong> đối với người lớn (ví dụ: 1 hũ sữa chua không đường + 1/2 quả chuối; hoặc 1 quả trứng luộc + vài lát <a href="/thuc-pham/dua-leo">dưa leo</a>; hoặc 15–20 g hạt không muối), và khoảng 80–150 kcal với trẻ nhỏ (ví dụ: 1/2 củ khoai lang nhỏ hoặc 1 hộp sữa 150 ml cách bữa tối 2 tiếng).</li>
+      <li><strong>Quy tắc giờ ăn và không gian:</strong> Ăn phụ cố định quanh 9:30–10:00 (nếu cần) và 15:00–15:30, kết thúc trước bữa chính ít nhất <strong>1,5–2 giờ</strong>. Chia sẵn phần ra chén/đĩa nhỏ và ngồi ăn tại bàn để dễ cảm nhận độ no.</li>
+      <li><strong>Dấu hiệu bữa phụ đang quá nhiều:</strong> Ăn nhâm nhi rải rác gần như suốt chiều, uống nhiều đồ uống ngọt hoặc đến bữa chính cả trẻ lẫn người lớn đều không còn cảm giác đói. Khi gặp tình trạng này, chỉ cần rút gọn khẩu phần và đẩy giờ ăn phụ sớm hơn, không cần cấm tuyệt đối một món riêng lẻ gây căng thẳng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý 5 bữa phụ lành mạnh theo từng thành viên trong gia đình</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thành viên</th>
+            <th>Gợi ý bữa phụ 15:00 – 15:30</th>
+            <th>Lưu ý an toàn &amp; khẩu phần</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trẻ nhỏ (2–5 tuổi)</td>
+            <td>1 hũ sữa chua không đường + 1/2 quả chuối cắt lát mỏng (hoặc khoai lang nghiền)</td>
+            <td>Tuyệt đối không cho ăn nguyên hạt cứng; cách bữa tối 2 giờ</td>
+          </tr>
+          <tr>
+            <td>Trẻ tuổi đi học</td>
+            <td>1 quả trứng luộc + 1 quả cam hoặc 1 ly sữa tươi không đường + 1/2 củ khoai lang</td>
+            <td>Đủ năng lượng bền cho giờ học thêm và vận động</td>
+          </tr>
+          <tr>
+            <td>Người lớn làm việc</td>
+            <td>1 nắm nhỏ (15–20 g) hạt điều không muối + 1/2 quả ổi hoặc 1 quả táo</td>
+            <td>Chia sẵn vào hũ nhỏ, tránh ăn quá tay từ túi lớn</td>
+          </tr>
+          <tr>
+            <td>Người cao tuổi ăn ít</td>
+            <td>1 ly sữa ấm không đường hoặc 1 bát nhỏ <a href="/mon-an/chao-ga">cháo</a>/súp mềm + đu đủ chín</td>
+            <td>Mềm dễ nhai, bổ sung thêm đạm và năng lượng nhẹ nhàng</td>
+          </tr>
+          <tr>
+            <td>Người đái tháo đường</td>
+            <td>1 hũ sữa chua không đường + 2 múi bưởi (hoặc 10–15 hạt đậu phộng rang không muối)</td>
+            <td>Chỉ ăn phụ nếu thực sự đói hoặc theo lịch thuốc/bác sĩ hướng dẫn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể kiểm tra lượng đường ẩn trong đồ uống ăn vặt tại <a href="/cong-cu/duong-do-uong">Tính đường trong đồ uống</a>, tính khẩu phần cho bé tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và đọc thêm <a href="/kien-thuc-dinh-duong/bua-an-gia-dinh-khong-ap-luc">Bữa ăn gia đình không áp lực</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý bệnh nền và dấu hiệu cần đưa đi khám</h2>
+    <ul>
+      <li>Người <strong>đái tháo đường</strong> cần cân đối bữa phụ theo đường huyết và phác đồ thuốc (không ăn vặt thêm tinh bột nếu đường huyết trước ăn đã cao); người <strong>bệnh thận mạn</strong> cần hỏi bác sĩ trước khi chọn trái cây giàu kali (chuối, cam) hoặc các loại hạt giàu photpho.</li>
+      <li>Nếu thành viên có tiền sử dị ứng (sữa bò, đậu phộng, hạt cây, trứng), luôn kiểm tra kỹ nhãn thành phần của món ăn phụ đóng gói.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Trẻ nhỏ bị ho sặc dữ dội, khó thở hoặc tím tái nghi <strong>hóc dị vật thức ăn</strong> (cần sơ cứu và gọi cấp cứu ngay); nổi mề đay lan nhanh, sưng môi mắt, khò khè nghi phản vệ dị ứng thức ăn; hoặc người bệnh đái tháo đường thường xuyên tụt đường huyết (run tay, vã mồ hôi, lơ mơ) giữa các bữa ăn cần tái khám chỉnh liều thuốc.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Healthier Families recipes &amp; Eating a balanced diet), American Academy of Pediatrics (HealthyChildren.org — Snacks for Kids), World Health Organization (WHO — Healthy diet) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

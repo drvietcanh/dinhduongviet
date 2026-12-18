@@ -1,16 +1,101 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-khi-khong-co-thoi-gian-nau'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-khi-khong-co-thoi-gian-nau"];
+if (!art) throw new Error("Article not found: an-uong-khi-khong-co-thoi-gian-nau");
 ---
 
-<ArticleLayout article={article}>
-<p>Khi quá bận, hãy nghĩ theo cấu trúc “một rau hoặc quả + một đạm + một tinh bột” thay vì tìm món hoàn hảo. Một bữa đơn giản vẫn tốt hơn bỏ bữa rồi ăn bù quá nhiều.</p>
-  <h2>Các lựa chọn 5–10 phút</h2>
-  <ul>
-    <li>Cơm hoặc bánh mì kèm trứng/đậu phụ, thêm rau luộc hoặc rau trộn.</li>
-    <li>Phở, bún hoặc cơm ngoài: chọn phần vừa, thêm rau, xin ít nước sốt và hạn chế món chiên.</li>
-    <li>Để sẵn thực phẩm dự phòng an toàn như trứng, sữa chua, cá hộp ít muối hoặc rau đông lạnh.</li>
-  </ul>
-  <p>Người bệnh thận, tim, đái tháo đường hoặc đang giảm cân cần chỉnh loại và khẩu phần theo hướng dẫn cá nhân.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Tuần quyết toán cuối tháng, anh Khoa (33 tuổi) rời công ty lúc 20 giờ mỗi ngày trong trạng thái kiệt sức, không còn chút sức lực nào để đi chợ hay đứng bếp. Nghĩ rằng nấu ăn tử tế phải mất ít nhất một tiếng nên anh đành bỏ luôn bữa tối hoặc uống tạm ly trà sữa kèm vài miếng bánh ngọt cho nhanh. Kết quả là nửa đêm đói cồn cào phải gọi đồ chiên rán ăn khuya, sáng hôm sau dậy người nặng nề. Khi quá bận, bạn không cần một bữa ăn hoàn hảo — chỉ cần ghép nhanh đúng 3 mảnh “1 rau/quả + 1 đạm + 1 tinh bột” trong 5–10 phút hoặc chọn khéo khi mua ngoài là vẫn khỏe và nhẹ bụng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ghi nhớ công thức ghép bữa 5–10 phút: <strong>1 rau hoặc trái cây + 1 nguồn đạm + 1 phần tinh bột vừa</strong> — một bữa đơn giản luôn tốt hơn bỏ bữa rồi ăn bù quá đà.</li>
+        <li>Luôn giữ sẵn <strong>“kho dự phòng nhanh ít chế biến”</strong> tại nhà: trứng gà, đậu phụ, sữa chua không đường, cá hộp ít muối, rau củ rửa sạch hoặc rau đông lạnh.</li>
+        <li>Khi ăn ngoài hoặc đặt giao hàng, ưu tiên cơm/phở/bún phần vừa, <strong>xin thêm rau, giảm nước sốt/nước béo</strong> và hạn chế món chiên ngập dầu; người có bệnh nền cần chỉnh khẩu phần theo chỉ định cá nhân.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao ghép bữa tối giản tốt hơn nhịn bữa hoặc ăn đồ ngọt qua loa?</h2>
+    <p>Khi quá bận rộn và bỏ bữa kéo dài trên 6–7 giờ, đường huyết hạ thấp kèm mệt mỏi khiến bạn dễ rơi vào cơn đói mất kiểm soát vào cuối ngày — lúc đó não bộ thường ưu tiên chọn các món nhiều năng lượng rỗng (đồ chiên, bánh ngọt, nước ngọt). Ngược lại, chỉ cần 5–10 phút ghép một bữa gọn có đủ <strong>đạm và chất xơ</strong> (như bánh mì trứng + dưa leo, hoặc đậu phụ luộc + cơm + rau luộc) đã đủ giúp duy trì khối cơ, giữ đường huyết ổn định và bảo vệ niêm mạc dạ dày mà không tốn nhiều công nấu nướng (NHS, WHO).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên dự trữ sẵn và bẫy “tiện lợi” cần hạn chế khi bận rộn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên dự trữ &amp; chọn mua:</strong> Đạm chín dưới 7 phút như <a href="/thuc-pham/trung-ga">trứng gà</a> (luộc/ốp/chần), <a href="/thuc-pham/dau-phu">đậu phụ</a> (luộc, áp chảo hoặc hấp lò vi sóng), <a href="/thuc-pham/uc-ga">ức gà</a>/<a href="/thuc-pham/tom-tuoi">tôm tươi</a> đã chia phần nhỏ, cá hộp loại ít muối ngâm nước, <a href="/thuc-pham/sua-chua">sữa chua</a> không đường; rau quả không tốn công sơ chế như <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a> bi, <a href="/thuc-pham/cai-thia">cải thìa</a>, rau củ đông lạnh (bông cải, đậu hà lan, ngô), <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/cam">cam</a>; tinh bột nhanh như <a href="/thuc-pham/banh-mi">bánh mì</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a> (hấp sẵn), <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/bun-tuoi">bún tươi</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Thay bữa chính bằng <a href="/thuc-pham/tra-sua">trà sữa</a>, cà phê sữa đặc, bánh ngọt hoặc snack; ăn <a href="/thuc-pham/mi-goi">mì gói</a> nguyên gói gia vị không thêm rau – đạm; đặt lặp lại các món chiên giòn ngập dầu (gà rán, cơm chiên, khoai chiên) và đồ ăn nhiều sốt béo mặn vào buổi tối muộn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Công thức ghép bữa 5–10 phút và cách đặt đồ ngoài thông minh</h2>
+    <ul>
+      <li><strong>Ghép nhanh tại nhà (5–10 phút):</strong>
+        (1) 1 ổ bánh mì + 2 quả trứng ốp ít dầu (hoặc 150 g đậu phụ áp chảo) + 1 quả dưa leo, vài quả cà chua bi;
+        (2) 1 bát cơm (hâm nóng) + 1 hộp cá ngừ/cá mòi ít muối chắt nước + 1 bát cải thìa luộc 3 phút;
+        (3) 1 gói mì nhỏ chỉ dùng nửa gói nêm + 1 quả trứng + 1 nắm rau xanh lớn (<a href="/mon-an/mi-goi-trung">mì gói trứng</a> cải biên, không húp hết nước).
+      </li>
+      <li><strong>Đặt đồ ăn hoặc ăn quán lành mạnh hơn:</strong> Chọn <a href="/mon-an/pho-ga">phở gà</a>/<a href="/mon-an/pho-bo">phở bò</a> (dặn ít bánh, bỏ nước béo, thêm nhiều rau giá), <a href="/mon-an/goi-cuon">gỏi cuốn</a> tôm thịt (3–4 cuốn chấm ít tương), hoặc cơm phần bình dân có cá kho/thịt luộc + 1 đĩa rau luộc lớn (xin để riêng nước kho/nước chấm).</li>
+      <li><strong>Khẩu phần cân đối:</strong> Dù ăn nhanh, vẫn cố gắng giữ tỷ lệ trực quan: khoảng <strong>1 nắm tay tinh bột</strong> (1 bát cơm vừa/1 ổ bánh mì), <strong>1 lòng bàn tay đạm</strong> (80–100 g thịt cá hoặc 2 trứng/150 g đậu phụ) và <strong>1,5–2 nắm tay rau quả</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý 1 ngày siêu bận không cần đứng bếp quá 10 phút/bữa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Phương án siêu gọn (5–10 phút hoặc mua ngoài)</th>
+            <th>Đủ 3 nhóm chất ra sao?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> (mua sẵn hoặc hấp từ tối) + 1 quả trứng luộc + 1 ly <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> không đường</td>
+            <td>Tinh bột giàu xơ + đạm động vật &amp; thực vật</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (ăn quán)</td>
+            <td>1 phần <a href="/mon-an/com-ga-uc-ga">cơm ức gà</a> bỏ da (1 bát cơm vừa) + gọi thêm 1 đĩa rau luộc + canh</td>
+            <td>Đạm nạc + tinh bột vừa + nhiều chất xơ</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hũ sữa chua không đường + 1 quả chuối hoặc 1/2 quả ổi</td>
+            <td>Giữ sức đến tối mà không cần chế biến</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (nhà 10 phút)</td>
+            <td>4 cuốn <a href="/mon-an/goi-cuon">gỏi cuốn</a> tôm thịt mua quán sạch (hoặc 1 bát cơm + 150 g đậu phụ hấp + cải thìa luộc)</td>
+            <td>Nhẹ bụng, đủ rau – đạm – tinh bột, không đầy hơi khi ngủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể rà nhanh bữa ăn vừa ghép tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>, kiểm tra nguyên liệu đang có trong tủ lạnh bằng <a href="/cong-cu/tim-mon-tu-nguyen-lieu">Tìm món từ nguyên liệu</a> và xem thêm <a href="/kien-thuc-dinh-duong/mi-an-lien-do-che-bien-san">Mì ăn liền, đồ chế biến sẵn: ăn sao đỡ hại?</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cho người có bệnh nền và dấu hiệu cần đi khám</h2>
+    <ul>
+      <li>Người mắc <strong>đái tháo đường, bệnh thận mạn, suy tim, tăng huyết áp, rối loạn mỡ máu</strong> hoặc đang kiểm soát cân nặng cần đặc biệt chú ý hàm lượng natri, đường và khẩu phần tinh bột trong các món mua sẵn/ăn quán; luôn tuân thủ kế hoạch cá nhân của bác sĩ và không tự ý bỏ thuốc vì lịch làm việc bận rộn.</li>
+      <li>Nếu công việc khiến bạn thường xuyên phải ăn tối muộn sát giờ ngủ (sau 21 giờ), hãy giảm lượng tinh bột và dầu mỡ xuống mức nhẹ hơn (ví dụ 1/2 bát cơm + đạm nạc + rau luộc hoặc 1 bát cháo/súp ấm) để tránh trào ngược dạ dày.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám sớm:</strong> Đau thượng vị, ợ chua nóng rát kéo dài hoặc buồn nôn do bỏ bữa/ăn uống thất thường lâu ngày; chóng mặt, run tay, vã mồ hôi lặp lại nghi hạ đường huyết; sụt cân nhanh, mệt lả kéo dài; hoặc đau bụng dữ dội, tiêu chảy cấp sau khi ăn đồ mua ngoài kém vệ sinh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Healthier Families recipes), World Health Organization (WHO — Healthy diet), Bộ Y tế Việt Nam và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

@@ -1,16 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nhat-ky-an-uong-khong-ap-luc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nhat-ky-an-uong-khong-ap-luc"];
+if (!art) throw new Error("Article not found: nhat-ky-an-uong-khong-ap-luc");
 ---
 
-<ArticleLayout article={article}>
-<p>Nhật ký hữu ích nhất khi trả lời một câu hỏi cụ thể: vì sao hay đầy bụng, giờ nào dễ ăn vặt, hoặc lịch thuốc có ảnh hưởng bữa ăn không. Không cần ghi từng gam nếu điều đó làm bạn lo lắng.</p>
-  <h2>Mẫu ghi ngắn</h2>
-  <ul>
-    <li>Giờ ăn, món chính, mức đói trước và mức no sau.</li>
-    <li>Giấc ngủ, vận động, thuốc và triệu chứng đáng chú ý.</li>
-    <li>Một điều muốn thử ở ngày hôm sau, chẳng hạn thêm rau hoặc chuẩn bị bữa phụ.</li>
-  </ul>
-  <p>Nếu nhật ký làm tăng sợ hãi thức ăn, đếm ám ảnh hoặc thúc đẩy nhịn ăn, hãy dừng lại và trao đổi với chuyên gia. Người bệnh nên mang nhật ký đến buổi khám để cùng điều chỉnh.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Thảo (33 tuổi) hay bị đầy bụng buổi chiều và muốn cải thiện nhịp ăn nên tải ứng dụng đếm calo, cân từng gam cơm và từng thìa dầu ăn mỗi bữa. Chỉ sau bốn ngày, chị cảm thấy căng thẳng mỗi khi đi ăn cùng đồng nghiệp, sợ hãi mỗi lần thấy con số vượt mục tiêu rồi chán nản xóa hẳn ứng dụng. Thực ra, nhật ký ăn uống hữu ích nhất không phải là bảng chấm điểm khắt khe, mà là công cụ quan sát nhẹ nhàng giúp trả lời một câu hỏi cụ thể: vì sao hay đầy bụng, giờ nào dễ đói cồn cào hoặc lịch thuốc – giấc ngủ ảnh hưởng đến bữa ăn ra sao.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ghi nhật ký ăn uống chỉ để <strong>hiểu cơ thể và tìm quy luật thực tế</strong> — không cần cân đong từng gam hay tính calo chi ly nếu điều đó khiến bạn lo âu.</li>
+        <li>Chỉ cần ghi ngắn gọn trong <strong>3–7 ngày</strong> gồm: giờ ăn, món chính, mức đói – no, giấc ngủ/vận động/thuốc và triệu chứng đáng chú ý (đầy hơi, buồn ngủ, thèm ngọt).</li>
+        <li>Nếu việc ghi chép làm tăng <strong>sợ hãi thức ăn, đếm ám ảnh hoặc thúc đẩy nhịn ăn</strong>, hãy dừng lại ngay và trao đổi với bác sĩ hoặc chuyên gia tâm lý – dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nhật ký ngắn và không phán xét lại hiệu quả hơn đếm calo cực đoan?</h2>
+    <p>Trí nhớ con người rất dễ bỏ sót các chi tiết nhỏ như khoảng cách giữa hai bữa ăn, lượng nước uống ban ngày hay tác động của một đêm thiếu ngủ lên cảm giác thèm ngọt hôm sau. Một bản ghi ngắn gọn trong vài ngày cung cấp dữ liệu khách quan giúp chính bạn — và bác sĩ trong buổi tái khám — nhận diện nhanh nguyên nhân gốc rễ (ví dụ: cứ bỏ bữa phụ chiều là tối ăn quá no gây trào ngược, hoặc uống cà phê sau 15 giờ là khó ngủ). Ngược lại, theo dõi quá mức với thái độ tự phán xét dễ kích hoạt stress và rối loạn hành vi ăn uống (NHS).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thông tin nên ghi nhận và thói quen theo dõi cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên ghi nhận:</strong> Một câu hỏi trọng tâm cho đợt ghi (ví dụ: “vì sao hay đầy bụng sau bữa trưa?” hoặc “giờ nào dễ ăn vặt?”); giờ ăn và cấu trúc món chính (ví dụ: <a href="/thuc-pham/com-trang">cơm trắng</a> + <a href="/thuc-pham/ca-basa">cá basa</a> + <a href="/thuc-pham/rau-muong">rau muống</a>, không cần ghi đến từng gam); <strong>thang đói – no đơn giản</strong> (1 = rất đói, 5 = vừa dễ chịu, 10 = quá căng bụng); giấc ngủ đêm trước, vận động nhẹ, giờ uống thuốc và triệu chứng thực tế (đau bụng, ợ hơi, mệt lả, hồi hộp); cùng 1 thử nghiệm nhỏ cho hôm sau (như thêm 1 bát rau hoặc chuẩn bị 1 hũ <a href="/thuc-pham/sua-chua">sữa chua</a> phụ chiều).</li>
+      <li><strong>Cần hạn chế:</strong> Ghi chép với ngôn từ tự trách (“hôm nay ăn tệ quá”, “phá hỏng hết rồi”); cân đo cực đoan từng hạt cơm hoặc ám ảnh con số calo đến mức né tránh bữa ăn xã hội; tiếp tục ghi kéo dài nhiều tháng khi đã tìm ra câu trả lời hoặc khi thấy tâm trạng căng thẳng hơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khung định lượng nhẹ nhàng và cách dùng nhật ký hiệu quả trong 3–7 ngày</h2>
+    <ul>
+      <li><strong>Thời lượng vừa đủ:</strong> Chỉ cần ghi <strong>3 đến 7 ngày</strong> (gồm 2–3 ngày đi làm và 1 ngày cuối tuần) là đã đủ thấy rõ thói quen lặp lại, sau đó tạm nghỉ và chỉ ghi lại khi cần kiểm tra một thay đổi mới.</li>
+      <li><strong>Ước lượng trực quan thay vì cân điện tử:</strong> Ghi đơn giản như “1 bát cơm”, “1 miếng cá bằng lòng bàn tay”, “1,5 bát rau luộc”, “1 ly nước lọc 250 ml”, “1 quả <a href="/thuc-pham/chuoi">chuối</a>” hoặc chụp nhanh 1 bức ảnh đĩa ăn nếu bạn thấy tiện hơn gõ chữ.</li>
+      <li><strong>Chuẩn bị cho buổi tái khám bệnh mạn tính:</strong> Người mắc đái tháo đường, hội chứng ruột kích thích (IBS), trào ngược dạ dày, tăng huyết áp, dị ứng thực phẩm hoặc đang điều chỉnh thuốc nên ghi thêm mốc giờ uống thuốc và chỉ số theo dõi (như đường huyết hoặc huyết áp nếu bác sĩ yêu cầu) để mang theo trong buổi khám.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Mẫu nhật ký ăn uống 1 ngày ngắn gọn, không áp lực</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Giờ</th>
+            <th>Món ăn &amp; Đồ uống</th>
+            <th>Đói/No (1–10) &amp; Bối cảnh / Triệu chứng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:30</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít béo, nhiều rau + 1 ly nước lọc</td>
+            <td>Trước ăn: 3 (đói vừa) → Sau ăn: 7 (dễ chịu). Ngủ đêm trước 7 tiếng, tinh thần tỉnh táo</td>
+          </tr>
+          <tr>
+            <td>12:15</td>
+            <td>1 bát cơm, 90 g <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt, rau cải luộc + canh</td>
+            <td>Trước ăn: 3 → Sau ăn: 7. Ăn chậm trong 20 phút, chiều không bị buồn ngủ hay đầy bụng</td>
+          </tr>
+          <tr>
+            <td>15:30</td>
+            <td>1 hũ sữa chua không đường + 1/2 quả <a href="/thuc-pham/oi">ổi</a></td>
+            <td>Hơi đói nhẹ lúc họp xong → Hết thèm <a href="/thuc-pham/tra-sua">trà sữa</a>, tập trung tốt đến 17:30</td>
+          </tr>
+          <tr>
+            <td>18:45</td>
+            <td>1 bát cơm, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Sau ăn: 7. Đi bộ nhẹ 15 phút lúc 20:00. Thử nghiệm ngày mai: giữ tiếp bữa phụ 15:30</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể thử ghi chép gọn nhẹ ngay trên trình duyệt bằng công cụ <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>, xem thêm <a href="/kien-thuc-dinh-duong/an-vi-cang-thang-khong-tu-trach">Ăn vì căng thẳng: nhận biết tín hiệu và không tự trách</a> cùng <a href="/kien-thuc-dinh-duong/xay-thoi-quen-an-uong-ben-vung">Xây thói quen ăn uống bền vững</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào nên dừng ghi nhật ký và dấu hiệu cần trao đổi chuyên gia?</h2>
+    <ul>
+      <li>Hãy <strong>ngừng ghi nhật ký ngay</strong> nếu bạn nhận thấy việc ghi chép khiến mình lo âu trước bữa ăn, liên tục phán xét bản thân, ám ảnh từng con số calo hoặc tìm cách cắt giảm bữa ăn quá mức.</li>
+      <li>Nhật ký chỉ là công cụ hỗ trợ quan sát; không dùng số liệu tự ghi để tự ý chỉnh liều thuốc (như thuốc tiểu đường, huyết áp, dạ dày) hay tự kiêng khem cực đoan khi chưa trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám bác sĩ hoặc chuyên gia tâm lý – dinh dưỡng:</strong> Xuất hiện nỗi sợ thức ăn kéo dài, ám ảnh cân nặng, các đợt ăn mất kiểm soát hoặc hành vi tự gây nôn/nhịn đói/dùng thuốc xổ; sụt cân không chủ ý nhanh; hoặc nhật ký cho thấy triệu chứng thực thể lặp lại thường xuyên như đau bụng dữ dội, nuốt nghẹn, tiêu chảy kéo dài, nôn ói hay hạ đường huyết tái diễn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Binge eating disorder &amp; Eating a balanced diet), National Institute of Mental Health (NIMH — Eating Disorders), World Health Organization (WHO — Healthy diet) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

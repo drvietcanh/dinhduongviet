@@ -1,19 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-tiec-gap-go-van-giu-can-bang'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-tiec-gap-go-van-giu-can-bang"];
+if (!art) throw new Error("Article not found: an-tiec-gap-go-van-giu-can-bang");
 ---
 
-<ArticleLayout article={article}>
-<p>Một bữa tiệc không làm hỏng toàn bộ kế hoạch ăn uống. Cách dễ duy trì hơn là ăn bình thường trước đó, chọn món có chủ đích và quay lại lịch quen thuộc ở bữa sau.</p>
-  <h2>Trước khi đi</h2>
-  <p>Không nên nhịn đói cả ngày để “dành calo”. Hãy ăn một bữa nhẹ có đạm và rau/quả, uống nước và mang theo thuốc theo đúng chỉ định nếu đang điều trị bệnh mạn tính.</p>
-  <h2>Tại bàn tiệc</h2>
-  <ul>
-    <li>Nhìn toàn bộ món trước khi gắp; ưu tiên rau, món luộc/hấp/nướng và phần đạm vừa đủ.</li>
-    <li>Ăn chậm, chia nhỏ món chiên hoặc món tráng miệng; nước lọc là lựa chọn mặc định.</li>
-    <li>Người bệnh tim, gan, gout, tăng huyết áp hoặc đang dùng thuốc nên hạn chế rượu bia và hỏi bác sĩ nếu có quy định riêng.</li>
-  </ul>
-  <h2>Sau buổi gặp</h2>
-  <p>Không cần nhịn ăn hoặc tập bù cực đoan. Uống nước theo nhu cầu, đi bộ nhẹ nếu phù hợp và trở lại bữa ăn bình thường. Nếu có nôn nhiều, đau ngực, khó thở hoặc hạ đường huyết, cần xử trí theo kế hoạch bệnh nền và tìm trợ giúp.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Nam (39 tuổi, bị rối loạn mỡ máu nhẹ và tăng huyết áp giai đoạn sớm) sắp dự liên hoan công ty và hai đám cưới vào cuối tuần. Sợ tăng cân và vọt mỡ máu, anh định nhịn ăn cả sáng lẫn trưa để “dành calo” cho bữa tiệc tối. Nhưng đến bàn tiệc, vì quá đói nên anh ăn rất nhanh các món khai vị chiên rán, uống nhiều bia và sau đó đầy bụng khó ngủ cả đêm. Thực tế, một vài buổi tiệc không làm hỏng cả kế hoạch sức khỏe nếu bạn biết cách ăn đệm trước tiệc, chọn món có chủ đích và quay lại nhịp bình thường ở bữa sau.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Không nhịn đói cả ngày</strong> để “dành bụng” cho tiệc — hãy ăn bữa nhẹ có đạm và chất xơ trước khi đi, uống đủ nước và mang đầy đủ thuốc theo đúng chỉ định.</li>
+        <li>Tại bàn tiệc, quan sát toàn bộ món trước khi gắp; ưu tiên <strong>rau, gỏi ít sốt, món hấp/luộc/nướng</strong>, chia nhỏ món chiên – tráng miệng và giữ nước lọc làm đồ uống mặc định.</li>
+        <li>Sau tiệc, <strong>không nhịn ăn hay tập bù cực đoan</strong>; chỉ cần uống nước theo nhu cầu, đi bộ nhẹ nếu phù hợp và trở về bữa ăn cân bằng ở bữa kế tiếp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nhịn ăn trước tiệc thường phản tác dụng?</h2>
+    <p>Nhịn đói 6–8 tiếng trước bữa tiệc khiến đường huyết xuống thấp và hormone gây đói tăng mạnh. Khi bước vào không gian nhiều món đậm vị, béo ngọt và rượu bia, bạn rất dễ ăn nhanh hơn khả năng nhận biết tín hiệu no của não (vốn cần khoảng 15–20 phút). Hệ quả là tổng năng lượng, chất béo bão hòa, natri và cồn nạp vào thường cao hơn nhiều so với khi bạn ăn nhẹ trước đó; ở người dùng thuốc hạ đường huyết (như insulin hoặc sulfonylurea), nhịn bữa còn làm tăng nguy cơ hạ đường huyết nguy hiểm.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trên bàn tiệc Việt</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món rau, nộm/gỏi thanh vị như <a href="/mon-an/goi-cuon">gỏi cuốn</a>, <a href="/mon-an/goi-ga">gỏi gà</a> xé phay ít sốt béo, rau củ luộc/hấp; nguồn đạm chế biến ít dầu mỡ như cá hấp xì dầu nhạt, <a href="/thuc-pham/tom-tuoi">tôm tươi</a> hấp, <a href="/thuc-pham/uc-ga">gà</a> luộc bỏ da, thịt bò nhúng lẩu nhiều rau; tráng miệng bằng trái cây tươi nguyên miếng như <a href="/thuc-pham/dua-hau">dưa hấu</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a> và uống nước lọc hoặc <a href="/thuc-pham/tra-xanh">trà xanh</a> không đường.</li>
+      <li><strong>Cần hạn chế:</strong> Món chiên giòn ngập dầu (chả giò, tôm chiên xù, khoai tây chiên), thịt mỡ, da gà vịt, nội tạng, món sốt kem đặc hoặc sốt quá mặn; chấm ngập <a href="/thuc-pham/nuoc-mam">nước mắm</a>, muối tiêu chanh; bánh ngọt nhiều đường và nước ngọt có gas; đặc biệt hạn chế <a href="/thuc-pham/bia">bia</a> và <a href="/thuc-pham/ruou">rượu</a> (nhất là với người bệnh gan, gout, tim mạch, tăng huyết áp, tiểu đường hoặc đang uống thuốc).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần và chiến lược 3 chặng: Trước – Trong – Sau buổi tiệc</h2>
+    <ul>
+      <li><strong>Trước tiệc (1–2 giờ):</strong> Ăn nhẹ 1 hũ <a href="/thuc-pham/sua-chua">sữa chua</a> không đường kèm 1 quả <a href="/thuc-pham/tao">táo</a>/<a href="/thuc-pham/chuoi">chuối</a> nhỏ, hoặc 1 quả <a href="/thuc-pham/trung-ga">trứng gà</a> luộc cùng vài lát <a href="/thuc-pham/dua-leo">dưa leo</a>; uống 1 ly nước lọc 200–250 ml. Nếu có bệnh mạn tính, mang theo thuốc đúng liều và không tự ý bỏ thuốc để uống rượu bia.</li>
+      <li><strong>Trong tiệc:</strong> Áp dụng quy tắc đĩa ăn: dành khoảng <strong>1/2 đĩa cho rau – gỏi</strong>, <strong>1/4 đĩa cho đạm nạc</strong> (80–100 g cá/tôm/thịt nạc) và <strong>1/4 đĩa cho tinh bột</strong> (cơm chiên, xôi, bún hoặc bánh mì chỉ lấy 1 phần nhỏ). Nếu có uống đồ uống có cồn và không bị chống chỉ định y khoa, luôn xen kẽ 1 ly nước lọc cho mỗi ly bia/rượu và không uống lúc bụng rỗng.</li>
+      <li><strong>Sau tiệc:</strong> Dừng ăn khi cảm thấy vừa đủ (khoảng 7–8 phần no). Sáng hôm sau ăn bình thường, ưu tiên rau xanh, đạm nạc và nước lọc; không dùng thuốc xổ, trà “detox” hay nhịn đói cả ngày để bù.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn 1 ngày có tiệc tối vẫn giữ cân bằng</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mục tiêu cân bằng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít bánh, bỏ da, thêm nhiều rau giá hoặc 1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> + 1 trứng luộc</td>
+            <td>Giữ nhịp đường huyết và năng lượng ổn định từ sáng</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> nhỏ, 90 g <a href="/thuc-pham/dau-phu">đậu phụ</a> hoặc cá hấp, 2 bát rau luộc nhạt</td>
+            <td>Nhẹ dầu mỡ và ít muối để tạo khoảng dư an toàn cho bữa tối</td>
+          </tr>
+          <tr>
+            <td>Ăn đệm (16:30)</td>
+            <td>1 hũ sữa chua không đường + 1/2 quả ổi hoặc 1 nắm nhỏ hạt không muối</td>
+            <td>Tránh đói cồn cào khi bước vào bàn tiệc lúc 18:30</td>
+          </tr>
+          <tr>
+            <td>Bữa tiệc tối</td>
+            <td>2 cuốn gỏi cuốn + 1 phần nhỏ gỏi gà + cá hấp + rau lẩu + 1/2 bát bún + 2 múi bưởi; nước lọc là chính</td>
+            <td>Thưởng thức thoải mái, ăn chậm, vẫn kiểm soát dầu mỡ và natri</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tham khảo bố cục đĩa ăn tại <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>, kiểm tra đường trong đồ uống tại <a href="/cong-cu/duong-do-uong">Tính đường trong đồ uống</a> và xem thêm <a href="/kien-thuc-dinh-duong/mo-mau-cao-7-mon-an-nguy-hiem">Mỡ máu cao — 7 nhóm món nên hạn chế</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý theo bệnh nền và dấu hiệu cần xử trí y tế ngay</h2>
+    <ul>
+      <li>Người mắc bệnh đái tháo đường, gout, gan nhiễm mỡ/xơ gan, tăng huyết áp, suy tim hoặc đang dùng thuốc chống đông, hạ đường huyết, kháng sinh cần tuân thủ hướng dẫn riêng về rượu bia và khẩu phần từ bác sĩ điều trị.</li>
+      <li>Luôn báo cho người đi cùng biết về tình trạng bệnh nền (như tiểu đường hoặc dị ứng thực phẩm nặng) để được hỗ trợ kịp thời khi cần.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Đau tức ngực, khó thở, hồi hộp dữ dội; đau bụng trên dữ dội lan ra sau lưng kèm nôn nhiều (nguy cơ viêm tụy cấp sau bữa tiệc nhiều dầu mỡ và rượu bia); run tay, vã mồ hôi, lơ mơ nghi hạ đường huyết; hoặc nổi mề đay toàn thân, sưng môi lưỡi, khò khè nghi sốc phản vệ do dị ứng thức ăn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet), CDC (About Sleep &amp; Alcohol Use and Your Health), World Health Organization (WHO — Healthy diet) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['song-mot-minh-an-uong-don-gian'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["song-mot-minh-an-uong-don-gian"];
+if (!art) throw new Error("Article not found: song-mot-minh-an-uong-don-gian");
 ---
 
-<ArticleLayout article={article}>
-<p>Khi chỉ nấu cho một người, nhiều người bỏ bữa hoặc gọi đồ ăn nhiều dầu muối vì ngại chuẩn bị. Có thể dùng công thức “một món đạm + một rau + một tinh bột” và nấu lượng nhỏ.</p>
-  <h2>Danh sách dự phòng</h2>
-  <ul>
-    <li>Trứng, đậu phụ, cá hoặc thịt nạc; rau theo mùa và một phần rau đông lạnh; gạo, khoai hoặc bánh mì.</li>
-    <li>Chia thịt cá sống thành phần nhỏ rồi cấp đông; rã đông trong ngăn mát, không để trên bàn bếp.</li>
-    <li>Đặt lịch mua thực phẩm và ngày dùng đồ còn lại để giảm lãng phí.</li>
-  </ul>
-  <h2>Khi không muốn nấu</h2>
-  <p>Chọn cơm/bún kèm rau và đạm, xin ít nước sốt; thêm trái cây hoặc sữa chua nếu phù hợp. Người lớn tuổi sống một mình cần nhờ người thân kiểm tra khi bỏ bữa, sụt cân hoặc mệt kéo dài.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bạn Huy (27 tuổi, thuê trọ đi làm một mình ở thành phố) mỗi lần đi siêu thị mua rau thịt về nấu lại thấy thừa mứa, cất tủ lạnh mấy ngày quên ăn phải bỏ đi rất tiếc. Ngại bày biện rồi rửa chén cho một người, Huy chuyển sang đặt cơm chiên, gà rán hoặc pha mì gói ăn tối gần như suốt tuần. Chỉ sau vài tháng, bạn thấy hay táo bón, mệt uể oải và chi tiêu ăn ngoài tăng vọt. Sống một mình thực ra không cần nấu nhiều món cầu kỳ — chỉ cần công thức “1 đạm + 1 rau + 1 tinh bột” với khẩu phần chia gọn là đã có bữa ăn đủ chất, ít rác thải và nhẹ công dọn dẹp.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Áp dụng công thức tối giản cho 1 người: <strong>1 nguồn đạm + 1 loại rau củ + 1 phần tinh bột</strong>; ưu tiên món nấu gọn trong 1 nồi/1 chảo dưới 15 phút.</li>
+        <li><strong>Chia nhỏ thịt cá sống thành từng gói 100 g</strong> rồi cấp đông phẳng; rã đông an toàn trong ngăn mát tủ lạnh và ghi ngày cho đồ ăn còn lại để không lãng phí.</li>
+        <li>Khi mệt không muốn nấu, hãy chọn món ngoài cân bằng (cơm/bún kèm rau và đạm nạc, xin ít sốt) thay vì bỏ bữa kéo dài; người cao tuổi sống một mình cần có người thân thăm hỏi định kỳ để phát hiện sớm tình trạng sụt cân, ăn kém.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao người sống một mình dễ ăn lệch chất hoặc bỏ bữa?</h2>
+    <p>Khi chỉ ăn một mình, yếu tố “ngại nấu – ngại dọn” và quy cách đóng gói lớn ở chợ/siêu thị khiến nhiều người rơi vào hai thái cực: hoặc ăn lặp lại thực phẩm siêu chế biến nhiều muối – chất béo xấu, hoặc bỏ hẳn bữa tối rồi ăn vặt khuya. Thiếu chất xơ, thiếu đạm nạc và giờ ăn thất thường lâu dài dễ dẫn đến mệt mỏi, rối loạn tiêu hóa, tăng mỡ nội tạng ở người trẻ và <strong>suy dinh dưỡng, mất khối cơ</strong> ở người lớn tuổi sống độc thân (NHS, WHO).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trong tủ lạnh của người sống một mình</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm dễ bảo quản và dễ định lượng 1 phần như <a href="/thuc-pham/trung-ga">trứng gà</a> (hạn dùng dài, chế biến trong 5 phút), <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/uc-ga">ức gà</a>/<a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>/<a href="/thuc-pham/ca-basa">cá basa</a> chia túi 100 g cấp đông; rau giữ tươi 3–5 ngày (<a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a>) kết hợp 1 gói rau đông lạnh dự phòng; tinh bột gọn (<a href="/thuc-pham/com-trang">gạo</a> nấu 2 bữa, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/banh-mi">bánh mì</a>) và <a href="/thuc-pham/sua-chua">sữa chua</a> không đường, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>.</li>
+      <li><strong>Cần hạn chế:</strong> Mua quá nhiều rau lá mềm cùng lúc rồi để héo thối; lạm dụng đồ đặt giao hàng nhiều dầu chiên, mặn đậm và <a href="/thuc-pham/tra-sua">trà sữa</a>; ăn <a href="/thuc-pham/mi-goi">mì gói</a> không rau không đạm liên tục nhiều ngày; rã đông thịt cá ngoài nhiệt độ phòng cả ngày khiến vi khuẩn sinh sôi.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần 1 người và mẹo mua – nấu – bảo quản không thừa mứa</h2>
+    <ul>
+      <li><strong>Chuẩn khẩu phần 1 bữa cho người trưởng thành:</strong> Khoảng <strong>1 bát cơm vừa</strong> (hoặc 1 củ khoai lang / 1 ổ bánh mì vừa), <strong>80–100 g thịt/cá</strong> (hoặc 2 quả trứng / 150 g đậu phụ) và <strong>150–200 g rau củ</strong>. Nấu cơm một lần cho 2 bữa (tối nay + trưa mai), phần dư để nguội nhanh và cất hộp kín ngăn mát.</li>
+      <li><strong>Kỹ thuật “nấu 1 nồi” ít rửa chén:</strong> Dùng nồi cơm điện hoặc chảo sâu lòng để nấu món gộp: ví dụ hấp khoai lang/trứng/rau củ trên xửng khi nấu cơm, nấu 1 nồi <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> ăn kèm cơm, hoặc nấu <a href="/mon-an/chao-ga">cháo gà</a>/mì nước thêm trứng và nhiều <a href="/thuc-pham/cai-thia">cải thìa</a>.</li>
+      <li><strong>Ngày không muốn nấu:</strong> Chọn quán sạch gọi cơm phần có rau luộc + cá kho nhạt/thịt luộc hoặc tô <a href="/mon-an/pho-ga">phở gà</a>/<a href="/mon-an/pho-bo">phở bò</a> nhiều rau giá, xin ít nước sốt/nước béo và kèm thêm 1 phần trái cây hoặc sữa chua.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tối giản 15 phút cho người sống một mình</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn 1 người gọn nhẹ</th>
+            <th>Thời gian &amp; công dọn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 ổ <a href="/thuc-pham/banh-mi">bánh mì</a> kẹp 1–2 trứng ốp ít dầu + vài lát dưa leo, cà chua</td>
+            <td>5–7 phút, chỉ rửa 1 chảo nhỏ</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm, 90 g <a href="/mon-an/com-ga-uc-ga">ức gà áp chảo</a>, 1,5 bát rau cải/cà rốt hấp trên xửng nồi cơm</td>
+            <td>Chuẩn bị sẵn từ tối hôm trước, mang đi làm gọn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hũ sữa chua không đường + 1 quả chuối chín hoặc 1/2 quả <a href="/thuc-pham/oi">ổi</a></td>
+            <td>Không cần chế biến, no dịu đến tối</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm, 100 g <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> + 1 bát canh <a href="/thuc-pham/rau-muong">rau muống</a> luộc vắt chanh</td>
+            <td>15 phút, nguyên liệu rẻ và dễ mua lượng nhỏ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tính nhanh khẩu phần tại <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>, lập danh sách mua nhỏ gọn với <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a> và xem thêm <a href="/kien-thuc-dinh-duong/an-uong-khi-khong-co-thoi-gian-nau">Không có thời gian nấu: ghép bữa nhanh đủ chất</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý đặc biệt cho người cao tuổi sống một mình và dấu hiệu cần đi khám</h2>
+    <ul>
+      <li>Người cao tuổi sống một mình dễ chán ăn, ngại đi chợ hoặc răng yếu khó nhai nên có nguy cơ cao bị suy dinh dưỡng và mất cơ. Gia đình nên giữ lịch gọi điện/ghé thăm đều đặn, hỗ trợ chia sẵn phần ăn mềm giàu đạm và kiểm tra tủ lạnh định kỳ để bỏ thực phẩm quá hạn.</li>
+      <li>Người có bệnh nền (đái tháo đường, tăng huyết áp, bệnh thận, tim mạch) cần điều chỉnh lượng muối, đường và đạm theo đúng chỉ định bác sĩ, không tự bỏ bữa khi đang uống thuốc hạ đường huyết.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám hoặc báo người thân hỗ trợ ngay:</strong> Sụt cân không chủ ý (trên 5% cân nặng trong 1–3 tháng), bỏ bữa liên tục nhiều ngày, mệt lả, chóng mặt dễ té ngã; dấu hiệu thiếu nước (khô miệng, tiểu ít, lơ mơ); hoặc đau bụng dữ dội, nôn ói, tiêu chảy nhiều sau khi ăn đồ để lâu trong tủ lạnh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Healthier Families recipes), World Health Organization (WHO — Healthy diet), CDC (Food Safety) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

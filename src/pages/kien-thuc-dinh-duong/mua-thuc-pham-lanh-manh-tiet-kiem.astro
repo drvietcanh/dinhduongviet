@@ -1,18 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['mua-thuc-pham-lanh-manh-tiet-kiem'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["mua-thuc-pham-lanh-manh-tiet-kiem"];
+if (!art) throw new Error("Article not found: mua-thuc-pham-lanh-manh-tiet-kiem");
 ---
 
-<ArticleLayout article={article}>
-<p>Ăn lành mạnh không nhất thiết phải mua thực phẩm đắt tiền. Một danh sách ngắn, nấu tại nhà và tận dụng thực phẩm theo mùa thường giúp kiểm soát cả chi phí lẫn khẩu phần.</p>
-  <h2>Ưu tiên khi đi chợ</h2>
-  <ul>
-    <li>Chọn rau củ theo mùa, đậu phụ, trứng, cá nhỏ, thịt nạc và đậu đỗ; mua lượng vừa đủ số người ăn.</li>
-    <li>Dùng gạo, khoai hoặc bún quen thuộc với khẩu phần phù hợp thay vì chạy theo sản phẩm “healthy” đắt tiền.</li>
-    <li>So sánh nhãn natri, đường và khẩu phần của đồ đóng gói; giá rẻ không đồng nghĩa phải chọn gói lớn.</li>
-  </ul>
-  <h2>Nấu một nguyên liệu thành nhiều món</h2>
-  <p>Cá có thể hấp rồi dùng phần còn lại cho cháo; rau củ dùng cho canh và món xào ít dầu. Chia phần trước khi ăn giúp giảm lãng phí và dễ điều chỉnh cho người bệnh.</p>
-  <p class="mt-6 text-sm text-slate-600">Nếu gia đình có người bệnh thận, đái tháo đường hoặc dị ứng, hãy ưu tiên an toàn và kế hoạch điều trị thay vì chỉ chọn theo giá.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Lan (36 tuổi, nuôi gia đình bốn người với ngân sách đi chợ cố định mỗi tuần) nghĩ rằng ăn uống lành mạnh đồng nghĩa phải mua cá hồi nhập khẩu, hạt ngoại, gạo đặc sản và dầu ăn đắt tiền. Sau hai tuần chạy theo các món gắn mác “healthy”, tiền chợ tăng gần gấp đôi nên chị đành quay lại mua đồ ăn chế biến sẵn giá rẻ. Thực tế, những thực phẩm bình dân quen thuộc ngoài chợ Việt như trứng, đậu phụ, cá nục, rau theo mùa, đậu đỗ và khoai lang lại có giá trị dinh dưỡng rất cao nếu biết chọn mua và kết hợp hợp lý.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ăn lành mạnh không cần sản phẩm đắt tiền: ưu tiên <strong>đạm giá tốt</strong> (trứng, đậu phụ, cá biển nhỏ, ức gà, đậu đỗ) cùng <strong>rau củ và trái cây theo mùa</strong>.</li>
+        <li>Lập <strong>danh sách đi chợ theo số người ăn thực tế</strong>, tận dụng một nguyên liệu cho hai món và chia khẩu phần trước khi ăn giúp giảm rõ rệt lãng phí thực phẩm.</li>
+        <li>Đọc nhãn natri – đường và tính giá theo khối lượng thực tế; nếu trong nhà có người bệnh mạn tính hoặc dị ứng, luôn ưu tiên <strong>an toàn điều trị</strong> trước yếu tố giá rẻ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thực phẩm bình dân theo mùa vẫn đáp ứng đủ dinh dưỡng?</h2>
+    <p>Giá trị dinh dưỡng cốt lõi của bữa ăn nằm ở mật độ đạm chất lượng, chất xơ, vitamin, khoáng chất và chất béo lành mạnh chứ không nằm ở giá bán hay nhãn mác tiếp thị. Ví dụ, 100 g <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> hay cá nục/cá trích biển Việt Nam đều cung cấp nguồn đạm hoàn chỉnh và vi chất quý (sắt, canxi, omega-3) với chi phí chỉ bằng một phần nhỏ so với thịt bò nhập khẩu. Tương tự, rau củ đúng mùa vụ thường tươi hơn, ít hao hụt vitamin do bảo quản ngắn ngày và giá thành ổn định hơn nhiều.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và bẫy tốn tiền cần hạn chế khi đi chợ</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nhóm đạm bình dân chất lượng cao như <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>/đậu đen, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-ro-phi">cá rô phi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, cá nục, cá trích; rau củ theo mùa giá tốt như <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/cai-xanh">cải xanh</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>; tinh bột quen thuộc (<a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/bun-tuoi">bún tươi</a>) và trái cây địa phương (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/dua-hau">dưa hấu</a>).</li>
+      <li><strong>Cần hạn chế:</strong> Mua các sản phẩm gắn nhãn “eat clean / organic / ngũ cốc nhập khẩu” đắt tiền nhưng vẫn nhiều đường hoặc chất béo bão hòa; mua đồ đóng gói cỡ đại vì thấy “khuyến mãi rẻ hơn” rồi ăn quá khẩu phần hoặc để hết hạn; mua rau quả dập nát giảm giá cuối ngày dễ hỏng và mất an toàn vệ sinh; mua thường xuyên đồ uống ngọt (<a href="/thuc-pham/tra-sua">trà sữa</a>, nước ngọt) và snack vốn tốn ngân sách mà ít dinh dưỡng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Mẹo lập ngân sách, định lượng và nấu 1 nguyên liệu thành nhiều món</h2>
+    <ul>
+      <li><strong>Tính lượng vừa đủ trước khi đi chợ:</strong> Ước tính trung bình mỗi người lớn cần khoảng <strong>250–300 g đạm sống/ngày</strong> (hoặc xen kẽ 2 bữa thịt/cá + 1 bữa trứng/đậu phụ để giảm 30–40% chi phí mà vẫn đủ đạm), cùng <strong>300–400 g rau củ/người/ngày</strong>. Không đi chợ khi đang đói để tránh mua ngẫu hứng.</li>
+      <li><strong>Nấu 1 nguyên liệu – biến tấu 2 món:</strong> Mua 1 con cá rô phi hoặc cá basa vừa: phần thân hấp hoặc kho nhạt ăn cơm trưa, phần đầu/xương nấu <a href="/mon-an/canh-chua-ca">canh chua cá</a> hoặc cháo bữa tối. Một chiếc bắp cải vừa có thể chia nửa luộc/xào ít dầu, nửa còn lại trộn gỏi gà hoặc nấu canh.</li>
+      <li><strong>So sánh nhãn dinh dưỡng và bảo quản đúng:</strong> Với đồ đóng gói (sữa, đậu hộp, cá hộp), luôn xem <strong>natri, đường và giá trên mỗi 100 g</strong>. Rửa ráo và cất ngay thực phẩm về tủ lạnh đúng ngăn để giảm tối đa đồ bị ôi hỏng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày bình dân, đủ chất cho gia đình</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn tiết kiệm &amp; giàu dinh dưỡng</th>
+            <th>Cách tối ưu chi phí</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> + 1 quả trứng gà luộc + 1 ly <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> ít đường</td>
+            <td>Chi phí thấp, đủ tinh bột giàu xơ và đạm no đến trưa</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cơm vừa phần, <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt, rau muống luộc dầm sấu/chanh</td>
+            <td>Cá biển nhỏ giàu omega-3, giá chỉ bằng 1/3 cá nhập khẩu</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả chuối chín hoặc 1/2 quả ổi theo mùa</td>
+            <td>Rẻ hơn nhiều so với bánh kẹo đóng gói mà giàu kali, vitamin C</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>Cơm vừa phần, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> thêm ít thịt băm, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Kết hợp đạm thực vật và đạm động vật giúp cân đối cả dinh dưỡng lẫn ngân sách</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể lên kế hoạch mua gọn bằng <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a>, so sánh thành phần giữa các món đắt – rẻ tại <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a> và đọc thêm <a href="/kien-thuc-dinh-duong/di-cho-cho-gia-dinh-o-cho-truyen-thong">Đi chợ truyền thống: chọn thực phẩm tươi và mua vừa đủ</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cá thể hóa và dấu hiệu không nên tiết kiệm sai cách</h2>
+    <ul>
+      <li>Nếu trong gia đình có người mắc bệnh thận mạn, đái tháo đường, tăng huyết áp, gout hoặc dị ứng thực phẩm, hãy ưu tiên <strong>an toàn thực phẩm và chỉ định dinh dưỡng của bác sĩ</strong> trước yếu tố giá rẻ (ví dụ: không vì rẻ mà mua cá khô mặn, đồ muối chua hoặc đậu phụ/thịt để lâu kém tươi).</li>
+      <li>Tuyệt đối không tiếc rẻ ăn lại thực phẩm đã mốc (nhất là đậu phộng, ngũ cốc, gạo mốc vì nguy cơ độc tố aflatoxin gây hại gan) hoặc thức ăn có mùi chua, nhớt, phồng hộp.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay:</strong> Đau bụng quặn, nôn ói liên tục, tiêu chảy cấp kèm sốt hoặc dấu hiệu mất nước sau khi ăn thực phẩm nghi ôi thiu/hết hạn; hoặc trẻ nhỏ, người cao tuổi trong nhà có biểu hiện sụt cân, mệt lả, da xanh xao kéo dài do bữa ăn thiếu đạm và vi chất.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Healthier Families recipes), World Health Organization (WHO — Healthy diet), Bộ Y tế Việt Nam và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

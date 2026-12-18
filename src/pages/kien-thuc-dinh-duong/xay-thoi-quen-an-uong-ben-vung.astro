@@ -1,18 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['xay-thoi-quen-an-uong-ben-vung'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["xay-thoi-quen-an-uong-ben-vung"];
+if (!art) throw new Error("Article not found: xay-thoi-quen-an-uong-ben-vung");
 ---
 
-<ArticleLayout article={article}>
-<p>Thói quen bền vững thường bắt đầu từ một thay đổi nhỏ có thể lặp lại, không phải một kế hoạch hoàn hảo. Chọn một việc cho mỗi tuần và ghi lại điều gì giúp bạn làm được.</p>
-  <h2>Chọn mục tiêu đủ nhỏ</h2>
-  <ul>
-    <li>Thêm rau vào một bữa cố định, thay một lần nước ngọt bằng nước lọc hoặc đứng dậy đi lại sau mỗi khoảng ngồi dài.</li>
-    <li>Chuẩn bị phương án dự phòng cho ngày bận: trứng, đậu phụ, cá, rau đông lạnh hoặc món ít chế biến.</li>
-    <li>Dùng nhật ký ngắn về bữa ăn, giấc ngủ và mức đói; không cần đếm mọi thứ nếu điều đó làm bạn căng thẳng.</li>
-  </ul>
-  <h2>Nếu có một ngày ăn lệch nhịp</h2>
-  <p>Đừng nhịn ăn hoặc tự phạt bằng tập quá sức. Hãy uống nước, ngủ đủ và quay lại bữa kế tiếp với khẩu phần quen thuộc. Nếu ăn uống mất kiểm soát, sụt tăng cân nhanh hoặc lo âu quanh thức ăn kéo dài, nên tìm chuyên gia.</p>
-  <p class="mt-6 text-sm text-slate-600">Người có bệnh mạn tính cần đặt mục tiêu cùng bác sĩ hoặc chuyên gia dinh dưỡng để tránh thay đổi gây hạ đường huyết, quá tải dịch hoặc thiếu chất.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Mai (31 tuổi) đặt quyết tâm “ăn sạch tuyệt đối” từ đầu tháng: bỏ hẳn cơm trắng, cắt hết dầu mỡ, tự nấu 3 bữa mỗi ngày và chạy bộ 1 tiếng mỗi tối. Được năm ngày, công việc dồn dập khiến chị mệt lả, lỡ ăn một đĩa cơm tấm rồi có cảm giác “đã vỡ kế hoạch” nên bỏ cuộc hẳn cho tới tháng sau. Vòng lặp “hoàn hảo rồi bỏ dở” rất phổ biến vì mục tiêu ban đầu quá khắc nghiệt so với nhịp sống thực tế. Thói quen ăn uống bền vững luôn bắt đầu từ những bước đủ nhỏ để lặp lại được ngay cả trong ngày bận rộn nhất.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Chọn <strong>một thay đổi nhỏ cụ thể mỗi tuần</strong> (như thêm 1 bát rau vào bữa trưa hoặc đổi 1 ly đồ ngọt sang nước lọc) thay vì đảo lộn toàn bộ thực đơn cùng lúc.</li>
+        <li>Luôn chuẩn bị sẵn <strong>phương án dự phòng cho ngày bận</strong> (trứng, đậu phụ, cá, rau đông lạnh) để không đứt mạch khi lịch trình thay đổi.</li>
+        <li>Nếu có một ngày ăn lệch nhịp, <strong>đừng nhịn ăn hay tập bù cực đoan</strong> — chỉ cần uống nước, ngủ đủ và quay lại bữa ăn cân bằng ngay bữa kế tiếp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thay đổi nhỏ và linh hoạt bền hơn chế độ kiêng khắc nghiệt?</h2>
+    <p>Khi cắt giảm đột ngột năng lượng hoặc loại bỏ hoàn toàn các nhóm thực phẩm quen thuộc (như tinh bột), cơ thể phản ứng bằng cảm giác đói mạnh, mệt mỏi và tăng ám ảnh với thức ăn bị cấm. Ngược lại, khoa học hành vi dinh dưỡng cho thấy các mục tiêu nhỏ, gắn với bối cảnh hằng ngày (ví dụ: ăn rau trước khi ăn cơm, đặt bình nước trên bàn làm việc, đứng dậy đi lại 5 phút sau mỗi giờ ngồi) tạo ra vòng lặp dễ duy trì, ít tốn ý chí và giúp cải thiện sức khỏe chuyển hóa ổn định hơn theo thời gian (WHO, NHS).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và bẫy tâm lý cần tránh khi xây thói quen mới</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm tươi quen thuộc trong bếp Việt như <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> vừa phần, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/uc-ga">ức gà</a>; rau xanh theo mùa như <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/cai-thia">cải thìa</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>; trái cây nguyên quả (<a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>) và <a href="/thuc-pham/sua-chua">sữa chua</a> không đường cho bữa phụ.</li>
+      <li><strong>Cần hạn chế:</strong> Tư duy “tất cả hoặc không có gì” (lỡ ăn 1 món béo ngọt thì bỏ luôn cả tuần); cắt bỏ hoàn toàn tinh bột hoặc nhịn ăn kéo dài không có theo dõi y khoa; tích trữ quá nhiều <a href="/thuc-pham/tra-sua">trà sữa</a>, nước ngọt, bánh kẹo ngay trong tầm tay; tin vào các gói “detox cấp tốc” hay thuốc giảm cân không rõ nguồn gốc.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách đặt mục tiêu định lượng nhỏ và theo dõi không gây căng thẳng</h2>
+    <ul>
+      <li><strong>Mỗi tuần 1 mục tiêu đo được:</strong> Tuần 1: thêm ít nhất 1 bát con rau (100–150 g) vào bữa trưa và bữa tối; Tuần 2: thay 1 ly nước ngọt/trà sữa hằng ngày bằng nước lọc hoặc <a href="/thuc-pham/tra-xanh">trà xanh</a> không đường; Tuần 3: đi bộ nhẹ 15–20 phút sau giờ làm hoặc đứng dậy vận động 3–5 phút sau mỗi 60 phút ngồi làm việc.</li>
+      <li><strong>Khung khẩu phần dễ nhớ:</strong> Không cần cân từng gam mỗi bữa nếu điều đó khiến bạn áp lực; hãy ước lượng trực quan theo bàn tay: khoảng <strong>2 bàn tay chụm rau</strong>, <strong>1 lòng bàn tay đạm</strong> (80–100 g thịt/cá hoặc 2 quả trứng) và <strong>1 nắm tay tinh bột</strong> (1 bát cơm vừa) mỗi bữa chính.</li>
+      <li><strong>Nhật ký ngắn 3 dòng:</strong> Ghi nhanh giờ ăn, cảm giác đói – no và giấc ngủ trong 3–5 ngày để nhận ra yếu tố giúp bạn duy trì tốt (xem thêm <a href="/kien-thuc-dinh-duong/nhat-ky-an-uong-khong-ap-luc">Ghi nhật ký ăn uống không áp lực</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày mẫu dễ lặp lại cho người mới bắt đầu</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn thực tế dễ duy trì</th>
+            <th>Thói quen nhỏ đi kèm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 ổ <a href="/mon-an/banh-mi-thit">bánh mì</a> nhân trứng ốp ít dầu + dưa leo, cà chua hoặc 1 bát <a href="/mon-an/pho-ga">phở gà</a> nhiều rau</td>
+            <td>Uống 1 ly nước lọc 250 ml trước khi ra khỏi nhà</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm vừa, 90 g <a href="/mon-an/com-ga-uc-ga">ức gà áp chảo</a>, 1,5 bát rau cải luộc</td>
+            <td>Ăn rau trước, nhai chậm, đặt đũa nghỉ giữa bữa</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hũ sữa chua không đường hoặc 1 quả táo/ổi</td>
+            <td>Thay thế thói quen gọi trà sữa lúc 15 giờ</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm vừa, 100 g <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Ngồi ăn tại bàn, tắt điện thoại trong 15 phút bữa tối</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể đặt mục tiêu năng lượng ban đầu tại <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a>, rà nhanh bữa ăn hằng ngày với <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và theo dõi nhẹ nhàng bằng <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cá thể hóa và dấu hiệu cần trao đổi chuyên gia</h2>
+    <ul>
+      <li>Người có bệnh mạn tính (đái tháo đường, tăng huyết áp, bệnh thận mạn, suy tim, rối loạn mỡ máu, gout) cần đặt mục tiêu thay đổi cùng bác sĩ hoặc chuyên gia dinh dưỡng để tránh thay đổi đột ngột gây hạ đường huyết, quá tải dịch hoặc thiếu chất; tuyệt đối không tự ý ngưng thuốc khi thấy thói quen ăn uống đã cải thiện.</li>
+      <li>Trẻ em, thanh thiếu niên và phụ nữ mang thai/cho con bú cần ưu tiên ăn đa dạng đủ năng lượng tăng trưởng, không áp dụng chế độ cắt giảm năng lượng tự phát.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám hoặc gặp chuyên gia sớm:</strong> Xuất hiện các đợt ăn mất kiểm soát lặp lại kèm cảm giác tội lỗi nặng nề; lo âu ám ảnh quanh thức ăn, sợ tăng cân đến mức nhịn ăn hoặc tự gây nôn/dùng thuốc xổ; sụt cân hoặc tăng cân bất thường không rõ nguyên nhân; hoặc mệt mỏi, chóng mặt, rụng tóc, rối loạn kinh nguyệt kéo dài khi tự thay đổi chế độ ăn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> World Health Organization (WHO — Guidelines on physical activity and sedentary behaviour &amp; Healthy diet), NHS (Eating a balanced diet), Bộ Y tế Việt Nam và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>
