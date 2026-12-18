@@ -1,7 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['hiv-an-toan-thuc-pham-va-tuong-tac-thuoc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["hiv-an-toan-thuc-pham-va-tuong-tac-thuoc"];
+if (!art) throw new Error("Article not found: hiv-an-toan-thuc-pham-va-tuong-tac-thuoc");
 ---
-<ArticleLayout article={article}>
-<p>Khi miễn dịch suy giảm, an toàn thực phẩm và uống thuốc đúng lịch giúp giảm biến chứng.</p><ul><li>Tránh thịt/trứng/hải sản sống hoặc chưa chín, sữa chưa tiệt trùng và thực phẩm để lâu ở nhiệt độ phòng.</li><li>Hỏi bác sĩ hoặc dược sĩ về bưởi, thảo dược, rượu bia và thực phẩm bổ sung trước khi dùng.</li><li>Tiêu chảy kéo dài, sụt cân, sốt hoặc không ăn uống được cần liên hệ cơ sở điều trị.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Nam (34 tuổi) đang điều trị thuốc kháng virus ARV ổn định và tải lượng virus đã dưới ngưỡng phát hiện. Gần đây anh thấy hơi mệt nên tự mua thêm thực phẩm bổ sung chứa cỏ ban Âu (St. John’s wort) để dễ ngủ và uống viên đa khoáng chất có canxi – sắt cùng lúc với viên ARV chứa dolutegravir vào buổi tối, kèm thói quen ăn gỏi cá sống cuối tuần. Khi tái khám, dược sĩ cảnh báo cả hai thói quen này đều có thể làm giảm nồng độ thuốc ARV trong máu và tăng nguy cơ nhiễm khuẩn đường ruột.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người sống chung với HIV điều trị ARV đều đặn có thể sống khỏe mạnh lâu dài — dinh dưỡng tốt giúp <strong>giữ khối cơ, hỗ trợ miễn dịch và giảm biến chứng tim mạch – chuyển hóa</strong>, nhưng <strong>không bao giờ thay thế thuốc ARV</strong>.</li>
+        <li>Mỗi phác đồ ARV có quy tắc dùng với thức ăn và khoáng chất khác nhau: đặc biệt lưu ý <strong>tách viên canxi, sắt, magie, kẽm, thuốc kháng acid khỏi nhóm ức chế integrase (như dolutegravir)</strong> theo hướng dẫn dược sĩ và <strong>tránh cỏ ban Âu (St. John’s wort), bưởi/nước bưởi chùm</strong> tùy hoạt chất.</li>
+        <li>Tuân thủ chặt <strong>an toàn thực phẩm (ăn chín, uống sôi, tránh đồ sống tái và sữa chưa tiệt trùng)</strong>, nhất là khi CD4 thấp hoặc mới bắt đầu điều trị.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Mối liên hệ giữa dinh dưỡng, an toàn thực phẩm và thuốc ARV</h2>
+    <p>Theo hướng dẫn của <strong>WHO</strong>, <strong>NIH HIVinfo</strong> và <strong>Bộ Y tế Việt Nam</strong>, điều trị ARV giúp ức chế virus và phục hồi tế bào CD4, nhưng cơ thể vẫn cần được bảo vệ đồng thời ở hai mặt:</p>
+    <ul>
+      <li><strong>Phòng nhiễm trùng qua thực phẩm:</strong> Khi CD4 thấp (đặc biệt dưới 200 tế bào/mm³), các tác nhân như <em>Salmonella</em>, <em>Campylobacter</em>, <em>Listeria</em>, <em>Cryptosporidium</em> hoặc <em>Toxoplasma</em> từ thịt sống, trứng lòng đào hay nước chưa đun sôi có thể gây tiêu chảy kéo dài, sụt cân và nhiễm trùng nặng.</li>
+      <li><strong>Phòng tương tác thuốc – thực phẩm – thảo dược:</strong> Một số phác đồ ARV hấp thu tốt hơn khi uống cùng bữa ăn (như rilpivirine hoặc một số thuốc ức chế protease), số khác có thể uống cùng hoặc không cùng bữa nhưng <strong>bị giảm mạnh hấp thu nếu uống chung với viên sắt, canxi, kẽm, thuốc kháng acid chứa nhôm/magie</strong> (như dolutegravir, bictegravir). Ngoài ra, thảo dược như <strong>St. John’s wort</strong> hay tỏi cô đặc liều cao có thể làm giảm nồng độ nhiều thuốc ARV dẫn tới thất bại điều trị và kháng thuốc.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thực phẩm giàu đạm nấu chín hoàn toàn để duy trì cơ bắp như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> chín kỹ, <a href="/thuc-pham/dau-phu">đậu phụ</a>; tinh bột lành mạnh như <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>; rau xanh nấu chín kỹ và trái cây tươi rửa sạch dưới vòi nước chảy rồi gọt vỏ (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/cam">cam</a>) cùng <a href="/thuc-pham/sua-chua">sữa chua</a> tiệt trùng để bảo vệ tim mạch và đường huyết về lâu dài.</li>
+      <li><strong>Cần tránh về vệ sinh thực phẩm:</strong> Thịt tái, nem chua sống, tiết canh, gỏi cá, hàu/sò sống, trứng sống/lòng đào; sữa và phô mai chưa tiệt trùng; nước lã chưa đun sôi, đá viên không bảo đảm vệ sinh; thức ăn nấu chín để ngoài nhiệt độ phòng quá 2 giờ (1 giờ khi trời nóng). Xem chi tiết tại <a href="/kien-thuc-dinh-duong/an-toan-thuc-pham-khi-suy-giam-mien-dich">An toàn thực phẩm khi suy giảm miễn dịch</a>.</li>
+      <li><strong>Cần thận trọng về tương tác thuốc:</strong> Tránh tự dùng <strong>cỏ ban Âu (St. John’s wort)</strong>, thuốc nam không rõ thành phần, viên bổ sung tỏi/nghệ/trà xanh liều cao, rượu bia nhiều và hỏi kỹ bác sĩ/dược sĩ về bưởi chùm hoặc bưởi (đặc biệt với các phác đồ chứa chất tăng cường dược động học như ritonavir, cobicistat).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo và quy tắc tách khoáng chất khỏi ARV</h2>
+    <ul>
+      <li><strong>Năng lượng và chất đạm:</strong> Người sống chung với HIV ổn định, không có nhiễm trùng cơ hội cần khẩu phần cân đối tương đương người bình thường (khoảng <strong>1,0–1,2 g đạm/kg/ngày</strong>); khi đang hồi phục sau nhiễm trùng hoặc sụt cân, nhu cầu năng lượng có thể tăng thêm 10–30% theo đánh giá bác sĩ. Theo dõi cân nặng và khẩu phần tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+      <li><strong>Quy tắc tách khoáng chất với nhóm integrase (ví dụ phác đồ có dolutegravir — TLD):</strong> Nếu bác sĩ có kê viên bổ sung canxi, sắt hoặc đa vitamin chứa khoáng chất, thông thường cần <strong>uống thuốc ARV trước 2 giờ hoặc sau 6 giờ</strong> so với các thuốc kháng acid chứa nhôm/magie; riêng viên canxi/sắt có thể uống cùng lúc với dolutegravir <em>nếu dùng chung với bữa ăn</em> hoặc tách xa khi bụng đói — hãy xác nhận chính xác theo đơn thuốc cụ thể với bác sĩ/dược sĩ của bạn và tra cứu thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+      <li><strong>Theo dõi chuyển hóa dài hạn:</strong> Một số người điều trị ARV lâu dài dễ tăng cân, rối loạn mỡ máu hoặc tăng đường huyết — ưu tiên giảm đường đơn, giảm đồ chiên ngập dầu, giữ muối dưới 5 g/ngày và vận động đều đặn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày an toàn, cân bằng cho người điều trị ARV</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lưu ý an toàn &amp; thuốc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/chao-ga">cháo gà</a> nóng chín kỹ + 1 quả trứng gà luộc chín hoàn toàn</td>
+            <td>Nếu dùng viên đa vitamin/sắt theo đơn, nên đặt cách xa giờ uống ARV buổi tối</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả chuối chín rửa sạch vỏ rồi bóc + 1 hộp sữa chua tiệt trùng</td>
+            <td>Uống nước đun sôi để nguội hoặc nước đóng chai chuẩn</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm gạo lứt hoặc cơm trắng, 90 g cá hồi áp chảo chín kỹ, rau cải ngọt luộc chín</td>
+            <td>Cung cấp omega-3 hỗ trợ bảo vệ tim mạch và mỡ máu</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả táo rửa sạch gọt vỏ hoặc 1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a></td>
+            <td>Không dùng bưởi/nước bưởi nếu phác đồ ARV có cảnh báo tương tác</td>
+          </tr>
+          <tr>
+            <td>Bữa tối &amp; giờ thuốc</td>
+            <td>1 bát cơm trắng, 90 g ức gà áp chảo nhạt, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>; uống ARV đúng giờ cố định hằng ngày</td>
+            <td>Tuân thủ hướng dẫn uống cùng hay không cùng bữa theo đúng tờ đơn ARV</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm tổng quan về tương tác tại <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">11 tương tác thuốc và thực phẩm thường gặp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Duy trì tuân thủ và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Không tự ý bỏ liều hoặc ngừng thuốc ARV khi bị buồn nôn, tiêu chảy nhẹ hay thay đổi cân nặng — hãy báo sớm cơ sở điều trị ngoại trú (OPC) để được hỗ trợ điều chỉnh triệu chứng an toàn.</li>
+      <li>Mang theo danh sách đầy đủ mọi thuốc không kê đơn, vitamin và thảo dược mỗi lần tái khám định kỳ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ cơ sở điều trị / đi cấp cứu ngay:</strong> Sốt kéo dài hoặc sốt cao trên 38,5°C; tiêu chảy nhiều ngày không dứt kèm dấu hiệu mất nước; nôn ói liên tục không giữ được thuốc ARV; sụt cân nhanh không rõ nguyên nhân; nổi ban da lan rộng kèm loét miệng/mắt hoặc vàng da vàng mắt sau khi bắt đầu hay đổi thuốc; đau đầu dữ dội, cứng cổ, khó thở hoặc lú lẫn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> WHO Consolidated Guidelines on HIV Prevention, Testing, Treatment, Service Delivery and Monitoring, NIH HIVinfo (HIV and Nutrition / Food Safety / Drug Interactions), CDC (Living with HIV — Food and Water Safety) và Hướng dẫn điều trị và chăm sóc HIV/AIDS của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

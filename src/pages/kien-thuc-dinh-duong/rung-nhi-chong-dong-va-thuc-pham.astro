@@ -1,7 +1,101 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['rung-nhi-chong-dong-va-thuc-pham'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["rung-nhi-chong-dong-va-thuc-pham"];
+if (!art) throw new Error("Article not found: rung-nhi-chong-dong-va-thuc-pham");
 ---
-<ArticleLayout article={article}>
-<p>Người bị rung nhĩ cần dùng thuốc đúng đơn để giảm nguy cơ đột quỵ; thức ăn không thay thế thuốc chống đông.</p><ul><li>Với warfarin, giữ lượng rau xanh/vitamin K tương đối ổn định, không cần loại bỏ hoàn toàn.</li><li>Hỏi bác sĩ trước khi dùng NSAID, rượu bia, thảo dược hoặc vitamin mới.</li><li>Chảy máu bất thường, phân đen, đau đầu dữ dội hoặc yếu liệt cần cấp cứu.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Ông Thắng (69 tuổi) bị rung nhĩ và đang uống thuốc chống đông acenocoumarol (cùng nhóm kháng vitamin K với warfarin) để phòng đột quỵ. Nghe nói ăn rau xanh làm mất tác dụng thuốc, ông kiêng sạch mọi loại rau suốt 3 tháng khiến táo bón nặng; rồi có đợt uống thêm viên tỏi đen và dầu cá liều cao “cho thông mạch” mà không báo bác sĩ. Kết quả lần tái khám INR tăng vọt lên 4,8 kèm nhiều mảng bầm tím tự phát ở cẳng tay.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Trong rung nhĩ, <strong>thuốc chống đông đúng đơn là biện pháp nền tảng giảm nguy cơ đột quỵ</strong> — không có thực phẩm hay thảo dược nào thay thế được thuốc chống đông và <strong>tuyệt đối không tự ngừng thuốc</strong>.</li>
+        <li><strong>Phân biệt 2 nhóm thuốc chống đông:</strong> Nhóm <strong>kháng vitamin K</strong> (warfarin, acenocoumarol/Sintrom) cần <strong>giữ lượng rau xanh giàu vitamin K ổn định từng ngày</strong> (không cần cấm tuyệt đối); nhóm <strong>DOACs</strong> (apixaban, rivaroxaban, dabigatran, edoxaban) không bị ảnh hưởng bởi vitamin K trong rau xanh nhưng vẫn có quy tắc riêng với bữa ăn (rivaroxaban liều 15–20 mg phải uống cùng bữa ăn) và một số thảo dược/bưởi.</li>
+        <li>Hạn chế tối đa rượu bia và hỏi bác sĩ/dược sĩ trước khi dùng thêm <strong>NSAID giảm đau (ibuprofen, diclofenac, naproxen), aspirin, dầu cá/vitamin E liều cao, nhân sâm, bạch quả (ginkgo) hay cỏ ban Âu (St. John’s wort)</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao phải biết rõ mình đang uống nhóm thuốc chống đông nào?</h2>
+    <p>Rung nhĩ khiến tâm nhĩ đập không đều, máu dễ ứ đọng và hình thành cục máu đông có thể trôi lên gây đột quỵ não. Theo hướng dẫn của <strong>ESC</strong> và <strong>AHA/ACC/HRS</strong>, chế độ ăn đi kèm thuốc chống đông phải phù hợp đúng hoạt chất đang dùng:</p>
+    <ul>
+      <li><strong>Với warfarin / acenocoumarol (kháng vitamin K):</strong> Thuốc hoạt động bằng cách ức chế vitamin K. Nếu hôm nay bạn ăn rất ít rau nhưng ngày mai lại ăn cả đĩa lớn rau muống, cải bó xôi hoặc trà xanh đậm đặc, chỉ số đông máu <strong>INR</strong> sẽ dao động mạnh — INR quá thấp tăng nguy cơ huyết khối/đột quỵ, còn INR quá cao tăng nguy cơ xuất huyết nội tạng. Do đó chìa khóa là <strong>ăn lượng rau xanh tương đối đều giữa các ngày</strong> (xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-thuoc-chong-dong-mau-warfarin">Dùng warfarin và giữ vitamin K ổn định</a>).</li>
+      <li><strong>Với thuốc chống đông đường uống thế hệ mới (DOACs):</strong> Không cần ăn kiêng vitamin K và không cần xét nghiệm INR định kỳ, nhưng cần theo dõi chức năng thận, uống đúng giờ và lưu ý riêng <strong>rivaroxaban liều 15 mg hoặc 20 mg bắt buộc uống cùng bữa ăn</strong> để thuốc hấp thu đủ nồng độ bảo vệ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và yếu tố cần thận trọng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (mô hình ăn tốt cho tim mạch):</strong> Bữa ăn nhạt muối (dưới 5 g muối/ngày) hỗ trợ kiểm soát huyết áp với <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> hoặc <a href="/thuc-pham/com-trang">cơm trắng</a> vừa lượng; đạm nạc giàu omega-3 tự nhiên từ thực phẩm như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ và trái cây đa dạng (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/tao">táo</a>). Nếu uống warfarin/acenocoumarol, vẫn ăn rau lá xanh (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>) với khẩu phần ổn định mỗi ngày thay vì đột ngột cắt bỏ hay ăn dồn.</li>
+      <li><strong>Cần hạn chế mạnh hoặc hỏi bác sĩ trước khi dùng:</strong> Rượu bia (vừa kích hoạt cơn rung nhĩ vừa tăng mạnh nguy cơ chảy máu dạ dày và té ngã); nước ép nam việt quất (cranberry) số lượng lớn hoặc trà xanh đậm đặc với người uống warfarin; bưởi/nước bưởi chùm (có thể làm tăng nồng độ một số thuốc tim mạch dùng kèm như amiodarone, dronedarone, simvastatin hoặc ảnh hưởng DOAC tùy hoạt chất); các loại thảo dược ảnh hưởng đông máu hoặc chuyển hóa thuốc (cỏ ban Âu, bạch quả, nhân sâm, tỏi/gừng/nghệ dạng viên cô đặc, đông trùng hạ thảo, thuốc nam không rõ nguồn gốc).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo giúp ổn định đông máu và tim mạch</h2>
+    <ul>
+      <li><strong>Rau xanh hằng ngày (với warfarin/acenocoumarol):</strong> Giữ ổn định khoảng <strong>1–1,5 bát con rau chín/ngày</strong> (trong đó nhóm rau lá xanh đậm như cải xanh, rau muống duy trì tần suất và lượng đều nhau mỗi tuần, không đột ngột đổi sang chế độ ăn kiêng hay ép nước rau xanh lượng lớn).</li>
+      <li><strong>Muối ăn và caffeine:</strong> Giữ muối dưới <strong>5 g/ngày</strong> (kiểm tra tại <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>); tránh nước tăng lực và hạn chế cà phê quá đặc nếu thấy kích thích hồi hộp, tim đập nhanh.</li>
+      <li><strong>Kiểm tra tương tác định kỳ:</strong> Tra cứu nhanh tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> và xem bài <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">11 tương tác thuốc – thực phẩm thường gặp</a> trước khi thêm bất kỳ sản phẩm bổ sung nào.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ổn định vitamin K và tốt cho tim mạch</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Lưu ý với thuốc chống đông</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/chao-ga">cháo gà</a> nấu nhạt hoặc 1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> + 1 quả trứng luộc</td>
+            <td>Uống thuốc tim mạch/chống đông đúng khung giờ cố định mỗi ngày</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm gạo lứt hoặc cơm trắng, 90 g cá hồi áp chảo nhạt, 1/2 bát rau muống luộc</td>
+            <td>Với người dùng warfarin: giữ lượng rau lá xanh đều nhau giữa các ngày</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả táo hoặc 1 hộp sữa chua ít đường</td>
+            <td>Tránh tự ăn nhiều bưởi hoặc uống trà thảo dược không rõ tương tác</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm trắng, 80 g ức gà áp chảo tỏi tiêu, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nấu nhạt</td>
+            <td>Nếu dùng rivaroxaban 15–20 mg buổi tối, uống ngay trong hoặc sát bữa tối</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn tim mạch tại <a href="/theo-benh/mo-mau-tim-mach">Lộ trình tim mạch &amp; mỡ máu</a> và <a href="/theo-benh/cao-huyet-ap">Lộ trình tăng huyết áp</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>An toàn hằng ngày và khi nào cần đi cấp cứu ngay</h2>
+    <ul>
+      <li>Luôn mang theo thẻ ghi rõ tên thuốc chống đông đang dùng; báo cho bác sĩ răng hàm mặt hoặc phẫu thuật viên trước khi nhổ răng, nội soi hay làm thủ thuật.</li>
+      <li>Nếu lỡ quên liều, đọc đúng tờ hướng dẫn của từng thuốc hoặc hỏi dược sĩ — <strong>không tự ý uống gấp đôi liều</strong> để bù; nếu bị ốm sốt, tiêu chảy nhiều ngày làm thay đổi ăn uống rõ rệt khi đang uống warfarin, cần đi kiểm tra lại INR sớm.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Dấu hiệu xuất huyết (chảy máu cam hoặc chảy máu chân răng kéo dài trên 15 phút không cầm, nôn ra máu hoặc dịch nâu bã cà phê, đi ngoài phân đen hắc ín hoặc máu đỏ tươi, tiểu ra máu màu hồng/đỏ, bầm tím lớn tự phát, té ngã đập đầu dù chưa thấy chảy máu ngoài); hoặc dấu hiệu nghi đột quỵ / huyết khối (méo miệng, yếu tê nửa người, nói ngọng đột ngột, đau đầu dữ dội bất thường, đau ngực, khó thở đột ngột).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESC Guidelines for the Management of Atrial Fibrillation, AHA/ACC/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation, MedlinePlus (Warfarin &amp; Blood Thinners Patient Instructions) và NHS (Anticoagulant Medicines).</p>
+  </section>
 </ArticleLayout>

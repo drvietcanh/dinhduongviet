@@ -1,7 +1,112 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['da-thuoc-nguoi-cao-tuoi-ra-soat-thuoc-va-bua-an'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["da-thuoc-nguoi-cao-tuoi-ra-soat-thuoc-va-bua-an"];
+if (!art) throw new Error("Article not found: da-thuoc-nguoi-cao-tuoi-ra-soat-thuoc-va-bua-an");
 ---
-<ArticleLayout article={article}>
-<p>Đa thuốc có thể phù hợp nếu được tối ưu, nhưng nguy cơ tương tác và nhầm liều tăng ở người cao tuổi.</p><ul><li>Mang danh sách tất cả thuốc, vitamin, thảo dược và thực phẩm bổ sung đến buổi rà soát định kỳ.</li><li>Không tự nghiền viên giải phóng chậm, trộn thuốc vào cháo hoặc đổi giờ uống.</li><li>Lú lẫn mới, ngã, buồn ngủ quá mức, chán ăn hoặc tiêu chảy sau đổi thuốc cần liên hệ nhân viên y tế.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cụ Duyên (78 tuổi) khám 3 phòng khám khác nhau cho tăng huyết áp, đái tháo đường, loãng xương và thoái hóa khớp, nên tổng cộng đang uống 9 loại thuốc mỗi ngày cộng thêm 2 lọ thực phẩm chức năng con cháu biếu. Vì cụ khó nuốt viên thuốc to, người nhà tự nghiền cả viên huyết áp giải phóng chậm và viên thuốc tiểu đường trộn chung vào bát cháo nóng buổi sáng, rồi uống thêm viên canxi ngay cạnh viên loãng xương. Hai tuần sau, cụ chóng mặt khi đứng dậy, hay buồn ngủ ban ngày, chán ăn hẳn và suýt té ngã trong nhà vệ sinh.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Đa thuốc (polypharmacy — thường từ 5 loại thuốc trở lên mỗi ngày)</strong> đôi khi là cần thiết khi người cao tuổi có nhiều bệnh nền, nhưng làm tăng mạnh nguy cơ <strong>trùng hoạt chất, tương tác thuốc – thực phẩm, chán ăn, khô miệng, tụt huyết áp tư thế và té ngã</strong>.</li>
+        <li><strong>Tuyệt đối không tự nghiền, bẻ viên thuốc giải phóng kéo dài (SR, XR, CR, MR, Retard) hoặc viên bao tan trong ruột (EC)</strong> và không tự trộn thuốc vào cháo, sữa nóng khi chưa hỏi dược sĩ.</li>
+        <li>Hãy <strong>mang toàn bộ túi thuốc (“brown bag review”) gồm cả thuốc kê đơn, thuốc không kê đơn, vitamin và thảo dược</strong> đi rà soát định kỳ mỗi 6–12 tháng (hoặc ngay sau xuất viện) với bác sĩ lão khoa hoặc dược sĩ lâm sàng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao đa thuốc dễ ảnh hưởng trực tiếp đến ăn uống và dinh dưỡng người cao tuổi?</h2>
+    <p>Ở người lớn tuổi, chức năng gan – thận suy giảm tự nhiên và tỷ lệ nước cơ thể giảm khiến thuốc đào thải chậm hơn. Theo hướng dẫn tối ưu hóa thuốc ở người cao tuổi của <strong>WHO</strong>, <strong>AGS Beers Criteria</strong> và <strong>NICE</strong>, nhiều thuốc thường dùng có thể gây khô miệng, đắng miệng, buồn nôn, táo bón hoặc tiêu chảy làm người già ăn ít dần và mất khối cơ nhanh chóng. Ngược lại, uống thuốc sai thời điểm so với bữa ăn lại làm mất tác dụng điều trị hoặc gây ngộ độc:</p>
+    <ul>
+      <li><strong>Thuốc loãng xương (alendronate):</strong> Phải uống lúc bụng đói buổi sáng với 1 cốc nước lọc đầy, ngồi thẳng ít nhất 30 phút rồi mới ăn sáng hoặc uống canxi/sữa để tránh loét thực quản và giảm hấp thu.</li>
+      <li><strong>Thuốc tuyến giáp (levothyroxine), kháng sinh (ciprofloxacin), thuốc Parkinson (levodopa):</strong> Đều có quy tắc tách riêng với bữa ăn giàu đạm hoặc viên canxi, sắt (xem <a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">11 tương tác thuốc – thực phẩm thường gặp</a>).</li>
+      <li><strong>Thuốc dễ gây thiếu vi chất kéo dài:</strong> Metformin có thể làm giảm vitamin B12; thuốc ức chế bơm proton (PPI) kéo dài liên quan giảm magie/B12; thuốc lợi tiểu dễ làm rối loạn kali hoặc natri máu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và những điều cần tránh khi đang uống nhiều thuốc</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Bữa ăn mềm, đậm đặc dinh dưỡng và đủ đạm để chống teo cơ tuổi già như <a href="/mon-an/chao-ga">cháo gà</a> xé mềm, cá hấp bỏ xương (<a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>), <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm, <a href="/thuc-pham/dau-phu">đậu phụ</a> non, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> băm; rau củ nấu chín mềm dễ nhai (<a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>) và trái cây mềm giàu xơ chống táo bón do thuốc (<a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/chuoi">chuối</a> chín); kết hợp <a href="/thuc-pham/sua-chua">sữa chua</a> và sữa ít đường đặt ở bữa phụ cách xa các thuốc kỵ canxi.</li>
+      <li><strong>Cần tránh hoặc kiểm tra kỹ trước khi dùng:</strong> Rượu bia (tăng mạnh nguy cơ buồn ngủ, lú lẫn, hạ đường huyết, xuất huyết dạ dày và té ngã); <strong>bưởi / nước bưởi chùm</strong> khi đang uống thuốc mỡ máu (simvastatin, atorvastatin), thuốc huyết áp chẹn kênh canxi (amlodipine, felodipine, nifedipine) hay thuốc chống loạn nhịp; nước trà đặc, cà phê dùng để uống thuốc; và các loại thuốc bổ, thảo dược truyền miệng không rõ nhãn mác mua thêm ngoài đơn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo và quy tắc sắp lịch thuốc – bữa ăn</h2>
+    <ul>
+      <li><strong>Chất đạm chống mất cơ:</strong> Người cao tuổi khỏe mạnh hoặc có bệnh mạn không suy thận nặng thường cần <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> chia đều cả 3 bữa (cá thể hóa nếu có bệnh thận mạn). Ước tính tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và kiểm tra nguy cơ thiếu hụt qua <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>1,5–1,8 lít/ngày</strong> (chỉnh theo chỉ định tim – thận), uống từng ngụm đều cả ngày vì người cao tuổi hay mất cảm giác khát; luôn uống thuốc bằng <strong>nước lọc</strong> ở tư thế ngồi thẳng.</li>
+      <li><strong>Sắp lịch thuốc rõ ràng:</strong> Dùng <strong>hộp chia thuốc theo khung giờ (Trước sáng – Trong/Sau sáng – Trưa – Tối)</strong>, ghi bảng chữ to dán gần bàn ăn và tra cứu nhanh bằng <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch bữa ăn và phân tách khung giờ thuốc trong 1 ngày (minh họa tham khảo)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Bữa ăn gợi ý</th>
+            <th>Nguyên tắc ghép thuốc an toàn (chỉnh theo đơn)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>06:00 (Bụng đói)</td>
+            <td>1 cốc nước lọc đầy (200 ml), chưa ăn sáng ngay</td>
+            <td>Khung giờ dành cho thuốc cần uống lúc đói (ví dụ levothyroxine hoặc thuốc dạ dày PPI theo đơn)</td>
+          </tr>
+          <tr>
+            <td>Bữa sáng (07:00)</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu mềm nhiều thịt xé + 1 quả trứng hấp mềm</td>
+            <td>Uống thuốc huyết áp hoặc thuốc cần dùng cùng/sau bữa sáng với nước lọc, không uống chung trà đặc</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng (10:00)</td>
+            <td>1 miếng đu đủ chín mềm + 1 cốc nước lọc ấm</td>
+            <td>Hỗ trợ đi tiêu khi dùng nhiều thuốc dễ gây táo bón</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1 bát cơm nấu mềm, 80 g cá basa hấp gừng, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Nếu có viên canxi/vitamin D, đặt sau bữa trưa để cách xa thuốc uống lúc 06:00 ít nhất 4 giờ</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 hộp sữa chua ít đường hoặc 1/2 quả chuối chín</td>
+            <td>Giúp người ăn ít bữa chính vẫn đủ năng lượng và phòng tụt đường huyết</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:00)</td>
+            <td>1 bát cơm mềm, 80 g đậu phụ non hấp thịt băm, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Uống cữ thuốc tối đúng giờ; tránh thuốc lợi tiểu sát giờ ngủ nếu gây tiểu đêm dễ té ngã</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm cách chế biến món mềm cho người cao tuổi tại <a href="/kien-thuc-dinh-duong/nguoi-gia-rang-yeu-nau-chao-gi">Người già răng yếu nấu cháo, súp đủ chất</a> và <a href="/theo-benh/nguoi-cao-tuoi">Lộ trình dinh dưỡng người cao tuổi</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist rà soát thuốc và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li><strong>Không tự ý ngừng thuốc mạn tính</strong> vì thấy uống nhiều viên quá; mọi việc giảm bớt thuốc (deprescribing) phải do bác sĩ quyết định từng bước.</li>
+      <li>Nếu người cao tuổi khó nuốt viên thuốc, hãy hỏi bác sĩ/dược sĩ đổi sang dạng nước, gói pha, viên phân tán hoặc miếng dán thay vì tự nghiền viên thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần liên hệ bác sĩ / đi cấp cứu ngay:</strong> Xuất hiện lú lẫn mới, nói sảng, kích thích hoặc buồn ngủ quá mức khó đánh thức sau khi đổi hay thêm thuốc; té ngã, chóng mặt hoa mắt khi đứng dậy hoặc ngất xỉu; ho sặc liên tục khi nuốt thuốc hoặc ăn uống; chán ăn đột ngột, nôn ói, tiêu chảy nhiều hoặc đi ngoài phân đen; khó thở, đau ngực hoặc nhịp tim rất chậm/không đều.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> WHO Medication Safety in Polypharmacy (Technical Report), American Geriatrics Society (AGS) Beers Criteria for Potentially Inappropriate Medication Use in Older Adults, NICE Guideline (Medicines Optimisation &amp; Multimorbidity) và ESPEN Guideline on Clinical Nutrition and Hydration in Geriatrics.</p>
+  </section>
 </ArticleLayout>

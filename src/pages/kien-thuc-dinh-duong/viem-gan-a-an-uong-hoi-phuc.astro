@@ -1,15 +1,104 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['viem-gan-a-an-uong-hoi-phuc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["viem-gan-a-an-uong-hoi-phuc"];
+if (!art) throw new Error("Article not found: viem-gan-a-an-uong-hoi-phuc");
 ---
 
-<ArticleLayout article={article}>
-<p>Viêm gan A thường cần nghỉ ngơi và theo dõi, không có thuốc đặc hiệu để tự mua dùng. Khi buồn nôn, chia bữa nhỏ và uống từng ngụm; ăn theo khả năng thay vì ép.</p>
-  <h2>Điểm cần tránh</h2>
-  <ul>
-    <li>Tránh rượu bia và hỏi bác sĩ trước khi dùng thuốc giảm đau, thuốc nam hoặc thực phẩm bổ sung.</li>
-    <li>Giữ vệ sinh tay, dùng nước an toàn và không chuẩn bị thức ăn cho người khác khi đang có nguy cơ lây.</li>
-    <li>Vàng da tăng nhanh, lơ mơ, chảy máu, nôn không giữ được nước hoặc đau bụng nhiều cần khám ngay.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bạn Tuấn (26 tuổi) bị chẩn đoán viêm gan A cấp sau một đợt ăn hải sản sống và rau sống bên ngoài. Mắt hơi vàng, người mệt lả và rất buồn nôn, nhưng người nhà lo bạn “thiếu chất” nên nấu canh xương hầm béo ngậy ép ăn, đồng thời sắc thêm một ấm lá mát gan mua ở chợ để “giải độc gan cho nhanh khỏi”. Hai ngày sau, Tuấn nôn nhiều hơn và men gan tăng vọt khi tái khám.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Viêm gan A là bệnh nhiễm virus cấp tính lây qua đường tiêu hóa (phân – miệng); hiện <strong>không có thuốc kháng virus đặc hiệu</strong> — đa số tự hồi phục trong vài tuần đến vài tháng nhờ nghỉ ngơi, bù dịch và theo dõi y khoa.</li>
+        <li>Khi đang buồn nôn, chán ăn: <strong>chia 5–6 bữa nhỏ, món mềm ít dầu mỡ</strong>, uống từng ngụm nước hoặc oresol nhỏ; không ép ăn đồ béo và không nhịn ăn kéo dài.</li>
+        <li><strong>Tuyệt đối kiêng rượu bia</strong> và không tự uống thuốc hạ sốt giảm đau (nhất là paracetamol quá liều), thuốc nam hay thực phẩm chức năng “bổ gan” khi chưa có ý kiến bác sĩ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Gan cần gì trong giai đoạn hồi phục viêm gan A?</h2>
+    <p>Trong viêm gan A cấp, tế bào gan đang bị viêm và suy giảm tạm thời khả năng chuyển hóa chất béo, thuốc và độc chất. Theo <strong>WHO</strong> và <strong>CDC Hoa Kỳ</strong>, nền tảng điều trị là điều trị hỗ trợ: tránh mọi tác nhân gây hại thêm cho gan (rượu bia, thuốc độc gan, thảo dược không rõ nguồn gốc), giữ cơ thể không bị mất nước và cung cấp đủ năng lượng – đạm dễ tiêu để gan tái tạo tế bào.</p>
+    <p>Đồng thời, virus viêm gan A thải qua phân rất nhiều ngay từ trước khi vàng da và kéo dài khoảng 1–2 tuần sau khởi phát. Do đó, vệ sinh tay bằng xà phòng và tách biệt việc chế biến thức ăn cho người khác là nguyên tắc bắt buộc để bảo vệ cả gia đình.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Tinh bột mềm dễ tiêu tạo năng lượng ổn định như <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, <a href="/mon-an/chao-ga">cháo gà</a> bỏ da, <a href="/thuc-pham/khoai-tay">khoai tây</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>; đạm nạc ít béo chế biến hấp/luộc như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> (ăn vừa lượng nếu không buồn nôn), <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; rau củ nấu chín mềm (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, rau cải ngọt) và trái cây chín rửa sạch gọt vỏ (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/tao">táo</a>).</li>
+      <li><strong>Cần tuyệt đối tránh:</strong> Mọi loại rượu, bia, đồ uống có cồn (trong suốt giai đoạn bệnh và cho tới khi bác sĩ xác nhận men gan hồi phục hoàn toàn); hải sản sống (hàu, gỏi cá), thịt tái, rau sống chưa rửa an toàn; các bài thuốc lá, thuốc nam, nấm lạ hoặc viên giải độc gan không rõ thành phần.</li>
+      <li><strong>Nên hạn chế tạm thời:</strong> Đồ chiên ngập dầu, thịt ba chỉ, nước hầm xương nhiều váng mỡ, nội tạng, đồ cay nóng và nước ngọt quá nhiều đường vì dễ làm tăng buồn nôn và khó tiêu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo theo mức độ dung nạp</h2>
+    <ul>
+      <li><strong>Nhịp bữa ăn:</strong> Chia <strong>5–6 bữa nhỏ/ngày</strong> (cách nhau 2,5–3 giờ). Nhiều người viêm gan A ăn tốt hơn vào buổi sáng và buồn nôn nhiều hơn vào buổi chiều tối — có thể đặt bữa giàu năng lượng và đạm hơn vào buổi sáng, bữa tối nhẹ nhàng hơn.</li>
+      <li><strong>Nước và điện giải:</strong> Duy trì <strong>1,5–2 lít dịch/ngày</strong> (nước đun sôi để nguội, nước canh nhạt, dung dịch oresol pha đúng tỷ lệ nếu có nôn hoặc tiêu chảy). Uống từng ngụm nhỏ, không uống dồn một lúc nhiều nước ngay trước bữa ăn. Kiểm tra ước lượng tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Chất đạm:</strong> Khi đã bớt buồn nôn, hướng tới khoảng <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> từ nguồn nạc, dễ tiêu (xem <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>) để tránh suy kiệt kéo dài.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày thanh đạm khi đang hồi phục</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> bỏ da, thêm ít gừng thái sợi nhỏ (nếu dễ chịu)</td>
+            <td>Ăn ấm vừa, mùi nhẹ giúp giảm cảm giác buồn nôn</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả chuối chín hoặc 1 hộp sữa chua ít đường</td>
+            <td>Uống thêm nước lọc từng ngụm nhỏ</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm trắng nấu mềm, 80 g cá basa hấp nhạt, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> ít dầu</td>
+            <td>Không chiên rán; ngừng khi thấy vừa đủ no</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 lát bánh mì nhạt hoặc 1 miếng táo gọt vỏ hấp mềm</td>
+            <td>Giúp giữ đường huyết ổn định khi gan đang mệt</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>2/3 bát cơm mềm hoặc cháo trắng, 80 g đậu phụ hấp sốt cà chua nhạt, cải ngọt luộc</td>
+            <td>Bữa tối gọn nhẹ để dễ ngủ, giảm đầy bụng về đêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể kiểm tra cân đối khẩu phần trong giai đoạn hồi phục bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và xem thêm lưu ý bảo vệ gan tại <a href="/kien-thuc-dinh-duong/gan-do-ruou-an-uong">Bảo vệ gan và dinh dưỡng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Phòng lây nhiễm trong nhà và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Rửa tay kỹ bằng xà phòng và nước sạch ít nhất 20 giây sau khi đi vệ sinh và trước khi ăn; <strong>không trực tiếp nấu nướng, cắt gọt thức ăn cho người khác</strong> trong giai đoạn đang lây nhiễm (thường ít nhất 1–2 tuần sau khởi phát triệu chứng hoặc theo tư vấn bác sĩ).</li>
+      <li>Hỏi bác sĩ về việc tiêm vắc-xin viêm gan A dự phòng cho các thành viên sống chung chưa có miễn dịch; tuân thủ lịch xét nghiệm men gan (AST, ALT, bilirubin) đến khi ổn định.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Vàng mắt, vàng da đậm lên nhanh chóng; lơ mơ, ngủ gà bất thường, kích thích hoặc lú lẫn (nghi suy gan cấp / bệnh não gan); chảy máu chân răng, chảy máu cam khó cầm, bầm tím tự phát; nôn ói liên tục không giữ được nước, tiểu rất ít hoặc nước tiểu sẫm màu như nước trà đặc kéo dài; đau tức nhiều vùng hạ sườn phải.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> World Health Organization (WHO — Hepatitis A Fact Sheet), CDC (Hepatitis A Clinical Overview &amp; Prevention), NHS (Hepatitis A Treatment &amp; Recovery) và Hướng dẫn chẩn đoán, điều trị viêm gan virus A của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

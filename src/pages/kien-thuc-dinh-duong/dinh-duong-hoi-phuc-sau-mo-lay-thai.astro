@@ -1,17 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-hoi-phuc-sau-mo-lay-thai'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-hoi-phuc-sau-mo-lay-thai"];
+if (!art) throw new Error("Article not found: dinh-duong-hoi-phuc-sau-mo-lay-thai");
 ---
 
-<ArticleLayout article={article}>
-<p>Sau mổ lấy thai, ăn uống cần hỗ trợ lành vết mổ, đi tiêu và chăm sóc em bé. Tờ dặn dò của sản khoa, đặc biệt về thuốc và bệnh nền, luôn được ưu tiên.</p>
-  <h2>Ghép bữa và chăm sóc</h2>
-  <ul>
-    <li>Ăn đủ bữa với đạm như trứng, cá, thịt nạc, sữa hoặc đậu phụ; thêm rau, trái cây và tinh bột phù hợp khả năng dung nạp.</li>
-    <li>Uống theo khát và hướng dẫn; chất xơ, vận động nhẹ và thuốc nhuận tràng chỉ dùng theo chỉ định để phòng táo bón.</li>
-    <li>Người cho con bú không cần “ăn gấp đôi”; nếu sụt cân, ăn kém hoặc có bệnh thận/đái tháo đường, nên được tư vấn riêng.</li>
-    <li>Không tự dùng thuốc nam, viên lợi sữa, vitamin liều cao hoặc rượu thuốc khi chưa kiểm tra tương tác với thuốc sau mổ.</li>
-  </ul>
-  <p>Sốt, đau tăng, vết mổ đỏ nóng/chảy dịch, chảy máu âm đạo nhiều, khó thở, đau chân hoặc không uống được cần liên hệ cơ sở y tế ngay.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Thảo (30 tuổi) vừa sinh mổ bé đầu lòng được 5 ngày. Ở nhà, mẹ chồng kiêng cho chị ăn thịt bò, trứng, cá biển và rau muống vì sợ “vết mổ lồi sẹo hoặc ngứa”, chỉ cho ăn cơm trắng với thịt heo kho mặn và chân giò hầm đu đủ suốt tuần. Kết quả chị Thảo bị táo bón nặng đau buốt vết mổ, căng tức ngực nhưng sữa về chậm, người lúc nào cũng mệt lả vì thiếu rau, thiếu sắt và dư muối, mỡ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Mổ lấy thai là một ca phẫu thuật lớn vùng bụng kết hợp với nhu cầu tiết sữa: mẹ cần <strong>đủ đạm, sắt, kẽm, vitamin C, chất xơ và nước</strong> để vết mổ mau liền, phòng thiếu máu và ngừa táo bón.</li>
+        <li><strong>Không cần kiêng thịt bò, trứng, cá hay rau xanh</strong> theo lời truyền miệng nếu mẹ không bị dị ứng — kiêng khem quá mức làm thiếu vi chất, vết mổ lâu lành và dễ mệt mỏi sau sinh.</li>
+        <li>Mẹ cho con bú không cần “ăn gấp đôi” hay ăn chân giò hầm quá béo mỗi ngày; hãy ăn đa dạng 3 bữa chính + 2 bữa phụ lành mạnh và ưu tiên tờ dặn dò sản khoa nếu có đái tháo đường thai kỳ hoặc tăng huyết áp sau sinh.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ thể người mẹ cần gì để liền vết mổ và nuôi con?</h2>
+    <p>Trong 6 tuần hậu sản sau mổ lấy thai, cơ thể phải đồng thời thực hiện ba nhiệm vụ tiêu tốn nhiều dinh dưỡng: tổng hợp collagen để liền vết mổ tử cung và thành bụng, bù lại lượng máu đã mất trong cuộc mổ, và sản xuất sữa mẹ (nếu nuôi con bằng sữa mẹ). Theo khuyến nghị của <strong>WHO</strong>, <strong>ACOG</strong> và <strong>Viện Dinh dưỡng Quốc gia Việt Nam</strong>, chế độ ăn đa dạng đủ 4 nhóm chất giúp tăng chất lượng hồi phục, giảm nguy cơ nhiễm trùng vết mổ và hỗ trợ tinh thần người mẹ tốt hơn hẳn các thực đơn kiêng cữ đơn điệu.</p>
+    <p>Trong 24–48 giờ đầu sau mổ, mẹ ăn theo tiến trình bệnh viện (từ nước lọc → cháo loãng → súp mềm → cơm mềm khi nhu động ruột đã ổn định). Khi về nhà, mẹ có thể ăn cơm gia đình nấu chín kỹ, nhạt vừa và mềm dễ tiêu.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Đạm chất lượng cao giàu sắt và kẽm để tái tạo mô như <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> và <a href="/thuc-pham/sua-chua">sữa chua</a>; rau củ giàu chất xơ mềm và vitamin C (giúp hấp thu sắt và tổng hợp collagen) như <a href="/thuc-pham/rau-ngot">rau ngót</a>, <a href="/thuc-pham/rau-day">rau đay</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/du-du">đu đủ</a> chín, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/chuoi">chuối</a>; tinh bột đa dạng như <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> nấu mềm.</li>
+      <li><strong>Nên hạn chế:</strong> Món kho quá mặn, nhiều nước mắm/hạt nêm (dễ giữ nước và làm tăng huyết áp sau sinh); móng giò hầm quá nhiều mỡ béo liên tục (dễ đầy bụng, tăng cân dư thừa và có thể góp phần tắc tia sữa do bữa ăn mất cân đối); đồ sống tái (gỏi cá, trứng lòng đào), sữa chưa tiệt trùng; rượu bia, rượu thuốc hạ thổ và nhiều cà phê/trà đặc.</li>
+      <li><strong>Tuyệt đối tránh tự dùng:</strong> Thuốc nam, cao lợi sữa, thảo dược hoặc vitamin liều cao chưa kiểm tra an toàn với thuốc kháng sinh, thuốc giảm đau sau mổ và sữa mẹ.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo theo ngày cho mẹ sau mổ lấy thai</h2>
+    <ul>
+      <li><strong>Năng lượng và bữa ăn:</strong> Mẹ cho con bú hoàn toàn chỉ cần thêm khoảng <strong>400–500 kcal/ngày</strong> so với trước mang thai (tương đương 1–2 bữa phụ lành mạnh như sữa, trứng, khoai, trái cây), không cần ép ăn gấp đôi. Tham khảo công cụ <a href="/cong-cu/dinh-duong-thai-ky">Dinh dưỡng thai kỳ &amp; sau sinh</a>.</li>
+      <li><strong>Chất đạm:</strong> Khoảng <strong>1,1–1,3 g đạm/kg cân nặng/ngày</strong> (tương đương 180–220 g thịt/cá/tôm/đậu phụ và 1–2 quả trứng chia đều các bữa). Kiểm tra nhanh tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Nước uống:</strong> Khoảng <strong>2,2–2,7 lít/ngày</strong> (nước lọc ấm, canh, sữa ít đường; uống một cốc nước mỗi khi cho bé bú) để vừa hỗ trợ tạo sữa vừa làm mềm phân (xem thêm <a href="/kien-thuc-dinh-duong/tao-bon-sau-phau-thuat">Táo bón sau phẫu thuật</a>).</li>
+      <li><strong>Vi chất sau sinh:</strong> Tiếp tục uống viên sắt, canxi hoặc vitamin D đúng theo đơn sản khoa kê khi xuất viện (nhớ tách sắt và canxi cách nhau ít nhất 2 giờ để hấp thu tốt).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đủ chất, dễ tiêu cho mẹ sau mổ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú thực hành</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/chao-ga">cháo gà</a> nấu nhiều thịt nạc + 1 quả trứng gà luộc</td>
+            <td>Ăn ấm; uống 1 cốc nước lọc ấm trước hoặc sau ăn</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 cốc sữa tiệt trùng ít đường (200 ml) + 1/2 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a></td>
+            <td>Tăng canxi và chất xơ chống táo bón</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1,5 bát cơm trắng, 100 g thịt heo nạc rim nghệ nhạt, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, 1 quả cam</td>
+            <td>Vitamin C trong cam giúp tăng hấp thu sắt từ bữa ăn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp sữa chua + 1 miếng đu đủ chín mềm</td>
+            <td>Dễ ăn, không gây ngán như đồ hầm béo</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1,5 bát cơm trắng, 100 g cá hồi hoặc cá basa áp chảo ít dầu, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Bổ sung omega-3 tốt cho cả mẹ và sữa mẹ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm lộ trình đầy đủ tại <a href="/theo-benh/mang-thai">Lộ trình thai kỳ &amp; sau sinh</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý đặc biệt và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Nếu mẹ có <strong>đái tháo đường thai kỳ</strong> hoặc <strong>tiền sản giật / tăng huyết áp sau sinh</strong>, hãy tiếp tục kiểm soát tinh bột tinh chế, giảm muối và tái khám đúng lịch (đo huyết áp, làm nghiệm pháp đường huyết sau sinh 4–12 tuần).</li>
+      <li>Đi lại nhẹ nhàng sớm trong nhà giúp giảm nguy cơ táo bón và huyết khối tĩnh mạch sau mổ; không rặn mạnh khi đi vệ sinh.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sốt từ 38°C trở lên hoặc rét run; vết mổ đỏ nóng, sưng đau tăng dần, hở mép hoặc rỉ dịch mủ/mùi hôi; ra máu âm đạo ồ ạt (ướt đẫm băng vệ sinh trong 1 giờ hoặc ra cục máu đông lớn); đau đầu dữ dội, hoa mắt, nhìn mờ, đau thượng vị hoặc huyết áp tăng cao; khó thở, đau tức ngực, hoặc sưng đau nóng một bên bắp chân (nghi huyết khối tĩnh mạch sâu).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> WHO Recommendations on Maternal and Newborn Care for a Positive Postnatal Experience, ACOG (Postpartum Care &amp; Nutrition After Cesarean Birth), Viện Dinh dưỡng Quốc gia Việt Nam (Hướng dẫn dinh dưỡng cho bà mẹ mang thai và cho con bú) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

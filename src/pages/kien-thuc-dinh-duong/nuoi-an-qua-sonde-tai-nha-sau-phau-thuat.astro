@@ -1,16 +1,108 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nuoi-an-qua-sonde-tai-nha-sau-phau-thuat'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nuoi-an-qua-sonde-tai-nha-sau-phau-thuat"];
+if (!art) throw new Error("Article not found: nuoi-an-qua-sonde-tai-nha-sau-phau-thuat");
 ---
 
-<ArticleLayout article={article}>
-<p>Nuôi ăn qua sonde sau mổ chỉ nên thực hiện theo kế hoạch bằng văn bản của bác sĩ, điều dưỡng và chuyên gia dinh dưỡng. Không tự pha công thức đặc hoặc bơm nhanh vì có thể gây sặc, tắc sonde và rối loạn dịch.</p>
-  <h2>Checklist cho người chăm sóc</h2>
-  <ul>
-    <li>Rửa tay, giữ đầu cao khi cho ăn và theo dõi ho, khó thở, đau bụng, nôn hoặc chướng bụng.</li>
-    <li>Dùng đúng công thức, lượng, tốc độ và nước tráng sonde đã được hướng dẫn; không tự thêm thuốc, sữa hay bột dinh dưỡng.</li>
-    <li>Kiểm tra vị trí và tình trạng sonde theo hướng dẫn; không tự đẩy lại sonde nếu bị tuột.</li>
-    <li>Tắc sonde, sốt, tiêu chảy kéo dài, mất nước hoặc không dung nạp cần liên hệ nhóm điều trị.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Ông Tùng (68 tuổi) xuất viện sau phẫu thuật vùng đầu – cổ kèm ống thông dạ dày qua mũi (sonde mũi – dạ dày) để nuôi ăn tạm thời tại nhà. Thương ông gầy sút, gia đình tự ninh cháo xương thật đặc, xay chưa mịn kỹ rồi nghiền cả viên thuốc huyết áp phóng thích kéo dài trộn chung vào xi-lanh bơm nhanh khi ông đang nằm ngửa thấp đầu. Hậu quả là ống sonde bị tắc cứng, ông ho sặc sụa và bị viêm phổi hít phải quay lại cấp cứu.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Nuôi ăn qua sonde tại nhà (sonde mũi – dạ dày, mở thông dạ dày PEG hoặc mở thông hỗng tràng) phải tuân thủ <strong>kế hoạch bằng văn bản của bác sĩ, điều dưỡng và chuyên gia dinh dưỡng</strong> về loại công thức, thể tích, tốc độ bơm và lịch nước tráng ống.</li>
+        <li>Luôn <strong>nâng cao đầu giường 30–45 độ</strong> trong suốt lúc cho ăn và duy trì ít nhất 30–60 phút sau khi kết thúc để phòng trào ngược và viêm phổi hít.</li>
+        <li><strong>Không tự trộn thuốc vào bình sữa/súp, không tự nghiền viên giải phóng chậm/bao tan trong ruột</strong>, không dùng lực mạnh thông ống khi tắc và tuyệt đối <strong>không tự đẩy lại ống nếu sonde bị tuột</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao phải tuân thủ chặt kỹ thuật nuôi ăn qua sonde?</h2>
+    <p>Đường tiêu hóa vẫn là con đường nuôi dưỡng sinh lý và hiệu quả nhất giúp người bệnh sau phẫu thuật duy trì khối cơ, miễn dịch ruột và liền vết mổ. Theo hướng dẫn nuôi ăn qua ống thông tại nhà của <strong>ESPEN</strong> và <strong>ASPEN</strong>, ba tai biến cần phòng ngừa hàng đầu tại nhà là: <strong>hít sặc vào phổi</strong> (do tư thế nằm thấp hoặc bơm quá nhanh), <strong>tắc ống thông</strong> (do súp xay quá đặc, không tráng nước hoặc nghiền thuốc sai cách) và <strong>nhiễm khuẩn – tiêu chảy</strong> (do dụng cụ kém vệ sinh hoặc để dung dịch quá lâu ở nhiệt độ phòng).</p>
+    <p>Đặc biệt với ống mở thông hỗng tràng (jejunostomy), thức ăn đi thẳng vào ruột non bỏ qua dạ dày nên thường bắt buộc dùng <strong>sản phẩm dinh dưỡng y học tiêu chuẩn truyền nhỏ giọt chậm</strong>, không bơm bolus nhanh hay dùng súp tự xay đặc.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Công thức nuôi ăn nên ưu tiên và những điều cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên theo chỉ định dinh dưỡng lâm sàng:</strong> Dung dịch dinh dưỡng y học chuyên dụng qua sonde (pha sẵn dạng chai/túi hoặc dạng bột pha đúng muỗng định lượng với nước đun sôi để nguội khoảng 40°C) vì có độ mịn đồng nhất, mật độ năng lượng – đạm – vi chất chuẩn xác và ít gây tắc ống hay nhiễm khuẩn hơn. Nếu bác sĩ dinh dưỡng cho phép dùng súp xay qua sonde dạ dày cỡ lớn (PEG), phải tuân thủ đúng công thức đã tính toán cân bằng từ <a href="/thuc-pham/com-trang">gạo</a>, <a href="/thuc-pham/uc-ga">ức gà</a>/<a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/trung-ga">trứng</a>, rau củ (<a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>), dầu ăn, xay thật nhuyễn, lọc qua rây mịn và dùng ngay trong vòng 1–2 giờ sau nấu.</li>
+      <li><strong>Cần tránh tuyệt đối:</strong> Tự ý hầm nước xương loãng không đủ đạm (dễ gây suy dinh dưỡng nặng dù bơm nhiều); tự thêm bột ngũ cốc, sữa đặc có đường hay thảo dược vào công thức chưa duyệt; bơm thức ăn quá nóng (gây bỏng niêm mạc) hoặc quá lạnh lấy thẳng từ tủ lạnh (dễ gây co thắt bụng, tiêu chảy); để chai/túi dinh dưỡng đã mở ở nhiệt độ phòng quá 4 giờ (hoặc quá 2 giờ với súp tự xay trong thời tiết nóng).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng bữa bơm, nước tráng sonde và cách dùng thuốc</h2>
+    <ul>
+      <li><strong>Thể tích và tốc độ tham khảo (cho sonde dạ dày bơm từng bữa, tùy đơn bác sĩ):</strong> Thường chia <strong>5–6 bữa/ngày</strong> (cách nhau 3–4 giờ), mỗi bữa tăng dần theo dung nạp khoảng <strong>200–300 ml</strong>, bơm thật chậm trong <strong>15–20 phút</strong> (không bơm ép nhanh trong 2–3 phút). Tính nhu cầu đạm nền tham khảo qua <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và theo dõi nguy cơ sụt cân bằng <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</li>
+      <li><strong>Nước tráng sonde:</strong> Tráng ống bằng <strong>20–50 ml nước ấm</strong> (nước đun sôi để nguội) trước và sau mỗi bữa ăn, cũng như trước – giữa – sau mỗi loại thuốc (cá thể hóa tổng lượng dịch nếu có suy tim hoặc bệnh thận, xem <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>).</li>
+      <li><strong>An toàn thuốc qua sonde:</strong> Luôn hỏi dược sĩ từng loại thuốc có nghiền được hay chuyển sang dạng lỏng/gói được không. <strong>Tuyệt đối không nghiền</strong> viên phóng thích kéo dài (SR, XR, CR, MR, Retard), viên bao tan trong ruột (EC) hay viên ngậm dưới lưỡi; cho từng thuốc riêng biệt, không hòa chung với sữa/súp. Kiểm tra thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch trình chăm sóc và nuôi ăn qua sonde dạ dày 1 ngày (minh họa tham khảo)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Hoạt động &amp; khẩu phần gợi ý (chỉnh theo đơn cụ thể)</th>
+            <th>Kiểm tra an toàn bắt buộc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>06:30 – 07:00</td>
+            <td>Nâng đầu 30–45°, kiểm tra vạch đánh dấu sonde, tráng 30 ml nước ấm, cho bữa dinh dưỡng y học 1 (250 ml trong 20 phút), tráng 30 ml nước</td>
+            <td>Rửa tay xà phòng; kiểm tra da quanh mũi/lỗ mở PEG khô sạch</td>
+          </tr>
+          <tr>
+            <td>09:30 – 10:00</td>
+            <td>Bữa 2 (200–250 ml dung dịch chuẩn) + tráng nước ấm trước và sau</td>
+            <td>Dừng ngay nếu người bệnh ho, buồn nôn hoặc khó thở</td>
+          </tr>
+          <tr>
+            <td>12:30 – 13:00</td>
+            <td>Bữa 3 (250 ml) + tráng nước; cho thuốc riêng từng loại theo hướng dẫn dược sĩ</td>
+            <td>Giữ tư thế đầu cao ít nhất 30–60 phút sau bữa</td>
+          </tr>
+          <tr>
+            <td>15:30 – 16:00</td>
+            <td>Bữa 4 (200–250 ml) + tráng nước ấm</td>
+            <td>Rửa sạch và để khô tự nhiên xi-lanh sau mỗi cữ; thay mới định kỳ theo lịch</td>
+          </tr>
+          <tr>
+            <td>18:30 – 19:00</td>
+            <td>Bữa 5 (250 ml) + tráng nước ấm</td>
+            <td>Theo dõi tổng lượng nước uống/tráng và số lần đi tiểu, đại tiện trong ngày</td>
+          </tr>
+          <tr>
+            <td>21:00 – 21:30</td>
+            <td>Bữa phụ tối nhẹ (150–200 ml nếu có chỉ định) + tráng 30–50 ml nước ấm</td>
+            <td>Không hạ đầu nằm phẳng ngay sau bữa tối; vệ sinh răng miệng sạch hằng ngày</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Tham khảo thêm quy tắc vệ sinh bếp ăn tại <a href="/kien-thuc-dinh-duong/an-toan-thuc-pham-khi-suy-giam-mien-dich">An toàn thực phẩm</a> và bài <a href="/kien-thuc-dinh-duong/an-uong-sau-phau-thuat-tieu-hoa">Ăn uống sau phẫu thuật tiêu hóa</a> khi chuẩn bị chuyển dần sang ăn đường miệng.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist người chăm sóc và khi nào cần gọi nhân viên y tế ngay</h2>
+    <ul>
+      <li>Kiểm tra <strong>vạch đánh dấu chiều dài bên ngoài ống sonde</strong> trước mỗi cữ bơm để chắc chắn ống không bị xê dịch ra ngoài. Nếu ống hơi chậm dòng, thử tráng nhẹ nhàng bằng nước ấm — không dùng nước ngọt có gas, nước ép hay vật nhọn thông ống.</li>
+      <li>Vẫn phải vệ sinh răng miệng cho người bệnh 2 lần/ngày dù không ăn qua miệng để giảm nguy cơ viêm phổi hít.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần dừng bơm ngay và liên hệ nhóm điều trị / đi cấp cứu:</strong> Ho sặc dữ dội, khó thở, thở nhanh, tím tái hoặc đau ngực trong/sau khi cho ăn (nghi hít sặc); ống sonde bị tuột ra ngoài hoặc dịch chuyển khỏi vạch đánh dấu (tuyệt đối không tự đẩy lại); ống tắc hoàn toàn không tráng được; đau bụng dữ dội, bụng chướng cứng hoặc nôn ói liên tục; sốt từ 38°C trở lên; vùng chân ống mở thông (PEG/hỗng tràng) sưng đỏ nóng, chảy mủ hoặc rò nhiều dịch; tiêu chảy kéo dài hoặc dấu hiệu mất nước, tiểu ít.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> ESPEN Guideline on Home Enteral Nutrition, ASPEN Safe Practices for Enteral Nutrition Therapy, NHS (Home Enteral Tube Feeding Patient Guide) và Hướng dẫn quy trình kỹ thuật nuôi ăn qua ống thông của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

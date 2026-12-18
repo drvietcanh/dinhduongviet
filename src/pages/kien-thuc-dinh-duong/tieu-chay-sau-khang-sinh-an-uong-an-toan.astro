@@ -1,16 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['tieu-chay-sau-khang-sinh-an-uong-an-toan'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tieu-chay-sau-khang-sinh-an-uong-an-toan"];
+if (!art) throw new Error("Article not found: tieu-chay-sau-khang-sinh-an-uong-an-toan");
 ---
 
-<ArticleLayout article={article}>
-<p>Tiêu chảy sau kháng sinh có thể nhẹ và tự giới hạn, nhưng cũng có thể liên quan nhiễm <em>C. difficile</em>. Không tự ngừng hoặc đổi kháng sinh; hãy liên hệ nơi kê thuốc nếu tiêu chảy xuất hiện hoặc tăng dần.</p>
-  <h2>Ăn uống và bù nước</h2>
-  <ul>
-    <li>Uống từng ngụm nhỏ, ăn các món dễ tiêu theo khả năng và trở lại khẩu phần bình thường dần khi đỡ.</li>
-    <li>Không cần nhịn ăn kéo dài; tránh rượu, món nhiều mỡ hoặc thực phẩm làm triệu chứng nặng hơn.</li>
-    <li>Probiotic chỉ nên cân nhắc theo tư vấn, đặc biệt ở người suy giảm miễn dịch hoặc có bệnh nặng.</li>
-    <li>Tiêu chảy nhiều, sốt, đau bụng, phân máu/đen, tiểu ít hoặc kéo dài cần được khám.</li>
-  </ul>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bác Hùng (66 tuổi) đang uống kháng sinh ngày thứ 4 để điều trị viêm phổi thì bắt đầu đi ngoài phân lỏng 4 lần/ngày. Nghĩ do thuốc “nóng ruột”, bác định tự bỏ luôn kháng sinh giữa chừng và mua thêm thuốc cầm tiêu chảy (loperamide) uống cho nhanh hết, đồng thời nhịn ăn hoàn toàn chỉ uống nước trà đặc. Hai ngày sau, bác sốt nhẹ trở lại, bụng đau quặn và choáng váng do mất nước.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Tiêu chảy sau kháng sinh thường do <strong>rối loạn hệ vi sinh đường ruột</strong>, nhưng cũng có thể là dấu hiệu nhiễm vi khuẩn <em>Clostridioides difficile</em> (<em>C. difficile</em>) — một biến chứng cần xét nghiệm và điều trị riêng.</li>
+        <li><strong>Không tự ý ngừng kháng sinh và không tự mua thuốc cầm tiêu chảy</strong> (như loperamide) khi có sốt, đau bụng quặn hoặc phân có máu/nhầy — hãy liên hệ bác sĩ kê đơn sớm để đánh giá.</li>
+        <li>Ưu tiên hàng đầu tại nhà là <strong>bù nước và điện giải đúng cách</strong>, chia nhỏ bữa mềm dễ tiêu (không nhịn ăn kéo dài) và chỉ dùng men vi sinh (probiotic) sau khi hỏi bác sĩ, nhất là khi có suy giảm miễn dịch hoặc bệnh nặng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao kháng sinh gây tiêu chảy và khi nào đáng lo?</h2>
+    <p>Kháng sinh tiêu diệt vi khuẩn gây bệnh nhưng đồng thời làm giảm mạnh các vi khuẩn có lợi cư trú ở đại tràng. Khi hệ vi sinh mất cân bằng, khả năng hấp thu nước và phân giải carbohydrate ở ruột giảm xuống, gây đi ngoài lỏng (thường nhẹ và cải thiện vài ngày sau khi hết đợt thuốc).</p>
+    <p>Tuy nhiên, khoảng trống hệ vi sinh cũng tạo điều kiện cho vi khuẩn <em>C. difficile</em> sinh sôi và tiết độc tố gây viêm đại tràng — tình trạng này có thể xuất hiện ngay trong lúc dùng thuốc hoặc thậm chí <strong>sau khi ngưng kháng sinh nhiều tuần</strong>. Theo hướng dẫn của <strong>IDSA/SHEA</strong>, <strong>CDC</strong> và <strong>WHO</strong>, việc tự uống thuốc cầm tiêu chảy trong nhiễm <em>C. difficile</em> có thể giữ độc tố lại trong lòng ruột và làm nặng biến chứng đại tràng nhiễm độc.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế tạm thời</h2>
+    <ul>
+      <li><strong>Nên ưu tiên trong 2–4 ngày đang tiêu chảy:</strong> Món nấu chín mềm, ít béo, ít gia vị kích thích như <a href="/mon-an/chao-ga">cháo gà</a> bỏ da, <a href="/thuc-pham/com-trang">cơm trắng</a> nấu mềm, <a href="/thuc-pham/khoai-tay">khoai tây</a> luộc, bánh mì nhạt; đạm nạc dễ tiêu như <a href="/thuc-pham/uc-ga">ức gà</a> băm, <a href="/thuc-pham/ca-basa">cá basa</a> hấp, <a href="/thuc-pham/trung-ga">trứng gà</a> chín kỹ, <a href="/thuc-pham/dau-phu">đậu phụ</a> hấp; rau củ giàu chất xơ hòa tan nấu mềm (<a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>) và trái cây mềm như <a href="/thuc-pham/chuoi">chuối</a> chín, táo hấp. Khi phân bắt đầu đặc lại, dần trở về chế độ ăn đa dạng bình thường để nuôi lại lợi khuẩn ruột.</li>
+      <li><strong>Cần hạn chế tạm thời:</strong> Đồ chiên xào nhiều dầu mỡ, thịt mỡ, nước hầm xương béo; đồ cay nóng, cà phê, rượu bia, nước ngọt có gas và nước ép đóng hộp nhiều đường (tăng tiêu chảy thẩm thấu); sữa tươi nguyên kem nếu thấy đầy hơi tăng lên do thiếu tạm thời men lactase (nhiều người vẫn dung nạp được <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường, nhưng cần tránh nếu bác sĩ dặn kiêng hoặc đang suy giảm miễn dịch nặng); thực phẩm chứa chất tạo ngọt sorbitol/xylitol.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần bù dịch, bữa ăn và lưu ý về men vi sinh</h2>
+    <ul>
+      <li><strong>Bù nước và điện giải:</strong> Uống từng ngụm nhỏ <strong>dung dịch oresol (ORS) pha đúng hướng dẫn trên gói</strong> sau mỗi lần đi ngoài lỏng, xen kẽ nước lọc đun sôi để nguội và nước canh nhạt. Tổng lượng dịch thường khoảng <strong>2–2,5 lít/ngày</strong> ở người lớn không suy tim/suy thận; người có bệnh thận mạn hoặc suy tim phải hỏi bác sĩ định mức dịch và điện giải riêng. Xem thêm <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Nhịp ăn:</strong> Chia <strong>5–6 bữa nhỏ/ngày</strong> (mỗi bữa khoảng 1/2–2/3 bát con thức ăn mềm) để không làm ruột quá tải mà vẫn giữ đủ năng lượng và đạm.</li>
+      <li><strong>Men vi sinh (probiotic):</strong> Một số chủng (như <em>Saccharomyces boulardii</em> hoặc <em>Lactobacillus rhamnosus GG</em>) có thể được bác sĩ cân nhắc hỗ trợ phòng tiêu chảy do kháng sinh ở người khỏe mạnh, uống cách kháng sinh 2 giờ. Tuy nhiên, <strong>tránh tự dùng probiotic ở người suy giảm miễn dịch nặng, đang hóa trị, có catheter tĩnh mạch trung tâm hoặc bệnh nặng nằm viện</strong> vì nguy cơ nhiễm khuẩn/nhiễm nấm máu hiếm gặp nhưng nghiêm trọng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nhẹ bụng khi đang tiêu chảy nhẹ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nấu nhừ với cà rốt băm nhỏ, nêm nhạt</td>
+            <td>Ăn ấm, tránh thêm tiêu ớt hay hành phi nhiều dầu</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả chuối chín mềm + 150–200 ml dung dịch oresol uống từng ngụm</td>
+            <td>Chuối bổ sung kali và chất xơ hòa tan pectin</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>2/3–1 bát cơm trắng nấu mềm, 80 g cá basa hấp gừng, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Đủ đạm dễ tiêu, không để cơ thể suy kiệt khi đang nhiễm trùng</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 lát bánh mì trắng hoặc 1 miếng táo gọt vỏ hấp mềm</td>
+            <td>Uống nước lọc hoặc oresol rải đều cả buổi</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cháo thịt heo nạc hoặc 2/3 bát cơm mềm + 80 g đậu phụ hấp</td>
+            <td>Theo dõi số lần đi ngoài và tính chất phân để báo bác sĩ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu trẻ nhỏ bị tiêu chảy, xem thêm hướng dẫn bù nước riêng tại <a href="/kien-thuc-dinh-duong/tieu-chay-cap-tre-em-bu-nuoc">Tiêu chảy cấp ở trẻ em</a> và công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi tại nhà và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Ghi lại tên kháng sinh đang dùng, ngày bắt đầu, số lần đi ngoài mỗi ngày và các triệu chứng đi kèm để báo chính xác cho bác sĩ kê đơn.</li>
+      <li>Rửa tay kỹ bằng xà phòng và nước sạch sau khi đi vệ sinh (lưu ý bào tử <em>C. difficile</em> không bị diệt bởi cồn sát khuẩn tay thông thường).</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Tiêu chảy nhiều nước trên 5–6 lần/ngày hoặc kéo dài quá 48 giờ không giảm; sốt từ 38°C trở lên; đau bụng quặn dữ dội hoặc bụng chướng căng; phân có máu đỏ tươi, phân đen hoặc nhiều nhầy mủ; dấu hiệu mất nước nặng (khô miệng, khát dữ dội, choáng váng khi đứng dậy, tiểu rất ít hoặc nước tiểu sẫm màu, lơ mơ); hoặc xuất hiện tiêu chảy trở lại trong vòng vài tuần sau khi đã ngừng kháng sinh.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> IDSA/SHEA Clinical Practice Guidelines for <em>Clostridioides difficile</em> Infection, CDC (Antibiotic Use &amp; <em>C. diff</em> Prevention), NHS (Diarrhoea and Vomiting / Antibiotic Side Effects) và WHO Guidelines on Oral Rehydration Therapy.</p>
+  </section>
 </ArticleLayout>

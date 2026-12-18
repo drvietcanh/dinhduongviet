@@ -1,7 +1,104 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nhiem-trung-tieu-tai-dien-phong-ngua'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nhiem-trung-tieu-tai-dien-phong-ngua"];
+if (!art) throw new Error("Article not found: nhiem-trung-tieu-tai-dien-phong-ngua");
 ---
-<ArticleLayout article={article}>
-<p>Nhiễm trùng tiểu tái diễn cần xác nhận chẩn đoán và tìm yếu tố nguy cơ, không tự mua kháng sinh lặp lại.</p><ul><li>Uống đủ theo bệnh nền, không nhịn tiểu kéo dài và dùng thuốc đúng đơn.</li><li>Nước ép nam việt quất không thay thế kháng sinh; hỏi bác sĩ nếu đang dùng warfarin.</li><li>Sốt, đau hông lưng, nôn hoặc mang thai kèm triệu chứng tiểu buốt cần khám sớm.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Linh (37 tuổi) bị tiểu buốt, tiểu lắt nhắt tái phát đến 4 lần chỉ trong 10 tháng. Mỗi lần thấy hơi rát buốt, chị lại ra nhà thuốc mua lại đúng loại kháng sinh lần trước uống 3 ngày rồi ngưng, đồng thời mua nước ép nam việt quất đóng chai nhiều đường uống thay nước lọc. Triệu chứng chỉ đỡ tạm vài tuần rồi quay lại nặng hơn vì chị chưa từng được cấy nước tiểu tìm đúng vi khuẩn, chưa kiểm tra yếu tố nguy cơ (như thói quen nhịn tiểu cả buổi làm việc, táo bón mạn hay sỏi tiết niệu) và vi khuẩn đã bắt đầu kháng thuốc.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Nhiễm trùng đường tiết niệu tái diễn (rUTI)</strong> được định nghĩa là &ge;2 đợt trong 6 tháng hoặc &ge;3 đợt trong 12 tháng — cần được <strong>cấy nước tiểu xác nhận chẩn đoán và tìm nguyên nhân nền</strong> thay vì tự mua kháng sinh lặp lại.</li>
+        <li>Nền tảng phòng ngừa an toàn gồm: <strong>uống đủ nước theo bệnh nền, không nhịn tiểu kéo dài, xử trí táo bón, vệ sinh đúng cách (lau từ trước ra sau) và đi tiểu sau quan hệ</strong>.</li>
+        <li>Sản phẩm từ <strong>nam việt quất (cranberry)</strong> chỉ có vai trò hỗ trợ phòng ngừa ở mức độ nhẹ cho một số phụ nữ (không thay kháng sinh khi đang nhiễm trùng), và cần thận trọng nếu có <strong>sỏi thận oxalat, đái tháo đường hoặc đang uống warfarin</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nhiễm trùng tiểu hay tái diễn và dinh dưỡng đóng vai trò gì?</h2>
+    <p>Phần lớn nhiễm trùng tiểu tái diễn do vi khuẩn đường ruột (chủ yếu <em>E. coli</em>) bám dính ngược dòng vào niệu đạo và bàng quang. Các yếu tố thúc đẩy rất hay gặp gồm: uống quá ít nước khiến nước tiểu cô đặc, thói quen nhịn tiểu lâu, táo bón mạn tính làm tăng tải lượng vi khuẩn vùng đáy chậu và đè ép bàng quang, thay đổi nội tiết estrogen ở phụ nữ sau mãn kinh, đường huyết kiểm soát kém, sỏi tiết niệu hoặc phì đại tuyến tiền liệt ở nam giới.</p>
+    <p>Theo hướng dẫn của <strong>Hiệp hội Tiết niệu Hoa Kỳ (AUA/CUA/SUFU)</strong>, <strong>EAU</strong> và <strong>NICE</strong>, tăng lượng nước uống hợp lý ở người có thói quen uống ít nước đã được chứng minh trong thử nghiệm lâm sàng giúp giảm đáng kể số đợt tái phát, kết hợp điều trị táo bón và kiểm soát tốt bệnh nền (như đái tháo đường).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm, đồ uống nên ưu tiên và cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nước lọc sạch uống đều cả ngày; thực phẩm giàu chất xơ mềm giúp đi tiêu đều, tránh táo bón như <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/rau-day">rau đay</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/chuoi">chuối</a> chín, <a href="/thuc-pham/tao">táo</a>; thực phẩm lên men tự nhiên an toàn như <a href="/thuc-pham/sua-chua">sữa chua</a> không đường/ít đường; bữa ăn cân bằng đủ đạm nạc (<a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>) và ít muối.</li>
+      <li><strong>Cần hạn chế:</strong> Nước ngọt có đường, trà sữa, nước ép nam việt quất đóng hộp nhiều đường (làm tăng đường huyết và dễ gây khó chịu bàng quang); cà phê đậm đặc, trà đặc, rượu bia và đồ ăn quá cay nếu khiến bạn đi tiểu lắt nhắt, rát buốt nhiều hơn; thực phẩm quá mặn (tăng nguy cơ sỏi thận canxi).</li>
+      <li><strong>Lưu ý về thực phẩm bổ sung (nam việt quất, D-mannose):</strong> Nếu muốn thử viên chiết xuất nam việt quất (không đường) để hỗ trợ phòng ngừa, hãy hỏi bác sĩ/dược sĩ trước — đặc biệt tránh dùng bừa bãi nếu đang dùng <strong>thuốc chống đông warfarin</strong> hoặc có tiền sử sỏi thận. Không dùng các sản phẩm này để trì hoãn đi khám khi đã có triệu chứng nhiễm trùng cấp.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng nước uống và chất xơ tham khảo hằng ngày</h2>
+    <ul>
+      <li><strong>Nước uống phòng tái phát (người không suy tim, không suy thận):</strong> Hướng tới khoảng <strong>2–2,5 lít nước/ngày</strong> (hoặc tăng thêm khoảng 1–1,5 lít so với thói quen cũ nếu trước đây bạn uống dưới 1,5 lít/ngày), sao cho nước tiểu trong hoặc vàng rơm nhạt. Người có <strong>suy tim, bệnh thận mạn hoặc chỉ định hạn chế dịch</strong> phải tuân thủ định mức riêng của bác sĩ (xem bài <a href="/kien-thuc-dinh-duong/nhiem-trung-tiet-nieu-uong-nuoc-theo-benh-nen">Uống nước theo bệnh nền khi nhiễm trùng tiết niệu</a> và công cụ <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>).</li>
+      <li><strong>Chất xơ chống táo bón:</strong> Khoảng <strong>25–30 g chất xơ/ngày</strong> từ rau xanh, đậu đỗ, khoai củ và trái cây nguyên quả (theo dõi tại <a href="/cong-cu/tinh-chat-xo">Tính chất xơ</a>).</li>
+      <li><strong>Nhịp đi tiểu:</strong> Đi tiểu mỗi 3–4 giờ trong ngày, không nhịn tiểu khi bàng quang đã căng và đi tiểu sớm sau quan hệ tình dục.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn &amp; lịch uống nước 1 ngày hỗ trợ phòng tái diễn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ / Bữa</th>
+            <th>Món ăn &amp; nước uống gợi ý</th>
+            <th>Mục tiêu phòng ngừa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:00 – Bữa sáng</td>
+            <td>250 ml nước lọc ấm + 1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> + 1 quả trứng luộc (hoặc 1 bát <a href="/mon-an/chao-ga">cháo gà</a>)</td>
+            <td>Khởi động dòng nước tiểu sáng và hỗ trợ nhu động ruột đều đặn</td>
+          </tr>
+          <tr>
+            <td>09:30 – Giữa sáng</td>
+            <td>300 ml nước lọc chia ngụm nhỏ + 1 quả táo nhỏ</td>
+            <td>Đặt bình nước tại bàn làm việc để nhớ uống đều, không nhịn tiểu</td>
+          </tr>
+          <tr>
+            <td>12:00 – Bữa trưa</td>
+            <td>1 bát cơm gạo lứt hoặc cơm trắng, 90 g cá basa hấp, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> + 200 ml nước lọc</td>
+            <td>Bổ sung chất xơ và nước tự nhiên, hạn chế đồ mặn cay</td>
+          </tr>
+          <tr>
+            <td>15:30 – Phụ chiều</td>
+            <td>300 ml nước lọc + 1 hộp sữa chua không đường + 1 miếng đu đủ chín</td>
+            <td>Thay trà sữa/cà phê ngọt bằng nước lọc và bữa phụ giàu xơ</td>
+          </tr>
+          <tr>
+            <td>18:30 – Bữa tối</td>
+            <td>1 bát cơm, 80 g ức gà áp chảo nhạt, rau cải ngọt luộc + 1 bát canh loãng + 250 ml nước lọc đến 20:30</td>
+            <td>Đạt đủ lượng nước trong ngày mà vẫn ngủ ngon ban đêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nếu bạn có tiền sử bệnh thận hoặc đái tháo đường, xem thêm <a href="/theo-benh/benh-than">Lộ trình bệnh thận</a> và <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Hướng đánh giá chuyên khoa và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Hãy đến bác sĩ tiết niệu hoặc sản phụ khoa khi bị tái phát nhiều lần để làm <strong>tổng phân tích và cấy nước tiểu</strong> (trước khi uống kháng sinh), siêu âm kiểm tra sỏi/tồn lưu nước tiểu và thảo luận các giải pháp y khoa đã được chứng minh (ví dụ estrogen đặt tại chỗ cho phụ nữ sau mãn kinh hoặc phác đồ dự phòng phù hợp).</li>
+      <li>Luôn lau từ trước ra sau sau khi đi vệ sinh, tránh thụt rửa sâu âm đạo hoặc dùng dung dịch vệ sinh có mùi hương kích ứng mạnh.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sốt từ 38°C trở lên kèm ớn lạnh hoặc rét run; đau tức vùng hông lưng một hoặc hai bên; buồn nôn, nôn ói không uống được nước; tiểu ra máu đỏ rõ hoặc bí tiểu; đang mang thai có triệu chứng tiểu buốt, tiểu rắt; hoặc lú lẫn, mệt lả đột ngột ở người cao tuổi.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> AUA/CUA/SUFU Guideline on Recurrent Uncomplicated Urinary Tract Infections in Women, European Association of Urology (EAU) Guidelines on Urological Infections, NICE Guideline (Urinary Tract Infection Recurrent: Antimicrobial Prescribing) và Hướng dẫn chẩn đoán và điều trị nhiễm khuẩn đường tiết niệu của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

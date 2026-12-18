@@ -1,7 +1,99 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['benh-than-do-thuoc-giam-dau-nsaid'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["benh-than-do-thuoc-giam-dau-nsaid"];
+if (!art) throw new Error("Article not found: benh-than-do-thuoc-giam-dau-nsaid");
 ---
-<ArticleLayout article={article}>
-<p>Ibuprofen, naproxen và NSAID khác có thể làm tăng nguy cơ tổn thương thận, nhất là khi mất nước hoặc có bệnh thận.</p><ul><li>Không tự dùng kéo dài; báo tất cả thuốc không kê đơn cho bác sĩ/dược sĩ.</li><li>Khi sốt, nôn, tiêu chảy hoặc uống kém, hỏi cách xử trí thuốc thay vì tự tiếp tục.</li><li>Tiểu ít, phù, mệt lả hoặc đau hông lưng cần khám sớm.</li></ul>
+
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Kiên (63 tuổi) bị tăng huyết áp đang uống thuốc huyết áp nhóm ức chế men chuyển kèm thuốc lợi tiểu hằng ngày. Tuần rồi chú bị đau khớp gối kèm đợt tiêu chảy nhẹ, chú ra tiệm thuốc mua thêm ibuprofen và gói thuốc giảm đau khớp “gia truyền” uống liên tục 5 ngày. Đến ngày thứ 6, chú thấy nước tiểu ít hẳn và sẫm màu, hai mắt cá chân phù nhẹ và buồn nôn — xét nghiệm cấp cứu phát hiện tổn thương thận cấp do phối hợp NSAID khi cơ thể đang mất nước.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Thuốc giảm đau chống viêm không steroid (<strong>NSAID</strong> như ibuprofen, naproxen, diclofenac, meloxicam, celecoxib, piroxicam, ketorolac) có thể làm <strong>co mạch máu nuôi thận</strong>, gây tổn thương thận cấp hoặc đẩy nhanh suy thận mạn.</li>
+        <li>Nguy cơ tăng vọt gấp nhiều lần khi cơ thể <strong>đang mất nước</strong> (sốt, nôn, tiêu chảy, nắng nóng), người trên 60 tuổi, đã có bệnh thận mạn, hoặc dùng kèm <strong>thuốc huyết áp ACEi/ARB và thuốc lợi tiểu</strong> (bộ ba nguy hiểm “triple whammy”).</li>
+        <li><strong>Không tự mua thuốc giảm đau kéo dài hay thuốc xương khớp trộn corticoid/NSAID không rõ nhãn</strong>; uống đủ nước theo bệnh nền, ăn nhạt dưới 5 g muối/ngày và hỏi bác sĩ quy tắc xử trí thuốc trong “ngày ốm” (sick-day rules).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế NSAID gây hại thận và vai trò của nước – bữa ăn</h2>
+    <p>Bình thường, thận tiết ra các chất prostaglandin giúp giãn tiểu động mạch đến để giữ lưu lượng máu lọc cầu thận ổn định, đặc biệt khi huyết áp giảm hoặc cơ thể thiếu dịch. Thuốc NSAID ức chế tổng hợp prostaglandin, khiến mạch máu vào thận co lại đột ngột. Nếu người bệnh đồng thời bị mất nước do tiêu chảy, sốt hoặc đang dùng thuốc lợi tiểu và thuốc hạ áp nhóm ACEi/ARB, áp lực lọc ở cầu thận tụt sâu dẫn tới <strong>tổn thương thận cấp (AKI)</strong>, giữ muối – nước, tăng huyết áp và tăng kali máu.</p>
+    <p>Theo hướng dẫn của <strong>KDIGO 2024</strong> và <strong>National Kidney Foundation (NKF)</strong>, phòng ngừa hiệu quả nhất là tránh lạm dụng NSAID đường uống, kiểm tra thành phần mọi thuốc không kê đơn (kể cả thuốc cảm cúm phối hợp) và giữ trạng thái dịch – muối hợp lý mỗi ngày.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế để bảo vệ thận</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Thức ăn tươi tự nấu nhạt để giảm gánh nặng giữ nước và huyết áp cho thận: <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a> vừa lượng; đạm chất lượng cao với khẩu phần hợp lý như <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ nấu chín nhạt (<a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>, bầu, mướp) và trái cây tươi vừa lượng (<a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/du-du">đu đủ</a>); tạo vị thơm bằng hành, tỏi, gừng, chanh thay cho muối và nước mắm đậm.</li>
+      <li><strong>Cần hạn chế mạnh:</strong> Thực phẩm giàu muối ẩn (mì gói, giò chả, xúc xích, cá khô, đồ hộp, dưa cà muối, nước chấm đậm) vì NSAID vốn đã làm thận giữ natri và đẩy huyết áp tăng cao; nước ngọt có gas màu sẫm và đồ siêu chế biến chứa phụ gia phốt pho; rượu bia (vừa gây mất nước vừa tăng mạnh nguy cơ xuất huyết dạ dày khi dùng kèm NSAID).</li>
+      <li><strong>Tuyệt đối tránh:</strong> Tự ý dùng muối ăn kiêng chứa kali (KCl) khi đang có bệnh thận hoặc dùng NSAID/ACEi/ARB (nguy cơ tăng kali máu); tự uống thuốc nam, viên hoàn xương khớp không rõ thành phần (rất hay bị trộn NSAID mạnh hoặc corticoid).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần nước, muối, đạm tham khảo theo tình trạng thận</h2>
+    <ul>
+      <li><strong>Muối ăn (natri):</strong> Dưới <strong>5 g muối/ngày</strong> (&lt;2.000 mg natri) theo khuyến nghị WHO và KDIGO. Kiểm tra lượng muối ẩn trong bữa ăn Việt qua <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>.</li>
+      <li><strong>Nước uống:</strong> Người chưa có chỉ định hạn chế dịch nên uống đủ nước đều trong ngày (khoảng <strong>1,5–2 lít/ngày</strong>, tăng bù điện giải khi trời nóng hoặc sốt nhẹ) để tránh cô đặc máu nuôi thận; riêng người đã có phù, suy tim hoặc suy thận giai đoạn cuối phải tuân thủ đúng giới hạn dịch bác sĩ giao. Tham khảo <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Chất đạm:</strong> Nếu chức năng thận đã giảm (eGFR &lt;60 mL/phút/1,73m² chưa lọc máu), mức đạm thường khoảng <strong>0,8 g/kg cân nặng lý tưởng/ngày</strong> theo chỉ định cá thể hóa (xem thêm <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và bài <a href="/kien-thuc-dinh-duong/benh-than-do-tang-huyet-ap">Bệnh thận do tăng huyết áp</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày nhạt muối, nhẹ nhàng cho thận</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú bảo vệ thận</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô vừa <a href="/mon-an/chao-ga">cháo gà</a> nấu nhạt, thêm hành ngò và ít gừng</td>
+            <td>Không chan nước mắm; uống đủ nước lọc ấm buổi sáng</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm trắng, 70–80 g cá basa hấp gừng hành, bắp cải luộc nhạt</td>
+            <td>Nêm nhạt bằng tỏi, chanh; không chấm muối ớt hay mắm mặn</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 quả táo nhỏ hoặc 1 hộp sữa chua không đường nhỏ</td>
+            <td>Điều chỉnh theo xét nghiệm kali và phốt pho nếu đã có suy thận</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm trắng, 70 g ức gà áp chảo tiêu tỏi, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a> nấu nhạt</td>
+            <td>Theo dõi cân nặng và độ phù cổ chân mỗi tối nếu có bệnh thận</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm lộ trình bảo vệ thận tại <a href="/theo-benh/benh-than">Lộ trình bệnh thận</a> và tra cứu <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Quy tắc “ngày ốm” an toàn và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Khi cần giảm đau ở người có nguy cơ thận, hãy hỏi bác sĩ về lựa chọn an toàn hơn (ví dụ thuốc bôi tại chỗ, vật lý trị liệu hoặc paracetamol đúng liều phù hợp chức năng gan), tuyệt đối không tự mua NSAID kéo dài.</li>
+      <li>Hỏi trước bác sĩ về <strong>quy tắc ngày ốm (sick-day rules)</strong>: khi bị nôn ói, tiêu chảy nhiều hoặc sốt cao không uống đủ nước, cần liên hệ bác sĩ ngay để biết có phải tạm ngưng một số thuốc (như NSAID, lợi tiểu, ACEi/ARB, SGLT2i, metformin) trong vài ngày cấp tính hay không — không tự đoán và không tự ngưng thuốc mạn tính lâu dài khi chưa được hướng dẫn.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Lượng nước tiểu giảm rõ rệt hoặc không đi tiểu trong nhiều giờ; phù mắt cá chân, phù mặt hoặc tăng cân nhanh vài kg trong 2–3 ngày; mệt lả, buồn nôn, nôn ói, lơ mơ; khó thở khi nằm hoặc đau tức ngực; đau hông lưng kèm sốt hoặc nước tiểu có màu đỏ/nâu sẫm; đi ngoài phân đen hoặc đau thượng vị dữ dội sau khi uống thuốc giảm đau.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease, National Kidney Foundation (Pain Medicines and Your Kidneys — NSAIDs), NICE Guideline (Acute Kidney Injury: Prevention, Detection and Management) và Hướng dẫn chẩn đoán và điều trị bệnh thận của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

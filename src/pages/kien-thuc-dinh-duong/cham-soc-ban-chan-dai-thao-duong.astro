@@ -1,29 +1,99 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['cham-soc-ban-chan-dai-thao-duong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["cham-soc-ban-chan-dai-thao-duong"];
+if (!art) throw new Error("Article not found: cham-soc-ban-chan-dai-thao-duong");
 ---
 
-<ArticleLayout article={article}>
-<p>Bàn chân ở người đái tháo đường có thể bị giảm cảm giác hoặc tuần hoàn kém, nên một vết xước nhỏ cũng cần được phát hiện sớm. Chăm sóc tại nhà không thay thế khám bàn chân định kỳ.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Tám (62 tuổi) mắc đái tháo đường tuýp 2 đã 10 năm và có cảm giác tê bì nhẹ ở hai lòng bàn chân. Thấy gót chân có cục chai dày và hay lạnh chân về đêm, chú tự ngâm chân trong chậu nước muối nóng rồi lấy bấm móng tay cắt sâu phần da chai cho “mỏng bớt”. Vì dây thần kinh bàn chân đã giảm cảm giác đau, chú không hề hay biết da bị bỏng nhẹ và rách sâu — chỉ 5 ngày sau vết thương sưng đỏ, rỉ dịch mủ phải nhập viện điều trị nhiễm trùng bàn chân đái tháo đường.</p>
+  </section>
 
-  <h2>Việc nên làm mỗi ngày</h2>
-  <ul>
-    <li>Quan sát mu bàn chân, lòng bàn chân và kẽ ngón: tìm phồng rộp, nứt da, đỏ, sưng, chai dày hoặc dịch.</li>
-    <li>Rửa bằng nước ấm vừa phải, lau khô kỹ, nhất là kẽ ngón; không ngâm chân lâu.</li>
-    <li>Dưỡng ẩm vùng da khô nhưng tránh bôi kem vào kẽ ngón.</li>
-    <li>Mang tất sạch, giày vừa chân; kiểm tra bên trong giày trước khi mang.</li>
-  </ul>
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ở người đái tháo đường, <strong>biến chứng thần kinh làm mất cảm giác đau – nóng – lạnh</strong> và <strong>bệnh mạch máu ngoại biên làm vết thương cực kỳ khó lành</strong> — vì vậy một vết xước, bỏng nhẹ hay vết phồng rộp nhỏ không đau cũng có thể tiến triển thành loét nhiễm trùng nặng.</li>
+        <li>Duy trì <strong>5 phút kiểm tra bàn chân mỗi tối</strong> (kể cả lòng bàn chân và kẽ ngón), rửa nước ấm kiểm tra bằng khuỷu tay, lau thật khô kẽ ngón, đi giày dép vừa chân kể cả trong nhà và <strong>tuyệt đối không tự cắt chai, không ngâm nước nóng, không chườm nóng</strong>.</li>
+        <li>Chăm sóc bàn chân luôn phải đi đôi với <strong>dinh dưỡng kiểm soát đường huyết, đủ đạm – vitamin C – kẽm để tái tạo mô da, bỏ thuốc lá và khám bàn chân định kỳ</strong> tại cơ sở y tế.</li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>Không nên tự làm</h2>
-  <ul>
-    <li>Không tự cắt chai chân, chọc phồng rộp hoặc dùng thuốc tẩy chai có tính ăn mòn.</li>
-    <li>Không đi chân đất, dùng túi chườm nóng hoặc ngâm chân nước nóng khi giảm cảm giác.</li>
-    <li>Không tự trì hoãn khám chỉ vì vết thương không đau.</li>
-  </ul>
+  <section class="section card">
+    <h2>Vì sao bàn chân đái tháo đường dễ loét và vai trò của dinh dưỡng lành vết thương?</h2>
+    <p>Theo hướng dẫn của <strong>Hiệp hội Đái tháo đường Hoa Kỳ (ADA)</strong> và <strong>Nhóm Công tác Quốc tế về Bàn chân Đái tháo đường (IWGDF)</strong>, đường huyết tăng cao kéo dài gây tổn thương đồng thời sợi thần kinh cảm giác – vận động (khiến bàn chân biến dạng, tỳ đè tạo chai và không cảm thấy đau khi giẫm phải vật nhọn hay bỏng nước) và làm hẹp các động mạch nuôi chi dưới.</p>
+    <p>Bên cạnh chăm sóc cơ học tại chỗ, <strong>dinh dưỡng hợp lý</strong> đóng vai trò trực tiếp bảo vệ mạch máu và giúp mô da tái tạo: kiểm soát đường huyết sau ăn ổn định (tránh đường huyết tăng vọt làm suy yếu bạch cầu chống nhiễm trùng), ăn đủ đạm chất lượng cao, kẽm và vitamin C, đồng thời hạn chế muối và mỡ bão hòa để bảo vệ lưu thông máu chi dưới.</p>
+  </section>
 
-  <h2>Khi nào cần khám sớm?</h2>
-  <p>Liên hệ cơ sở y tế khi có vết loét, đỏ nóng lan rộng, sưng, mủ, mùi bất thường, đổi màu da, sốt hoặc vết thương không cải thiện. Nếu bàn chân lạnh tái đột ngột, đau dữ dội hoặc có dấu hiệu nhiễm trùng nặng, cần đi cấp cứu.</p>
+  <section class="section card">
+    <h2>Những việc nên ưu tiên làm hằng ngày và điều tuyệt đối cần tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên trong chăm sóc hằng ngày:</strong> Quan sát kỹ mu bàn chân, lòng bàn chân (dùng gương cầm tay hoặc nhờ người nhà xem giúp nếu nhìn kém) và kẽ ngón mỗi tối để phát hiện sớm vết đỏ, phồng rộp, nứt nẻ, chai dày hay dịch rỉ; rửa chân nhanh bằng xà phòng dịu và <strong>nước ấm vừa (dưới 37°C — thử bằng khuỷu tay hoặc nhiệt kế, không thử bằng bàn chân)</strong>, lau khô kỹ đặc biệt kẽ ngón; thoa kem dưỡng ẩm vùng da khô ở gót và mu chân nhưng <strong>không bôi vào kẽ ngón</strong>; mang tất cotton sạch thấm hút, giày kín mũi êm vừa chân và luôn dùng tay kiểm tra bên trong giày trước khi xỏ.</li>
+      <li><strong>Nên ưu tiên trong bữa ăn hỗ trợ bảo vệ mạch máu &amp; lành da:</strong> Tinh bột ổn định đường huyết như <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/com-trang">cơm trắng</a> lượng kiểm soát, <a href="/thuc-pham/khoai-lang">khoai lang</a>; đạm nạc giàu kẽm và acid amin tái tạo mô như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau xanh và trái cây ít ngọt giàu vitamin C (<a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/tao">táo</a>).</li>
+      <li><strong>Tuyệt đối KHÔNG tự làm:</strong> Không đi chân đất (kể cả trong nhà hay trên bãi biển); không ngâm chân nước nóng, nước muối gừng nóng hay dùng túi chườm nóng/đèn sưởi trực tiếp lên bàn chân; không tự dùng dao lam, kéo sắc cắt chai chân, chọc vỡ bóng nước hay dán miếng tẩy chai có acid ăn mòn; không cắt móng quá sát khóe (chỉ cắt ngang thẳng và giũa nhẹ); không hút thuốc lá (nicotin co mạch máu chi dưới cực mạnh); hạn chế nước ngọt, bánh kẹo và món ăn mặn nhiều muối.</li>
+    </ul>
+  </section>
 
-  <aside class="article-callout warning"><strong>Lưu ý:</strong> Kiểm soát đường huyết, bỏ thuốc lá và khám bàn chân định kỳ theo lịch điều trị giúp giảm nguy cơ biến chứng; không tự đổi thuốc dựa trên một vết thương.</aside>
+  <section class="section card">
+    <h2>Khẩu phần dinh dưỡng tham khảo giúp ổn định đường huyết và nuôi dưỡng mô da</h2>
+    <ul>
+      <li><strong>Tinh bột chia đều mỗi bữa:</strong> Khoảng <strong>2/3–1 bát con cơm/bữa chính</strong> ăn sau rau và đạm để hạn chế đỉnh đường huyết sau ăn (kiểm tra nhanh bằng <a href="/cong-cu/tinh-gl-bua-an">Tính GL &amp; carb bữa ăn</a>).</li>
+      <li><strong>Chất đạm tái tạo da và cơ:</strong> Duy trì khoảng <strong>1,0–1,2 g đạm/kg/ngày</strong> ở người không suy thận nặng (nếu đang có vết loét bàn chân, nhu cầu đạm có thể tăng lên 1,2–1,5 g/kg/ngày theo đánh giá bác sĩ/chuyên gia dinh dưỡng; cá thể hóa nếu có bệnh thận mạn). Tham khảo <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Nước uống và muối:</strong> Uống đủ khoảng <strong>1,5–2 lít nước/ngày</strong> (chỉnh theo bệnh tim/thận) và giữ muối dưới <strong>5 g/ngày</strong> (xem <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>) để bảo vệ huyết áp và tuần hoàn chi dưới.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch chăm sóc bàn chân và thực đơn 1 ngày ổn định đường huyết</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời điểm</th>
+            <th>Thực đơn gợi ý (ổn định đường huyết)</th>
+            <th>Thao tác chăm sóc bàn chân đi kèm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sáng (07:00)</td>
+            <td>1 tô phở bò/gà ít bánh nhiều rau giá hoặc 1 củ <a href="/mon-an/khoai-lang-luoc">khoai lang luộc</a> + 1 trứng luộc</td>
+            <td>Kiểm tra tay bên trong giày xem có sỏi nhỏ hay đường chỉ cộm trước khi mang tất và giày</td>
+          </tr>
+          <tr>
+            <td>Trưa (12:00)</td>
+            <td>1 bát cơm gạo lứt, 90 g cá hồi hoặc cá basa áp chảo nhạt, rau cải ngọt luộc, 1/2 quả ổi</td>
+            <td>Tránh ngồi bắt chéo chân quá lâu; đứng dậy vận động nhẹ cổ chân để tăng tuần hoàn máu</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 hộp sữa chua không đường hoặc 1/2 quả táo</td>
+            <td>Nếu đi bộ tập thể dục, chọn giày thể thao êm vừa chân (không mang giày mới chật đi đường dài)</td>
+          </tr>
+          <tr>
+            <td>Tối (18:30)</td>
+            <td>2/3–1 bát cơm trắng, 90 g ức gà áp chảo nhạt, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Rửa chân nước ấm (&lt;37°C, thử bằng khuỷu tay), lau thật khô kẽ ngón, soi kiểm tra toàn bộ bàn chân, thoa kem ẩm tránh kẽ ngón</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Xem thêm hướng dẫn dinh dưỡng biến chứng tại <a href="/kien-thuc-dinh-duong/dai-thao-duong-bien-chung-mat-than-kinh-an-uong">Đái tháo đường kèm biến chứng mắt và thần kinh</a> và <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lịch khám bàn chân định kỳ và khi nào cần đi khám / cấp cứu NGAY</h2>
+    <ul>
+      <li>Khám sàng lọc bàn chân chuyên sâu ít nhất <strong>1 lần/năm</strong> tại cơ sở y tế (hoặc mỗi 1–3 tháng nếu đã có tê bì, biến dạng bàn chân hay tiền sử loét).</li>
+      <li><strong>Không tự trì hoãn khám chỉ vì vết thương không đau</strong> — không đau ở bàn chân đái tháo đường thường chính là dấu hiệu dây thần kinh đã tổn thương nặng; cũng không tự ý đổi thuốc tiểu đường dựa trên một vết thương mà chưa hỏi bác sĩ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám sớm / cấp cứu NGAY:</strong> Bất kỳ vết loét, vết cắt, bóng nước vỡ hoặc vùng da nứt rỉ dịch nào ở bàn chân (khám sớm trong 24 giờ, không tự đắp lá hay thuốc bột); vùng da đỏ nóng sưng lan rộng, chảy mủ hoặc có mùi hôi bất thường; ngón chân hoặc bàn chân đổi màu tím đen, lạnh tái đột ngột hoặc đau dữ dội khi nghỉ (nghi tắc mạch cấp chi dưới); hoặc kèm sốt, ớn lạnh, đường huyết tăng vọt khó kiểm soát.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> International Working Group on the Diabetic Foot (IWGDF 2023 Guidelines on the Prevention and Management of Diabetes-related Foot Disease), American Diabetes Association (ADA Standards of Care — Retinopathy, Neuropathy, and Foot Care), CDC (Diabetes and Your Feet) và Hướng dẫn chẩn đoán, điều trị đái tháo đường của Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

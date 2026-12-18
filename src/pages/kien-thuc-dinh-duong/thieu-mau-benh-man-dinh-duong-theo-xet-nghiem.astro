@@ -1,17 +1,99 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['thieu-mau-benh-man-dinh-duong-theo-xet-nghiem'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["thieu-mau-benh-man-dinh-duong-theo-xet-nghiem"];
+if (!art) throw new Error("Article not found: thieu-mau-benh-man-dinh-duong-theo-xet-nghiem");
 ---
 
-<ArticleLayout article={article}>
-<p>Thiếu máu do bệnh mạn có thể liên quan viêm kéo dài, bệnh thận, nhiễm trùng hoặc bệnh nền khác; không phải trường hợp nào cũng do thiếu sắt. Cần xem xét nghiệm và nguyên nhân trước khi bổ sung.</p>
-  <h2>Ăn uống an toàn</h2>
-  <ul>
-    <li>Duy trì khẩu phần đa dạng với thịt cá, trứng, đậu và rau; nếu ăn chay hoặc ăn kém, hỏi chuyên gia về sắt, B12 và folate.</li>
-    <li>Không tự uống sắt chỉ vì mệt hoặc da xanh; sắt không cần thiết có thể gây tác dụng phụ và che lấp nguyên nhân chảy máu.</li>
-    <li>Người bệnh thận, viêm mạn hoặc đang dùng thuốc cần để bác sĩ giải thích Hb, ferritin và các chỉ số liên quan trước khi đổi khẩu phần.</li>
-    <li>Đi khám sớm khi khó thở, đau ngực, ngất, tim đập nhanh, đi ngoài phân đen hoặc sụt cân không rõ nguyên nhân.</li>
-  </ul>
-  <p>Dinh dưỡng hỗ trợ nhưng không thay thế điều trị bệnh nền, truyền máu hoặc thuốc tạo máu khi bác sĩ chỉ định.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cô Mai (58 tuổi) bị viêm khớp dạng thấp và bệnh thận mạn giai đoạn 3. Khám định kỳ thấy hemoglobin (Hb) giảm còn 10,4 g/dL, nghe người quen bảo “thiếu máu thì phải uống bổ sung sắt và ăn nhiều gan, tiết canh cho bổ máu”, cô tự mua viên sắt liều cao uống mỗi ngày. Sau 1 tháng, cô bị táo bón nặng, đau dạ dày, chỉ số Hb hầu như không tăng trong khi xét nghiệm ferritin lại tăng cao bất thường.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Thiếu máu do bệnh mạn tính (bệnh thận mạn, viêm khớp tự miễn, bệnh ruột viêm, nhiễm trùng kéo dài, ung thư) xảy ra chủ yếu do <strong>phản ứng viêm giữ sắt lại trong kho dự trữ hoặc giảm hormone tạo máu erythropoietin</strong> — không phải lúc nào cũng do thiếu sắt đơn thuần.</li>
+        <li><strong>Không tự mua viên sắt uống</strong> chỉ vì thấy Hb thấp hoặc da xanh: bổ sung sắt khi cơ thể không thiếu sắt thực sự có thể gây quá tải sắt, kích ứng dạ dày và bỏ sót nguyên nhân chảy máu tiêu hóa.</li>
+        <li>Luôn cần bác sĩ đọc trọn bộ xét nghiệm (<strong>Hb, MCV, ferritin, TSAT, vitamin B12, folate, CRP, chức năng thận</strong>) để phối hợp đúng giữa điều trị bệnh nền, thuốc tạo máu (nếu có chỉ định) và dinh dưỡng hỗ trợ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thiếu máu bệnh mạn khác với thiếu máu thiếu sắt thông thường?</h2>
+    <p>Trong các bệnh lý viêm mạn tính, cơ thể tăng tiết <strong>hepcidin</strong> — một hormone làm giảm hấp thu sắt ở ruột và khóa sắt lại bên trong tế bào dự trữ, khiến tủy xương không dùng được sắt để tạo hồng cầu dù ferritin máu có thể bình thường hoặc cao. Ở người bệnh thận mạn, thận còn giảm sản xuất <strong>erythropoietin (EPO)</strong> kích thích tủy xương. Tuy nhiên, một số bệnh nhân có thể vừa thiếu máu bệnh mạn vừa thiếu sắt thật sự (hoặc thiếu vitamin B12, folate do ăn kém, dùng thuốc như metformin hay bệnh dạ dày – ruột).</p>
+    <p>Theo hướng dẫn của <strong>WHO</strong>, <strong>KDIGO</strong> và <strong>NICE</strong>, điều trị gốc rễ là kiểm soát bệnh nền và bổ sung đúng chất bị thiếu theo xét nghiệm; thức ăn đóng vai trò nền tảng nuôi dưỡng tủy xương và duy trì khối cơ nhưng không thể thay thế thuốc tạo máu hay truyền máu khi có chỉ định.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần lưu ý theo bệnh nền</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (nền tảng cân bằng tạo máu):</strong> Nguồn đạm chất lượng cao giàu sắt heme và vitamin B12 như <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>; đạm thực vật và nguồn folate tốt như <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>, <a href="/thuc-pham/rau-cai-ngot">rau cải ngọt</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>; kết hợp trái cây giàu vitamin C (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>) nếu xét nghiệm xác nhận có thiếu sắt đi kèm và kali máu cho phép.</li>
+      <li><strong>Điều chỉnh theo bệnh nền:</strong> Người <strong>bệnh thận mạn</strong> cần kiểm soát tổng lượng đạm, kali và phốt pho theo giai đoạn eGFR (xem <a href="/kien-thuc-dinh-duong/benh-than-do-tang-huyet-ap">Dinh dưỡng bệnh thận mạn</a>); không ăn nội tạng, gan hay tiết canh thường xuyên vì nhiều phốt pho, cholesterol và nguy cơ nhiễm khuẩn.</li>
+      <li><strong>Cần tránh:</strong> Tự uống viên sắt liều cao, uống trà đặc hoặc cà phê ngay sát bữa ăn (nếu đang cần hấp thu sắt), ăn tiết canh sống/tái (nguy cơ nhiễm liên cầu lợn rất nguy hiểm), hoặc tin theo thực phẩm chức năng quảng cáo “chữa khỏi thiếu máu”.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần tham khảo và cách đọc xét nghiệm cùng bác sĩ</h2>
+    <ul>
+      <li><strong>Chất đạm:</strong> Người bệnh mạn không suy thận thường cần khoảng <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> (tương đương 60–80 g thịt/cá/đậu phụ mỗi bữa chính); riêng người bệnh thận mạn chưa lọc máu cần cá thể hóa theo chỉ định (thường khoảng 0,8 g/kg/ngày). Ước tính tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+      <li><strong>Rau lá xanh và trái cây:</strong> Khoảng <strong>250–350 g rau củ chín</strong> và 1–2 phần trái cây tươi mỗi ngày để cung cấp folate và vitamin C tự nhiên (chọn rau quả ít kali hơn nếu kali máu cao).</li>
+      <li><strong>Câu hỏi nên mang theo khi tái khám:</strong> “Thiếu máu của tôi hiện thuộc nhóm thiếu sắt thật sự, thiếu B12/folate hay do viêm/bệnh thận?”, “Ferritin và độ bão hòa transferrin (TSAT) của tôi ở mức nào?”, “Tôi có cần uống thêm sắt/B12/folate không và uống cách các thuốc khác bao lâu?” (kiểm tra thêm tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc và thực phẩm</a>).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cân bằng, hỗ trợ tạo máu (người bệnh mạn chưa hạn chế kali chặt)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Ghi chú theo xét nghiệm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/chao-ga">cháo gà</a> hoặc bún thịt nạc ít béo + 1 quả trứng gà luộc</td>
+            <td>Cung cấp đạm, B12 và năng lượng dễ tiêu; uống trà/cà phê cách bữa &ge;1 giờ nếu đang thiếu sắt</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm trắng, 80 g thịt heo nạc áp chảo nhạt, rau cải ngọt luộc, 1/2 quả cam</td>
+            <td>Vitamin C hỗ trợ hấp thu sắt; người bệnh thận lưu ý giảm lượng nước mắm</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hộp sữa chua ít đường hoặc 1 nắm nhỏ đậu xanh hấp mềm</td>
+            <td>Giúp bổ sung năng lượng cho người bệnh mạn hay chán ăn</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm trắng, 80–100 g cá hồi hoặc cá basa hấp, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>Cung cấp B12, folate và chất béo tốt chống viêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể sàng lọc sớm nguy cơ thiếu hụt dinh dưỡng ở người bệnh mạn bằng <a href="/cong-cu/sang-loc-suy-dinh-duong">Sàng lọc suy dinh dưỡng</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Theo dõi tại nhà và khi nào cần đi khám ngay</h2>
+    <ul>
+      <li>Ghi lại mức độ mệt mỏi, khả năng đi bộ leo cầu thang, cân nặng và các loại thuốc đang dùng (đặc biệt thuốc giảm đau NSAID, aspirin, thuốc chống đông có thể gây chảy máu dạ dày âm thầm).</li>
+      <li>Tuân thủ đúng lịch xét nghiệm máu định kỳ để đánh giá đáp ứng điều trị và chỉnh liều kịp thời.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Khó thở khi nghỉ hoặc khi đi lại nhẹ, đau tức ngực, hồi hộp tim đập rất nhanh; choáng váng, hoa mắt muốn ngất hoặc ngất xỉu; đi ngoài phân đen như bã cà phê, phân có máu đỏ hoặc nôn ra máu; mệt lả đột ngột, vàng da vàng mắt hoặc sụt cân nhanh không rõ nguyên nhân.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> WHO (Anaemia Fact Sheet &amp; Guidelines), KDIGO Clinical Practice Guideline for Anemia in Chronic Kidney Disease, NICE Guidelines (Chronic Kidney Disease: Assessment and Management — Anaemia) và MedlinePlus (Anemia of Chronic Disease).</p>
+  </section>
 </ArticleLayout>
