@@ -1,20 +1,102 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['ngu-ngon-an-uong-va-lich-sinh-hoat'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["ngu-ngon-an-uong-va-lich-sinh-hoat"];
+if (!art) throw new Error("Article not found: ngu-ngon-an-uong-va-lich-sinh-hoat");
 ---
 
-<ArticleLayout article={article}>
-<p>Giấc ngủ chịu ảnh hưởng của lịch sinh hoạt, stress, thuốc và bệnh nền chứ không chỉ một loại thực phẩm. Hãy thử thay đổi từng điểm nhỏ trong một đến hai tuần và ghi lại tác động.</p>
-  <h2>Ba điểm nên thử trước</h2>
-  <ol>
-    <li>Giữ giờ thức dậy tương đối ổn định; ăn tối vừa phải và tránh nằm ngay sau một bữa lớn.</li>
-    <li>Giảm cà phê, trà đặc, nước tăng lực từ chiều muộn; không dùng rượu bia như “thuốc ngủ”.</li>
-    <li>Đi bộ hoặc vận động ban ngày, giảm ánh sáng màn hình trước giờ ngủ và giữ phòng ngủ yên, mát.</li>
-  </ol>
-  <h2>Không tự dùng thuốc ngủ hoặc thực phẩm bổ sung</h2>
-  <p>Melatonin, thảo dược và thuốc không kê đơn có thể tương tác với thuốc khác hoặc không phù hợp với bệnh nền. Hãy hỏi bác sĩ, đặc biệt khi mang thai, lớn tuổi, có bệnh gan thận hoặc đang dùng thuốc an thần.</p>
-  <h2>Khi cần đánh giá chuyên môn</h2>
-  <p>Mất ngủ kéo dài, ngủ gật khi lái xe, ngáy kèm ngưng thở, thức giấc vì khó thở hoặc tâm trạng suy sụp cần được trao đổi với nhân viên y tế.</p>
-  <p class="mt-6 text-sm text-slate-600">Một đêm ngủ kém không cần “bù” bằng nhịn ăn hay uống nhiều caffeine; quay lại nhịp sinh hoạt đều đặn thường hữu ích hơn.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Minh (48 tuổi) thường xuyên trằn trọc đến 1 giờ sáng mới chợp mắt được dù cả ngày làm việc khá mệt. Vì ban ngày buồn ngủ nên 4 giờ chiều chú hay uống thêm một ly cà phê sữa đá cho tỉnh táo, tối ăn cơm lúc 21 giờ rồi uống vài ngụm rượu thuốc với hy vọng “dễ ngủ hơn”. Kết quả là chú vẫn hay thức giấc lúc 3 giờ sáng, khô cổ và nóng rát ngực. Thực tế, giấc ngủ chịu ảnh hưởng tổng hợp của nhịp sinh học, giờ ăn, đồ uống kích thích, stress và bệnh nền — không thể giải quyết bằng một món “thần dược” đơn lẻ.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Giữ <strong>giờ thức dậy ổn định</strong>, ăn tối vừa phải và kết thúc bữa lớn trước giờ ngủ ít nhất <strong>2–3 giờ</strong> để hạn chế đầy bụng, trào ngược và rối loạn nhịp sinh học.</li>
+        <li>Cắt <a href="/thuc-pham/ca-phe-den">cà phê</a>, <a href="/thuc-pham/tra-xanh">trà đặc</a> và nước tăng lực từ đầu giờ chiều; <strong>không dùng <a href="/thuc-pham/ruou">rượu</a> hoặc <a href="/thuc-pham/bia">bia</a> như “thuốc ngủ”</strong> vì chúng làm giấc ngủ nông và dễ tỉnh giữa đêm.</li>
+        <li>Không tự ý mua thuốc ngủ, melatonin hay thảo dược không kê đơn khi chưa hỏi bác sĩ, đặc biệt nếu có bệnh nền hoặc đang dùng thuốc mạn tính.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Ăn uống và lịch sinh hoạt tác động đến giấc ngủ như thế nào?</h2>
+    <p>Đồng hồ sinh học trung tâm ở não được đồng bộ hóa mạnh mẽ bởi ánh sáng ban ngày và giờ ăn uống hằng ngày. Theo Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (CDC), caffeine có thời gian bán thải trung bình 5–7 giờ nên một ly cà phê uống lúc 16 giờ vẫn còn tác dụng kích thích não lúc 22–23 giờ. Rượu bia tuy có thể làm buồn ngủ nhanh lúc đầu nhưng lại phá vỡ cấu trúc giấc ngủ sâu (REM), tăng nguy cơ ngáy và ngưng thở khi ngủ, đồng thời gây tiểu đêm. Tương tự, ăn tối quá no, nhiều dầu mỡ hoặc cay sát giờ nằm dễ kích hoạt trào ngược dạ dày – thực quản làm bạn thức giấc giữa đêm.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế cho buổi tối dễ ngủ hơn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Bữa tối cân bằng, dễ tiêu với <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> vừa phần, đạm nạc dễ hấp thu như <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau nấu mềm như <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/cai-thia">cải thìa</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>; nếu đói nhẹ trước ngủ có thể dùng bữa phụ nhỏ như nửa ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a> ấm không đường, 1 hũ <a href="/thuc-pham/sua-chua">sữa chua</a> hoặc nửa quả <a href="/thuc-pham/chuoi">chuối</a> chín.</li>
+      <li><strong>Cần hạn chế:</strong> Cà phê, trà đậm, <a href="/thuc-pham/tra-sua">trà sữa</a>, nước ngọt có caffeine, nước tăng lực sau 14 giờ; rượu bia buổi tối; bữa tối quá nhiều thịt mỡ, đồ chiên ngập dầu, lẩu cay nóng; uống quá nhiều nước canh hoặc trà loãng ngay sát giờ đi ngủ gây tiểu đêm nhiều lần.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần, mốc giờ ăn và 3 thay đổi nhỏ nên thử trong 1–2 tuần</h2>
+    <ul>
+      <li><strong>Ba điểm nên ưu tiên trước:</strong> (1) Giữ giờ thức dậy khá đều cả ngày thường lẫn cuối tuần và đón ánh sáng tự nhiên 15–20 phút buổi sáng; (2) Ăn tối vừa đủ (khoảng 1 bát cơm + 80–100 g đạm nạc + 1–1,5 bát rau) và không nằm ngay trong vòng <strong>2–3 giờ</strong> sau bữa lớn; (3) Vận động ban ngày (như đi bộ 20–30 phút), giảm ánh sáng màn hình 30–60 phút trước khi ngủ và giữ phòng ngủ yên, tối, mát.</li>
+      <li><strong>Sau một đêm ngủ kém:</strong> Không cần “bù” bằng cách nhịn ăn sáng hoặc uống dồn nhiều cà phê và nước tăng lực; hãy ăn sáng nhẹ có đạm – tinh bột vừa đủ, uống nước lọc đều và quay lại giờ ngủ quen thuộc vào tối hôm đó.</li>
+      <li><strong>Ghi nhận phản ứng thực tế:</strong> Thử áp dụng đều đặn 1–2 tuần và ghi ngắn giờ ăn tối, giờ uống caffeine cuối cùng và chất lượng giấc ngủ để thấy yếu tố nào ảnh hưởng rõ nhất với bạn.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn uống và sinh hoạt 1 ngày hỗ trợ giấc ngủ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Gợi ý ăn uống &amp; sinh hoạt</th>
+            <th>Lợi ích với giấc ngủ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>06:30 – 07:30</td>
+            <td>Thức dậy đúng giờ; ăn sáng đủ chất (<a href="/mon-an/pho-ga">phở gà</a> ít béo hoặc <a href="/thuc-pham/banh-mi">bánh mì</a> trứng rau); nếu uống cà phê nên dùng buổi sáng</td>
+            <td>Định nhịp đồng hồ sinh học từ sớm, tránh buồn ngủ cuối chiều</td>
+          </tr>
+          <tr>
+            <td>12:00 – 12:30</td>
+            <td>Bữa trưa cân bằng cơm, cá/thịt nạc, rau xanh; nghỉ trưa ngắn 15–25 phút (tránh ngủ quá 1 tiếng)</td>
+            <td>Giữ tỉnh táo buổi chiều mà không làm mất cơn buồn ngủ ban đêm</td>
+          </tr>
+          <tr>
+            <td>Sau 14:00</td>
+            <td>Chuyển hẳn sang nước lọc; phụ chiều nhẹ với <a href="/thuc-pham/sua-chua">sữa chua</a> hoặc trái cây ít ngọt</td>
+            <td>Đủ thời gian đào thải caffeine trước giờ ngủ</td>
+          </tr>
+          <tr>
+            <td>18:00 – 19:00</td>
+            <td>Bữa tối nhẹ bụng: 1 bát cơm vừa, 90 g cá basa hấp hoặc đậu phụ, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Tiêu hóa xong trước khi nằm, giảm trào ngược và đầy bụng</td>
+          </tr>
+          <tr>
+            <td>21:30 – 22:30</td>
+            <td>Giảm màn hình, đọc sách nhẹ; nếu thật sự đói chỉ dùng 100 ml sữa ấm không đường hoặc 1/2 quả chuối</td>
+            <td>Tránh đói cồn cào nhưng không gây tiểu đêm hay nặng dạ dày</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước lượng lượng nước ban ngày bằng công cụ <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>, ghi nhận mối liên hệ ăn – ngủ qua <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a> và tra cứu thuốc đang dùng tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Không tự dùng thuốc ngủ và dấu hiệu cần đi khám chuyên môn</h2>
+    <ul>
+      <li>Melatonin, thực phẩm chức năng “an thần”, trà thảo dược đậm đặc hoặc thuốc ngủ không kê đơn có thể tương tác với thuốc huyết áp, chống đông, tiểu đường hoặc gây té ngã ở người lớn tuổi. Luôn hỏi bác sĩ trước khi dùng, đặc biệt khi mang thai, cao tuổi, có bệnh gan thận hoặc đang dùng thuốc thần kinh/an thần.</li>
+      <li>Không tự ý ngưng thuốc điều trị mạn tính dù nghi thuốc gây khó ngủ; hãy báo bác sĩ để được xem xét đổi giờ uống hoặc điều chỉnh phác đồ phù hợp.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / sớm:</strong> Mất ngủ kéo dài trên 3–4 tuần gây mệt kiệt sức ban ngày; ngủ gật đột ngột khi đang lái xe hoặc vận hành máy móc; ngáy to kèm cơn ngưng thở, nghẹt thở về đêm; thức giấc vì khó thở, đau tức ngực hoặc hồi hộp đánh trống ngực; hoặc kèm buồn bã kéo dài, lo âu nặng hay ý nghĩ tự làm hại bản thân.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (About Sleep &amp; Sleep and Heart Health), NHS (Insomnia &amp; Sleep hygiene), American Academy of Sleep Medicine (AASM) và Hội Hô hấp / Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

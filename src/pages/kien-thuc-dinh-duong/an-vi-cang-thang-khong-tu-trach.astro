@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-vi-cang-thang-khong-tu-trach'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-vi-cang-thang-khong-tu-trach"];
+if (!art) throw new Error("Article not found: an-vi-cang-thang-khong-tu-trach");
 ---
 
-<ArticleLayout article={article}>
-<p>Ăn nhiều hơn khi căng thẳng là trải nghiệm phổ biến và không nên trở thành lý do tự trách. Hãy quan sát thời điểm, cảm xúc, giấc ngủ và món ăn trước khi quyết định thay đổi.</p>
-  <h2>Thử dừng lại vài phút</h2>
-  <ul>
-    <li>Tự hỏi mình đang đói thể chất, khát, thiếu ngủ hay cần một khoảng nghỉ.</li>
-    <li>Nếu vẫn muốn ăn, chia ra đĩa và ăn ngồi tại bàn thay vì ăn trực tiếp từ gói lớn.</li>
-    <li>Chuẩn bị lựa chọn khác như đi bộ ngắn, gọi người thân, tắm ấm hoặc thở chậm; không dùng các cách này để cấm ăn.</li>
-  </ul>
-  <h2>Khi cần hỗ trợ chuyên môn</h2>
-  <p>Các đợt ăn mất kiểm soát lặp lại, ăn rất nhanh đến khó chịu, giấu việc ăn hoặc cảm giác tội lỗi kéo dài cần được trao đổi với bác sĩ/tâm lý gia. Không tự nhịn ăn, dùng thuốc giảm cân hay gây nôn để bù.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Sau một ngày họp căng thẳng và bị sếp góp ý, chị Trang (29 tuổi) về đến nhà lúc 20 giờ, mở tủ lạnh ăn liền một hộp bánh quy lớn và uống thêm ly trà sữa dù vừa ăn tối trước đó không lâu. Ăn xong, chị thấy nặng bụng và tự trách mình “thiếu ý chí”, nên hôm sau quyết định nhịn hẳn bữa sáng và trưa để “chuộc lỗi” — nhưng đến tối đói lả lại tiếp tục ăn bù nhiều hơn. Ăn nhiều hơn khi căng thẳng là phản ứng sinh học – tâm lý rất phổ biến; điều giúp thoát vòng lặp không phải là tự trừng phạt, mà là nhận diện tín hiệu cơ thể và quay lại nhịp ăn đều đặn.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Ăn vì căng thẳng (emotional/stress eating) là trải nghiệm thường gặp — <strong>tự trách và nhịn ăn bù</strong> chỉ làm cơn thèm ăn quay lại mạnh hơn.</li>
+        <li>Trước khi ăn, hãy <strong>tạm dừng 2–5 phút</strong> để hỏi mình đang đói thể chất, khát nước, thiếu ngủ hay cần một khoảng nghỉ ngắn; nếu vẫn muốn ăn, hãy <strong>chia ra đĩa và ngồi ăn tại bàn</strong>.</li>
+        <li>Không tự dùng thuốc giảm cân, nhịn ăn cực đoan hay gây nôn để bù; nếu xuất hiện các đợt ăn mất kiểm soát lặp lại kèm đau khổ kéo dài, hãy trao đổi với bác sĩ hoặc chuyên gia tâm lý.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao căng thẳng và thiếu ngủ khiến chúng ta thèm đồ ngọt – béo nhiều hơn?</h2>
+    <p>Khi căng thẳng kéo dài hoặc ngủ dưới 6–7 giờ mỗi đêm, cơ thể tăng tiết hormone stress (cortisol) và hormone kích thích đói (ghrelin), đồng thời giảm nhạy cảm với tín hiệu no. Não bộ có xu hướng tìm kiếm các món giàu đường, tinh bột tinh chế và chất béo để tạo cảm giác dễ chịu nhanh chóng trong ngắn hạn. Nếu bạn đồng thời bỏ bữa ban ngày để “giữ dáng”, sự kết hợp giữa đói sinh lý và kiệt sức tinh thần vào cuối ngày gần như chắc chắn kích hoạt cơn ăn dồn khó dừng lại (NHS, CDC).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và yếu tố kích hoạt cần hạn chế</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Các bữa chính đều giờ có đủ đạm và chất xơ giúp đường huyết ổn định (giảm cơn thèm ngọt giả tạo): <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> hoặc <a href="/thuc-pham/com-trang">cơm trắng</a> vừa phần, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, rau xanh đa dạng; sẵn sàng những món ăn nhẹ dễ kiểm soát phần như <a href="/thuc-pham/sua-chua">sữa chua</a> không đường, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/oi">ổi</a>, 1 nắm nhỏ <a href="/thuc-pham/hat-dieu">hạt điều</a> hoặc <a href="/thuc-pham/dau-phong">đậu phộng</a> rang không muối và nước lọc.</li>
+      <li><strong>Cần hạn chế:</strong> Bỏ bữa sáng/trưa rồi nhịn đói nhiều giờ; để sẵn túi snack lớn, bánh kẹo ngọt hoặc <a href="/thuc-pham/tra-sua">trà sữa</a> ngay cạnh bàn làm việc; vừa ăn vừa làm việc trước màn hình máy tính/điện thoại khiến không cảm nhận được độ no; uống quá nhiều <a href="/thuc-pham/ca-phe-den">cà phê</a> chiều muộn gây mất ngủ và làm tăng căng thẳng hôm sau.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách dừng lại 5 phút, định lượng lành mạnh và các lựa chọn giảm căng thẳng</h2>
+    <ul>
+      <li><strong>Bài kiểm tra 3 câu hỏi trước khi ăn:</strong> (1) Lần cuối mình ăn bữa chính có đạm và rau là cách đây bao lâu? (Nếu trên 4–5 giờ, bạn đang <em>đói thật</em> — hãy ăn một bữa đàng hoàng!); (2) Mình đã uống đủ nước chưa? (Thử uống 1 ly nước 200 ml); (3) Hiện tại mình đang căng thẳng, buồn chán hay buồn ngủ?</li>
+      <li><strong>Nếu vẫn muốn ăn món mình thích:</strong> Cho phép bản thân ăn <strong>một phần chia sẵn ra chén/đĩa nhỏ</strong> (ví dụ 2–3 miếng bánh hoặc 1 hũ sữa chua + 15–20 g hạt), ngồi tại bàn, ăn chậm và cảm nhận hương vị thay vì ăn trực tiếp từ túi lớn trong trạng thái vội vàng.</li>
+      <li><strong>Mở rộng “hộp công cụ” thư giãn (không dùng để cấm ăn):</strong> Đi bộ nhanh 10 phút quanh nhà, tắm nước ấm, hít thở chậm 4–6 nhịp, viết ra 3 dòng điều đang làm mình áp lực hoặc gọi điện trò chuyện với người thân. Ưu tiên ngủ đủ 7–8 giờ mỗi đêm.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý nhịp ăn 1 ngày ổn định năng lượng giúp giảm cơn ăn dồn buổi tối</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý đủ đạm &amp; xơ</th>
+            <th>Tác dụng giảm ăn vì stress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:30)</td>
+            <td>1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> + 1–2 trứng luộc hoặc 1 tô <a href="/mon-an/pho-ga">phở gà</a> nhiều rau</td>
+            <td>Ổn định đường huyết đầu ngày, tránh tụt sức giữa buổi</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1 bát cơm vừa, 90 g cá basa hoặc ức gà, 1,5 bát rau luộc</td>
+            <td>Ăn đủ no dễ chịu, tách khỏi màn hình 15 phút</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều (15:30)</td>
+            <td>1 hũ sữa chua không đường + 1 quả táo hoặc 20 g hạt không muối</td>
+            <td>Chặn cơn đói cồn cào lúc tan làm (17–19 giờ)</td>
+          </tr>
+          <tr>
+            <td>Bữa tối (18:30)</td>
+            <td>1 bát cơm vừa, 100 g <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+            <td>No ấm hài hòa, giảm nhu cầu ăn vặt khuya</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể quan sát mối liên hệ giữa cảm xúc – giấc ngủ – bữa ăn tại <a href="/cong-cu/nhat-ky">Nhật ký ăn uống</a>, đọc thêm <a href="/kien-thuc-dinh-duong/nhat-ky-an-uong-khong-ap-luc">Ghi nhật ký ăn uống không áp lực</a> và <a href="/kien-thuc-dinh-duong/ngu-ngon-an-uong-va-lich-sinh-hoat">Ăn uống và lịch sinh hoạt để ngủ tốt hơn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý sức khỏe tâm thần và dấu hiệu cần gặp chuyên gia</h2>
+    <ul>
+      <li>Không sử dụng thuốc giảm cân cấp tốc, thuốc lợi tiểu, thuốc xổ, nhịn ăn khắc nghiệt hay tự gây nôn để “xóa” một bữa ăn nhiều — các biện pháp này gây rối loạn điện giải, tổn thương tim – dạ dày và làm nặng thêm rối loạn hành vi ăn uống.</li>
+      <li>Nếu bạn đang điều trị đái tháo đường, trầm cảm, rối loạn lo âu hoặc dùng thuốc ảnh hưởng cảm giác thèm ăn (như corticoid, một số thuốc hướng thần), hãy trao đổi trực tiếp với bác sĩ điều trị, tuyệt đối không tự ý ngưng thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám bác sĩ hoặc chuyên gia tâm lý sớm:</strong> Các đợt ăn mất kiểm soát (ăn lượng rất lớn trong thời gian ngắn đến mức đau bụng khó chịu) xảy ra lặp lại hàng tuần; phải ăn lén lút hoặc cảm thấy xấu hổ, tội lỗi nặng nề kéo dài; xuất hiện hành vi tự gây nôn, nhịn đói cực đoan hoặc lạm dụng thuốc xổ; hoặc kèm buồn bã kéo dài, mất ngủ nặng, suy nghĩ tự làm hại bản thân.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Binge eating disorder &amp; Eating a balanced diet), CDC (About Sleep &amp; Stress Management), National Institute of Mental Health (NIMH — Eating Disorders) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

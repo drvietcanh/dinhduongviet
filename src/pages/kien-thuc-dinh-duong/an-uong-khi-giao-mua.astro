@@ -1,17 +1,103 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-khi-giao-mua'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-khi-giao-mua"];
+if (!art) throw new Error("Article not found: an-uong-khi-giao-mua");
 ---
 
-<ArticleLayout article={article}>
-<p>Khi thời tiết chuyển nóng–lạnh hoặc mưa–khô, lịch ăn và ngủ dễ bị xáo trộn. Không cần tìm “món tăng đề kháng” đặc biệt; hãy giữ bữa ăn đa dạng, nước uống phù hợp và vệ sinh tay.</p>
-  <h2>Thói quen nên giữ</h2>
-  <ul>
-    <li>Ăn đủ rau, quả, đạm và tinh bột; uống theo khát, màu nước tiểu và bệnh nền.</li>
-    <li>Ngủ theo giờ tương đối ổn định, mặc phù hợp thời tiết và tránh bỏ bữa khi bận.</li>
-    <li>Rửa tay, tách sống–chín và bảo quản thức ăn đúng cách trong những ngày ẩm nóng.</li>
-  </ul>
-  <h2>Khi bị bệnh</h2>
-  <p>Nếu sốt kéo dài, khó thở, lơ mơ, mất nước hoặc triệu chứng nặng nhanh, cần khám. Vitamin hoặc kháng sinh không tự dùng để phòng cảm cúm.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Mỗi đợt chuyển mùa sáng nắng gắt – chiều mưa lạnh, chị Phương (35 tuổi) và hai con nhỏ thường hay rát họng, sổ mũi và ăn kém ngon. Thấy quảng cáo trên mạng, chị định mua nhiều loại viên vitamin C liều cao, siro “tăng đề kháng cấp tốc” và thậm chí giữ sẵn vỉ kháng sinh trong nhà để uống phòng khi vừa hơi hắt hơi. Thực tế, không có một “siêu thực phẩm” hay viên uống thần kỳ nào chặn đứng được virus giao mùa; nền tảng bảo vệ vững nhất lại là giữ ổn định bữa ăn đủ chất, uống đủ nước, ngủ đủ giấc, vệ sinh tay và bảo quản thức ăn đúng cách.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Không cần săn tìm “món tăng đề kháng đặc biệt” — hãy giữ đều <strong>bữa ăn đa dạng đủ rau quả, đạm, tinh bột</strong>, uống nước hợp lý và ngủ đủ giấc theo giờ ổn định.</li>
+        <li>Thời tiết giao mùa ẩm nóng làm thực phẩm dễ ôi thiu và mầm bệnh hô hấp – tiêu hóa dễ lây lan; cần chú trọng <strong>rửa tay bằng xà phòng, tách sống – chín</strong> và ăn chín uống sôi.</li>
+        <li><strong>Không tự ý dùng kháng sinh hay vitamin liều cao để “phòng cảm cúm”</strong>; đi khám ngay khi sốt cao kéo dài, khó thở, lơ mơ hoặc có dấu hiệu mất nước.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao cơ thể dễ mệt và hay ốm vặt trong giai đoạn giao mùa?</h2>
+    <p>Sự thay đổi đột ngột về nhiệt độ và độ ẩm khiến niêm mạc đường hô hấp dễ khô kích ứng, tạo điều kiện cho virus cảm cúm và các tác nhân đường hô hấp lưu hành mạnh hơn. Đồng thời, thời tiết thất thường dễ làm xáo trộn giấc ngủ (thiếu ngủ làm suy giảm đáp ứng miễn dịch tự nhiên theo CDC) và giảm cảm giác khát trong ngày trở lạnh, khiến nhiều người uống quá ít nước. Bên cạnh đó, những ngày nồm ẩm hoặc nóng ẩm xen kẽ làm vi khuẩn, nấm mốc phát triển nhanh trên thực phẩm bảo quản không đúng cách.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và thói quen cần hạn chế khi chuyển mùa</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món ấm dễ tiêu, giàu đạm và kẽm – sắt hỗ trợ hệ miễn dịch hoạt động bình thường như <a href="/mon-an/chao-ga">cháo gà</a> hành gừng, <a href="/mon-an/pho-ga">phở gà</a> ít béo, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ và trái cây giàu vitamin C, A tự nhiên như <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/buoi">bưởi</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/cai-xanh">cải xanh</a>, <a href="/thuc-pham/rau-ngot">rau ngót</a>; <a href="/thuc-pham/sua-chua">sữa chua</a> không đường và nước ấm/nước lọc sạch.</li>
+      <li><strong>Cần hạn chế:</strong> Tự uống vitamin C, kẽm hoặc thực phẩm chức năng liều cao kéo dài khi không thiếu (dễ gây kích ứng dạ dày, sỏi thận hoặc tương tác thuốc); tự mua kháng sinh uống khi chỉ bị cảm virus thông thường (không có tác dụng với virus và gây kháng kháng sinh); bỏ bữa do bận hoặc chán ăn; dùng đồ ăn bày lâu trong thời tiết ẩm ướt hoặc uống quá nhiều nước đá lạnh, <a href="/thuc-pham/tra-sua">trà sữa</a>, rượu bia.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần gợi ý và 4 nguyên tắc chăm sóc thực tế khi giao mùa</h2>
+    <ul>
+      <li><strong>Đủ rau quả và đạm mỗi ngày:</strong> Người lớn nên duy trì ít nhất <strong>300–400 g rau củ</strong> và <strong>1–2 phần trái cây tươi</strong> (khoảng 150–200 g, như 1 quả cam hoặc nửa quả ổi) cùng 2–3 bữa có đạm chất lượng (80–100 g thịt/cá/trứng/đậu phụ mỗi bữa) để cung cấp đầy đủ nguyên liệu cho tế bào miễn dịch.</li>
+      <li><strong>Uống nước đều cả ngày trời mát:</strong> Đừng chỉ uống khi nóng bức; giữ tổng lượng dịch khoảng <strong>1,5–2 lít/ngày</strong> ở người lớn khỏe mạnh (nước lọc ấm, canh, sữa, trà loãng không đường), theo dõi màu nước tiểu vàng nhạt; người suy tim hoặc bệnh thận vẫn tuân theo giới hạn dịch của bác sĩ.</li>
+      <li><strong>Khi đang hơi rát họng, mệt nhẹ:</strong> Ưu tiên chia bữa nhỏ mềm ấm dễ nuốt (cháo, súp, bún, sữa chua mát vừa), uống từng ngụm nước ấm đều để giữ ẩm niêm mạc họng và nghỉ ngơi đủ 7–8 giờ mỗi đêm.</li>
+      <li><strong>Phòng lây nhiễm chủ động:</strong> Rửa tay thường xuyên trước khi nấu ăn và trước bữa ăn; tiêm vắc-xin cúm mùa định kỳ theo khuyến cáo của bác sĩ (đặc biệt cho trẻ nhỏ, người cao tuổi, phụ nữ mang thai và người bệnh mạn tính).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ấm bụng, giàu vi chất cho cả nhà dịp giao mùa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Điểm hỗ trợ sức khỏe giao mùa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 bát <a href="/mon-an/chao-ga">cháo gà</a> nóng thêm hành lá, gừng sợi mỏng hoặc 1 tô phở gà ít béo</td>
+            <td>Ấm bụng, dễ tiêu, bổ sung dịch và đạm từ đầu ngày</td>
+          </tr>
+          <tr>
+            <td>Phụ sáng</td>
+            <td>1 quả cam tươi hoặc 1/2 quả ổi cắt miếng</td>
+            <td>Cung cấp vitamin C tự nhiên cùng chất xơ, an toàn hơn viên liều cao</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1 bát cơm vừa, 90 g cá thu kho gừng nhạt, rau cải xanh luộc chấm ít nước mắm gừng</td>
+            <td>Đủ omega-3, đạm và chất chống oxy hóa từ rau xanh</td>
+          </tr>
+          <tr>
+            <td>Phụ chiều</td>
+            <td>1 hũ sữa chua không đường + 1/2 quả <a href="/thuc-pham/chuoi">chuối</a> chín hoặc đu đủ</td>
+            <td>Hỗ trợ tiêu hóa và bổ sung năng lượng nhẹ nhàng</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td>1 bát cơm vừa, 100 g thịt bò nạc xào <a href="/thuc-pham/ca-chua">cà chua</a> ít dầu, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a></td>
+            <td>Giàu sắt, kẽm, beta-carotene và dễ chịu trước giờ ngủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể ước tính lượng nước hằng ngày tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>, rà nhanh chất lượng bữa ăn bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và xem thêm <a href="/kien-thuc-dinh-duong/ngu-ngon-an-uong-va-lich-sinh-hoat">Ăn uống và lịch sinh hoạt để ngủ tốt hơn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cho nhóm nguy cơ cao và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Trẻ nhỏ dưới 5 tuổi, người cao tuổi trên 65 tuổi, phụ nữ mang thai và người có bệnh nền hô hấp – tim mạch – đái tháo đường – suy giảm miễn dịch dễ diễn tiến nặng hơn khi nhiễm cúm hoặc virus đường hô hấp lúc giao mùa; cần theo dõi sát triệu chứng và đi khám sớm hơn thay vì tự điều trị kéo dài tại nhà.</li>
+      <li>Nếu đang dùng thuốc điều trị bệnh mạn tính, luôn duy trì đúng đơn bác sĩ và hỏi dược sĩ trước khi dùng thêm bất kỳ thuốc cảm hạ sốt hay thực phẩm bổ sung nào để tránh trùng hoạt chất hoặc tương tác thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Sốt cao trên 39°C khó hạ hoặc sốt kéo dài quá 48–72 giờ; khó thở, thở nhanh rút lõm lồng ngực, tím môi hoặc đau tức ngực; lơ mơ, li bì, co giật; nôn ói nhiều không uống được nước hoặc có dấu hiệu mất nước (khô môi, tiểu rất ít, trẻ khóc không có nước mắt); hoặc triệu chứng đột ngột nặng lên sau khi tưởng đã đỡ.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Dehydration &amp; Common cold), CDC (About Sleep &amp; Preventing Seasonal Flu), World Health Organization (WHO — Healthy diet &amp; Influenza) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

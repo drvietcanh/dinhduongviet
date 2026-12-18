@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['di-cho-cho-gia-dinh-o-cho-truyen-thong'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["di-cho-cho-gia-dinh-o-cho-truyen-thong"];
+if (!art) throw new Error("Article not found: di-cho-cho-gia-dinh-o-cho-truyen-thong");
 ---
 
-<ArticleLayout article={article}>
-<p>Đi chợ truyền thống giúp mua lượng nhỏ và thực phẩm theo mùa, nhưng cần chú ý vệ sinh, nhiệt độ và tách sống–chín.</p>
-  <h2>Checklist nhanh</h2>
-  <ul>
-    <li>Chọn rau quả nguyên vẹn, cá thịt không có mùi lạ; hỏi nguồn gốc khi mua đồ chế biến.</li>
-    <li>Mang túi riêng cho thịt cá sống; mua đồ đông lạnh sau cùng và đưa về nhà sớm.</li>
-    <li>Lập danh sách theo số người ăn để tránh mua quá nhiều rồi bảo quản kéo dài.</li>
-  </ul>
-  <h2>Về nhà</h2>
-  <p>Rửa tay, làm sạch bề mặt và cất thực phẩm đúng ngăn. Không rửa thịt sống bắn nước quanh bếp; nấu chín kỹ và dùng dụng cụ riêng cho món chín.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Cuối tuần nào cô Bình (52 tuổi) cũng đi chợ truyền thống gần nhà vì thích mua rau tươi theo mùa và mua lượng vừa đủ cho ba người ăn. Tuy nhiên, cô thường bỏ chung túi thịt heo sống, cá tươi với túi rau sống và hộp chả lụa trong cùng một giỏ đi chợ, đi vòng quanh gần một tiếng dưới nắng rồi mới về nhà, sau đó xả vòi nước thật mạnh rửa thịt gà ngay cạnh rổ rau sống đang ngâm trên bồn rửa. Đi chợ truyền thống có ưu điểm lớn về độ tươi và chi phí, nhưng cần chú ý kỹ <strong>chọn thực phẩm an toàn, tách sống – chín ngay từ giỏ đi chợ và xử lý vệ sinh khi về bếp</strong> để phòng nhiễm khuẩn chéo.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Lập <strong>danh sách mua theo số người ăn</strong> để mua vừa đủ, ưu tiên rau quả tươi theo mùa và thịt cá còn độ đàn hồi, không mùi lạ.</li>
+        <li><strong>Tách riêng túi cho thịt cá sống và đồ chín/rau ăn sống</strong> ngay tại chợ; mua thịt cá tươi hoặc đồ đông lạnh <strong>sau cùng</strong> và đưa về tủ lạnh càng sớm càng tốt.</li>
+        <li>Khi về bếp: rửa tay sạch, cất thực phẩm đúng ngăn, <strong>không rửa thịt gia cầm sống bắn nước tung tóe quanh bồn rửa</strong> và dùng dao thớt riêng cho đồ sống – đồ chín.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nguy cơ nhiễm khuẩn chéo thường bắt đầu ngay từ giỏ đi chợ và bồn rửa?</h2>
+    <p>Theo CDC và WHO (5 chìa khóa để thực phẩm an toàn), thịt, gia cầm và hải sản sống có thể mang vi khuẩn gây bệnh đường ruột như <em>Salmonella</em>, <em>Campylobacter</em> hoặc <em>E. coli</em>. Nếu nước rỉ từ túi thịt sống thấm sang rau ăn sống, trái cây hay đồ chín (giò chả, đậu phụ) trong giỏ chợ, hoặc khi rửa thịt gà sống dưới vòi nước mạnh làm giọt bắn chứa vi khuẩn văng xa tới 50–80 cm quanh mặt bếp và bát đũa, mầm bệnh sẽ đi thẳng vào bữa ăn dù bạn đã nấu thịt rất chín.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên chọn mua và dấu hiệu thực phẩm cần tránh tại chợ</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Rau củ theo mùa lá tươi, nguyên vẹn, không dập úng (<a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/cai-thia">cải thìa</a>, <a href="/thuc-pham/cai-xanh">cải xanh</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>); thịt tươi (<a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/uc-ga">ức gà</a>) có màu hồng đỏ tự nhiên, bề mặt khô ráo, ấn vào có độ đàn hồi và không có mùi hôi lạ; cá tươi (<a href="/thuc-pham/ca-ro-phi">cá rô phi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>) mắt trong, mang đỏ tươi, vảy bám chắc; <a href="/thuc-pham/tom-tuoi">tôm tươi</a> vỏ sáng cứng đầu dính chặt thân; <a href="/thuc-pham/trung-ga">trứng gà</a> vỏ sạch không nứt; <a href="/thuc-pham/dau-phu">đậu phụ</a> màu trắng ngà tự nhiên, mềm thơm mùi đậu và trái cây tươi (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/du-du">đu đủ</a>).</li>
+      <li><strong>Cần hạn chế / tránh mua:</strong> Thịt cá có bề mặt nhớt, màu tái xám hoặc đỏ rực bất thường, có mùi ôi hoặc mùi hóa chất lạ; đồ chế biến sẵn (như <a href="/thuc-pham/cha-lua">chả lụa</a>, nem chua, dưa muối, gỏi trộn sẵn) bày trần không che chắn gần ruồi nhặng, không rõ ngày làm hoặc có độ giòn dai bất thường; ngũ cốc, <a href="/thuc-pham/dau-phong">đậu phộng</a>, hạt khô bị ẩm mốc (nguy cơ độc tố aflatoxin); rau quả bị dập nát nhiều.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Checklist 3 chặng đi chợ – vận chuyển – sơ chế và định lượng mua vừa đủ</h2>
+    <ul>
+      <li><strong>Chặng 1 — Lập danh sách vừa đủ cho 2–3 ngày:</strong> Ước lượng theo số người ăn (ví dụ gia đình 4 người lớn cho 2 ngày cần khoảng 1–1,2 kg thịt/cá/đậu phụ/trứng kết hợp và 2–2,5 kg rau củ quả) để thực phẩm luôn tươi mới, không phải trữ quá lâu.</li>
+      <li><strong>Chặng 2 — Thứ tự mua và tách túi tại chợ:</strong> Đi chợ sớm khi thực phẩm tươi và trời còn mát. Mua đồ khô, gạo, rau củ quả trước; <strong>mua thịt cá sống, đậu phụ và đồ đông lạnh sau cùng</strong>. Mang sẵn 2 túi/ngăn riêng biệt: một túi dành riêng cho thịt cá sống (bọc kín chống rỉ nước), một túi cho rau quả và đồ chín; đưa về nhà cất lạnh trong vòng <strong>1–2 giờ</strong> (nhanh hơn khi trời nắng nóng).</li>
+      <li><strong>Chặng 3 — Xử lý an toàn khi về bếp:</strong> Rửa tay bằng xà phòng trước và sau khi chạm đồ sống. Với thịt gia cầm sống, không xối vòi nước mạnh làm bắn nước quanh bếp — có thể thấm khô bằng khăn giấy sạch hoặc rửa nhẹ trong chậu riêng rồi vệ sinh kỹ bồn rửa bằng xà phòng ngay sau đó. Chia thịt cá sống theo từng bữa cho vào hộp kín để ngăn dưới/ngăn đông; rửa rau củ sạch dưới vòi nước chảy rồi để ráo; luôn dùng dao thớt riêng cho đồ chín và nấu chín kỹ thịt, cá, trứng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý giỏ đi chợ 2 ngày tươi gọn, an toàn cho gia đình 4 người</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nhóm thực phẩm</th>
+            <th>Số lượng gợi ý (2 ngày)</th>
+            <th>Cách bảo quản khi về nhà</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Đạm động vật tươi</td>
+            <td>500 g cá thu/cá basa + 400 g thịt heo nạc/ức gà + 6 quả trứng gà</td>
+            <td>Bọc hộp kín để ngăn dưới cùng (hoặc chia phần cấp đông nếu ăn ngày thứ 2)</td>
+          </tr>
+          <tr>
+            <td>Đạm thực vật</td>
+            <td>3–4 bìa đậu phụ tươi (hoặc 200 g đậu xanh hạt)</td>
+            <td>Đậu phụ ngâm nước sạch đậy kín trong ngăn mát, ăn sớm trong 24–48 giờ</td>
+          </tr>
+          <tr>
+            <td>Rau củ theo mùa</td>
+            <td>1 bó rau muống + 1 bó cải thìa + 1 củ cà rốt + 400 g bí đỏ + dưa leo, cà chua</td>
+            <td>Nhặt bỏ lá úa, để ráo khô trong ngăn rau; ưu tiên ăn rau lá ngày đầu</td>
+          </tr>
+          <tr>
+            <td>Trái cây tươi</td>
+            <td>1 nải chuối nhỏ + 4 quả cam hoặc 2 quả ổi</td>
+            <td>Rửa sạch dưới vòi nước trước khi cắt ăn</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể tạo danh sách mua gọn theo khẩu phần tại <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a>, xem thêm cách tối ưu chi phí ở <a href="/kien-thuc-dinh-duong/mua-thuc-pham-lanh-manh-tiet-kiem">Ăn lành mạnh tiết kiệm</a> và hướng dẫn giữ món ăn tại <a href="/kien-thuc-dinh-duong/bao-quan-thuc-an-thua-dung-cach">Bảo quản thức ăn thừa đúng cách</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý riêng cho hộ gia đình có nhóm nguy cơ cao và dấu hiệu cần đi khám</h2>
+    <ul>
+      <li>Nếu trong nhà có <strong>phụ nữ mang thai, trẻ dưới 5 tuổi, người cao tuổi hoặc người suy giảm miễn dịch</strong>, hãy tránh mua các món ăn sống tái (gỏi cá, nem chua, tiết canh, thịt nguội bày lâu ngoài chợ) và ưu tiên tự nấu chín kỹ tại nhà.</li>
+      <li>Gia đình có người mắc bệnh thận, đái tháo đường, tăng huyết áp hoặc dị ứng thực phẩm cần kiểm tra kỹ nguyên liệu theo danh sách được bác sĩ/chuyên gia dinh dưỡng hướng dẫn trước khi đi chợ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Đau bụng dữ dội, buồn nôn, nôn ói liên tục hoặc tiêu chảy nhiều lần sau khi ăn thực phẩm mới mua; sốt cao trên 38,5°C, đi ngoài phân có máu hoặc dấu hiệu mất nước (khô miệng, tiểu rất ít, chóng mặt, lờ đờ); hoặc sưng môi lưỡi, nổi mề đay lan nhanh, khó thở nghi phản ứng dị ứng nặng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (Food Safety: Prevent Food Poisoning &amp; Four Steps to Food Safety), NHS (Food safety &amp; How to wash and prepare food safely), WHO (Five Keys to Safer Food Manual) và Cục An toàn Thực phẩm — Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

@@ -1,20 +1,92 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['chuan-bi-bua-an-cho-ca-tuan-nguoi-ban-ron'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["chuan-bi-bua-an-cho-ca-tuan-nguoi-ban-ron"];
+if (!art) throw new Error("Article not found: chuan-bi-bua-an-cho-ca-tuan-nguoi-ban-ron");
 ---
 
-<ArticleLayout article={article}>
-<p>Chuẩn bị bữa ăn không có nghĩa là nấu một món cho cả tuần. Cách an toàn hơn là lập khung món, sơ chế nguyên liệu và thay đổi cách kết hợp để gia đình vẫn có bữa đa dạng.</p>
-  <h2>Danh sách mua sắm 15 phút</h2>
-  <ul>
-    <li>Chọn 2–3 nguồn đạm (cá, trứng, thịt nạc, đậu phụ), 3–4 loại rau và một nhóm tinh bột quen thuộc.</li>
-    <li>Ưu tiên thực phẩm tươi, đọc nhãn natri/đường với đồ đóng gói và tính khẩu phần cho số người thực tế.</li>
-    <li>Dự phòng món nhanh ít chế biến như trứng, cá hộp ít muối hoặc rau đông lạnh khi lịch thay đổi.</li>
-  </ul>
-  <h2>Sơ chế và bảo quản</h2>
-  <p>Rửa tay, tách thực phẩm sống–chín, làm nguội món vừa nấu nhanh rồi bảo quản trong hộp nông, có nhãn ngày. Chia phần để chỉ hâm lượng sẽ ăn; nếu có mùi, màu hoặc kết cấu bất thường thì bỏ, không nếm thử để kiểm tra.</p>
-  <h2>Giữ bữa ăn cân đối</h2>
-  <p>Mỗi bữa chính nên có rau, một nguồn đạm và phần tinh bột phù hợp. Người bệnh thận, đái tháo đường, suy tim hoặc trẻ nhỏ cần điều chỉnh nguyên liệu và khẩu phần theo hướng dẫn riêng, không áp dụng thực đơn gia đình một cách máy móc.</p>
-  <p class="mt-6 text-sm text-slate-600">Meal prep chỉ là công cụ tổ chức; an toàn thực phẩm và nhu cầu từng thành viên luôn được ưu tiên.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Linh (32 tuổi, nhân viên văn phòng có hai con nhỏ) từng thử nấu một nồi lớn thịt kho và canh cho cả tuần vào chiều Chủ nhật để tiết kiệm thời gian. Đến thứ Tư, cả nhà ngán không muốn ăn, rau luộc để lâu bị nhớt phải bỏ đi, vừa tốn tiền vừa lo mất vệ sinh. Chuẩn bị bữa ăn cho cả tuần (meal prep) thực ra không phải là ăn lặp một món từ thứ Hai đến thứ Sáu, mà là lập khung thực đơn gọn, sơ chế thông minh và bảo quản đúng nguyên tắc an toàn thực phẩm.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Chuẩn bị bữa ăn hiệu quả nhất là <strong>lập khung 3–4 ngày/lần</strong> (sơ chế nguyên liệu, chia phần đạm sống và nấu sẵn 1–2 món nền) thay vì nấu chín toàn bộ cho cả 7 ngày.</li>
+        <li>Tuân thủ nguyên tắc an toàn thực phẩm: <strong>tách sống – chín</strong>, làm nguội món vừa nấu trong vòng 2 giờ, bảo quản ngăn mát dưới <strong>4–5°C</strong> trong hộp nông có dán nhãn ngày và dùng hết món chín trong <strong>2–3 ngày</strong>.</li>
+        <li>Mỗi bữa chính vẫn nên đủ 3 nhóm: rau củ, nguồn đạm và tinh bột vừa phần; cá thể hóa khẩu phần riêng cho trẻ nhỏ hoặc người có bệnh nền.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Nguyên tắc tổ chức bữa ăn cả tuần gọn, đa dạng và an toàn</h2>
+    <p>Khi nấu sẵn toàn bộ thực đơn cho cả 7 ngày, nguy cơ vi khuẩn phát triển trong ngăn mát tăng cao sau ngày thứ 3–4, đồng thời hương vị và lượng vitamin nhạy nhiệt (như vitamin C trong rau xanh) cũng giảm đáng kể. Thay vào đó, mô hình <strong>sơ chế theo khối (component prep)</strong> gồm: chuẩn bị trước 2–3 nguồn đạm, rửa ráo rau củ cứng trước và giữ rau lá tươi để nấu nhanh trong 5–10 phút giúp bữa ăn luôn tươi mới, giảm lãng phí và giữ an toàn tiêu hóa cho cả gia đình.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế khi chuẩn bị bữa tuần</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Nguồn đạm dễ chia phần và biến tấu nhiều món như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/ca-basa">cá basa</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> và <a href="/thuc-pham/dau-phu">đậu phụ</a>; rau củ giữ tươi tốt 3–5 ngày như <a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a>; tinh bột quen thuộc như <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>; cùng nhóm dự phòng nhanh như rau đông lạnh và cá hộp ít muối.</li>
+      <li><strong>Cần hạn chế:</strong> Mua quá nhiều rau lá dễ dập úa (xà lách, rau cải non) cho cả 7 ngày một lúc; rã đông thịt cá rồi lại cấp đông lần hai; nấu sẵn quá nhiều món kho mặn đậm nhiều <a href="/thuc-pham/nuoc-mam">nước mắm</a> hoặc chiên ngập dầu để kéo dài hạn dùng khiến lượng natri và chất béo tăng cao.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Quy trình 15 phút mua sắm và sơ chế bảo quản đúng chuẩn</h2>
+    <ul>
+      <li><strong>Lập danh sách mua sắm 15 phút:</strong> Tính theo số người và số bữa ăn thực tế tại nhà; chọn 2–3 loại đạm, 3–4 loại rau (gồm 2 rau lá ăn đầu tuần + 2 củ quả ăn cuối tuần) và 1–2 loại trái cây như <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>. Đọc nhãn natri và đường khi mua đồ đóng gói.</li>
+      <li><strong>Sơ chế và chia hộp theo khẩu phần:</strong> Rửa tay sạch trước và sau khi chạm thịt sống; dùng thớt và dao riêng cho đồ sống và đồ chín. Chia thịt cá sống theo từng bữa (khoảng <strong>80–100 g đạm/người lớn/bữa</strong>) rồi cấp đông phẳng để rã đông nhanh trong ngăn mát từ tối hôm trước.</li>
+      <li><strong>Làm nguội và hâm lại:</strong> Món đã nấu chín cần chia sang hộp nông để nguội nhanh và cho vào tủ lạnh trong vòng <strong>2 giờ</strong> (hoặc 1 giờ khi trời nóng trên 32°C), dán nhãn ngày nấu. Chỉ lấy đúng phần sẽ ăn để hâm nóng đều đến bốc hơi; nếu thấy mùi lạ, nhớt hoặc đổi màu, phải bỏ ngay và không nếm thử.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý khung chuẩn bị thực đơn 3 ngày đầu tuần gọn nhẹ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Bữa trưa / Hộp cơm</th>
+            <th>Bữa tối nấu nhanh 15 phút</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thứ Hai</td>
+            <td><a href="/thuc-pham/com-trang">Cơm trắng</a> + <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt (nấu sẵn tối Chủ nhật) + rau cải luộc</td>
+            <td>Cơm vừa phần + trứng chiên ít dầu với cà chua + <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a></td>
+          </tr>
+          <tr>
+            <td>Thứ Ba</td>
+            <td>Cơm + ức gà áp chảo (ướp sẵn ngăn mát) + <a href="/thuc-pham/ca-rot">cà rốt</a>, đậu cove hấp</td>
+            <td>Cơm + <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> + <a href="/mon-an/rau-muong-xao-toi">rau muống xào tỏi</a> ít dầu</td>
+          </tr>
+          <tr>
+            <td>Thứ Tư</td>
+            <td>Cơm gạo lứt + thịt heo nạc rim tiêu nhạt + dưa leo, cà chua cắt sẵn</td>
+            <td>Bún tươi ăn cùng cá basa nấu <a href="/mon-an/canh-chua-ca">canh chua cá</a> (rau củ cắt sẵn tối trước)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể lên khung nhanh bằng công cụ <a href="/cong-cu/lap-thuc-don-tuan">Lập thực đơn tuần</a>, tạo danh sách gọn với <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a> và xem thêm chi tiết bảo quản tại <a href="/kien-thuc-dinh-duong/bao-quan-thuc-an-thua-dung-cach">Thức ăn thừa: làm nguội, bảo quản và hâm lại an toàn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lưu ý cá thể hóa và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Meal prep là công cụ tổ chức bữa ăn, không áp dụng một khuôn cứng cho mọi thành viên: người bệnh thận mạn, đái tháo đường, suy tim, tăng huyết áp, phụ nữ mang thai hoặc trẻ nhỏ cần điều chỉnh loại nguyên liệu, độ mặn và khẩu phần tinh bột/đạm theo tư vấn riêng của bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+      <li>Trẻ dưới 5 tuổi, người cao tuổi, phụ nữ mang thai và người suy giảm miễn dịch nên ưu tiên món nấu mới trong ngày và hạn chế ăn món chín để quá 24–48 giờ.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Đau bụng quặn dữ dội, nôn ói liên tục không uống được nước, tiêu chảy nhiều lần kèm sốt cao trên 38,5°C, đi ngoài phân có máu hoặc dấu hiệu mất nước (khô miệng, tiểu rất ít, chóng mặt, lờ đờ) nghi ngộ độc thực phẩm sau khi ăn đồ bảo quản sẵn.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Healthier Families recipes), CDC (Food Safety: Prevent Food Poisoning), WHO (Five Keys to Safer Food Manual) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

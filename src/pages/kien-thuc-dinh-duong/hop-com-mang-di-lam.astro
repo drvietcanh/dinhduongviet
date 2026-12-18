@@ -1,17 +1,98 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['hop-com-mang-di-lam'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["hop-com-mang-di-lam"];
+if (!art) throw new Error("Article not found: hop-com-mang-di-lam");
 ---
 
-<ArticleLayout article={article}>
-<p>Một hộp cơm dễ duy trì thường chỉ cần ba phần: rau, nguồn đạm và tinh bột vừa khẩu phần. Món quen thuộc như cá kho ít mặn, trứng, đậu phụ, rau luộc và cơm đều có thể ghép linh hoạt.</p>
-  <h2>Chuẩn bị an toàn</h2>
-  <ul>
-    <li>Nấu chín kỹ, cho vào hộp sạch; làm nguội nhanh và giữ lạnh nếu chưa ăn ngay.</li>
-    <li>Mang riêng nước chấm/sốt, dùng hộp kín và hâm nóng đều trước khi ăn.</li>
-    <li>Không giữ lại món có mùi, màu hoặc kết cấu bất thường; người bệnh nên ưu tiên món ít muối, ít đường theo kế hoạch riêng.</li>
-  </ul>
-  <h2>Điều chỉnh theo bệnh nền</h2>
-  <p>Người đái tháo đường cần cân đối lượng tinh bột; người bệnh thận, tim hoặc tăng huyết áp có thể cần giới hạn natri, kali hay dịch. Không áp dụng một hộp cơm cho mọi người.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Vy (30 tuổi, làm kế toán) muốn mang cơm trưa đi làm để đỡ tốn tiền và bớt dầu mỡ quán ăn, nhưng mới thử vài hôm đã gặp trục trặc: sáng nấu vội đậy nắp hộp khi cơm canh còn nóng hổi, đến công ty không bỏ tủ lạnh mà để luôn trên bàn làm việc đến 12 giờ. Kết quả là rau bị úa vàng có mùi nồng, có hôm ăn xong còn bị đau bụng râm ran buổi chiều. Hộp cơm mang đi làm thực ra rất dễ duy trì nếu nắm đúng bố cục 3 phần và nguyên tắc nhiệt độ an toàn thực phẩm.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Cấu trúc hộp cơm cân bằng dễ duy trì gồm 3 phần: <strong>1/2 hộp rau củ + 1/4 hộp đạm nạc + 1/4 hộp tinh bột</strong> vừa khẩu phần.</li>
+        <li>Nấu chín kỹ, <strong>để nguội bớt mới đậy kín</strong> (không để ở nhiệt độ phòng quá 2 giờ; quá 1 giờ nếu trời trên 32°C), giữ lạnh tại công ty hoặc dùng túi giữ nhiệt kèm đá gel và hâm nóng đều trước khi ăn.</li>
+        <li><strong>Để riêng nước chấm/nước sốt</strong> và điều chỉnh riêng cho người có bệnh nền (đái tháo đường, tăng huyết áp, bệnh thận, tim mạch).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao hộp cơm mang đi làm cần đặc biệt chú ý nhiệt độ và tỷ lệ nhóm chất?</h2>
+    <p>Theo hướng dẫn an toàn thực phẩm của CDC và NHS, vùng nhiệt độ từ <strong>4°C đến 60°C</strong> là “vùng nguy hiểm” khiến vi khuẩn gây ngộ độc (như <em>Bacillus cereus</em> trong cơm chín để ấm kéo dài hay <em>Staphylococcus aureus</em>) nhân lên rất nhanh. Khi đậy kín hộp cơm đang bốc khói, hơi nước ngưng tụ vừa làm món ăn nhanh thiu vừa khiến rau xanh nhũn đổi màu. Về mặt dinh dưỡng, hộp cơm quá nhiều cơm trắng và thịt kho mặn nhưng thiếu rau dễ gây tăng nhanh đường huyết rồi buồn ngủ nặng đầu vào đầu giờ chiều.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế cho hộp cơm văn phòng</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món đạm chịu hâm nóng tốt và ít khô như <a href="/mon-an/ca-nuc-kho">cá nục kho</a> nhạt, <a href="/mon-an/ca-kho-to">cá kho tộ</a> ít muối, <a href="/mon-an/thit-kho-trung">thịt kho trứng</a> cắt nhỏ, <a href="/mon-an/com-ga-uc-ga">ức gà áp chảo</a>, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> cuộn/luộc; rau củ giữ kết cấu tốt khi hâm như <a href="/thuc-pham/ca-rot">cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/bap-cai">bắp cải</a>, <a href="/thuc-pham/cai-thia">cải thìa</a> luộc chín tới hoặc <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/ca-chua">cà chua</a> bi để ngăn riêng ăn tươi; tinh bột từ <a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> hoặc <a href="/thuc-pham/khoai-lang">khoai lang</a> hấp.</li>
+      <li><strong>Cần hạn chế:</strong> Rau lá xanh để qua đêm rồi hâm đi hâm lại nhiều lần (dễ úa nát và giảm chất lượng); món chiên rán ngập dầu (nguội bị ỉu và nhiều chất béo bão hòa); món trộn sốt mayonnaise, nộm/gỏi có nước mắm trộn sẵn từ sáng (dễ chảy nước và nhanh lên men chua); các món quá mặn nhiều <a href="/thuc-pham/nuoc-mam">nước mắm</a> hoặc dùng <a href="/thuc-pham/xuc-xich">xúc xích</a>, <a href="/thuc-pham/cha-lua">chả lụa</a> thay đạm tươi mỗi ngày.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng chuẩn 1 hộp cơm và 4 bước bảo quản an toàn</h2>
+    <ul>
+      <li><strong>Định lượng thực tế cho người lớn làm văn phòng:</strong> Khoảng <strong>1 bát cơm vừa</strong> (120–150 g cơm chín), <strong>80–100 g đạm</strong> (1 lòng bàn tay thịt/cá hoặc 2 trứng/150 g đậu phụ) và <strong>150–200 g rau củ</strong> (ưu tiên để ngăn riêng để không lẫn nước mặn từ món kho).</li>
+      <li><strong>Chọn hộp an toàn:</strong> Dùng hộp thủy tinh chịu nhiệt hoặc nhựa không chứa BPA có ký hiệu an toàn với lò vi sóng, nắp gioăng kín; chuẩn bị 1 hũ nhỏ đựng riêng nước chấm/sốt nếu cần.</li>
+      <li><strong>Bảo quản lạnh và hâm nóng:</strong> Nếu nấu từ tối hôm trước, làm nguội nhanh rồi cất ngăn mát tủ lạnh ngay; sáng mang đi trong túi giữ nhiệt (kèm túi đá gel nếu quãng đường xa trên 45 phút) và cất vào tủ lạnh văn phòng ngay khi đến nơi. Nếu không có tủ lạnh và lò vi sóng, hãy dùng <strong>cặp lồng giữ nhiệt</strong> nấu thật nóng buổi sáng (tráng nước sôi ruột cặp lồng trước khi múc) để giữ thức ăn luôn trên 60°C đến giờ ăn.</li>
+      <li><strong>Kiểm tra trước khi ăn:</strong> Hâm nóng đều cho đến khi thức ăn bốc hơi nóng ở giữa; tuyệt đối bỏ ngay nếu thấy có mùi chua, nhớt, bọt khí hoặc kết cấu lạ, không nếm thử.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý 4 công thức hộp cơm mang đi làm nhanh gọn trong tuần</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Tinh bột &amp; Đạm chính</th>
+            <th>Rau củ &amp; Tráng miệng gọn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Thứ Hai</td>
+            <td>1 bát <a href="/thuc-pham/com-trang">cơm trắng</a> + 90 g cá nục kho nhạt gừng tiêu</td>
+            <td>Cải thìa luộc chín tới (để ráo) + 1 quả <a href="/thuc-pham/chuoi">chuối</a></td>
+          </tr>
+          <tr>
+            <td>Thứ Ba</td>
+            <td>1 bát <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> + 90 g ức gà áp chảo lá chanh</td>
+            <td>Bắp cải, cà rốt luộc + 1/2 quả <a href="/thuc-pham/oi">ổi</a></td>
+          </tr>
+          <tr>
+            <td>Thứ Tư</td>
+            <td>1 bát cơm vừa + 100 g đậu phụ sốt cà chua thịt băm</td>
+            <td>Dưa leo, cà chua bi để hộp riêng + 1 hũ <a href="/thuc-pham/sua-chua">sữa chua</a> không đường</td>
+          </tr>
+          <tr>
+            <td>Thứ Năm</td>
+            <td>1 củ khoai lang hấp + 2 quả trứng gà luộc + 60 g thịt heo nạc luộc</td>
+            <td>Rau muống luộc vắt chanh (để riêng nước chấm) + 1 quả <a href="/thuc-pham/cam">cam</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể cân đối tỷ lệ hộp cơm tại <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>, kiểm tra nhanh tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và xem thêm <a href="/kien-thuc-dinh-duong/chuan-bi-bua-an-cho-ca-tuan-nguoi-ban-ron">Chuẩn bị bữa ăn cho cả tuần</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Điều chỉnh theo bệnh nền và dấu hiệu cần đi khám ngay</h2>
+    <ul>
+      <li>Không áp dụng một mẫu hộp cơm giống hệt nhau cho mọi người: người <strong>đái tháo đường</strong> cần cân đối chính xác khẩu phần tinh bột và theo dõi đường huyết sau ăn; người <strong>bệnh thận mạn, suy tim, tăng huyết áp</strong> có thể cần giới hạn chặt natri, kali, photpho hoặc dịch theo hướng dẫn của bác sĩ và chuyên gia dinh dưỡng.</li>
+      <li>Phụ nữ mang thai và người suy giảm miễn dịch cần đặc biệt tuân thủ quy tắc giữ lạnh – hâm nóng kỹ, tránh mang các món trứng lòng đào, thịt nguội hoặc gỏi trộn sống.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay:</strong> Đau bụng quặn dữ dội, buồn nôn, nôn ói liên tục hoặc tiêu chảy nhiều lần trong vòng vài giờ sau khi ăn hộp cơm mang theo; kèm sốt cao trên 38,5°C, đi ngoài phân có máu hoặc dấu hiệu mất nước (khô miệng, tiểu rất ít, chóng mặt, mệt lả).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> NHS (Eating a balanced diet &amp; Healthier Families recipes), CDC (Food Safety: Prevent Food Poisoning), WHO (Five Keys to Safer Food) và Viện Dinh dưỡng Quốc gia.</p>
+  </section>
 </ArticleLayout>

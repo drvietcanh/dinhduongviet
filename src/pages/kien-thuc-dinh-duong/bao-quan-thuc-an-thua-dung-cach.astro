@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bao-quan-thuc-an-thua-dung-cach'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["bao-quan-thuc-an-thua-dung-cach"];
+if (!art) throw new Error("Article not found: bao-quan-thuc-an-thua-dung-cach");
 ---
 
-<ArticleLayout article={article}>
-<p>Thức ăn thừa an toàn phụ thuộc vào thời gian, nhiệt độ và cách xử lý. Đừng để món đã nấu trên bàn quá lâu rồi mới cho vào tủ lạnh; chia hộp nông giúp nguội nhanh hơn.</p>
-  <h2>Ba bước cơ bản</h2>
-  <ol>
-    <li>Rửa tay, dùng hộp sạch và tách món sống với món chín.</li>
-    <li>Đậy kín, ghi ngày và bảo quản lạnh; chỉ lấy phần cần ăn.</li>
-    <li>Hâm nóng đều trước khi dùng; bỏ món có mùi, màu, bọt hoặc kết cấu bất thường.</li>
-  </ol>
-  <h2>Ai cần thận trọng hơn?</h2>
-  <p>Trẻ nhỏ, người lớn tuổi, phụ nữ mang thai và người suy giảm miễn dịch nên tránh món để lâu hoặc không rõ cách bảo quản. Đau bụng dữ dội, nôn nhiều, tiêu chảy kèm mất nước cần được khám.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Tối hôm trước nhà cô Lan còn dư nửa nồi canh cá và đĩa thịt kho. Cô đậy lồng bàn để trên bàn bếp đến sáng hôm sau mới cất vào tủ lạnh vì nghĩ “đợi nguội hẳn kẻo hại tủ”, rồi trưa lấy cả nồi ra đun sơ ấm lại ăn chung, phần còn dư lại cất tiếp vào tủ cho bữa tối. Đến chiều, cả nhà hai người bị đau bụng quặn và tiêu chảy. Thức ăn thừa hoàn toàn có thể tận dụng an toàn để tiết kiệm, nhưng chỉ khi bạn tuân thủ nghiêm ngặt quy tắc về <strong>thời gian, nhiệt độ làm nguội, chia hộp và hâm nóng</strong>.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Áp dụng <strong>quy tắc 2 giờ (và 1 giờ khi trời nóng trên 32°C)</strong>: không để thức ăn đã nấu ở nhiệt độ phòng quá mốc này; chia vào <strong>hộp nông sạch</strong> để nguội nhanh rồi đậy kín cất tủ lạnh dưới <strong>4–5°C</strong>.</li>
+        <li>Ghi nhãn ngày cất, tách riêng thực phẩm sống – chín và <strong>chỉ lấy đúng phần sẽ ăn</strong> để hâm nóng kỹ đến bốc hơi (≥74°C); dùng hết món chín trong ngăn mát trong vòng <strong>2–3 ngày</strong> (cơm và hải sản tốt nhất trong 24 giờ).</li>
+        <li>Nếu thức ăn có mùi chua, nhớt, bọt khí, mốc hoặc quá hạn — <strong>bỏ ngay, tuyệt đối không nếm thử</strong>; trẻ nhỏ, phụ nữ mang thai, người cao tuổi và người suy giảm miễn dịch cần đặc biệt thận trọng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thức ăn thừa để ngoài bàn hoặc hâm lại nhiều lần dễ gây ngộ độc?</h2>
+    <p>Theo Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (CDC) và Tổ chức Y tế Thế giới (WHO), khoảng nhiệt độ từ <strong>4°C đến 60°C</strong> là “vùng nguy hiểm” nơi nhiều vi khuẩn gây ngộ độc thực phẩm có thể nhân đôi chỉ sau mỗi 20 phút. Đáng lưu ý, một số vi khuẩn (như <em>Bacillus cereus</em> hay gặp ở cơm nguội để qua đêm ở nhiệt độ phòng, hoặc <em>Staphylococcus aureus</em>) tạo ra <strong>độc tố chịu nhiệt</strong> — nghĩa là dù sáng hôm sau bạn có đun sôi lại món ăn, độc tố vẫn không bị phá hủy hoàn toàn và vẫn gây nôn ói, đau bụng dữ dội.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Món nên ưu tiên bảo quản và món không nên để thừa qua ngày</h2>
+    <ul>
+      <li><strong>Món bảo quản tốt hơn (dùng trong 2–3 ngày ở ngăn mát ≤4°C):</strong> Các món kho, hầm, rim chín kỹ như <a href="/mon-an/thit-kho-trung">thịt kho trứng</a>, <a href="/mon-an/ca-nuc-kho">cá nục kho</a>, <a href="/mon-an/ca-kho-to">cá kho tộ</a>, <a href="/mon-an/com-ga-uc-ga">ức gà áp chảo</a>, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>; canh củ nấu chín kỹ (<a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, canh <a href="/thuc-pham/ca-rot">cà rốt</a> khoai tây); <a href="/thuc-pham/khoai-lang">khoai lang</a> hấp nguyên củ.</li>
+      <li><strong>Món nên ăn hết trong bữa hoặc bỏ nếu đã để lâu:</strong> Rau lá xanh luộc/xào để qua đêm (dễ nhũn úa, mất chất và tăng nguy cơ vi khuẩn); nộm/gỏi trộn sống, <a href="/mon-an/goi-cuon">gỏi cuốn</a> đã gói sẵn; trứng lòng đào, hải sản tái sống; <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/mon-an/chao-ga">cháo</a> đã để ngoài bàn quá 2 giờ; bất kỳ món nào đã bị đũa muỗng chung dính nước bọt khuấy nhiều lần và hâm đi hâm lại quá 1 lần.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Ba bước bảo quản chuẩn nhiệt độ và mốc thời gian an toàn từng nhóm món</h2>
+    <ul>
+      <li><strong>Bước 1 — Tách sạch ngay từ đầu:</strong> Rửa tay sạch trước khi chia món. Nếu biết nồi thức ăn nấu dư cho 2 bữa, hãy dùng muỗng sạch múc riêng phần cất đi <em>trước khi</em> cả nhà ăn để hạn chế nhiễm khuẩn chéo từ bàn ăn. Luôn để món chín ở ngăn trên, thực phẩm sống đựng hộp kín ở ngăn dưới tủ lạnh.</li>
+      <li><strong>Bước 2 — Làm nguội nhanh trong hộp nông &amp; ghi ngày:</strong> Chia nồi canh hoặc món kho lớn sang các hộp thủy tinh/nhựa an toàn có đáy nông (cao dưới 5 cm) để thoát nhiệt nhanh, sau đó đậy kín, dán nhãn ngày nấu và cho vào tủ lạnh (≤4°C) trong vòng <strong>2 giờ</strong> (hoặc <strong>1 giờ</strong> khi trời trên 32°C). Nếu chưa ăn trong 2–3 ngày, hãy cấp đông ngay từ ngày đầu.</li>
+      <li><strong>Bước 3 — Hâm nóng đúng phần và chỉ hâm lại 1 lần:</strong> Chỉ múc đúng lượng cần ăn ra bát/nồi nhỏ, đun sôi hẳn món canh/súp hoặc hâm đều trong lò vi sóng (khuấy giữa chừng để không còn điểm nguội bên trong) đến khi bốc hơi nóng hoàn toàn (≥74°C). Không hâm cả nồi rồi lại cất phần dư vào tủ lạnh lần hai.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Bảng tham khảo nhanh thời hạn bảo quản an toàn trong tủ lạnh (≤4°C)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nhóm món ăn đã nấu chín</th>
+            <th>Ngăn mát (≤4°C)</th>
+            <th>Lưu ý xử lý an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cơm chín, cháo, bún đã trụng</td>
+            <td>Tối đa 24 giờ</td>
+            <td>Làm nguội nhanh trong 1 giờ, cất kín; hâm thật nóng 1 lần duy nhất</td>
+          </tr>
+          <tr>
+            <td>Thịt kho, gà áp chảo, đậu phụ sốt</td>
+            <td>2–3 ngày</td>
+            <td>Chia hộp theo bữa, dán nhãn ngày; cấp đông nếu để lâu hơn</td>
+          </tr>
+          <tr>
+            <td>Cá chín, tôm, hải sản đã nấu</td>
+            <td>1–2 ngày</td>
+            <td>Dễ hỏng hơn thịt gia súc; kiểm tra kỹ mùi trước khi hâm</td>
+          </tr>
+          <tr>
+            <td>Canh củ, súp nấu chín kỹ</td>
+            <td>2 ngày</td>
+            <td>Đun sôi bùng trở lại trước khi ăn; tránh để canh rau lá qua đêm</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể giảm thức ăn thừa ngay từ khâu lên kế hoạch tại <a href="/cong-cu/lap-thuc-don-tuan">Lập thực đơn tuần</a>, tính lượng mua vừa đủ bằng <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a> và xem thêm <a href="/kien-thuc-dinh-duong/hop-com-mang-di-lam">Hộp cơm mang đi làm an toàn</a> cùng <a href="/kien-thuc-dinh-duong/di-cho-cho-gia-dinh-o-cho-truyen-thong">Đi chợ truyền thống an toàn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Ai cần đặc biệt thận trọng và dấu hiệu ngộ độc cần đi khám ngay?</h2>
+    <ul>
+      <li><strong>Nhóm nguy cơ cao:</strong> Trẻ dưới 5 tuổi, người cao tuổi trên 65 tuổi, phụ nữ mang thai (nguy cơ nhiễm <em>Listeria</em> nguy hiểm cho thai nhi) và người suy giảm miễn dịch (đang hóa trị, ghép tạng, dùng thuốc ức chế miễn dịch, xơ gan) nên ưu tiên ăn món nấu mới trong ngày và tránh dùng thức ăn thừa để quá 24 giờ hoặc không rõ quy trình bảo quản.</li>
+      <li>Khi nghi ngờ món ăn có vấn đề, nguyên tắc vàng của an toàn thực phẩm là <strong>“nghi ngờ thì bỏ”</strong> — chi phí bỏ một hộp thức ăn nhỏ hơn rất nhiều so với rủi ro nhập viện do ngộ độc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay / cấp cứu:</strong> Đau bụng quặn dữ dội; nôn ói liên tục không giữ được nước uống; tiêu chảy nhiều lần (đặc biệt kèm sốt cao trên 38,5°C hoặc đi ngoài phân có máu); dấu hiệu mất nước (khô miệng, tiểu rất ít, nước tiểu sẫm màu, chóng mặt khi đứng, lờ đờ); hoặc triệu chứng thần kinh hiếm gặp nhưng rất nguy hiểm sau ăn đồ hộp/đồ muối ủ kín (nhìn đôi, sụp mí, nói khó, nuốt khó, yếu cơ — nghi ngộ độc <em>Clostridium botulinum</em> cần cấp cứu ngay lập tức).
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (Food Safety: Prevent Food Poisoning &amp; Leftovers), NHS (Food safety &amp; How to store food and leftovers), WHO (Five Keys to Safer Food Manual) và Cục An toàn Thực phẩm — Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>

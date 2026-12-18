@@ -1,17 +1,97 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-uong-khi-lai-xe-duong-dai'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-uong-khi-lai-xe-duong-dai"];
+if (!art) throw new Error("Article not found: an-uong-khi-lai-xe-duong-dai");
 ---
 
-<ArticleLayout article={article}>
-<p>Lái xe nhiều giờ cần ưu tiên tỉnh táo hơn việc “chống đói” bằng cà phê hoặc nước tăng lực. Một bữa vừa phải, nước và điểm nghỉ an toàn giúp giảm nguy cơ buồn ngủ.</p>
-  <h2>Chuẩn bị trước chuyến đi</h2>
-  <ul>
-    <li>Ngủ đủ trước khi khởi hành; mang nước, trái cây, bánh mì kèm trứng hoặc hạt không muối.</li>
-    <li>Ăn vừa đủ, tránh bữa quá nhiều dầu mỡ khiến buồn ngủ hoặc khó chịu dạ dày.</li>
-    <li>Người bệnh mạn tính mang thuốc trong túi dễ lấy và không lái xe nếu thuốc gây buồn ngủ.</li>
-  </ul>
-  <h2>Không cố lái khi buồn ngủ</h2>
-  <p>Dừng xe ở nơi an toàn, nghỉ hoặc đổi tài xế. Cà phê không thay thế giấc ngủ; nếu ngáp liên tục, mất tập trung hoặc chớp mắt nhiều, không tiếp tục lái.</p>
+<ArticleLayout article={art}>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Dũng (42 tuổi, tài xế xe đường dài) thường tranh thủ chạy xuyên trưa để kịp giờ giao hàng nên hay ăn thật no một đĩa cơm sườn bì chả nhiều mỡ tại trạm dừng chân rồi uống liền hai lon nước tăng lực cùng một ly cà phê đặc để chống buồn ngủ. Chưa đầy một tiếng sau khi lên cao tốc, anh bắt đầu thấy nặng bụng, mí mắt trĩu xuống, tim đập hồi hộp và phải mở kính tạt nước lên mặt để cố chạy tiếp. Khi lái xe nhiều giờ, ăn quá no nhiều dầu mỡ và lạm dụng caffeine thực tế không giúp bạn tỉnh táo bền vững — mà ngược lại làm tăng nguy cơ ngủ gật nguy hiểm trên đường.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>Ngủ đủ trước chuyến đi</strong> và ăn bữa vừa phải, ít dầu mỡ, cân bằng đạm – tinh bột – rau để tránh buồn ngủ sau ăn; chuẩn bị sẵn nước lọc và bữa phụ gọn trên xe.</li>
+        <li><strong>Cà phê và nước tăng lực không thay thế được giấc ngủ:</strong> dừng nghỉ an toàn mỗi <strong>2 giờ</strong> hoặc 150–200 km; nếu ngáp liên tục, mí mắt nặng hoặc mất tập trung, phải tấp vào trạm dừng ngủ ngắn 15–20 phút hoặc đổi tài xế.</li>
+        <li><strong>Tuyệt đối không sử dụng rượu bia</strong> trước và trong khi lái xe; người có bệnh mạn tính mang thuốc ở chỗ dễ lấy và không lái xe khi dùng thuốc gây buồn ngủ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao bữa ăn quá no, nhiều dầu mỡ hoặc nhiều đường dễ gây buồn ngủ khi lái xe?</h2>
+    <p>Một bữa ăn quá lớn giàu tinh bột tinh chế, đường và chất béo bão hòa (như cơm chiên ngập dầu, đồ ăn nhanh, nước ngọt) khiến đường huyết tăng nhanh rồi giảm đột ngột, đồng thời thúc đẩy đáp ứng phó giao cảm và hoạt động tiêu hóa kéo dài, gây cảm giác trì trệ, buồn ngủ rõ rệt. Trong khi đó, lạm dụng nước tăng lực và cà phê liều cao tuy tạo tỉnh táo giả tạm thời nhưng nhanh chóng gây hồi hộp, run tay, tiểu nhiều, đau dạ dày và cơn “sụp năng lượng” nặng hơn sau đó (CDC, NHS).</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và cần hạn chế trên hành trình đường dài</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Món ăn vừa bụng, giàu đạm và chất xơ giúp giải phóng năng lượng đều như <a href="/thuc-pham/banh-mi">bánh mì</a> kẹp <a href="/thuc-pham/trung-ga">trứng gà</a> luộc/ốp ít dầu và <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/mon-an/pho-ga">phở gà</a> ít béo, cơm phần vừa đủ có cá hấp/kho nhạt hoặc thịt luộc và rau xanh; bữa phụ sạch không cần hâm như 1 nắm nhỏ <a href="/thuc-pham/hat-dieu">hạt điều</a> hoặc <a href="/thuc-pham/dau-phong">đậu phộng</a> rang không muối, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/tao">táo</a>, <a href="/thuc-pham/oi">ổi</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a> luộc; nước lọc sạch (có thể dùng 1 ly nhỏ <a href="/thuc-pham/ca-phe-den">cà phê đen</a> hoặc <a href="/thuc-pham/tra-xanh">trà xanh</a> không đường vừa phải ở nửa đầu ngày nếu quen dùng).</li>
+      <li><strong>Cần hạn chế:</strong> <a href="/thuc-pham/bia">Bia</a> và <a href="/thuc-pham/ruou">rượu</a> (tuyệt đối 0% khi lái xe); nước tăng lực, <a href="/thuc-pham/tra-sua">trà sữa</a>, nước ngọt nhiều đường; bữa ăn quá no, nhiều thịt mỡ, đồ chiên rán hoặc quá cay nóng gây đầy bụng, ợ chua khi ngồi lâu; thực phẩm dễ ôi thiu để nhiều giờ trên xe nóng mà không có túi giữ lạnh; ăn uống trực tiếp bằng một tay trong lúc đang cầm lái.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần gọn gàng, nhịp dừng nghỉ và an toàn thuốc men trên xe</h2>
+    <ul>
+      <li><strong>Ăn vừa đủ (7–8 phần no):</strong> Tại trạm dừng chân, chọn khoảng <strong>1 bát cơm vừa</strong>, <strong>80–100 g đạm nạc</strong> và 1 đĩa rau luộc/canh rau thay vì ăn dồn 2–3 bát cơm cùng món chiên béo. Chỉ ăn uống khi xe đã dừng đỗ hoàn toàn an toàn.</li>
+      <li><strong>Nhịp nước và dừng nghỉ mỗi 2 giờ:</strong> Uống từng ngụm nước lọc nhỏ đều đặn (100–150 ml mỗi giờ) để giữ tỉnh táo mà không gây buồn tiểu gấp; cứ sau mỗi <strong>2 giờ lái xe</strong> nên dừng tại trạm nghỉ 10–15 phút để đi lại, vươn vai, hít thở không khí thoáng và rửa mặt.</li>
+      <li><strong>Chuẩn bị cho người có bệnh mạn tính:</strong> Mang theo thuốc hằng ngày trong túi xách tay ở khoang lái (tránh để cốp sau nắng nóng). Người mắc đái tháo đường dùng insulin hoặc sulfonylurea cần kiểm tra đường huyết trước khi cầm lái và luôn để sẵn viên đường glucose/nước trái cây nhỏ trong tầm tay phòng hạ đường huyết. Kiểm tra kỹ nhãn thuốc cảm, dị ứng, giảm đau, huyết áp hoặc an thần — tuyệt đối không lái xe nếu thuốc có cảnh báo gây buồn ngủ hoặc chóng mặt.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý lịch ăn uống và dừng nghỉ cho hành trình lái xe 8–10 giờ</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chặng</th>
+            <th>Gợi ý ăn uống &amp; nghỉ ngơi</th>
+            <th>Mục tiêu an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trước khởi hành (06:00)</td>
+            <td>Ngủ đủ 7–8 giờ đêm trước; ăn sáng gọn (<a href="/mon-an/pho-ga">phở gà</a> ít béo hoặc bánh mì trứng + rau) + 250 ml nước lọc</td>
+            <td>Khởi đầu tỉnh táo, không nặng dạ dày</td>
+          </tr>
+          <tr>
+            <td>Trạm nghỉ 1 (08:30)</td>
+            <td>Đi bộ giãn cơ 10 phút; ăn 1 quả táo/ổi hoặc 1 nắm nhỏ (20 g) hạt không muối + nước lọc</td>
+            <td>Giữ đường huyết ổn định, giảm mỏi cổ vai gáy</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (11:30 – 12:30)</td>
+            <td>Cơm phần vừa (1 bát cơm, 90 g cá/thịt nạc kho nhạt, rau luộc, canh rau); chợp mắt an toàn 15–20 phút sau ăn</td>
+            <td>Tránh cơn buồn ngủ đầu giờ chiều (khung 13–15 giờ)</td>
+          </tr>
+          <tr>
+            <td>Trạm nghỉ 2 (15:00)</td>
+            <td>Xuống xe vận động 10 phút; 1 hũ <a href="/thuc-pham/sua-chua">sữa chua</a> hoặc 1 quả chuối + nước lọc</td>
+            <td>Nạp năng lượng sạch thay vì nước tăng lực</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Bạn có thể kiểm tra xem thuốc đang dùng có tương tác hay gây buồn ngủ không tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>, ước lượng lượng nước tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và đọc thêm <a href="/kien-thuc-dinh-duong/ngu-ngon-an-uong-va-lich-sinh-hoat">Ăn uống và lịch sinh hoạt để ngủ tốt hơn</a>.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Không cố lái khi buồn ngủ và dấu hiệu cần dừng khẩn cấp / đi khám</h2>
+    <ul>
+      <li>Các mẹo như mở nhạc thật to, mở cửa kính đón gió hay uống thêm cà phê chỉ có tác dụng rất ngắn (15–30 phút) và không xóa được cơn ngủ gật vi giấc (microsleep) kéo dài vài giây đủ gây tai nạn nghiêm trọng.</li>
+      <li>Nếu bạn thường xuyên buồn ngủ ban ngày dù đã ngủ đủ giờ, hãy đi khám sớm để tầm soát hội chứng ngưng thở khi ngủ do tắc nghẽn hoặc tác dụng phụ của thuốc.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Khi nào phải dừng xe ngay lập tức (và tìm trợ giúp y tế nếu cần):</strong> Ngáp liên tục, mí mắt nặng, chớp mắt lâu, không nhớ vài km vừa đi qua hoặc xe có dấu hiệu chệch làn (phải tấp vào điểm dừng an toàn nghỉ hoặc đổi lái ngay); hoặc xuất hiện triệu chứng cấp cứu trên đường như đau tức ngực, khó thở, chóng mặt quay cuồng, mờ mắt, tê yếu tay chân, run vã mồ hôi nghi hạ đường huyết nặng.
+    </div>
+    <p><em>Tài liệu tham khảo chuyên môn:</em> CDC (About Sleep &amp; Drowsy Driving Prevention), NHS (Eating a balanced diet &amp; Sleepiness when driving), World Health Organization (WHO — Road Safety &amp; Fatigue) và Bộ Y tế Việt Nam.</p>
+  </section>
 </ArticleLayout>
