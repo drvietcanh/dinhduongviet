@@ -1,17 +1,106 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-tre-thanh-thieu-nien-choi-the-thao'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["dinh-duong-tre-thanh-thieu-nien-choi-the-thao"];
+if (!article) throw new Error("Article not found: dinh-duong-tre-thanh-thieu-nien-choi-the-thao");
 ---
 
 <ArticleLayout article={article}>
-<p>Trẻ chơi thể thao cần đủ năng lượng cho tăng trưởng, học tập và vận động. Phần lớn trẻ không cần bột đạm hay sản phẩm tăng cơ nếu ăn đa dạng và ngủ đủ.</p>
-  <h2>Khung bữa đơn giản</h2>
-  <ul>
-    <li>Trước tập: bữa nhỏ quen thuộc có tinh bột và đạm, tránh thử món lạ sát giờ vận động.</li>
-    <li>Trong tập: ưu tiên nước; buổi kéo dài, nóng hoặc thi đấu liên tục cần kế hoạch do người lớn/chuyên gia hướng dẫn.</li>
-    <li>Sau tập: ăn lại bữa cân bằng có cơm, khoai, bún hoặc bánh mì cùng trứng, cá, thịt, sữa hoặc đậu phụ.</li>
-    <li>Không dùng nước tăng lực, thuốc giảm cân hoặc chất kích thích để cải thiện thành tích.</li>
-  </ul>
-  <p>Sụt cân nhanh, chóng mặt, ngất, đau ngực, mệt kéo dài hoặc rối loạn kinh nguyệt cần được khám.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Bé Huy (13 tuổi) tập bóng đá và bơi 4 buổi/tuần ngay sau giờ tan học. Vì lịch học thêm dày, có hôm Huy chỉ uống vội chai nước tăng lực đóng lon trước khi ra sân, còn bố mẹ thấy con gầy nên định mua bột whey protein người lớn và thực phẩm chức năng “tăng chiều cao – tăng cơ” cho con uống. Thực tế, theo <strong>Học viện Nhi khoa Hoa Kỳ (AAP / HealthyChildren.org)</strong>, trẻ em và thanh thiếu niên chơi thể thao có nhu cầu đặc biệt cho cả tăng trưởng chiều cao lẫn vận động — thức ăn thật, đủ bữa và ngủ đủ mới là nền tảng an toàn nhất.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Trẻ và thanh thiếu niên chơi thể thao cần đủ năng lượng cho <strong>3 mục tiêu cùng lúc: tăng trưởng – học tập – tập luyện</strong>; tuyệt đối không áp dụng chế độ ăn kiêng cắt giảm năng lượng khắc nghiệt.</li>
+        <li><strong>Phần lớn trẻ không cần bột đạm (whey) hay sản phẩm tăng cơ</strong> vì khẩu phần đa dạng có cơm, thịt, cá, trứng, sữa và đậu đã đáp ứng tốt nhu cầu đạm.</li>
+        <li><strong>Không cho trẻ dùng nước tăng lực, caffeine liều cao hay chất kích thích thể thao</strong>; ưu tiên nước lọc là nguồn bù dịch chính và theo dõi sát các dấu hiệu quá tải hoặc rối loạn tăng trưởng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Nhu cầu dinh dưỡng đặc thù của trẻ và thanh thiếu niên chơi thể thao</h2>
+    <p>Khác với người lớn, cơ thể trẻ từ 8–18 tuổi đang trong giai đoạn phát triển xương mạnh mẽ (tích lũy phần lớn khối xương đỉnh của cả cuộc đời) và hoàn thiện hệ nội tiết. Theo <strong>AAP</strong> và <strong>Viện Dinh dưỡng Quốc gia</strong>, khi trẻ tham gia thể thao đều đặn, <strong>carbohydrate</strong> là nguồn nhiên liệu số một giúp trẻ duy trì tập trung học tập và sức bền trên sân, còn <strong>đạm, canxi, vitamin D và sắt</strong> đóng vai trò xây dựng xương, cơ và hồng cầu.</p>
+    <p>Nếu trẻ ăn thiếu năng lượng kéo dài do lịch học – lịch tập quá sát hoặc chịu áp lực ép cân ở một số môn (võ thuật, thể dục dụng cụ, chạy bền), trẻ có thể chậm tăng chiều cao, dễ chấn thương xương, dậy thì muộn hoặc rối loạn kinh nguyệt ở trẻ gái.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và sản phẩm cần tránh cho trẻ chơi thể thao</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Tinh bột dễ tiêu trước tập như <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/banh-mi">bánh mì</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, xôi nhỏ; nguồn đạm đa dạng sau tập gồm <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/ca-thu">cá</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>; nhóm giàu canxi như <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; trái cây giàu vitamin C (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>) để tăng hấp thu sắt; nước lọc mát.</li>
+      <li><strong>Cần tránh và hạn chế:</strong> <strong>Nước tăng lực</strong> (AAP khuyến cáo trẻ em và thanh thiếu niên không nên dùng vì caffeine và chất kích thích gây hồi hộp, mất ngủ, tăng huyết áp); bột đạm, creatine hoặc viên “tăng cơ/đốt mỡ” không có chỉ định y khoa (nguy cơ tạp chất và quá tải thận); đồ uống có ga nhiều đường; thử món lạ nhiều dầu mỡ ngay trước giờ thi đấu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khung định lượng và thời điểm ăn quanh buổi tập cho trẻ</h2>
+    <ul>
+      <li><strong>Trước tập 1–2 giờ:</strong> Một bữa phụ quen thuộc chứa tinh bột + ít đạm (ví dụ 1 ổ bánh mì trứng nhỏ, hoặc 1 quả chuối + 1 hộp sữa tươi 180 ml) để tránh tụt đường huyết cuối buổi học.</li>
+      <li><strong>Trong buổi tập:</strong> Nhắc trẻ uống nước định kỳ mỗi 15–20 phút vì cảm giác khát ở trẻ thường đến muộn (khoảng 100–200 ml/lần tùy tuổi và thời tiết). Chỉ cân nhắc dung dịch điện giải phù hợp khi trẻ thi đấu liên tục trên 60 phút dưới trời nắng nóng ra nhiều mồ hôi.</li>
+      <li><strong>Sau tập (trong 1–2 giờ):</strong> Bữa cơm gia đình đầy đủ tinh bột, 1 phần đạm (70–120 g thịt/cá/trứng/đậu tùy độ tuổi), rau xanh và 1 phần sữa/sữa chua. Cha mẹ có thể tra cứu thêm tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a>, <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>.</li>
+      <li><strong>Vi chất trọng tâm tuổi dậy thì:</strong> Cần chú trọng <strong>canxi</strong> (~1.000–1.300 mg/ngày từ 2–3 phần sữa/chế phẩm và thực phẩm giàu canxi), <strong>sắt</strong> (đặc biệt ở bé gái đã có kinh nguyệt) và ngủ đủ 8–10 giờ mỗi đêm.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cho học sinh 12–15 tuổi tập thể thao buổi chiều</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Mục tiêu dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (06:30)</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> hoặc bánh mì trứng thịt + 1 ly sữa tươi 200 ml</td>
+            <td>Đủ năng lượng, đạm, sắt và canxi cho buổi học sáng</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (11:30)</td>
+            <td>1,5–2 bát cơm, 100 g cá/thịt nạc kho, rau xanh, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, 1 quả cam</td>
+            <td>Tích lũy glycogen và vi chất cho buổi chiều</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ trước tập (15:45)</td>
+            <td>1 quả chuối + 1 hộp sữa chua hoặc 1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> nhỏ + nước lọc</td>
+            <td>Nạp tinh bột dễ tiêu ngay sau giờ tan trường</td>
+          </tr>
+          <tr>
+            <td>Bữa tối sau tập (18:45)</td>
+            <td>1,5–2 bát cơm, 100 g ức gà/thịt bò xào rau củ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, canh rau ngót</td>
+            <td>Phục hồi cơ bắp, tăng trưởng chiều cao và tái tạo sức bền</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Không tự ý dùng thuốc bổ hay chất tăng thành tích:</strong> Trẻ có bệnh nền (hen suyễn gắng sức, bệnh tim bẩm sinh, đái tháo đường týp 1, thiếu máu) cần được bác sĩ khám sàng lọc thể lực và lập kế hoạch ăn uống – mang thuốc dự phòng riêng trước khi tham gia thể thao cường độ cao.
+    </div>
+    <ul>
+      <li><strong>Dừng tập và đưa trẻ đi khám ngay</strong> nếu trẻ có biểu hiện đau ngực, khó thở khò khè bất thường, chóng mặt hoặc ngất khi vận động, mệt lả quá mức, chuột rút nặng hay dấu hiệu say nóng.</li>
+      <li><strong>Khám nhi khoa/dinh dưỡng sớm</strong> nếu trẻ sụt cân nhanh, đứng cân/chậm tăng chiều cao kéo dài, da niêm nhợt (nghi thiếu máu), đau xương kéo dài khi chạy nhảy, rối loạn kinh nguyệt ở trẻ gái, hoặc có biểu hiện ám ảnh cân nặng và giấu việc ăn uống.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American Academy of Pediatrics / HealthyChildren.org — Performance-Enhancing Substances &amp; Sports Nutrition for Young Athletes.</li>
+      <li>American Academy of Pediatrics / HealthyChildren.org — Carbohydrates for Energy &amp; Hydration in Active Youth.</li>
+      <li>Viện Dinh dưỡng Quốc gia Việt Nam — Nhu cầu dinh dưỡng khuyến nghị cho trẻ em và thanh thiếu niên Việt Nam.</li>
+    </ul>
+  </section>
 </ArticleLayout>

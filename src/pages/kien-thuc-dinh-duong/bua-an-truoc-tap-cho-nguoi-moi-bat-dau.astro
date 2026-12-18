@@ -1,7 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-an-truoc-tap-cho-nguoi-moi-bat-dau'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["bua-an-truoc-tap-cho-nguoi-moi-bat-dau"];
+if (!article) throw new Error("Article not found: bua-an-truoc-tap-cho-nguoi-moi-bat-dau");
 ---
+
 <ArticleLayout article={article}>
-<p>Bữa trước tập phụ thuộc thời gian, cường độ và khả năng tiêu hóa; không cần sản phẩm đắt tiền.</p><ul><li>Trước tập vài giờ có thể dùng bữa quen thuộc gồm tinh bột, đạm vừa phải và ít chất béo.</li><li>Nếu chỉ còn ít thời gian, chọn món nhỏ dễ tiêu như chuối, bánh mì hoặc sữa chua nếu dung nạp.</li><li>Uống theo khát và điều kiện môi trường; tránh thử món mới ngay trước buổi tập quan trọng.</li></ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Hoàng (30 tuổi) mới đăng ký chạy bộ sáng lúc 6 giờ và tập tạ nhẹ lúc 17 giờ 30. Hôm thì anh ăn vội một tô bún bò nhiều giò heo trước khi tập 20 phút nên chạy được 5 phút đã xóc hông, buồn nôn; hôm khác anh nhịn hoàn toàn từ bữa trưa đến tối nên bước vào phòng tập tay chân bủn rủn, chóng mặt. Chọn đúng loại món ăn và khoảng cách thời gian trước buổi tập sẽ giúp người mới bắt đầu tập thoải mái, nhẹ bụng và duy trì hứng thú lâu dài mà không cần bất kỳ sản phẩm năng lượng đắt tiền nào.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Nguyên tắc vàng của bữa trước tập là <strong>tỷ lệ nghịch với thời gian còn lại</strong>: càng sát giờ tập, khẩu phần càng nhỏ, ưu tiên tinh bột dễ tiêu và càng ít chất béo, ít chất xơ cứng.</li>
+        <li>Nếu tập sáng sớm dưới 45 phút cường độ nhẹ, bạn có thể uống nước lọc và ăn một phần rất nhỏ (như nửa–1 quả chuối) nếu thấy đói; nếu tập chiều sau bữa trưa 4–5 giờ, một bữa nhẹ 30–60 phút trước tập giúp tránh tụt sức.</li>
+        <li><strong>Không thử món lạ, đồ ăn quá cay, sữa nhiều béo hoặc thực phẩm bổ sung kích thích ngay trước buổi tập quan trọng</strong>; ưu tiên món quen thuộc mà bụng bạn dung nạp tốt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thời gian tiêu hóa quyết định cảm giác dễ chịu khi tập?</h2>
+    <p>Theo <strong>ACSM</strong> và <strong>Academy of Nutrition and Dietetics</strong>, khi bạn bắt đầu vận động, máu được ưu tiên điều phối về cơ xương đang hoạt động và làm giảm tưới máu tạm thời tại dạ dày – ruột. Tinh bột đơn giản hoặc tinh bột ít xơ rỗng dạ dày nhanh nhất (khoảng 30–60 phút), trong khi đạm cần 2–3 giờ và chất béo đậm đặc hay bữa ăn quá nhiều chất xơ có thể nằm lại trong dạ dày 3–4 giờ.</p>
+    <p>Vì thế, nếu ăn nhiều dầu mỡ sát giờ tập, bạn rất dễ bị nặng bụng, ợ chua hoặc đau quặn bụng. Ngược lại, một lượng nhỏ carbohydrate đúng lúc giúp ổn định đường huyết, tăng khả năng tập trung và giảm cảm giác kiệt sức ở người mới.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và món cần hạn chế trước khi tập</h2>
+    <ul>
+      <li><strong>Nên ưu tiên (dễ tiêu, quen thuộc):</strong> <a href="/thuc-pham/chuoi">Chuối</a> chín, 1–2 lát <a href="/thuc-pham/banh-mi">bánh mì</a> trắng/nguyên cám, 1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> nhỏ luộc, 1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường (nếu dung nạp lactose tốt), 1 chén nhỏ <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/mon-an/chao-ga">cháo gà</a> loãng khi còn trên 2 giờ trước tập; kèm nước lọc mát.</li>
+      <li><strong>Nên hạn chế sát giờ tập (dưới 2 giờ):</strong> Đồ chiên ngập dầu (quẩy, xôi chiên, gà rán), thịt ba chỉ nhiều mỡ, phô mai béo đặc; món quá cay, nhiều hành tỏi sống gây trào ngược; lượng lớn rau sống, đậu nguyên hạt nhiều xơ dễ sinh hơi đầy bụng; nước ngọt có ga, trà sữa đặc và rượu bia.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần và mốc thời gian ăn trước tập dễ áp dụng</h2>
+    <ul>
+      <li><strong>Trước tập 2–3 giờ (bữa chính đầy đủ):</strong> Khoảng 1 bát cơm/phở/bún + 80–100 gram đạm nạc (<a href="/thuc-pham/uc-ga">ức gà</a>, cá, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>) + ít rau chín, chế biến ít dầu mỡ.</li>
+      <li><strong>Trước tập 30–60 phút (bữa nhẹ nhanh):</strong> Khoảng <strong>15–30 gram carbohydrate</strong> dễ tiêu (1 quả chuối vừa, hoặc 1 lát bánh mì mỏng + ít mật ong, hoặc 100 g khoai lang luộc) kèm 150–250 ml nước lọc.</li>
+      <li><strong>Bù nước khởi động:</strong> Uống rải rác 300–450 ml nước trong 2 giờ trước tập, không uống một lúc nửa lít ngay sát phút khởi động để tránh xóc bụng. Bạn có thể ước tính nhu cầu dịch và năng lượng tại <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>, <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a> và xem thêm <a href="/kien-thuc-dinh-duong/bua-an-truoc-sau-tap-nguoi-moi">Bữa ăn trước và sau tập cho người mới</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý chọn bữa trước tập theo khung giờ trong ngày</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ tập</th>
+            <th>Thời điểm ăn</th>
+            <th>Gợi ý món ăn Việt dễ tiêu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tập sáng sớm (06:00)</td>
+            <td>05:20–05:30 (30 phút trước)</td>
+            <td>Nửa hoặc 1 quả chuối chín + 150–200 ml nước lọc (sau đó ăn sáng đầy đủ sau tập)</td>
+          </tr>
+          <tr>
+            <td>Tập giữa sáng (09:00)</td>
+            <td>07:00 (2 giờ trước)</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> bỏ da ít béo, hoặc bánh mì trứng ốp la ít dầu</td>
+          </tr>
+          <tr>
+            <td>Tập chiều tan làm (17:30)</td>
+            <td>16:30 (60 phút trước)</td>
+            <td>1 củ khoai lang nhỏ luộc, hoặc 1 hộp sữa chua ít đường + nửa quả chuối</td>
+          </tr>
+          <tr>
+            <td>Tập tối nhẹ nhàng (19:30)</td>
+            <td>17:30–18:00 (1,5–2 giờ trước)</td>
+            <td>1 bát cơm nhỏ, 80 g ức gà/cá hấp, canh rau nhẹ (tránh ăn quá no sát giờ)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Lưu ý người có bệnh nền:</strong> Người đái tháo đường (đặc biệt đang dùng insulin hoặc sulfonylurea) cần kiểm tra đường huyết trước tập và hỏi bác sĩ ngưỡng an toàn cần ăn thêm tinh bột; người bị trào ngược dạ dày thực quản (GERD) nên nới rộng khoảng cách ăn – tập lên tối thiểu 2–3 giờ với bữa chính.
+    </div>
+    <ul>
+      <li><strong>Dừng tập và đi khám ngay</strong> nếu trong hoặc ngay sau tập xuất hiện đau tức ngực, khó thở bất thường, choáng váng ngất xỉu, run tay vã mồ hôi lú lẫn nghi hạ đường huyết, hoặc đau bụng dữ dội – nôn ói liên tục.</li>
+      <li>Nếu thường xuyên buồn nôn, trào ngược hoặc tiêu chảy mỗi khi tập dù đã điều chỉnh thời điểm ăn, hãy trao đổi với bác sĩ tiêu hóa hoặc chuyên gia dinh dưỡng thể thao để đánh giá nguyên nhân.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM), Academy of Nutrition and Dietetics &amp; Dietitians of Canada — Nutrition and Athletic Performance Position Stand.</li>
+      <li>NHS (National Health Service) — Eating and Drinking for Exercise.</li>
+      <li>American Diabetes Association (ADA) — Blood Glucose and Exercise Safety Guidelines.</li>
+    </ul>
+  </section>
 </ArticleLayout>

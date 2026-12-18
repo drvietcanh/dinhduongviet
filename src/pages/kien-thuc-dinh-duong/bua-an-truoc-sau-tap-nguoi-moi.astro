@@ -1,13 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['bua-an-truoc-sau-tap-nguoi-moi'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["bua-an-truoc-sau-tap-nguoi-moi"];
+if (!article) throw new Error("Article not found: bua-an-truoc-sau-tap-nguoi-moi");
 ---
 
 <ArticleLayout article={article}>
-<p>Người mới tập thường không cần bột hay gel năng lượng. Một bữa ăn quen thuộc, nước và phục hồi đủ giấc thường quan trọng hơn sản phẩm bổ sung.</p>
-  <h2>Trước buổi tập</h2>
-  <p>Nếu đói, ăn nhẹ như chuối, bánh mì, sữa chua hoặc trứng trước một khoảng thời gian phù hợp; tránh tập ngay sau bữa rất no.</p>
-  <h2>Sau buổi tập</h2>
-  <p>Ăn lại bữa bình thường có đạm, rau và tinh bột; uống nước theo mồ hôi và thời tiết. Người bệnh tim, thận, đái tháo đường hoặc đang dùng thuốc nên hỏi chuyên môn trước khi tăng cường độ.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Linh (34 tuổi) mới bắt đầu đi bộ nhanh và tập gym 3 buổi/tuần sau giờ làm. Nghe đồng nghiệp truyền tai rằng “tập xong phải uống ngay một bình whey trong vòng 30 phút kẻo mất cơ, còn trước tập phải nhịn hoàn toàn mới đốt mỡ”, chị mua liền hộp bột đạm đắt tiền rồi để bụng đói meo đi tập lúc 18 giờ. Kết quả là mới chạy 15 phút chị đã choáng váng, tập kém hiệu quả và về nhà lại đói ăn bù rất nhiều. Với người mới tập thể dục mức nhẹ đến trung bình, bữa ăn Việt quen thuộc và uống đủ nước quan trọng hơn nhiều so với thực phẩm bổ sung.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người mới tập 30–60 phút cường độ nhẹ–vừa <strong>không cần bột đạm, gel năng lượng hay thức uống tăng lực</strong> nếu tổng khẩu phần trong ngày đã cân đối.</li>
+        <li><strong>Trước tập:</strong> Nên có một nguồn tinh bột dễ tiêu (như chuối, bánh mì, khoai lang) cách giờ tập 30–90 phút nếu bạn đang đói; tránh tập ngay sau bữa ăn quá no nhiều dầu mỡ.</li>
+        <li><strong>Sau tập:</strong> Uống bù nước và ăn lại bữa cơm bình thường có đủ <strong>đạm, tinh bột và rau xanh</strong> trong vòng 1–2 giờ là đủ để phục hồi năng lượng và cơ bắp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao thời điểm và cấu trúc bữa ăn quanh buổi tập quan trọng với người mới?</h2>
+    <p>Khi mới làm quen với vận động, cơ bắp sử dụng nguồn năng lượng chính từ <strong>glycogen</strong> (dự trữ từ tinh bột) và cần <strong>đạm (protein)</strong> để sửa chữa các sợi cơ nhỏ bị mỏi sau tập. Theo <strong>WHO</strong>, <strong>NHS</strong> và <strong>ACSM</strong>, yếu tố quyết định hiệu quả sức khỏe lâu dài là tổng chất lượng khẩu phần cả ngày, giấc ngủ và sự duy trì đều đặn, không phải “cửa sổ đồng hóa 30 phút” khắt khe như quảng cáo.</p>
+    <p>Nếu bạn ăn một bữa quá lớn nhiều mỡ ngay sát giờ tập, máu sẽ tập trung về đường tiêu hóa gây nặng bụng, buồn nôn hoặc trào ngược. Ngược lại, nhịn đói quá lâu trước buổi tập chiều tối dễ làm hụt sức, chóng mặt và tăng nguy cơ ăn quá mức sau đó.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên chọn và nhóm cần hạn chế quanh giờ tập</h2>
+    <ul>
+      <li><strong>Nên ưu tiên trước tập (nhẹ bụng, dễ tiêu):</strong> 1 quả <a href="/thuc-pham/chuoi">chuối</a> chín, 1–2 lát <a href="/thuc-pham/banh-mi">bánh mì</a>, 1 củ <a href="/thuc-pham/khoai-lang">khoai lang</a> nhỏ luộc hoặc 1 hộp <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường nếu bụng dung nạp tốt.</li>
+      <li><strong>Nên ưu tiên sau tập (đủ đạm – tinh bột – rau):</strong> Bữa cơm Việt quen thuộc với <a href="/thuc-pham/com-trang">cơm trắng</a> hoặc <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, món đạm nạc như <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/ca-thu">cá</a>, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> hoặc <a href="/thuc-pham/dau-phu">đậu phụ</a>, kèm canh rau và nước lọc.</li>
+      <li><strong>Nên hạn chế sát giờ tập:</strong> Món chiên rán ngập dầu, đồ ăn quá cay nóng, nhiều tỏi hành gây ợ hơi, đồ uống có ga, nước tăng lực nhiều caffeine hoặc đường, và rượu bia sau tập vì làm chậm phục hồi cơ và tăng mất nước.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần và mốc thời gian thực hành cho người mới tập</h2>
+    <ul>
+      <li><strong>Nếu ăn bữa chính trước tập:</strong> Nên cách giờ tập khoảng <strong>2–3 giờ</strong> (ví dụ bữa trưa đầy đủ rồi tập lúc 17 giờ có thể chỉ cần thêm bữa nhẹ).</li>
+      <li><strong>Nếu ăn bữa nhẹ trước tập (30–60 phút):</strong> Chọn khoảng <strong>15–30 gram carbohydrate</strong> dễ tiêu (1 quả chuối vừa hoặc 1 lát bánh mì mỏng) kèm 150–250 ml nước lọc.</li>
+      <li><strong>Bữa phục hồi sau tập:</strong> Đặt mục tiêu khoảng <strong>20–30 gram đạm</strong> trong bữa chính tiếp theo (tương đương ~100 g ức gà/cá/thịt nạc, hoặc 2 quả trứng + 1 miếng đậu phụ) cùng 1 bát cơm và rau xanh. Bạn có thể ước tính mức năng lượng tiêu hao bằng <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>, <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a>.</li>
+      <li><strong>Bù nước:</strong> Với buổi tập dưới 60 phút trong phòng mát, nước lọc là lựa chọn tối ưu; uống từng ngụm nhỏ theo cảm giác khát và lượng mồ hôi (thường thêm khoảng 300–500 ml quanh buổi tập).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cho người mới tập buổi chiều (17:30–18:30)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Thời điểm</th>
+            <th>Món ăn gợi ý</th>
+            <th>Vai trò dinh dưỡng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng (07:00)</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> bỏ da nhiều rau giá, hoặc bánh mì trứng + dưa leo</td>
+            <td>Khởi động chuyển hóa và dự trữ năng lượng nền</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa (12:00)</td>
+            <td>1–1,5 bát cơm, 100 g <a href="/mon-an/ca-kho-to">cá kho</a> nhạt hoặc thịt luộc, rau luộc, canh rau</td>
+            <td>Đủ tinh bột, đạm và vi chất cho nửa ngày làm việc</td>
+          </tr>
+          <tr>
+            <td>Trước tập (16:30)</td>
+            <td>1 quả chuối chín hoặc 1 củ khoai lang nhỏ + 200 ml nước lọc</td>
+            <td>Nạp tinh bột nhanh, nhẹ bụng, tránh choáng khi tập</td>
+          </tr>
+          <tr>
+            <td>Sau tập / Bữa tối (19:00)</td>
+            <td>1 bát cơm, 100 g ức gà áp chảo hoặc <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, canh rau ngót, 1 quả cam</td>
+            <td>Phục hồi cơ bắp, bù dịch và vitamin mà không cần bột bổ sung</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Cá thể hóa theo bệnh nền:</strong> Người có bệnh tim mạch, tăng huyết áp chưa ổn định, bệnh thận mạn, đái tháo đường đang dùng insulin/thuốc hạ đường huyết, hoặc đang dùng thuốc chẹn beta nên hỏi bác sĩ trước khi bắt đầu chương trình tập mới và cách điều chỉnh bữa ăn quanh buổi tập. Xem thêm <a href="/kien-thuc-dinh-duong/tap-luyen-khi-co-benh-man-tinh">Tập luyện khi có bệnh mạn tính</a>.
+    </div>
+    <ul>
+      <li><strong>Dừng tập và đi khám ngay</strong> nếu xuất hiện đau tức ngực, lan lên cổ/vai/tay, khó thở bất thường so với mức gắng sức, chóng mặt muốn ngất, tim đập loạn nhịp kéo dài, hoặc run tay vã mồ hôi nghi hạ đường huyết.</li>
+      <li>Không tự ý sử dụng thực phẩm bổ sung “đốt mỡ”, pre-workout không rõ nguồn gốc hay thuốc tăng cơ bán trôi nổi; tăng dần cường độ tập 10–15% mỗi tuần để tránh chấn thương.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>World Health Organization (WHO) — Guidelines on Physical Activity and Sedentary Behaviour.</li>
+      <li>NHS (National Health Service) — Eating a Balanced Diet &amp; Exercise Nutrition Advice.</li>
+      <li>American College of Sports Medicine (ACSM) — Nutrition and Athletic Performance Position Stand.</li>
+    </ul>
+  </section>
 </ArticleLayout>

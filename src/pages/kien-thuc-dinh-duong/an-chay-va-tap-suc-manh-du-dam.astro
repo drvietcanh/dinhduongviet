@@ -1,7 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['an-chay-va-tap-suc-manh-du-dam'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["an-chay-va-tap-suc-manh-du-dam"];
+if (!article) throw new Error("Article not found: an-chay-va-tap-suc-manh-du-dam");
 ---
+
 <ArticleLayout article={article}>
-<p>Người ăn chay vẫn có thể tập sức mạnh tốt nếu đủ năng lượng và đa dạng nguồn đạm.</p><ul><li>Phối hợp đậu, đậu phụ, sữa hoặc trứng (nếu dùng), ngũ cốc và hạt trong ngày.</li><li>Ăn đủ bữa, thêm bữa phụ quanh buổi tập khi cần; không tự dùng bột đạm thay toàn bộ bữa.</li><li>Rà soát sắt, B12, vitamin D và canxi với chuyên gia nếu ăn thuần chay hoặc tập nặng.</li></ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Anh Hưng (29 tuổi) ăn chay trường được hai năm và mới bắt đầu tập tạ 4 buổi/tuần. Mỗi ngày anh thường ăn cơm trắng với rau luộc, tương chao và vài miếng đậu phụ chiên nên tổng lượng đạm chỉ đạt khoảng 40–45 gram/ngày. Sau vài tháng tập luyện, anh cảm thấy cơ bắp khó tăng, nhanh xuống sức và hay mệt mỏi. Thực tế, theo <strong>ACSM</strong> và <strong>Academy of Nutrition and Dietetics</strong>, người ăn chay (kể cả thuần chay) hoàn toàn có thể xây dựng sức mạnh và khối cơ tốt nếu đảm bảo đủ tổng năng lượng, đa dạng nguồn đạm thực vật và rà soát các vi chất dễ thiếu.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người ăn chay tập sức mạnh vẫn tăng cơ tốt khi đạt đủ <strong>tổng đạm hằng ngày (~1,4–1,8 g/kg cân nặng/ngày</strong> ở người khỏe mạnh, cao hơn nhẹ so với người ăn tạp do khả năng tiêu hóa của một số đạm thực vật thấp hơn một chút).</li>
+        <li>Phối hợp đa dạng <strong>đậu nành (đậu phụ, tempeh, sữa đậu nành) + các loại đậu đỗ + ngũ cốc + hạt</strong> (và trứng/sữa nếu ăn chay có trứng sữa) trong cả ngày giúp cung cấp trọn vẹn acid amin thiết yếu, đặc biệt là <strong>leucine</strong>.</li>
+        <li>Người ăn thuần chay tập nặng cần theo dõi định kỳ <strong>vitamin B12, sắt (ferritin), vitamin D, canxi và kẽm</strong> cùng bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao người ăn chay tập tạ dễ bị thiếu đạm và năng lượng?</h2>
+    <p>Thực phẩm nguồn gốc thực vật thường giàu chất xơ và thể tích lớn, giúp nhanh no nhưng đôi khi khiến người tập nặng ăn chưa đủ tổng năng lượng cần thiết để tăng cơ. Ngoài ra, ngoại trừ đậu nành (chứa phổ acid amin khá hoàn chỉnh), nhiều nguồn đạm thực vật đơn lẻ có hàm lượng một số acid amin thiết yếu (như lysine ở ngũ cốc hoặc methionine ở đậu đỗ) và leucine thấp hơn thịt cá.</p>
+    <p>Theo <strong>ACSM</strong> và <strong>International Society of Sports Nutrition (ISSN)</strong>, bạn không cần phải “ghép đúng tỷ lệ trong từng thìa cơm” như quan niệm cũ, mà chỉ cần phân bố đều các nguồn đậu – hạt – ngũ cốc đa dạng xuyên suốt 3–4 bữa trong ngày là cơ thể tự tổng hợp đầy đủ acid amin thiết yếu cho phục hồi cơ bắp.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và nhóm cần hạn chế cho người ăn chay tập sức mạnh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Các chế phẩm từ <a href="/thuc-pham/dau-nanh">đậu nành</a> (<a href="/thuc-pham/dau-phu">đậu phụ</a>, tàu hũ ky ít dầu, tempeh, sữa đậu nành không đường bổ sung canxi); các loại đậu giàu đạm như <a href="/thuc-pham/dau-xanh-hat">đậu xanh</a>, <a href="/thuc-pham/dau-do-hat">đậu đỏ</a>, đậu gà, đậu lăng; ngũ cốc nguyên hạt (<a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, bánh mì nguyên cám); các loại hạt (<a href="/thuc-pham/me-vung">mè vừng</a>, <a href="/thuc-pham/hat-chia">hạt chia</a>, đậu phộng rang, hạt bí); và nếu ăn chay có trứng sữa thì tận dụng thêm <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>; trái cây giàu vitamin C (<a href="/thuc-pham/cam">cam</a>, <a href="/thuc-pham/oi">ổi</a>) ăn cùng bữa để tăng hấp thu sắt thực vật.</li>
+      <li><strong>Nên hạn chế:</strong> Đồ chay giả mặn siêu chế biến chứa nhiều bột mì tinh chế, muối và dầu chiên ngập dầu (chả chay chiên, mì căn chiên đậm muối); chỉ ăn cơm trắng với rau luộc, chao, nước tương mà thiếu nhóm đậu hạt giàu đạm; dùng bột đạm thực vật thay thế hoàn toàn bữa ăn tự nhiên.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng đạm thực vật và vi chất cần theo dõi</h2>
+    <ul>
+      <li><strong>Khẩu phần đạm mỗi bữa (mục tiêu ~25–35 g đạm/bữa):</strong> Ví dụ 200 g đậu phụ cứng (~16–20 g đạm) kết hợp 1 bát cơm gạo lứt + 50 g đậu xanh/đậu lăng nấu chín (~10–12 g đạm) và 1 thìa mè/hạt bí. Bạn có thể ước tính mục tiêu cá nhân tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a>.</li>
+      <li><strong>Mẹo tăng hấp thu khoáng chất:</strong> Ngâm đậu hạt trước khi nấu giúp giảm phytate và giảm đầy hơi; ăn kèm thực phẩm giàu vitamin C trong bữa đậu/rau xanh đậm và tách trà đặc, cà phê ra cách bữa ăn ít nhất 1–2 giờ để bảo toàn sắt.</li>
+      <li><strong>Vi chất cần rà soát với bác sĩ:</strong> <strong>Vitamin B12</strong> gần như không có trong thực phẩm thực vật tự nhiên nên người ăn thuần chay cần thực phẩm tăng cường hoặc viên bổ sung theo hướng dẫn y khoa; bên cạnh đó nên theo dõi ferritin (sắt), vitamin D, canxi và omega-3 ALA (từ hạt chia, hạt lanh, óc chó). Bột đạm đậu nành/đậu Hà Lan có kiểm định chất lượng chỉ là phương án hỗ trợ tiện lợi khi lịch bận rộn, không bắt buộc.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn chay 1 ngày (~95–105 g đạm) cho người tập sức mạnh</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn chay gợi ý</th>
+            <th>Nguồn đạm &amp; vai trò</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>Bánh mì nguyên cám kẹp đậu phụ áp chảo (hoặc 2 quả trứng nếu ăn chay có trứng) + 1 ly sữa đậu nành không đường 300 ml + 1 thìa hạt chia</td>
+            <td>~25–28 g đạm + canxi + omega-3 ALA</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1,5 bát cơm gạo lứt trộn đậu đỏ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> (200 g), nấm xào rau xanh, 1 quả cam</td>
+            <td>~28–30 g đạm + vitamin C tăng hấp thu sắt thực vật</td>
+          </tr>
+          <tr>
+            <td>Trước tập (60 phút)</td>
+            <td>1 quả chuối + 1 nắm nhỏ đậu phộng rang không muối (hoặc sữa chua đậu nành)</td>
+            <td>Nạp tinh bột nhanh + năng lượng ổn định trước buổi tập</td>
+          </tr>
+          <tr>
+            <td>Sau tập / Bữa tối</td>
+            <td>1 bát cơm, canh đậu xanh/đậu lăng nấu bí đỏ, 150 g đậu phụ/tempeh kho nấm nhạt, rau luộc rắc mè rang</td>
+            <td>~30–32 g đạm + đầy đủ acid amin thiết yếu phục hồi cơ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Cá thể hóa theo bệnh nền:</strong> Người ăn chay có kèm bệnh thận mạn (cần quản lý lượng đạm, kali và phốt pho trong đậu hạt), bệnh gout/tăng acid uric, hội chứng ruột kích thích (dễ đầy hơi với đậu nguyên hạt) hoặc phụ nữ mang thai nên xây dựng thực đơn cùng bác sĩ hoặc chuyên gia dinh dưỡng.
+    </div>
+    <ul>
+      <li><strong>Đi khám để xét nghiệm máu</strong> (công thức máu, ferritin, vitamin B12, vitamin D) nếu bạn thấy mệt mỏi kéo dài, da xanh xao, tê bì đầu ngón tay chân, hay chóng mặt khi đứng, rụng tóc nhiều, suy giảm sức mạnh cơ dù tập đều, hoặc chấn thương lặp đi lặp lại.</li>
+      <li>Nếu cần bổ sung vitamin B12, sắt hay bột đạm thực vật, hãy chọn sản phẩm có chứng nhận kiểm định rõ ràng và trao đổi liều lượng phù hợp với bác sĩ. Xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-phuc-hoi-sau-tap-suc-manh">Dinh dưỡng phục hồi sau tập sức mạnh</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM), Academy of Nutrition and Dietetics &amp; Dietitians of Canada — Nutrition and Athletic Performance Position Stand.</li>
+      <li>Academy of Nutrition and Dietetics — Position Paper: Vegetarian Diets.</li>
+      <li>International Society of Sports Nutrition (ISSN) — Position Stand: Protein and Exercise (Plant-Based Protein Considerations).</li>
+    </ul>
+  </section>
 </ArticleLayout>

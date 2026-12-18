@@ -1,7 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['caffeine-thuc-pham-bo-sung-the-thao-an-toan'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["caffeine-thuc-pham-bo-sung-the-thao-an-toan"];
+if (!article) throw new Error("Article not found: caffeine-thuc-pham-bo-sung-the-thao-an-toan");
 ---
+
 <ArticleLayout article={article}>
-<p>Caffeine có thể ảnh hưởng giấc ngủ, tim mạch và lo âu; nước tăng lực không đồng nghĩa với bù nước an toàn.</p><ul><li>Đọc nhãn tổng lượng caffeine, tránh dùng nhiều nguồn cùng ngày hoặc gần giờ ngủ.</li><li>Người mang thai, tăng huyết áp, rối loạn nhịp hoặc đang dùng thuốc nên hỏi bác sĩ.</li><li>Thực phẩm bổ sung có thể nhiễm tạp chất; ưu tiên bữa ăn và sản phẩm có kiểm định rõ.</li></ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Buổi sáng uống một ly cà phê phin đậm, buổi trưa uống thêm trà xanh, rồi trước giờ tập gym lúc 18 giờ 30 anh Phong (26 tuổi) pha thêm 1 muỗng bột “pre-workout” mua trên mạng chứa 300 mg caffeine. Đang nâng tạ, tim anh đập dồn dập, tay run, buồn nôn và đêm đó trằn trọc đến 3 giờ sáng. Thực tế, caffeine và một số thực phẩm bổ sung thể thao có thể hỗ trợ sự tỉnh táo ở mức độ nhất định, nhưng dùng quá liều, cộng dồn nhiều nguồn hoặc chọn nhầm sản phẩm không kiểm định sẽ gây hại trực tiếp cho tim mạch, giấc ngủ và gan thận.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Theo <strong>FDA</strong> và <strong>EFSA</strong>, mức caffeine tối đa thường được xem là an toàn cho người lớn khỏe mạnh là <strong>không quá 400 mg/ngày</strong> (tính tổng tất cả nguồn: cà phê, trà, nước tăng lực, pre-workout, sô-cô-la, thuốc giảm đau chứa caffeine).</li>
+        <li><strong>Phụ nữ mang thai/cho con bú cần giới hạn thấp hơn (≤ 200 mg/ngày)</strong>; trẻ em và thanh thiếu niên không nên dùng nước tăng lực hoặc pre-workout.</li>
+        <li>Thức ăn tự nhiên và giấc ngủ luôn là ưu tiên số một; nếu dùng thực phẩm bổ sung thể thao, chỉ cân nhắc nhóm có bằng chứng rõ và có <strong>chứng nhận kiểm định độc lập bên thứ ba</strong> (như NSF Certified for Sport, Informed-Sport, USP).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế tác động của caffeine và rủi ro từ thực phẩm bổ sung thể thao</h2>
+    <p>Caffeine tác động lên hệ thần kinh trung ương bằng cách ức chế thụ thể adenosine, giúp giảm cảm giác mệt mỏi tạm thời và tăng tỉnh táo khi vận động. Tuy nhiên, thời gian bán thải của caffeine trung bình kéo dài <strong>4–6 giờ</strong> (và lâu hơn ở người chuyển hóa chậm), nên dùng vào chiều muộn rất dễ phá vỡ giấc ngủ sâu — vốn là yếu tố then chốt nhất để cơ bắp phục hồi.</p>
+    <p>Bên cạnh đó, theo <strong>ACSM</strong>, <strong>NIH Office of Dietary Supplements (ODS)</strong> và <strong>FDA</strong>, thị trường thực phẩm bổ sung thể thao không chịu quy trình kiểm duyệt chặt như thuốc kê đơn trước khi lưu hành. Nhiều khảo sát phát hiện không ít sản phẩm “pre-workout” hoặc “đốt mỡ” chứa hàm lượng caffeine sai lệch so với nhãn, hoặc bị pha trộn chất kích thích cấm (như DMAA, synephrine liều cao) có nguy cơ gây tăng huyết áp kịch phát, rối loạn nhịp tim và tổn thương gan.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Lựa chọn nên ưu tiên và sản phẩm cần hạn chế hoặc tránh</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Năng lượng nền từ bữa ăn thật trước tập (<a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/banh-mi">bánh mì</a>, <a href="/thuc-pham/com-trang">cơm trắng</a>) và nước lọc; nếu dùng caffeine, ưu tiên nguồn rõ lượng như cà phê đen pha vừa hoặc <a href="/thuc-pham/tra-xanh">trà xanh</a> không đường vào buổi sáng hoặc đầu giờ chiều; kiểm tra nhãn thành phần minh bạch thay vì các hỗn hợp “proprietary blend” giấu định lượng từng chất.</li>
+      <li><strong>Nên hạn chế và cần tránh:</strong> <strong>Nước tăng lực</strong> dùng để bù nước khi tập (rất nhiều đường/caffeine, không thay thế nước lọc hay điện giải); bột caffeine nguyên chất dạng rời (chỉ 1 thìa cà phê có thể tương đương gần 28 tách cà phê, nguy cơ tử vong do quá liều); sản phẩm gắn mác “tăng cơ cấp tốc”, “đốt mỡ siêu tốc” không có đơn vị chịu trách nhiệm rõ ràng; uống caffeine trong vòng <strong>6–8 giờ trước khi đi ngủ</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng caffeine tham chiếu và nguyên tắc tự rà nhãn an toàn</h2>
+    <ul>
+      <li><strong>Hàm lượng caffeine ước tính trong đồ uống quen thuộc:</strong> 1 ly cà phê phin Việt đậm có thể chứa <strong>100–200 mg</strong> caffeine (tùy loại hạt Robusta hay Arabica); 1 ly trà xanh ~30–50 mg; 1 lon nước tăng lực 250 ml ~80 mg (lon lớn có thể tới 160–200 mg); 1 muỗng pre-workout thường từ 150–350 mg.</li>
+      <li><strong>Mức dùng hỗ trợ vận động (nếu dung nạp tốt ở người lớn khỏe mạnh):</strong> Theo <strong>ACSM/ISSN</strong>, khoảng <strong>1–3 mg/kg cân nặng</strong> (thường 100–200 mg, không nhất thiết cao hơn) dùng trước tập 45–60 phút vào khung giờ sớm; tuyệt đối không vượt tổng <strong>400 mg/ngày</strong> từ mọi nguồn.</li>
+      <li><strong>Quy tắc 3 kiểm tra trước khi mua thực phẩm bổ sung:</strong> (1) Chế độ ăn thật đã tối ưu chưa (rà qua <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>)? (2) Có bằng chứng khoa học rõ ràng và phù hợp mục tiêu không? (3) Có tem kiểm định độc lập (NSF/Informed-Sport/USP) và không tương tác thuốc đang dùng (rà tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>)?</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý phân bổ đồ uống và thực đơn 1 ngày an toàn cho người tập chiều</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Đồ uống / món ăn gợi ý</th>
+            <th>Lượng caffeine ước tính &amp; ghi chú</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>07:30 (Bữa sáng)</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> + 1 ly cà phê đen/sữa ít đường pha vừa</td>
+            <td>~100–120 mg caffeine; uống sau ăn để tránh cồn cào dạ dày</td>
+          </tr>
+          <tr>
+            <td>12:00 (Bữa trưa)</td>
+            <td>1,5 bát cơm, 100 g cá/thịt nạc, rau luộc, canh + nước lọc</td>
+            <td>0 mg caffeine; tránh uống trà đặc quá đậm ngay sau bữa giàu sắt</td>
+          </tr>
+          <tr>
+            <td>16:30 (Trước tập 60 phút)</td>
+            <td>1 quả chuối + 1 lát bánh mì + 250 ml nước lọc (không cần pre-workout buổi tối)</td>
+            <td>0 mg caffeine — bảo vệ giấc ngủ sâu lúc 22:30</td>
+          </tr>
+          <tr>
+            <td>19:00 (Sau tập / Bữa tối)</td>
+            <td>1 bát cơm, 100 g <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, rau xanh + nước lọc</td>
+            <td>Đủ đạm – tinh bột phục hồi cơ tự nhiên, không kích thích thần kinh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Nhóm cần hỏi bác sĩ trước khi dùng caffeine hoặc thực phẩm bổ sung:</strong> Người tăng huyết áp, rối loạn nhịp tim, bệnh mạch vành, lo âu/mất ngủ mạn tính, trào ngược/viêm loét dạ dày, bệnh thận hoặc gan mạn, phụ nữ mang thai/cho con bú, và người đang dùng thuốc tim mạch, thuốc tuyến giáp, thuốc tâm thần kinh hoặc kháng sinh nhóm quinolon.
+    </div>
+    <ul>
+      <li><strong>Đi khám cấp cứu ngay</strong> nếu sau khi uống cà phê đậm, nước tăng lực hoặc bột pre-workout xuất hiện tim đập rất nhanh/loạn nhịp, đau tức ngực, khó thở, chóng mặt ngất xỉu, run giật mạnh, nôn ói liên tục, kích động hoặc co giật — nhớ mang theo vỏ hộp sản phẩm để bác sĩ kiểm tra thành phần.</li>
+      <li>Ngừng ngay mọi thực phẩm bổ sung thể thao nếu thấy vàng da, nước tiểu sẫm màu, mệt lả hoặc đau hạ sườn phải (cảnh báo tổn thương gan do sản phẩm pha tạp).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM) — Nutrition and Athletic Performance Position Stand.</li>
+      <li>NIH Office of Dietary Supplements (ODS) — Dietary Supplements for Exercise and Athletic Performance.</li>
+      <li>U.S. Food and Drug Administration (FDA) — Spilling the Beans: How Much Caffeine is Too Much?</li>
+    </ul>
+  </section>
 </ArticleLayout>

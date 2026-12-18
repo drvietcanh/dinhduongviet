@@ -1,16 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['dinh-duong-van-dong-vien-nu-red-s'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["dinh-duong-van-dong-vien-nu-red-s"];
+if (!article) throw new Error("Article not found: dinh-duong-van-dong-vien-nu-red-s");
 ---
 
 <ArticleLayout article={article}>
-<p>Thiếu năng lượng tương đối trong thể thao (RED-S) xảy ra khi năng lượng ăn vào không đáp ứng tập luyện và nhu cầu cơ thể. Kinh nguyệt thưa/mất, mệt kéo dài, chấn thương xương lặp lại hoặc thành tích giảm là dấu hiệu cần đánh giá, không phải mục tiêu để “siết cân”.</p>
-  <h2>Hỗ trợ an toàn</h2>
-  <ul>
-    <li>Duy trì bữa chính, bữa phụ và nguồn carbohydrate quanh buổi tập; không bỏ chất béo hoặc tinh bột chỉ vì sợ tăng cân.</li>
-    <li>Đảm bảo nguồn đạm, canxi và vitamin D từ khẩu phần phù hợp; bổ sung chỉ khi được đánh giá.</li>
-    <li>Báo bác sĩ thể thao hoặc phụ khoa khi kinh nguyệt thay đổi, đau xương hoặc gãy xương do va chạm nhẹ.</li>
-    <li>Không tự dùng thuốc nội tiết, thuốc giảm cân hoặc thực phẩm bổ sung để che dấu triệu chứng.</li>
-  </ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Ngân (21 tuổi, chạy bộ phong trào 50 km/tuần) muốn giảm thêm 3 kg để chạy nhanh hơn nên cắt gần hết cơm tối và dầu ăn, chỉ ăn ức gà luộc với rau. Ba tháng sau, kinh nguyệt của Ngân thưa dần rồi mất hẳn 2 kỳ liên tiếp, cô hay lạnh tay chân, mệt mỏi và bất ngờ bị đau nhức xương ống chân kéo dài (gãy xương do mỏi). Nhiều người tập thể thao nữ lầm tưởng “mất kinh là dấu hiệu tập chăm chỉ”, nhưng thực chất đó là tín hiệu báo động đỏ của <strong>hội chứng thiếu năng lượng tương đối trong thể thao (RED-S)</strong>.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li><strong>RED-S (Relative Energy Deficiency in Sport)</strong> xảy ra khi năng lượng ăn vào không đủ bù cho tiêu hao tập luyện cộng với nhu cầu duy trì các chức năng sống cơ bản (nội tiết, xương, miễn dịch, tạo máu).</li>
+        <li><strong>Kinh nguyệt thưa hoặc mất kinh không bao giờ là bình thường ở người tập thể thao</strong> — cần đánh giá sớm để tránh loãng xương sớm và gãy xương do mỏi.</li>
+        <li>Chìa khóa phòng ngừa và điều trị nền tảng là <strong>ăn đủ tổng năng lượng, đủ tinh bột quanh buổi tập, đủ đạm, canxi, vitamin D và sắt</strong>, phối hợp với bác sĩ thể thao, bác sĩ phụ khoa và chuyên gia dinh dưỡng.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Cơ chế RED-S và hệ lụy lâu dài lên nội tiết – xương khớp</h2>
+    <p>Theo tuyên bố đồng thuận của <strong>Ủy ban Olympic Quốc tế (IOC 2023)</strong> và <strong>ACSM</strong>, khi trạng thái thiếu năng lượng khả dụng (Low Energy Availability — LEA) kéo dài, cơ thể tự kích hoạt chế độ “tiết kiệm năng lượng”: giảm tiết hormone vùng dưới đồi – tuyến yên, làm sụt estrogen và hormone tuyến giáp. Hệ quả là chu kỳ kinh nguyệt bị rối loạn hoặc vô kinh thứ phát, mật độ khoáng xương suy giảm nhanh (dù tuổi còn rất trẻ), dễ chấn thương gãy xương do mỏi, thiếu máu thiếu sắt, rối loạn tiêu hóa, dễ nhiễm trùng và suy giảm thành tích thể thao.</p>
+    <p>RED-S có thể xảy ra ở cả người ăn kiêng chủ đích để “siết cân” lẫn người tập tăng khối lượng đột ngột nhưng vô tình ăn không kịp bù năng lượng — và không chỉ gặp ở người quá gầy mà có thể xảy ra ở bất kỳ mức BMI nào.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và hành vi cần tránh để phòng ngừa RED-S</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Đủ 3 bữa chính và 1–2 bữa phụ mỗi ngày có nguồn carbohydrate ổn định (<a href="/thuc-pham/com-trang">cơm trắng</a>, <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/banh-mi">bánh mì</a>, <a href="/thuc-pham/chuoi">chuối</a>); nguồn đạm và <strong>sắt</strong> dễ hấp thu (<a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-thu">cá thu</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>); nguồn <strong>canxi</strong> và <strong>vitamin D</strong> (<a href="/thuc-pham/sua-tuoi">sữa tươi</a>, <a href="/thuc-pham/sua-chua">sữa chua</a>, cá nhỏ ăn xương, đậu phụ, phơi nắng an toàn); chất béo lành mạnh (dầu thực vật, cá béo, <a href="/thuc-pham/me-vung">mè vừng</a>, hạt) để tổng hợp hormone sinh dục.</li>
+      <li><strong>Nên hạn chế và cần tránh:</strong> Cắt sạch tinh bột hoặc chất béo để ép cân nhanh; tập bụng đói kéo dài nhiều buổi/tuần; dùng thuốc giảm cân, trà thải độc, thuốc lợi tiểu hoặc tự mua thuốc tránh thai nội tiết chỉ để “tạo kinh giả” che lấp tình trạng thiếu năng lượng mà không xử lý gốc rễ dinh dưỡng.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Định lượng dinh dưỡng cốt lõi cho nữ giới vận động đều đặn</h2>
+    <ul>
+      <li><strong>Tổng năng lượng:</strong> Phải đủ cho chuyển hóa cơ bản cộng năng lượng buổi tập; không giảm cân vội vàng khi đang trong giai đoạn tăng tải tập luyện. Ước tính nhu cầu nền tại <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a> và <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+      <li><strong>Đạm và tinh bột:</strong> Duy trì khoảng <strong>1,2–1,6 g đạm/kg cân nặng/ngày</strong> (ước tính tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>) và nạp thêm tinh bột trước – sau các buổi tập trên 60 phút để bảo vệ trục nội tiết.</li>
+      <li><strong>Vi chất xương và tạo máu:</strong> Theo khuyến nghị của <strong>ACSM/IOC</strong> và <strong>NIH</strong>, nữ vận động viên cần chú ý đạt khoảng <strong>1.000–1.300 mg canxi/ngày</strong> (1.300 mg ở tuổi vị thành niên), <strong>600–800 IU vitamin D/ngày</strong> (hoặc theo xét nghiệm 25-OH-D) và <strong>18 mg sắt/ngày</strong> từ thực phẩm (kèm vitamin C từ cam, ổi để tăng hấp thu). Chỉ dùng viên bổ sung liều cao khi có xét nghiệm ferritin/vitamin D và tư vấn bác sĩ. Xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-chu-ky-kinh-nguyet">Dinh dưỡng theo chu kỳ kinh nguyệt</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đủ năng lượng cho nữ tập chạy/gym 60 phút</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Hỗ trợ phòng RED-S</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>1 tô <a href="/mon-an/pho-bo">phở bò</a> thịt nạc + 1 ly sữa tươi không đường 200 ml</td>
+            <td>Nạp tinh bột sớm, sắt heme và canxi ngay từ đầu ngày</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>1,5 bát cơm, 100 g cá hồi/cá thu áp chảo, rau xanh xào dầu thực vật, canh rau, 1 quả cam</td>
+            <td>Đủ năng lượng, chất béo tốt, vitamin D và vitamin C</td>
+          </tr>
+          <tr>
+            <td>Trước tập (60 phút)</td>
+            <td>1 quả chuối + 1 hộp sữa chua hoặc 1 lát bánh mì phết bơ đậu phộng</td>
+            <td>Tránh tập trong tình trạng thiếu hụt năng lượng cấp tính</td>
+          </tr>
+          <tr>
+            <td>Sau tập / Bữa tối</td>
+            <td>1–1,5 bát cơm, 100 g thịt bò/ức gà, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, canh bí đỏ</td>
+            <td>Phục hồi cơ, bổ sung đạm, canxi và khoáng chất đầy đủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Đừng tự ý che giấu triệu chứng:</strong> Mất kinh từ 3 tháng trở lên hoặc chu kỳ kéo dài bất thường trên 35 ngày cần được bác sĩ phụ khoa và bác sĩ thể thao thăm khám để loại trừ thai kỳ, rối loạn tuyến giáp, PCOS và đánh giá RED-S; không tự uống nội tiết tố khi chưa có chẩn đoán.
+    </div>
+    <ul>
+      <li><strong>Đi khám sớm</strong> nếu có bất kỳ dấu hiệu nào sau đây: kinh nguyệt thưa/mất kinh hoặc quá 15 tuổi chưa có kinh lần đầu; đau khu trú ở ống chân, bàn chân, hông tăng lên khi chạy/nhảy (nghi gãy xương do mỏi); mệt lả kéo dài, rụng tóc, sợ lạnh, nhịp tim chậm bất thường; hoặc ám ảnh cân nặng, sợ ăn, ăn ói.</li>
+      <li>Quá trình hồi phục RED-S thường cần giảm tạm khối lượng tập và tăng dần năng lượng ăn vào dưới sự đồng hành của đội ngũ y tế (bác sĩ, chuyên gia dinh dưỡng, tâm lý nếu cần).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>International Olympic Committee (IOC) — 2023 Consensus Statement on Relative Energy Deficiency in Sport (REDs), British Journal of Sports Medicine.</li>
+      <li>American College of Sports Medicine (ACSM) — Position Stand: The Female Athlete Triad.</li>
+      <li>American Academy of Pediatrics / HealthyChildren.org — Female Athlete Triad &amp; RED-S in Young Athletes.</li>
+    </ul>
+  </section>
 </ArticleLayout>

@@ -1,7 +1,109 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro'; import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['tap-luyen-khi-co-benh-man-tinh'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["tap-luyen-khi-co-benh-man-tinh"];
+if (!article) throw new Error("Article not found: tap-luyen-khi-co-benh-man-tinh");
 ---
+
 <ArticleLayout article={article}>
-<p>Bệnh mạn tính cần kế hoạch vận động và ăn uống cá thể hóa, nhất là khi dùng insulin, thuốc tim mạch hoặc hạn chế dịch.</p><ul><li>Hỏi đội ngũ điều trị về mức gắng sức, thời điểm ăn và theo dõi đường huyết/huyết áp.</li><li>Mang nước và nguồn carbohydrate cấp cứu nếu được khuyến cáo; không tự thay đổi thuốc.</li><li>Dừng tập và đi khám khi đau ngực, khó thở bất thường, choáng, yếu liệt hoặc đường huyết bất thường kéo dài.</li></ul>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chú Thành (61 tuổi, mắc tăng huyết áp và đái tháo đường týp 2 đang dùng thuốc hạ đường huyết buổi sáng) nghe lời khuyên nên vận động nhiều hơn liền dậy từ 5 giờ sáng đi bộ nhanh 60 phút lúc bụng đói hoàn toàn mà không mang theo nước hay kẹo đường. Đi được 40 phút chú thấy vã mồ hôi lạnh, run tay và choáng váng phải ngồi bệt bên lề đường. Vận động rất có lợi cho người bệnh mạn tính, nhưng cần một kế hoạch <strong>cá thể hóa về cường độ, thời điểm ăn, nước uống và thuốc đang dùng</strong> để đạt hiệu quả mà không gặp biến cố nguy hiểm.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Người mắc bệnh mạn tính (đái tháo đường, tăng huyết áp, tim mạch ổn định, COPD, bệnh thận mạn, thoái hóa khớp) vẫn nên duy trì vận động phù hợp theo <strong>WHO và ACSM</strong>, nhưng cần <strong>bắt đầu chậm và trao đổi trước với bác sĩ điều trị</strong>.</li>
+        <li><strong>Không tự ý thay đổi hay bỏ thuốc</strong> trước khi tập; nếu dùng insulin hoặc thuốc nhóm sulfonylurea, cần kiểm tra đường huyết và luôn mang theo nguồn đường tác dụng nhanh (15 g carbohydrate) khi ra ngoài.</li>
+        <li><strong>Dừng tập ngay lập tức</strong> nếu thấy đau tức ngực, khó thở bất thường, chóng mặt muốn ngất, đánh trống ngực kéo dài, yếu liệt hoặc tụt đường huyết.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao tập luyện khi có bệnh mạn tính cần phối hợp chặt với bữa ăn và thuốc?</h2>
+    <p>Theo hướng dẫn của <strong>WHO (Physical Activity for Adults Living with Chronic Conditions)</strong>, <strong>ACSM</strong> và <strong>ADA</strong>, vận động đều đặn giúp tăng độ nhạy insulin, hỗ trợ hạ huyết áp, cải thiện sức bền tim phổi, giảm cứng khớp và nâng cao chất lượng sống. Tuy nhiên, mỗi bệnh lý lại có “điểm cần canh chừng” riêng:</p>
+    <ul>
+      <li><strong>Đái tháo đường:</strong> Cơ bắp tiêu thụ nhiều glucose trong và thậm chí kéo dài 12–24 giờ sau tập, làm tăng nguy cơ hạ đường huyết muộn ở người dùng insulin hoặc sulfonylurea.</li>
+      <li><strong>Tăng huyết áp &amp; bệnh tim mạch:</strong> Tập quá sức đột ngột hoặc nín thở khi nâng vật nặng làm huyết áp tăng vọt; một số thuốc chẹn beta làm nhịp tim tăng chậm hơn bình thường nên không nên chỉ dựa vào nhịp tim mục tiêu mà cần theo dõi mức gắng sức (thở vừa phải, vẫn nói chuyện được).</li>
+      <li><strong>Suy tim &amp; bệnh thận mạn:</strong> Cần tuân thủ đúng giới hạn lượng nước uống, natri và kali bác sĩ đã chỉ định, tránh tập dưới trời nắng nóng gây mất nước đột ngột hoặc uống quá mức quy định.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Thực phẩm nên ưu tiên và yếu tố cần hạn chế quanh buổi tập</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Các bữa chính cân bằng đúng giờ với tinh bột hấp thu chậm vừa phải (<a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, <a href="/thuc-pham/khoai-lang">khoai lang</a>, <a href="/thuc-pham/banh-mi">bánh mì</a> nguyên cám), đạm nạc (<a href="/thuc-pham/ca-thu">cá</a>, <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>), rau xanh phù hợp tình trạng kali; bữa nhẹ trước tập (khi cần) như nửa quả <a href="/thuc-pham/chuoi">chuối</a> hoặc vài lát bánh quy lạt; nước lọc theo hạn mức dịch cá nhân.</li>
+      <li><strong>Nên hạn chế và cần tránh:</strong> Tập thể dục kéo dài lúc bụng đói hoàn toàn khi đang dùng thuốc hạ đường huyết; dùng nước tăng lực, pre-workout chứa caffeine/chất kích thích (gây tăng huyết áp, loạn nhịp tim); tập ngay sau bữa ăn quá no nhiều dầu mỡ; nhịn uống nước hoặc ngược lại uống quá nhiều dịch vượt giới hạn ở người suy tim/chạy thận.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Khẩu phần, theo dõi chỉ số và nguyên tắc tập an toàn</h2>
+    <ul>
+      <li><strong>Mốc tập luyện khởi đầu:</strong> Bắt đầu từ <strong>10–15 phút đi bộ nhẹ/ngày</strong> trong tuần đầu, tăng dần thời lượng 5 phút mỗi tuần tiến tới mục tiêu phù hợp (thường hướng tới 150 phút/tuần mức nhẹ–trung bình nếu bác sĩ cho phép). Luôn khởi động 5 phút và thả lỏng 5 phút.</li>
+      <li><strong>Quy tắc 15–15 dự phòng hạ đường huyết (theo ADA):</strong> Nếu đường huyết trước tập dưới <strong>100 mg/dL (5,6 mmol/L)</strong> ở người dùng insulin/sulfonylurea, thường cần ăn nhẹ khoảng <strong>15 gram carbohydrate</strong> (ví dụ nửa quả chuối, 1 lát bánh mì nhỏ hoặc 3–4 viên đường glucose) trước khi tập; nếu xuất hiện hạ đường huyết (&lt;70 mg/dL), nạp ngay 15 g đường nhanh và đo lại sau 15 phút.</li>
+      <li><strong>Theo dõi chỉ số và công cụ hỗ trợ:</strong> Đo huyết áp hoặc đường huyết trước – sau buổi tập trong thời gian đầu để hiểu đáp ứng của cơ thể; tham khảo thêm <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>, <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>, <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước</a> và <a href="/kien-thuc-dinh-duong/ha-duong-huyet-insulin-sulfonylurea">Phòng hạ đường huyết khi dùng insulin/sulfonylurea</a>.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn và lịch vận động 1 ngày cho người tăng huyết áp/đái tháo đường ổn định</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Khung giờ</th>
+            <th>Bữa ăn gợi ý</th>
+            <th>Ghi chú vận động &amp; an toàn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>06:30 (Bữa sáng)</td>
+            <td>1 tô <a href="/mon-an/pho-ga">phở gà</a> ít bánh nhiều rau (hạn chế nước dùng mặn) hoặc bánh mì trứng + dưa leo</td>
+            <td>Uống thuốc buổi sáng đúng giờ; đợi 45–60 phút sau ăn hãy đi bộ</td>
+          </tr>
+          <tr>
+            <td>07:30–08:00 (Vận động)</td>
+            <td>Mang theo chai nước lọc 300 ml và 3–4 viên kẹo đường (nếu có nguy cơ hạ đường huyết)</td>
+            <td>Đi bộ nhanh nhẹ 20–30 phút ở cường độ vẫn nói chuyện thoải mái</td>
+          </tr>
+          <tr>
+            <td>12:00 (Bữa trưa)</td>
+            <td>1 bát <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a>, 100 g cá hấp, rau luộc chấm nhạt, canh rau nấu nhạt</td>
+            <td>Đủ đạm – chất xơ giúp ổn định đường huyết và huyết áp buổi chiều</td>
+          </tr>
+          <tr>
+            <td>18:00 (Bữa tối)</td>
+            <td>1 bát cơm nhỏ, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, 80 g thịt nạc luộc, rau xanh + đi bộ nhẹ 10 phút sau ăn</td>
+            <td>Bữa tối gọn, nêm nhạt, giúp hạ đỉnh đường huyết sau ăn và dễ ngủ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Hoãn buổi tập và hỏi bác sĩ</strong> nếu trước tập bạn đo thấy huyết áp ≥ 180/110 mmHg, đường huyết &gt; 250 mg/dL (13,9 mmol/L) kèm mệt hoặc có xeton niệu, đang sốt/nhiễm trùng cấp, khó thở lúc nghỉ, sưng phù chân tăng nhanh, hoặc mới xuất hiện vết loét bàn chân ở người đái tháo đường.
+    </div>
+    <ul>
+      <li><strong>Dừng tập và gọi cấp cứu ngay (115)</strong> khi có các dấu hiệu đỏ: đau thắt ngực, đè ép ngực lan ra vai/hàm/tay, khó thở dữ dội, choáng váng muốn ngất, tim đập loạn nhịp kéo dài, yếu liệt hoặc tê đột ngột một bên mặt/tay chân, nói khó, hoặc hạ đường huyết nặng có lú lẫn không tự uống được.</li>
+      <li>Tái khám định kỳ để bác sĩ đánh giá lại liều thuốc khi cân nặng và thể lực cải thiện; không bao giờ tự ngưng thuốc huyết áp, tim mạch hay tiểu đường dù thấy khỏe hơn nhờ tập luyện.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>American College of Sports Medicine (ACSM) — Guidelines for Exercise Testing and Prescription &amp; Exercise and Hypertension Position Stand.</li>
+      <li>World Health Organization (WHO) — Guidelines on Physical Activity and Sedentary Behaviour (Adults Living with Chronic Conditions).</li>
+      <li>American Diabetes Association (ADA) — Standards of Care: Physical Activity/Exercise and Glycemic Management.</li>
+    </ul>
+  </section>
 </ArticleLayout>

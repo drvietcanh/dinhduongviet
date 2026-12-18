@@ -1,16 +1,107 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['nau-an-cung-tre-an-toan'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["nau-an-cung-tre-an-toan"];
+if (!article) throw new Error("Article not found: nau-an-cung-tre-an-toan");
 ---
 
 <ArticleLayout article={article}>
-<p>Nấu ăn cùng trẻ giúp trẻ tò mò về thực phẩm và học kỹ năng tự chăm sóc. Người lớn vẫn cần chịu trách nhiệm về dao, bếp nóng, thực phẩm sống và nguy cơ hóc.</p>
-  <h2>Giao việc theo tuổi</h2>
-  <ul>
-    <li>Trẻ nhỏ có thể rửa rau dưới giám sát, nhặt rau mềm hoặc xếp nguyên liệu.</li>
-    <li>Trẻ lớn hơn có thể đo nguyên liệu, trộn món nguội và dọn bàn; chỉ dùng dao/bếp khi có người lớn kèm.</li>
-    <li>Rửa tay trước khi nấu, tách dụng cụ sống–chín và dọn sạch bề mặt sau cùng.</li>
-  </ul>
-  <p>Cho trẻ nếm một lượng nhỏ, không ép ăn hoặc chê món. Trẻ có dị ứng, khó nuốt hoặc bệnh mạn tính cần kế hoạch riêng.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Chị Hạnh muốn cho bé Nam (5 tuổi) vào bếp phụ chuẩn bị bữa tối để bé bớt kén rau, nhưng lại lo con đứt tay, bỏng nước sôi hoặc chạm vào thịt sống rồi đưa tay lên miệng. Thực tế, nấu ăn cùng trẻ là cách rất tốt giúp con làm quen với mùi vị thực phẩm và rèn tính tự lập, miễn là người lớn phân công đúng lứa tuổi và kiểm soát chặt ba nguy cơ lớn: nhiệt nóng, vật sắc nhọn và nhiễm khuẩn chéo.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Nấu ăn cùng trẻ giúp cải thiện sự hợp tác với rau củ và xây dựng thói quen ăn uống lành mạnh sớm, nhưng <strong>người lớn luôn giữ vai trò giám sát trực tiếp</strong> với bếp nóng, dao kéo và thực phẩm sống.</li>
+        <li>Phân việc theo độ tuổi: trẻ 2–5 tuổi làm việc nguội không dùng dao (rửa rau, xé xà lách, xếp trái cây); trẻ 6–9 tuổi đo lường, trộn salad, đập trứng; trẻ từ 10 tuổi trở lên mới tập dùng dao nhỏ và bếp dưới sự kèm sát.</li>
+        <li>Tuân thủ nghiêm nguyên tắc an toàn thực phẩm của CDC và WHO: <strong>rửa tay bằng xà phòng ít nhất 20 giây</strong>, tách riêng thớt sống – chín, nấu chín kỹ thịt cá trứng và không cho trẻ nếm nguyên liệu sống.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Vì sao nấu ăn cùng trẻ vừa bổ ích vừa cần quy tắc an toàn?</h2>
+    <p>Theo hướng dẫn của <strong>NHS Healthier Families</strong> và <strong>CDC</strong>, trẻ được tham gia chọn nguyên liệu, rửa rau và bày món thường cởi mở hơn khi nếm thử thực phẩm mới, từ đó giảm tình trạng kén ăn và căng thẳng trên bàn ăn. Hoạt động này còn rèn kỹ năng vận động tinh, khả năng đếm đo khẩu phần và hiểu nguồn gốc món ăn hằng ngày.</p>
+    <p>Tuy nhiên, trẻ nhỏ có hệ miễn dịch và đường tiêu hóa nhạy cảm hơn người lớn nên dễ ngộ độc thực phẩm nếu chạm vào thịt, cá, trứng sống rồi mút tay. Trẻ dưới 5 tuổi cũng có nguy cơ hóc cao với các loại hạt cứng, nho nguyên quả, cà rốt sống cắt khoanh tròn hoặc xúc xích cắt tròn. Do đó, an toàn bếp và cắt thái đúng kích thước luôn phải đi trước mục tiêu nấu ngon.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Nguyên liệu nên ưu tiên và thao tác cần tránh khi vào bếp với trẻ</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Các nguyên liệu tươi, dễ thao tác và an toàn khi trẻ chạm vào như <a href="/thuc-pham/rau-muong">rau muống</a>, <a href="/thuc-pham/ca-chua">cà chua</a>, <a href="/thuc-pham/dua-leo">dưa leo</a>, <a href="/thuc-pham/chuoi">chuối</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/trung-ga">trứng gà</a> chín hoặc <a href="/thuc-pham/banh-mi">bánh mì</a> nguyên cám. Chọn các món ít công đoạn chiên ngập dầu như gỏi cuốn, cơm nắm, canh rau củ hoặc trứng hấp.</li>
+      <li><strong>Nên hạn chế và cần tránh:</strong> Để trẻ tự thao tác gần nồi nước sôi, chảo dầu bắn hoặc quai nồi hướng ra mép bếp; để trẻ chạm vào thịt gia cầm, hải sản sống mà không rửa tay ngay bằng xà phòng; cho trẻ dưới 4 tuổi nếm hạt nguyên, kẹo cứng, nho nguyên trái hoặc bột bánh chứa trứng sống. Tránh ép ăn, chê bai món trẻ làm hoặc dùng đồ ngọt làm phần thưởng sau khi nấu.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Phân công theo độ tuổi và định lượng thực hành</h2>
+    <ul>
+      <li><strong>Trẻ 2–5 tuổi (10–15 phút/lần):</strong> Rửa rau quả dưới vòi nước sạch, xé lá rau mềm, đặt lát <a href="/thuc-pham/dua-leo">dưa leo</a> lên đĩa, khuấy bột nguội bằng muỗng nhựa. Khẩu phần ăn thử chỉ cần 1–2 miếng nhỏ (15–30 gram) để trẻ không bị áp lực.</li>
+      <li><strong>Trẻ 6–9 tuổi (20–30 phút/lần):</strong> Đong gạo, đong 100–200 ml nước bằng ca chia vạch, đập trứng (rửa tay ngay sau đó), bóc vỏ chuối, trộn rau hoặc cuốn <a href="/mon-an/goi-cuon">gỏi cuốn</a> từ nguyên liệu đã luộc chín sẵn.</li>
+      <li><strong>Trẻ 10–14 tuổi:</strong> Tập cắt nguyên liệu mềm (đậu phụ, cà chua, chuối) bằng dao phù hợp dưới sự giám sát, học đọc nhãn thực phẩm và ước lượng khẩu phần với <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Công cụ nhu cầu dinh dưỡng trẻ em</a> và <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a>.</li>
+      <li><strong>Quy tắc vệ sinh 4 bước:</strong> Rửa tay tối thiểu 20 giây trước khi nấu và sau khi chạm trứng/thịt sống; dùng thớt riêng cho đồ sống và đồ ăn ngay; bảo quản đồ dễ hỏng trong tủ lạnh ở mức ≤ 4°C; dọn sạch mặt bếp sau khi hoàn tất.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày dễ nấu cùng trẻ tại nhà</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bữa</th>
+            <th>Món ăn gợi ý</th>
+            <th>Việc an toàn trẻ có thể phụ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bữa sáng</td>
+            <td>Bánh mì ốp la chín kỹ kèm lát cà chua, dưa leo và 1 ly <a href="/thuc-pham/sua-tuoi">sữa tươi</a></td>
+            <td>Trẻ rửa cà chua, xếp rau ra đĩa, dọn bàn ăn</td>
+          </tr>
+          <tr>
+            <td>Bữa trưa</td>
+            <td>Cơm trắng, <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>, canh bí đỏ thịt băm, tráng miệng chuối</td>
+            <td>Trẻ vo gạo cùng mẹ, bóc chuối, chia khẩu phần trái cây</td>
+          </tr>
+          <tr>
+            <td>Bữa phụ chiều</td>
+            <td>Sữa chua trộn chuối cắt lát mỏng và một ít <a href="/thuc-pham/hat-chia">hạt chia</a> đã ngâm nở</td>
+            <td>Trẻ tự múc sữa chua, rắc hạt đã ngâm và trộn đều</td>
+          </tr>
+          <tr>
+            <td>Bữa tối</td>
+            <td><a href="/mon-an/goi-cuon">Gỏi cuốn</a> tôm thịt chín hoặc <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> ăn kèm cơm</td>
+            <td>Trẻ nhặt lá rau ngót, xếp rau bún lên bánh tráng để cuốn cùng gia đình</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Lưu ý cá thể hóa:</strong> Trẻ có tiền sử dị ứng thực phẩm, rối loạn nuốt, tự kỷ nhạy cảm giác quan hoặc bệnh mạn tính cần có hướng dẫn riêng từ bác sĩ nhi khoa hoặc chuyên gia dinh dưỡng trước khi thử nguyên liệu mới.
+    </div>
+    <ul>
+      <li><strong>Cấp cứu ngay</strong> nếu trẻ có dấu hiệu hóc dị vật (ho sặc dữ dội, không phát ra tiếng, tím tái), bỏng nhiệt diện rộng/bỏng mặt – bàn tay, hoặc vết cắt sâu chảy máu không cầm.</li>
+      <li><strong>Đưa trẻ đi khám sớm</strong> nếu sau ăn xuất hiện nổi mề đay lan nhanh, sưng môi mắt, khò khè (nghi phản vệ), hoặc nôn nhiều, tiêu chảy liên tục, sốt cao, môi khô tiểu ít do nghi ngờ ngộ độc thực phẩm.</li>
+      <li>Không tự ý áp dụng mẹo bôi kem đánh răng, nước mắm lên vết bỏng; chỉ làm mát vết bỏng nhẹ dưới vòi nước sạch mát 15–20 phút rồi đưa đến cơ sở y tế đánh giá.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>NHS (National Health Service) — Healthier Families: Cooking with kids &amp; healthier recipes.</li>
+      <li>CDC (Centers for Disease Control and Prevention) — Food Safety: Four Steps to Food Safety &amp; Preventing Food Poisoning.</li>
+      <li>World Health Organization (WHO) — Five Keys to Safer Food Manual.</li>
+    </ul>
+  </section>
 </ArticleLayout>

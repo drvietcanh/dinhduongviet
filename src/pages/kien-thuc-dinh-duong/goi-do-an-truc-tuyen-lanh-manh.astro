@@ -1,16 +1,105 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['goi-do-an-truc-tuyen-lanh-manh'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["goi-do-an-truc-tuyen-lanh-manh"];
+if (!article) throw new Error("Article not found: goi-do-an-truc-tuyen-lanh-manh");
 ---
 
 <ArticleLayout article={article}>
-<p>Đặt đồ ăn tiện lợi nhưng tên món và khẩu phần có thể không rõ. Hãy xem toàn bộ lựa chọn trước khi đặt, ưu tiên món có rau và nguồn đạm, đồng thời kiểm soát phần sốt và đồ uống.</p>
-  <h2>Ba thao tác nhanh</h2>
-  <ul>
-    <li>Chọn một món chính, thêm rau hoặc canh; tránh gọi nhiều món chiên chỉ vì khuyến mãi.</li>
-    <li>Xin ít sốt/nước chấm, chọn nước lọc hoặc đồ uống không đường.</li>
-    <li>Chia phần nếu khẩu phần lớn; bảo quản phần còn lại an toàn thay vì ăn quá no.</li>
-  </ul>
-  <p>Người bệnh thận, tim, tăng huyết áp hoặc đái tháo đường nên kiểm soát muối, đường và lượng tinh bột theo kế hoạch cá nhân.</p>
+  <section class="section card">
+    <h2>Tình huống thường gặp</h2>
+    <p>Trưa thứ Năm trời mưa lớn, chị Thảo (31 tuổi, làm việc tại TP.HCM) mở ứng dụng giao đồ ăn vì không kịp nấu. Để đủ mức miễn phí vận chuyển, chị gọi combo cơm tấm sườn bì chả kèm thêm gà rán và một ly trà sữa cỡ lớn. Chỉ riêng một đơn đặt tiện lợi như vậy đã có thể cung cấp hơn 1.200–1.400 kcal, vượt quá 100% nhu cầu muối cả ngày nhưng lại rất ít rau xanh. Đặt đồ ăn trực tuyến vẫn có thể lành mạnh nếu bạn biết cách lọc món và kiểm soát khẩu phần ngay từ bước chọn giỏ hàng.</p>
+  </section>
+
+  <section class="section card">
+    <div class="highlight-box">
+      <strong>Tóm tắt nhanh:</strong>
+      <ul>
+        <li>Đồ ăn giao tận nơi thường <strong>dư tinh bột, dầu mỡ, muối và đường</strong> nhưng thiếu rau xanh; cần chủ động bổ sung rau/canh và chọn món hấp, luộc, nướng ít sốt.</li>
+        <li>Áp dụng <strong>3 thao tác nhanh</strong>: xem toàn bộ thực đơn trước khi chọn, ghi chú xin để riêng nước chấm/sốt, và thay đồ uống có đường bằng nước lọc hoặc trà không đường.</li>
+        <li>Không gọi thêm món chiên hoặc đồ ngọt chỉ để đủ mã giảm giá; nếu phần ăn quá lớn, hãy <strong>chia đôi ngay trước khi ăn</strong> và bảo quản lạnh phần thừa an toàn.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Những “bẫy” dinh dưỡng và an toàn thực phẩm khi gọi đồ ăn qua ứng dụng</h2>
+    <p>Các món bán chạy trên ứng dụng giao đồ ăn thường được nêm đậm đà để giữ vị khi nguội và vận chuyển xa. Theo <strong>WHO</strong> và <strong>Viện Dinh dưỡng Quốc gia</strong>, một phần cơm hộp nhiều nước sốt hoặc tô bún/phở dùng hết nước dùng có thể chứa 2.000–3.000 mg natri (tương đương hoặc vượt ngưỡng khuyến nghị dưới 2.000 mg natri/ngày của WHO). Ngoài ra, các gói khuyến mãi mua kèm nước ngọt, khoai tây chiên hay topping kem béo dễ đẩy tổng năng lượng bữa trưa lên gấp rưỡi nhu cầu thực tế.</p>
+    <p>Về an toàn thực phẩm, <strong>CDC</strong> cảnh báo vi khuẩn gây ngộ độc phát triển nhanh nhất trong vùng nhiệt độ nguy hiểm từ <strong>4°C đến 60°C</strong>. Đồ ăn vận chuyển quá lâu dưới trời nóng, hộp bị rò rỉ hoặc không còn nóng hổi khi giao đến đều làm tăng nguy cơ rối loạn tiêu hóa.</p>
+  </section>
+
+  <section class="section card">
+    <h2>Món nên ưu tiên và lựa chọn cần hạn chế khi đặt đồ ăn</h2>
+    <ul>
+      <li><strong>Nên ưu tiên:</strong> Các món dễ nhìn rõ nguyên liệu, có rau và đạm nạc như <a href="/mon-an/com-ga-uc-ga">cơm gà ức gà</a> luộc/áp chảo, <a href="/mon-an/goi-cuon">gỏi cuốn</a> tôm thịt, <a href="/mon-an/bun-thit-nuong">bún thịt nướng</a> nhiều rau sống và xin nước mắm riêng, <a href="/mon-an/pho-ga">phở gà</a> bỏ da, <a href="/mon-an/canh-chua-ca">canh chua cá</a> ăn kèm cơm, hoặc cơm phần có thêm rau luộc và <a href="/thuc-pham/dau-phu">đậu phụ</a>.</li>
+      <li><strong>Nên hạn chế:</strong> Combo chiên ngập dầu (gà rán, nem rán, cơm chiên mỡ), món phủ nhiều sốt mayonnaise/phô mai/sa tế cay mặn, thịt chế biến sẵn (xúc xích, lạp xưởng, chả lụa ăn thường xuyên), và các loại trà sữa, nước ngọt, cà phê sữa nhiều đường đóng chai.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Cách căn khẩu phần và ghi chú thông minh trên ứng dụng</h2>
+    <ul>
+      <li><strong>Kiểm soát cơm và đạm:</strong> Ghi chú “ít cơm” (khoảng 1 bát con, ~150–180 gram cơm chín) nếu khẩu phần quán quá lớn; ưu tiên 80–120 gram đạm nạc (<a href="/thuc-pham/uc-ga">ức gà</a>, cá, thịt nạc, đậu phụ) và đặt thêm 1 phần rau luộc hoặc canh rau (~150–200 gram rau).</li>
+      <li><strong>Tách sốt và nước chấm:</strong> Luôn chọn “nước chấm để riêng”, “không mỡ hành/tóp mỡ” và chỉ dùng 1–2 thìa cà phê thay vì chan hết gói sốt. Dùng <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a> và <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a> để hình dung nhanh lượng muối – đường ẩn.</li>
+      <li><strong>Bảo quản phần dư an toàn:</strong> Nếu đặt suất lớn để dùng 2 bữa, hãy tách riêng phần chưa ăn ngay khi nhận hàng và cho vào tủ lạnh trong vòng <strong>2 giờ</strong> (hoặc 1 giờ nếu trời nắng nóng trên 32°C), hâm nóng kỹ trước khi ăn. Xem thêm <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> để tự rà cân bằng trong ngày.</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Gợi ý thay đổi đơn đặt đồ ăn quen thuộc thành phiên bản lành mạnh hơn</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Đơn đặt phổ biến</th>
+            <th>Điểm dễ dư thừa</th>
+            <th>Cách đặt lại hợp lý hơn</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/mon-an/com-tam-suon">Cơm tấm sườn</a> bì chả + mỡ hành + trà đá đường</td>
+            <td>Nhiều chất béo bão hòa, muối, ít rau</td>
+            <td>Cơm ít + sườn nạc nướng bỏ mỡ + thêm rau luộc/canh + nước mắm riêng + nước lọc</td>
+          </tr>
+          <tr>
+            <td>Bún bò / phở tô đặc biệt nhiều gầu nạm, uống hết nước</td>
+            <td>Rất cao natri và mỡ động vật</td>
+            <td><a href="/mon-an/pho-bo">Phở bò</a> tái nạm nạc, thêm nhiều giá rau thơm, ăn cái và hạn chế húp hết nước dùng</td>
+          </tr>
+          <tr>
+            <td>Cơm chiên dương châu + xúc xích + trà sữa full đường</td>
+            <td>Rất nhiều dầu chiên, tinh bột tinh chế và đường đơn</td>
+            <td><a href="/mon-an/com-ga-uc-ga">Cơm gà ức gà</a> + canh rau + trà không đường hoặc nước lọc</td>
+          </tr>
+          <tr>
+            <td>Bánh mì thập cẩm nhiều pate, bơ, thịt nguội</td>
+            <td>Cao muối và chất béo bão hòa</td>
+            <td><a href="/mon-an/banh-mi-thit">Bánh mì thịt</a> nạc hoặc trứng, thêm nhiều dưa leo đồ chua, ít sốt bơ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section card">
+    <h2>Khi nào cần đi khám ngay và lưu ý an toàn</h2>
+    <div class="warn-box">
+      <strong>Cá thể hóa theo bệnh nền:</strong> Người tăng huyết áp, suy tim, bệnh thận mạn, đái tháo đường hoặc dị ứng thực phẩm cần kiểm soát chặt natri, kali, đường và nguy cơ nhiễm chéo nguyên liệu dị ứng khi đặt đồ ăn ngoài; ưu tiên quán niêm yết rõ thành phần và trao đổi kế hoạch ăn với bác sĩ hoặc chuyên gia dinh dưỡng.
+    </div>
+    <ul>
+      <li><strong>Không ăn</strong> hộp đồ ăn bị rách niêm phong, có mùi chua/lạ, nguội lạnh quá lâu hoặc giao nhầm thành phần gây dị ứng.</li>
+      <li><strong>Đi khám ngay</strong> nếu sau khi ăn đồ giao ngoài xuất hiện đau bụng quặn dữ dội, nôn ói liên tục không giữ được nước, tiêu chảy nhiều lần hoặc có máu, sốt cao, chóng mặt tiểu ít, hay dấu hiệu dị ứng cấp (nổi mẩn, sưng môi mắt, khó thở).</li>
+    </ul>
+  </section>
+
+  <section class="section card">
+    <h2>Nguồn tham khảo</h2>
+    <ul>
+      <li>NHS (National Health Service) — Eating a balanced diet &amp; healthier takeaways.</li>
+      <li>CDC (Centers for Disease Control and Prevention) — Food Safety: Preventing Food Poisoning &amp; Food Delivery Safety.</li>
+      <li>World Health Organization (WHO) — Sodium reduction &amp; Healthy diet guidelines.</li>
+    </ul>
+  </section>
 </ArticleLayout>
