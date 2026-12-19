@@ -1,6 +1,7 @@
 ---
 import type { Food } from "../data/nutrition";
-import HomeIcon from "./HomeIcon.astro";
+import Icon from "./ui/Icon.astro";
+import type { IconName } from "./ui/icon-names";
 
 interface Props {
   foods: Food[];
@@ -14,72 +15,38 @@ const groupMap = lookupFoods.reduce<Record<string, Food[]>>((groups, food) => {
   return groups;
 }, {});
 const totalFoods = lookupFoods.length;
-const categoryMeta: Record<string, { icon: string; description: string }> = {
-  "Tinh bột": { icon: "🍚", description: "Cơm, bún, mì, ngũ cốc và củ giàu tinh bột" },
-  "Rau xanh": { icon: "🥬", description: "Rau lá, rau ăn ngọn và rau theo mùa" },
-  "Củ quả": { icon: "🥕", description: "Củ, quả dùng như rau và các loại quả non" },
-  "Rau gia vị": { icon: "🌿", description: "Rau thơm, hành, lá gia vị quen thuộc" },
-  "Trái cây": { icon: "🍊", description: "Trái cây nhiệt đới, địa phương và phổ biến" },
-  "Thịt": { icon: "🥩", description: "Thịt gia súc, gia cầm và phủ tạng" },
-  "Thịt chế biến": { icon: "🍖", description: "Chả, xúc xích, thịt hộp và món chế biến" },
-  "Cá": { icon: "🐟", description: "Cá nước ngọt, cá biển và sản phẩm từ cá" },
-  "Hải sản": { icon: "🦐", description: "Tôm, cua, nhuyễn thể và hải sản khác" },
-  "Trứng sữa": { icon: "🥚", description: "Trứng, sữa và các sản phẩm từ sữa" },
-  "Trứng": { icon: "🥚", description: "Trứng và các sản phẩm từ trứng" },
-  "Sữa": { icon: "🥛", description: "Sữa và các sản phẩm từ sữa" },
-  "Đậu": { icon: "🫘", description: "Đậu đỗ, đậu phụ và sản phẩm từ đậu" },
-  "Hạt": { icon: "🥜", description: "Các loại hạt, mè, lạc và hạt dinh dưỡng" },
-  "Dầu mỡ": { icon: "🫒", description: "Dầu ăn, mỡ và chất béo dùng trong nấu nướng" },
-  "Gia vị": { icon: "🧂", description: "Gia vị, nước chấm và nguyên liệu tạo vị" },
-  "Đồ uống": { icon: "🥤", description: "Nước, đồ uống truyền thống và đóng gói" },
-  "Bánh kẹo": { icon: "🍪", description: "Bánh, chè, mứt và món ngọt" },
-  "Nước dùng": { icon: "🍲", description: "Nước dùng và thành phần nền cho món ăn" },
-  "Nấm": { icon: "🍄", description: "Nấm tươi, nấm khô và các loại nấm ăn được" },
+const categoryMeta: Record<string, { icon: IconName; description: string }> = {
+  "Tinh bột": { icon: "bowl", description: "Cơm, bún, mì, ngũ cốc và củ giàu tinh bột" },
+  "Rau xanh": { icon: "leaf", description: "Rau lá, rau ăn ngọn và rau theo mùa" },
+  "Củ quả": { icon: "leaf", description: "Củ, quả dùng như rau và các loại quả non" },
+  "Rau gia vị": { icon: "sparkles", description: "Rau thơm, hành, lá gia vị quen thuộc" },
+  "Trái cây": { icon: "leaf", description: "Trái cây nhiệt đới, địa phương và phổ biến" },
+  "Thịt": { icon: "utensils", description: "Thịt gia súc, gia cầm và phủ tạng" },
+  "Thịt chế biến": { icon: "utensils", description: "Chả, xúc xích, thịt hộp và món chế biến" },
+  "Cá": { icon: "droplet", description: "Cá nước ngọt, cá biển và sản phẩm từ cá" },
+  "Hải sản": { icon: "droplet", description: "Tôm, cua, nhuyễn thể và hải sản khác" },
+  "Trứng sữa": { icon: "droplet", description: "Trứng, sữa và các sản phẩm từ sữa" },
+  "Trứng": { icon: "utensils", description: "Trứng và các sản phẩm từ trứng" },
+  "Sữa": { icon: "droplet", description: "Sữa và các sản phẩm từ sữa" },
+  "Đậu": { icon: "leaf", description: "Đậu đỗ, đậu phụ và sản phẩm từ đậu" },
+  "Hạt": { icon: "leaf", description: "Các loại hạt, mè, lạc và hạt dinh dưỡng" },
+  "Dầu mỡ": { icon: "droplet", description: "Dầu ăn, mỡ và chất béo dùng trong nấu nướng" },
+  "Gia vị": { icon: "sliders", description: "Gia vị, nước chấm và nguyên liệu tạo vị" },
+  "Đồ uống": { icon: "droplet", description: "Nước, đồ uống truyền thống và đóng gói" },
+  "Bánh kẹo": { icon: "bowl", description: "Bánh, chè, mứt và món ngọt" },
+  "Nước dùng": { icon: "bowl", description: "Nước dùng và thành phần nền cho món ăn" },
+  "Nấm": { icon: "leaf", description: "Nấm tươi, nấm khô và các loại nấm ăn được" },
 };
 const categoryStats = Object.entries(groupMap)
   .map(([name, items]) => ({
     name,
     count: items.length,
     share: totalFoods > 0 ? Math.round((items.length / totalFoods) * 100) : 0,
-    ...(categoryMeta[name] ?? { icon: "🍽️", description: "Thực phẩm theo nhóm" }),
+    ...(categoryMeta[name] ?? { icon: "utensils" as IconName, description: "Thực phẩm theo nhóm" }),
   }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "vi"));
 const sourceBackedFoods = lookupFoods.filter((food) => food.dataQuality === "source_backed").length;
 const aliasesCount = lookupFoods.reduce((count, food) => count + (food.aliases?.length || 0), 0);
-
-type PurineTier = "low" | "moderate" | "high" | "very-high";
-type FoodWithClinicalMeta = Food & {
-  servingWeightG?: number;
-  servingLabel?: string;
-  purineTier?: PurineTier;
-  nutrients: Food["nutrients"] & {
-    purineMg?: number;
-  };
-};
-type ClinicalMetaTuple = [number | null, string, number | null, number | null, string];
-
-const clinicalMetaMap: Record<string, ClinicalMetaTuple> = {};
-for (const rawFood of lookupFoods) {
-  const item = rawFood as FoodWithClinicalMeta;
-  const phosphorusMg =
-    typeof item.nutrients.phosphorusMg === "number" && Number.isFinite(item.nutrients.phosphorusMg)
-      ? Math.round(item.nutrients.phosphorusMg)
-      : null;
-  const purineTier = typeof item.purineTier === "string" ? item.purineTier : "";
-  const purineMg =
-    typeof item.nutrients.purineMg === "number" && Number.isFinite(item.nutrients.purineMg)
-      ? Math.round(item.nutrients.purineMg)
-      : null;
-  const servingWeightG =
-    typeof item.servingWeightG === "number" && Number.isFinite(item.servingWeightG) && item.servingWeightG > 0
-      ? Math.round(item.servingWeightG)
-      : null;
-  const servingLabel = typeof item.servingLabel === "string" ? item.servingLabel.trim() : "";
-
-  if (phosphorusMg !== null || purineTier || purineMg !== null || servingWeightG !== null || servingLabel) {
-    clinicalMetaMap[item.slug] = [phosphorusMg, purineTier, purineMg, servingWeightG, servingLabel];
-  }
-}
 
 const clinicalQuickFilters = [
   { id: "low-purine", label: "Ít purin (Gout)", title: "Lọc thực phẩm có mức purin thấp (< 50 mg/100g)" },
@@ -91,27 +58,26 @@ const clinicalQuickFilters = [
 ---
 
 <section class="library-hero" aria-labelledby="food-library-title">
-  <div class="hero-orb hero-orb-one" aria-hidden="true"></div>
-  <div class="hero-orb hero-orb-two" aria-hidden="true"></div>
   <div class="library-hero-copy">
     <p class="library-eyebrow">THƯ VIỆN THỰC PHẨM VIỆT</p>
     <h1 id="food-library-title">Tra cứu <span>{totalFoods.toLocaleString("vi-VN")}</span> thực phẩm, theo cách dễ chọn hơn.</h1>
     <p class="library-lead">Tìm theo tên quen thuộc, tên vùng miền hoặc nhóm thực phẩm; sau đó đối chiếu nhanh năng lượng và dưỡng chất trên cùng chuẩn 100g.</p>
     <div class="hero-facts" aria-label="Tổng quan thư viện">
-      <span><strong>{totalFoods.toLocaleString("vi-VN")}</strong> thực phẩm</span>
-      <span><strong>{categoryStats.length}</strong> nhóm phân loại</span>
-      <span><strong>{aliasesCount.toLocaleString("vi-VN")}</strong> tên gọi hỗ trợ tìm kiếm</span>
+      <span><strong class="tabular-nums">{totalFoods.toLocaleString("vi-VN")}</strong> thực phẩm</span>
+      <span><strong class="tabular-nums">{categoryStats.length}</strong> nhóm phân loại</span>
+      <span><strong class="tabular-nums">{aliasesCount.toLocaleString("vi-VN")}</strong> tên gọi hỗ trợ tìm kiếm</span>
     </div>
   </div>
-
 </section>
 
 <div class="library-search-panel">
   <label class="library-search-label" for="food-library-search">Tìm trong toàn bộ thư viện</label>
   <div class="library-search-field">
-    <span class="search-symbol" aria-hidden="true"><HomeIcon name="search" size={19} /></span>
+    <span class="search-symbol" aria-hidden="true"><Icon name="search" size={19} /></span>
     <input id="food-library-search" type="search" role="combobox" autocomplete="off" placeholder="Ví dụ: bề bề, tôm tít, rau muống, sữa chua..." aria-controls="food-search-suggestions" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" />
-    <button id="clear-library-search" class="search-clear" type="button" hidden aria-label="Xóa từ khóa">×</button>
+    <button id="clear-library-search" class="search-clear" type="button" hidden aria-label="Xóa từ khóa">
+      <Icon name="close" size={18} />
+    </button>
   </div>
   <div id="food-search-suggestions" class="food-search-suggestions" role="listbox" hidden></div>
   <p id="library-search-hint" class="library-search-hint">Tên khác và cách gọi địa phương cũng được dò tìm.</p>
@@ -132,20 +98,20 @@ const clinicalQuickFilters = [
       <p>Mỗi nhóm hiển thị số lượng mục hiện có để bạn biết nhanh phạm vi dữ liệu trước khi lọc.</p>
     </div>
     <div class="data-status" title="Số mục có thông tin nguồn đã được gắn trong kho dữ liệu">
-      <span aria-hidden="true">✓</span>
-      <strong>{sourceBackedFoods.toLocaleString("vi-VN")}</strong> mục có dữ liệu nguồn
+      <span class="data-status-icon" aria-hidden="true"><Icon name="check" size={13} /></span>
+      <strong class="tabular-nums">{sourceBackedFoods.toLocaleString("vi-VN")}</strong> mục có dữ liệu nguồn
     </div>
   </div>
 
   <div class="category-directory">
     {categoryStats.map((category) => (
       <button class="category-tile" type="button" data-category-choice={category.name} aria-pressed="false" aria-label={`Lọc ${category.count} thực phẩm nhóm ${category.name}`}>
-        <span class="category-tile-icon" aria-hidden="true">{category.icon}</span>
+        <span class="category-tile-icon" aria-hidden="true"><Icon name={category.icon} size={20} /></span>
         <span class="category-tile-copy">
           <strong>{category.name}</strong>
           <small>{category.description}</small>
         </span>
-        <span class="category-tile-count"><b>{category.count}</b><em>{category.share}%</em></span>
+        <span class="category-tile-count"><b class="tabular-nums">{category.count}</b><em class="tabular-nums">{category.share}%</em></span>
         <span class="category-tile-bar" aria-hidden="true"><i style={`width:${Math.max(8, category.share)}%`}></i></span>
       </button>
     ))}
@@ -160,14 +126,20 @@ const clinicalQuickFilters = [
       <p id="food-results-summary" class="catalog-summary" role="status" aria-live="polite">Đang chuẩn bị thư viện thực phẩm…</p>
     </div>
     <div class="catalog-heading-actions">
-      <a class="compare-library-link" href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a>
+      <a class="compare-library-link" href="/cong-cu/so-sanh-thuc-pham">
+        <Icon name="compare" size={16} />
+        <span>So sánh thực phẩm</span>
+      </a>
       <button id="reset-library-filters" class="reset-library-filters" type="button" hidden>Xóa toàn bộ lọc</button>
     </div>
   </div>
 
   <div class="clinical-filter-bar" role="group" aria-labelledby="clinical-filter-heading">
     <div class="clinical-filter-head">
-      <span id="clinical-filter-heading" class="clinical-filter-label">Lọc nhanh theo bệnh lý (trên 100g)</span>
+      <span id="clinical-filter-heading" class="clinical-filter-label">
+        <Icon name="stethoscope" size={16} />
+        <span>Lọc nhanh theo bệnh lý (trên 100g)</span>
+      </span>
       <button id="clear-clinical-filter" class="clinical-clear-btn" type="button" hidden>Bỏ lọc bệnh lý</button>
     </div>
     <div class="clinical-pill-row">
@@ -180,7 +152,7 @@ const clinicalQuickFilters = [
           title={filter.title}
         >
           <span>{filter.label}</span>
-          <span class="clinical-pill-count" data-clinical-count={filter.id} hidden></span>
+          <span class="clinical-pill-count tabular-nums" data-clinical-count={filter.id} hidden></span>
         </button>
       ))}
     </div>
@@ -191,7 +163,7 @@ const clinicalQuickFilters = [
       <span>Nhóm thực phẩm</span>
       <select id="category-filter">
         <option value="all">Tất cả {totalFoods.toLocaleString("vi-VN")} thực phẩm</option>
-        {categoryStats.map((category) => <option value={category.name}>{category.icon} {category.name} · {category.count}</option>)}
+        {categoryStats.map((category) => <option value={category.name}>{category.name} · {category.count}</option>)}
       </select>
     </label>
     <label class="control-field">
@@ -218,7 +190,13 @@ const clinicalQuickFilters = [
   </div>
 
   <details class="advanced-filter-panel">
-    <summary><span>Điều kiện lọc chi tiết</span><small>kcal, đạm, carb, natri và tag</small></summary>
+    <summary>
+      <span class="advanced-summary-title">
+        <Icon name="sliders" size={16} />
+        <span>Điều kiện lọc chi tiết</span>
+      </span>
+      <small>kcal, đạm, carb, natri và tag</small>
+    </summary>
     <div class="advanced-filter-body">
       <div class="numeric-controls">
         <label><span>Kcal tối đa</span><input id="max-kcal" type="number" min="0" step="10" placeholder="vd 150" /></label>
@@ -228,8 +206,14 @@ const clinicalQuickFilters = [
       </div>
       <div class="tag-filter-list" aria-label="Lọc theo đặc điểm dinh dưỡng">
         <button class="tag-filter active" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
-        <button class="tag-filter" type="button" data-filter="high-protein" aria-pressed="false">💪 Nhiều đạm</button>
-        <button class="tag-filter" type="button" data-filter="low-fat" aria-pressed="false">🌿 Ít béo</button>
+        <button class="tag-filter" type="button" data-filter="high-protein" aria-pressed="false">
+          <Icon name="activity" size={15} />
+          <span>Nhiều đạm</span>
+        </button>
+        <button class="tag-filter" type="button" data-filter="low-fat" aria-pressed="false">
+          <Icon name="leaf" size={15} />
+          <span>Ít béo</span>
+        </button>
         <button class="tag-filter" type="button" data-filter="glycemic-index-low" aria-pressed="false">GI thấp</button>
         <button class="tag-filter" type="button" data-filter="low-sodium" aria-pressed="false">Ít natri</button>
         <button class="tag-filter" type="button" data-filter="high-fiber" aria-pressed="false">Giàu xơ</button>
@@ -242,187 +226,972 @@ const clinicalQuickFilters = [
     <div class="food-card-skeleton"></div><div class="food-card-skeleton"></div><div class="food-card-skeleton"></div>
   </div>
   <div id="food-library-empty" class="library-empty-state" role="status" hidden>
-    <span aria-hidden="true"><HomeIcon name="search" size={24} /></span>
+    <span class="empty-state-icon" aria-hidden="true"><Icon name="search" size={24} /></span>
     <strong>Chưa tìm thấy thực phẩm phù hợp</strong>
     <p>Thử tên gọi khác, bỏ bớt một điều kiện hoặc xem toàn bộ nhóm thực phẩm.</p>
   </div>
   <div id="food-library-error" class="library-empty-state library-error-state" role="alert" hidden>
-    <span aria-hidden="true"><HomeIcon name="refresh" size={24} /></span>
+    <span class="empty-state-icon" aria-hidden="true"><Icon name="refresh" size={24} /></span>
     <strong>Chưa tải được thư viện thực phẩm</strong>
     <p>Kiểm tra kết nối rồi thử lại. Các bộ lọc sẽ được giữ nguyên.</p>
     <button id="retry-food-library" class="load-more-button" type="button">Thử tải lại</button>
   </div>
   <div class="catalog-load-more">
-    <p id="food-library-progress"></p>
+    <p id="food-library-progress" class="tabular-nums"></p>
     <div>
       <button id="load-more-foods" class="load-more-button" type="button" hidden>Xem thêm thực phẩm</button>
       <button id="show-all-foods" class="show-all-button" type="button" hidden>Hiển thị tất cả</button>
     </div>
   </div>
-  <script is:inline type="application/json" id="food-clinical-meta" set:html={JSON.stringify(clinicalMetaMap)}></script>
 </section>
 
 <style>
-  .library-hero { position: relative; overflow: hidden; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
-  [data-theme="dark"] .library-hero { border-color: var(--line); background: var(--card); }
-  .hero-orb { display: none; }
-  .library-hero-copy { position: relative; z-index: 1; }
-  .library-hero-copy { max-width: 760px; }
-  .library-eyebrow, .section-kicker { margin: 0 0 8px; color: var(--brand-dark); font-size: .8125rem; font-weight: 850; letter-spacing: .12em; }
-  .library-hero h1 { max-width: 720px; margin: 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.08; letter-spacing: -.045em; }
-  .library-hero h1 span { color: var(--brand); white-space: nowrap; }
-  .library-lead { max-width: 660px; margin: 16px 0 0; color: var(--ink-secondary); font-size: 1rem; line-height: 1.7; }
-  .hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .hero-facts span { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 6px 11px; border: 1px solid rgba(5, 150, 105, .16); border-radius: 999px; background: rgba(255,255,255,.68); color: var(--ink-secondary); font-size: .8125rem; }
-  :global([data-theme="dark"]) .hero-facts span { border-color: var(--border, #334155); background: var(--surface-2, var(--bg-soft, #1e293b)); color: var(--text, var(--ink, #f8fafc)); }
-  .hero-facts strong { color: var(--brand-dark); font-size: .9rem; }
-  :global([data-theme="dark"]) .hero-facts strong { color: var(--brand, #34d399); }
-  .library-search-panel { position: sticky; top: 76px; z-index: 90; max-width: 760px; margin: -24px auto 0; padding: 15px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
-  @media (max-width: 768px) { .library-search-panel { top: 68px; } }
-  [data-theme="dark"] .library-search-panel { border-color: var(--line); background: var(--card); box-shadow: var(--shadow); }
-  .library-search-label { display: block; margin-bottom: 8px; color: var(--ink); font-size: .82rem; font-weight: 800; }
-  .library-search-field { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 14px; background: var(--card); transition: border-color .2s ease, box-shadow .2s ease; }
-  .library-search-field:focus-within { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(5,150,105,.13); }
-  .search-symbol { display: inline-flex; align-items: center; color: var(--brand); line-height: 1; }
-  .library-search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; }
+  .library-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(22px, 4vw, 44px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .library-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+  .library-eyebrow,
+  .section-kicker {
+    margin: 0 0 8px;
+    color: var(--brand-dark);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+  :global([data-theme="dark"]) .library-eyebrow,
+  :global([data-theme="dark"]) .section-kicker {
+    color: var(--brand);
+  }
+  .library-hero h1 {
+    max-width: 720px;
+    margin: 0;
+    font-size: clamp(1.75rem, 3.8vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .library-hero h1 span {
+    color: var(--brand);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .library-lead {
+    max-width: 660px;
+    margin: 14px 0 0;
+    color: var(--ink-secondary);
+    font-size: calc(1rem * var(--font-scale, 1));
+    line-height: 1.65;
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .hero-facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    max-width: 100%;
+  }
+  .hero-facts strong {
+    color: var(--brand-dark);
+    font-size: 0.9375rem;
+  }
+  :global([data-theme="dark"]) .hero-facts strong {
+    color: var(--brand);
+  }
+
+  .library-search-panel {
+    position: sticky;
+    top: 76px;
+    z-index: 90;
+    max-width: 760px;
+    margin: -20px auto 0;
+    padding: 16px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+  }
+  @media (max-width: 768px) {
+    .library-search-panel { top: 68px; }
+  }
+  .library-search-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .library-search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card);
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .library-search-field:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .search-symbol {
+    display: inline-flex;
+    align-items: center;
+    color: var(--brand);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .library-search-field input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
   .library-search-field input::placeholder { color: var(--ink-tertiary); }
-  .search-clear { width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); cursor: pointer; font-size: 1.3rem; line-height: 1; }
+  .search-clear {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+  .search-clear[hidden] { display: none; }
   .search-clear:hover { background: var(--brand-light); color: var(--brand-dark); }
-  .food-search-suggestions { overflow: hidden; margin-top: 7px; border: 1px solid var(--card-border); border-radius: 13px; background: var(--card); box-shadow: var(--shadow-sm); }
-  .food-search-suggestion { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font: inherit; text-align: left; }
-  .food-search-suggestion:last-child { border-bottom: 0; }
-  .food-search-suggestion:hover, .food-search-suggestion:focus-visible { background: var(--brand-light); outline: 0; }
-  .food-search-suggestion strong { overflow: hidden; font-size: .8rem; text-overflow: ellipsis; white-space: nowrap; }
-  .food-search-suggestion small { flex: 0 0 auto; color: var(--ink-tertiary); font-size: .68rem; }
-  .library-search-hint { margin: 8px 0 0; color: var(--ink-secondary); font-size: .76rem; }
-  .search-presets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-  .search-presets button { min-height: 44px; padding: 7px 11px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; }
-  .search-presets button:hover { border-color: var(--brand-light2); background: var(--brand-light); color: var(--brand-dark); }
-  .library-overview, .catalog-section { margin-top: 26px; }
-  .overview-heading, .catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-  .catalog-heading-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-  .compare-library-link { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 11px; border: 1px solid var(--brand-light2); border-radius: 999px; background: var(--brand-light); color: var(--brand-dark); font-size: .78rem; font-weight: 800; text-decoration: none; }
+  :global([data-theme="dark"]) .search-clear:hover { color: var(--brand); }
+
+  .food-search-suggestions {
+    overflow: hidden;
+    margin-top: 8px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+  }
+  :global(.food-search-suggestion) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--line-light);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+  }
+  :global(.food-search-suggestion:last-child) { border-bottom: 0; }
+  :global(.food-search-suggestion:hover),
+  :global(.food-search-suggestion:focus-visible) {
+    background: var(--brand-light);
+    outline: 0;
+  }
+  :global(.food-search-suggestion strong) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :global(.food-search-suggestion .sug-ico) {
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+  :global(.food-search-suggestion small) {
+    flex: 0 0 auto;
+    color: var(--ink-tertiary);
+    font-size: 0.8125rem;
+  }
+
+  .library-search-hint {
+    margin: 8px 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .search-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .search-presets button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: normal;
+    text-align: left;
+  }
+  .search-presets button:hover {
+    border-color: var(--brand-light2);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  :global([data-theme="dark"]) .search-presets button:hover { color: var(--brand); }
+
+  .library-overview,
+  .catalog-section {
+    margin-top: 28px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .overview-heading,
+  .catalog-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .catalog-heading-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .compare-library-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--brand-light2);
+    border-radius: var(--radius-pill);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  :global([data-theme="dark"]) .compare-library-link { color: var(--brand); }
   .compare-library-link:hover { border-color: var(--brand); text-decoration: none; }
-  .overview-heading h2, .catalog-heading h2 { margin: 0; font-size: clamp(1.35rem, 2.3vw, 1.8rem); letter-spacing: -.025em; }
-  .overview-heading p:not(.section-kicker), .catalog-heading p { margin: 7px 0 0; color: var(--ink-secondary); font-size: .88rem; line-height: 1.55; }
-  .data-status { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; min-height: 36px; padding: 6px 10px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); font-size: .8125rem; white-space: nowrap; }
-  .data-status span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 99px; background: var(--brand); color: var(--on-brand, #ffffff); font-size: .75rem; font-weight: 800; }
-  :global([data-theme="dark"]) .data-status span { color: var(--on-brand, #052e1f); }
+  .overview-heading h2,
+  .catalog-heading h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .overview-heading p:not(.section-kicker),
+  .catalog-heading p {
+    margin: 7px 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .data-status {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    max-width: 100%;
+  }
+  .data-status-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    color: var(--on-brand);
+    flex-shrink: 0;
+  }
   .data-status strong { color: var(--ink); }
-  .category-directory { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 15px; }
-  .category-tile { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 84px; padding: 11px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); color: var(--ink); cursor: pointer; text-align: left; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-  .category-tile:hover, .category-tile.is-active { transform: translateY(-2px); border-color: var(--brand-light2); box-shadow: var(--shadow-sm); }
-  .category-tile.is-active { background: var(--brand-light); }
-  .category-tile-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--bg-soft); font-size: 1.3rem; }
+
+  .category-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .category-tile {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    min-height: 88px;
+    padding: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+  .category-tile:hover,
+  .category-tile.is-active {
+    transform: translateY(-2px);
+    border-color: var(--brand-light2);
+    box-shadow: var(--shadow-sm);
+  }
+  .category-tile.is-active {
+    border-color: var(--brand);
+    background: var(--brand-light);
+  }
+  .category-tile-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    color: var(--brand);
+  }
+  .category-tile.is-active .category-tile-icon {
+    background: var(--card);
+    color: var(--brand);
+  }
   .category-tile-copy { min-width: 0; }
-  .category-tile-copy strong { display: block; font-size: .84rem; }
-  .category-tile-copy small { display: -webkit-box; overflow: hidden; margin-top: 3px; color: var(--ink-tertiary); font-size: .7rem; line-height: 1.35; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .category-tile-count { display: grid; justify-items: end; gap: 2px; }
-  .category-tile-count b { color: var(--brand-dark); font-size: 1.05rem; }
-  .category-tile-count em { color: var(--ink-tertiary); font-size: .66rem; font-style: normal; }
-  .category-tile-bar { grid-column: 2 / -1; display: block; height: 4px; overflow: hidden; border-radius: 999px; background: var(--bg-soft); }
-  .category-tile-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-light2), var(--brand)); }
+  .category-tile-copy strong {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .category-tile-copy small {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 3px;
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .category-tile-count {
+    display: grid;
+    justify-items: end;
+    gap: 2px;
+  }
+  .category-tile-count b {
+    color: var(--brand-dark);
+    font-size: 1.0625rem;
+  }
+  :global([data-theme="dark"]) .category-tile-count b { color: var(--brand); }
+  .category-tile-count em {
+    color: var(--ink-tertiary);
+    font-size: 0.8125rem;
+    font-style: normal;
+  }
+  .category-tile-bar {
+    grid-column: 2 / -1;
+    display: block;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+  }
+  .category-tile-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand-light2), var(--brand));
+  }
+
   .catalog-section { scroll-margin-top: 92px; padding-top: 4px; }
-  .catalog-summary { min-height: 22px; }
-  .reset-library-filters { min-height: 44px; padding: 6px 12px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--card); color: var(--ink-secondary); cursor: pointer; font: inherit; font-size: .76rem; font-weight: 750; }
-  .reset-library-filters:hover { border-color: var(--brand-light2); color: var(--brand-dark); }
-  .clinical-filter-bar { margin-top: 16px; padding: 14px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); }
-  .clinical-filter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .clinical-filter-label { color: var(--ink); font-size: .82rem; font-weight: 800; letter-spacing: -.01em; }
-  .clinical-clear-btn { min-height: 44px; padding: 6px 12px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; transition: border-color .16s ease, color .16s ease, background-color .16s ease; }
+  .catalog-summary { min-height: 24px; }
+  .reset-library-filters {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .reset-library-filters:hover { border-color: var(--brand); color: var(--brand-dark); }
+  :global([data-theme="dark"]) .reset-library-filters:hover { color: var(--brand); }
+
+  .clinical-filter-bar {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .clinical-filter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .clinical-filter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .clinical-filter-label :global(.ui-icon) { color: var(--brand); }
+  .clinical-clear-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+  }
   .clinical-clear-btn[hidden],
   .clinical-pill-count[hidden] { display: none; }
-  .clinical-clear-btn:hover { border-color: var(--brand-light2); background: var(--brand-light); color: var(--brand-dark); }
-  .clinical-pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .clinical-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--bg-soft); color: var(--ink); cursor: pointer; font: inherit; font-size: .84rem; font-weight: 700; line-height: 1.25; transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .16s ease; }
-  .clinical-pill:hover { border-color: var(--brand); background: var(--brand-light); color: var(--brand-dark); }
-  .clinical-pill:active { transform: scale(.98); }
-  .clinical-pill.is-active { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #ffffff); }
-  .clinical-pill-count { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink-secondary); font-size: .74rem; font-weight: 750; }
-  .clinical-pill.is-active .clinical-pill-count { background: rgba(255, 255, 255, .2); color: inherit; }
-  :global([data-theme="dark"]) .clinical-pill { background: var(--bg-soft); border-color: var(--card-border); color: var(--ink); }
-  :global([data-theme="dark"]) .clinical-pill:hover { border-color: var(--brand); background: var(--brand-light); color: #a7f3d0; }
-  :global([data-theme="dark"]) .clinical-pill.is-active { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #052e1f); }
-  :global([data-theme="dark"]) .clinical-pill.is-active .clinical-pill-count { background: rgba(5, 46, 31, .18); color: #052e1f; }
-  .catalog-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding: 12px; border: 1px solid var(--card-border); border-radius: 18px; background: var(--bg-soft); }
-  .control-field, .numeric-controls label { display: grid; gap: 5px; }
-  .control-field span, .numeric-controls label span { color: var(--ink-secondary); font-size: .74rem; font-weight: 750; }
-  .control-field select, .numeric-controls input { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--card-border); border-radius: 11px; background: var(--card); color: var(--ink); font: inherit; font-size: .84rem; }
-  .control-field select:focus, .numeric-controls input:focus { border-color: var(--brand); outline: 0; box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
-  .advanced-filter-panel { margin-top: 10px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); }
-  .advanced-filter-panel summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 14px; cursor: pointer; list-style: none; font-size: .84rem; font-weight: 800; }
+  .clinical-clear-btn:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  :global([data-theme="dark"]) .clinical-clear-btn:hover { color: var(--brand); }
+
+  .clinical-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .clinical-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: left;
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition), transform var(--transition);
+  }
+  .clinical-pill:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  :global([data-theme="dark"]) .clinical-pill:hover { color: var(--brand); }
+  .clinical-pill:active { transform: scale(0.98); }
+  .clinical-pill.is-active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .clinical-pill-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .clinical-pill.is-active .clinical-pill-count {
+    background: color-mix(in srgb, var(--on-brand) 18%, transparent);
+    color: var(--on-brand);
+  }
+
+  .catalog-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    box-sizing: border-box;
+  }
+  .control-field,
+  .numeric-controls label {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+  }
+  .control-field span,
+  .numeric-controls label span {
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .control-field select,
+  .numeric-controls input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    box-sizing: border-box;
+  }
+  .control-field select:focus,
+  .numeric-controls input:focus {
+    border-color: var(--brand);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  .advanced-filter-panel {
+    margin-top: 10px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+  }
+  .advanced-filter-panel summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+    padding: 8px 14px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .advanced-summary-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .advanced-summary-title :global(.ui-icon) { color: var(--brand); }
   .advanced-filter-panel summary::-webkit-details-marker { display: none; }
-  .advanced-filter-panel summary small { color: var(--ink-tertiary); font-size: .73rem; font-weight: 600; }
-  .advanced-filter-body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
-  .numeric-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
-  .tag-filter-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
-  .tag-filter { min-height: 44px; padding: 6px 11px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--card); color: var(--ink-secondary); cursor: pointer; font: inherit; font-size: .8125rem; font-weight: 700; }
-  .tag-filter:hover { border-color: var(--brand-light2); color: var(--brand-dark); }
-  .tag-filter.active { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #ffffff); }
-  :global([data-theme="dark"]) .tag-filter.active { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #052e1f); }
-  .advanced-filter-note { margin: 11px 0 0; color: var(--ink-tertiary); font-size: .8125rem; line-height: 1.5; }
-  .active-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .advanced-filter-panel summary small {
+    color: var(--ink-tertiary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .advanced-filter-body {
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .numeric-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .tag-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tag-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: normal;
+  }
+  .tag-filter:hover { border-color: var(--brand); color: var(--brand-dark); }
+  :global([data-theme="dark"]) .tag-filter:hover { color: var(--brand); }
+  .tag-filter.active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+  .advanced-filter-note {
+    margin: 12px 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .active-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
   .active-filter-chips[hidden] { display: none; }
-  :global(.active-filter-chip) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px 6px 12px; border: 1px solid var(--brand-light2); border-radius: 999px; background: var(--brand-light); color: var(--brand-dark); cursor: pointer; font: inherit; font-size: .8125rem; font-weight: 750; }
-  :global(.active-filter-chip span) { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 99px; background: rgba(5,150,105,.14); font-size: .86rem; line-height: 1; }
-  :global(.active-filter-chip:hover) { border-color: var(--brand); background: #d1fae5; }
-  .food-library-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-  :global(.food-library-card) { display: grid; grid-template-columns: 43px minmax(0, 1fr); gap: 11px; min-height: 164px; padding: 13px; border: 1px solid var(--card-border); border-radius: 16px; background: var(--card); color: var(--ink); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-  :global(.food-library-card:hover) { transform: translateY(-2px); border-color: var(--brand-light2); box-shadow: var(--shadow-sm); }
-  :global(.food-library-card-icon) { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 12px; background: var(--bg-soft); font-size: 1.25rem; }
+  :global(.active-filter-chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 10px 6px 14px;
+    border: 1px solid var(--brand-light2);
+    border-radius: var(--radius-pill);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: normal;
+    text-align: left;
+  }
+  :global([data-theme="dark"]) :global(.active-filter-chip) {
+    color: var(--brand);
+  }
+  :global(.active-filter-chip span) {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--brand) 16%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  :global(.active-filter-chip:hover) {
+    border-color: var(--brand);
+    background: var(--brand-light2);
+  }
+
+  .food-library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  :global(.food-library-card) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 168px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  :global(.food-library-card:hover) {
+    transform: translateY(-2px);
+    border-color: var(--brand-light2);
+    background: var(--card-hover);
+    box-shadow: var(--shadow-sm);
+  }
+  :global(.food-library-card-icon) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    color: var(--brand);
+  }
   :global(.food-library-card-body) { min-width: 0; }
-  :global(.food-library-card-topline) { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  :global(.food-library-card h3) { margin: 0; font-size: .92rem; line-height: 1.35; }
-  :global(.food-library-card-base) { flex: 0 0 auto; color: var(--ink-tertiary); font-size: .8125rem; white-space: nowrap; }
-  :global(.food-library-category) { display: inline-block; max-width: 100%; overflow: hidden; margin-top: 4px; color: var(--brand-dark); font-size: .8125rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
-  :global(.food-library-card-meta) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-  :global(.food-library-card-meta span) { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); font-size: .8125rem; font-weight: 700; }
-  :global(.food-library-card-meta .food-state) { background: #fff7ed; color: #9a3412; }
-  :global(.food-library-card-meta .food-trust.is-verified) { background: var(--brand-light); color: var(--brand-dark); }
-  :global(.food-library-card-meta .food-trust.is-review) { background: #fffbeb; color: #92400e; }
-  :global(.food-library-card-meta .food-purine.is-low) { background: #ecfdf5; color: #065f46; }
-  :global(.food-library-card-meta .food-purine.is-moderate) { background: #fffbeb; color: #92400e; }
-  :global(.food-library-card-meta .food-purine.is-high) { background: #fff7ed; color: #9a3412; }
-  :global(.food-library-card-meta .food-purine.is-very-high) { background: #fef2f2; color: #991b1b; }
-  :global(.food-serving-row) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  :global(.food-serving-pill) { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border: 1px solid var(--card-border); border-radius: 999px; background: var(--bg-soft); color: var(--ink); font-size: .78rem; font-weight: 700; }
-  :global(.food-library-metrics) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  :global(.food-library-metrics span), :global(.food-library-tag) { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-secondary); font-size: .8125rem; }
-  :global(.food-library-tags) { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  :global(.food-library-tag) { background: var(--brand-light); color: var(--brand-dark); font-weight: 700; }
-  :global(.food-library-card-cta) { display: block; margin-top: 9px; color: var(--brand-dark); font-size: .8125rem; font-weight: 800; }
-  .food-card-skeleton { min-height: 164px; border-radius: 16px; background: linear-gradient(90deg, var(--bg-soft) 25%, var(--bg-elevated) 50%, var(--bg-soft) 75%); background-size: 200% 100%; animation: foodLibraryShimmer 1.4s ease-in-out infinite; }
-  @keyframes foodLibraryShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
-  .library-empty-state { margin-top: 16px; padding: 30px 16px; border: 1px dashed var(--card-border); border-radius: 16px; background: var(--bg-soft); text-align: center; }
-  .library-empty-state span { display: block; color: var(--brand); font-size: 2rem; }
-  .library-empty-state strong { display: block; margin-top: 5px; }
-  .library-empty-state p { margin: 6px 0 0; color: var(--ink-secondary); font-size: .83rem; }
+  :global(.food-library-card-topline) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  :global(.food-library-card h3) {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+  :global(.food-library-card-base) {
+    flex: 0 0 auto;
+    color: var(--ink-tertiary);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  :global(.food-library-category) {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    margin-top: 4px;
+    color: var(--brand-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :global([data-theme="dark"]) :global(.food-library-category) { color: var(--brand); }
+  :global(.food-library-card-meta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  :global(.food-library-card-meta span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  :global(.food-library-card-meta .food-state) {
+    background: var(--warm-bg);
+    color: var(--warm-text);
+  }
+  :global(.food-library-card-meta .food-trust.is-verified) {
+    background: var(--surface-info);
+    color: var(--text-info);
+  }
+  :global(.food-library-card-meta .food-trust.is-review) {
+    background: var(--warm-bg);
+    color: var(--warm-text);
+  }
+  :global(.food-library-card-meta .food-purine.is-low) {
+    background: var(--surface-info);
+    color: var(--text-info);
+  }
+  :global(.food-library-card-meta .food-purine.is-moderate) {
+    background: var(--warm-bg);
+    color: var(--warm-text);
+  }
+  :global(.food-library-card-meta .food-purine.is-high) {
+    background: color-mix(in srgb, var(--warm-accent) 16%, var(--card));
+    color: var(--warm-text);
+    border: 1px solid var(--warm-border);
+  }
+  :global(.food-library-card-meta .food-purine.is-very-high) {
+    background: var(--surface-danger);
+    color: var(--text-danger);
+    border: 1px solid var(--border-danger);
+  }
+  :global(.food-serving-row) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  :global(.food-serving-pill) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 3px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.food-library-metrics) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  :global(.food-library-metrics span),
+  :global(.food-library-tag) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.food-library-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  :global(.food-library-tag) {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    font-weight: 700;
+  }
+  :global([data-theme="dark"]) :global(.food-library-tag) { color: var(--brand); }
+  :global(.food-library-card-cta) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    color: var(--brand-dark);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  :global([data-theme="dark"]) :global(.food-library-card-cta) { color: var(--brand); }
+
+  .food-card-skeleton {
+    min-height: 168px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, var(--bg-soft) 25%, var(--bg-elevated) 50%, var(--bg-soft) 75%);
+    background-size: 200% 100%;
+    animation: foodLibraryShimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes foodLibraryShimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  .library-empty-state {
+    margin-top: 16px;
+    padding: 30px 16px;
+    border: 1px dashed var(--card-border);
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
+    text-align: center;
+  }
+  .empty-state-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 8px;
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--brand);
+  }
+  .library-empty-state strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .library-empty-state p {
+    margin: 6px 0 0;
+    color: var(--ink-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
   .library-error-state .load-more-button { margin-top: 14px; }
-  .catalog-load-more { display: grid; justify-items: center; gap: 9px; margin-top: 18px; }
-  .catalog-load-more p { margin: 0; color: var(--ink-tertiary); font-size: .78rem; }
-  .catalog-load-more > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .load-more-button, .show-all-button { min-height: 44px; padding: 7px 13px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 800; }
-  .load-more-button { border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand, #ffffff); }
-  :global([data-theme="dark"]) .load-more-button { border-color: var(--brand); background: var(--brand); color: var(--on-brand, #052e1f); }
-  .show-all-button { border: 1px solid var(--card-border); background: var(--card); color: var(--ink-secondary); }
+
+  .catalog-load-more {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .catalog-load-more p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
+  }
+  .catalog-load-more > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .load-more-button,
+  .show-all-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+  .load-more-button {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+  }
   .load-more-button:hover { background: var(--brand-dark); }
-  :global([data-theme="dark"]) .load-more-button:hover { background: var(--brand-dark); color: var(--on-brand, #052e1f); }
-  .show-all-button:hover { border-color: var(--brand-light2); color: var(--brand-dark); }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-state) { background: #431407; color: #fed7aa; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-trust.is-verified),
-  :global([data-theme="dark"]) :global(.food-library-tag),
-  :global([data-theme="dark"]) .category-tile.is-active { background: #064e3b; color: #6ee7b7; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-trust.is-review) { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-purine.is-low) { background: #064e3b; color: #6ee7b7; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-purine.is-moderate) { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-purine.is-high) { background: rgba(234, 88, 12, 0.22); color: #fdba74; }
-  :global([data-theme="dark"]) :global(.food-library-card-meta .food-purine.is-very-high) { background: rgba(220, 38, 38, 0.24); color: #fca5a5; }
-  :global([data-theme="dark"]) :global(.food-serving-pill) { background: var(--bg-soft); border-color: var(--card-border); color: var(--ink); }
-  :global([data-theme="dark"]) :global(.active-filter-chip) { background: #064e3b; border-color: #059669; color: #a7f3d0; }
-  :global([data-theme="dark"]) :global(.active-filter-chip span) { background: rgba(167, 243, 208, 0.16); color: #ecfdf5; }
-  :global([data-theme="dark"]) :global(.active-filter-chip:hover) { background: #065f46; border-color: #34d399; }
+  .show-all-button {
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-secondary);
+  }
+  .show-all-button:hover { border-color: var(--brand); color: var(--brand-dark); }
+  :global([data-theme="dark"]) .show-all-button:hover { color: var(--brand); }
+
   .category-tile:focus-visible,
-  .food-library-card:focus-visible,
+  :global(.food-library-card:focus-visible),
   .search-presets button:focus-visible,
   .clinical-pill:focus-visible,
   .clinical-clear-btn:focus-visible,
@@ -431,9 +1200,15 @@ const clinicalQuickFilters = [
   .load-more-button:focus-visible,
   .show-all-button:focus-visible,
   .reset-library-filters:focus-visible,
+  .compare-library-link:focus-visible,
   .control-field select:focus-visible,
   .numeric-controls input:focus-visible,
-  .advanced-filter-panel summary:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent); outline-offset: 3px; }
+  .advanced-filter-panel summary:focus-visible,
+  .search-clear:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .category-tile,
     .clinical-pill,
@@ -444,9 +1219,33 @@ const clinicalQuickFilters = [
     :global(.food-library-card:hover) { transform: none; }
     .food-card-skeleton { animation: none; }
   }
-  @media (max-width: 900px) { .category-directory, .food-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numeric-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 680px) { .library-hero { padding: 22px 16px; border-radius: 20px; } .library-hero h1 { font-size: 2rem; } .library-lead { font-size: .9rem; } .library-search-panel { top: 8px; margin: -18px 8px 0; padding: 12px; } .overview-heading, .catalog-heading { align-items: flex-start; flex-direction: column; gap: 10px; } .catalog-heading-actions { width: 100%; justify-content: flex-start; } .catalog-controls { grid-template-columns: 1fr; } .data-status { white-space: normal; } }
-  @media (max-width: 520px) { .hero-facts { gap: 6px; } .hero-facts span { min-height: 36px; padding: 6px 9px; font-size: .76rem; } .search-presets { gap: 6px; } .search-presets button { font-size: .8rem; } .clinical-filter-bar { padding: 12px; } .clinical-pill { padding: 8px 12px; font-size: .8125rem; } .category-directory, .food-library-grid { grid-template-columns: 1fr; } .category-tile { min-height: 76px; } .advanced-filter-panel summary small { display: none; } .numeric-controls { grid-template-columns: 1fr; } :global(.food-library-card) { min-height: 145px; } }
+  @media (max-width: 900px) {
+    .category-directory,
+    .food-library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .numeric-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .library-hero { padding: 20px 16px; }
+    .library-hero h1 { font-size: 1.75rem; }
+    .library-search-panel { top: 8px; margin: -14px 0 0; padding: 14px; }
+    .overview-heading,
+    .catalog-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .catalog-heading-actions { width: 100%; justify-content: flex-start; }
+    .catalog-controls { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .hero-facts { gap: 6px; }
+    .hero-facts span { padding: 6px 10px; font-size: 0.8125rem; }
+    .search-presets { gap: 6px; }
+    .clinical-filter-bar { padding: 12px; }
+    .clinical-pill { padding: 8px 12px; font-size: 0.875rem; }
+    .category-directory,
+    .food-library-grid { grid-template-columns: 1fr; }
+    .category-tile { min-height: 78px; }
+    .advanced-filter-panel summary small { display: none; }
+    .numeric-controls { grid-template-columns: 1fr; }
+    :global(.food-library-card) { min-height: 148px; }
+  }
 </style>
 
 <script is:inline>
@@ -456,13 +1255,6 @@ const clinicalQuickFilters = [
     var visibleLimit = BATCH_SIZE;
     var activeTag = 'all';
     var activeClinical = '';
-    var clinicalMeta = {};
-    try {
-      var clinicalMetaEl = document.getElementById('food-clinical-meta');
-      if (clinicalMetaEl && clinicalMetaEl.textContent) {
-        clinicalMeta = JSON.parse(clinicalMetaEl.textContent);
-      }
-    } catch (e) {}
     var foodSearch = document.getElementById('food-library-search');
     var suggestionBox = document.getElementById('food-search-suggestions');
     var suggestionIndex = -1;
@@ -489,7 +1281,19 @@ const clinicalQuickFilters = [
     var tagLabels = { vegan: 'Thuần chay', 'high-protein': 'Nhiều đạm', 'low-fat': 'Ít béo', 'glycemic-index-low': 'GI thấp', 'glycemic-index-high': 'GI cao', 'low-sodium': 'Ít natri', 'high-sodium': 'Nhiều natri', 'high-fiber': 'Giàu xơ', 'high-calcium': 'Nhiều canxi', 'low-purine': 'Purin thấp', 'moderate-purine': 'Purin vừa', 'high-purine': 'Purin cao', 'very-high-purine': 'Purin rất cao' };
     var clinicalLabels = { 'low-purine': 'Ít purin (Gout)', 'low-phosphorus': 'Ít phốt-pho (CKD)', 'low-potassium': 'Ít kali (CKD)', 'low-sodium': 'Ít natri (Huyết áp)', 'low-gi': 'GI thấp (Tiểu đường)' };
     var purineTierLabels = { low: 'Purin thấp', moderate: 'Purin vừa', high: 'Purin cao', 'very-high': 'Purin rất cao' };
-    var categoryIcons = { 'Tinh bột': '🍚', 'Rau xanh': '🥬', 'Củ quả': '🥕', 'Rau gia vị': '🌿', 'Trái cây': '🍊', 'Thịt': '🥩', 'Thịt chế biến': '🍖', 'Cá': '🐟', 'Hải sản': '🦐', 'Trứng': '🥚', 'Sữa': '🥛', 'Trứng sữa': '🥚', 'Đậu': '🫘', 'Hạt': '🥜', 'Dầu mỡ': '🫒', 'Gia vị': '🧂', 'Đồ uống': '🥤', 'Bánh kẹo': '🍪', 'Nước dùng': '🍲', 'Nấm': '🍄' };
+    var iconPaths = {
+      bowl: '<path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M7 20h10"/><path d="M8 7c0-1.5 1-2.5 1-4"/><path d="M12 7c0-1.5 1-2.5 1-4"/><path d="M16 7c0-1.5 1-2.5 1-4"/>',
+      leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z"/>',
+      sliders: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 10h4"/><path d="M18 16h4"/>',
+      sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>'
+    };
+    var categoryIconMap = { 'Tinh bột': 'bowl', 'Rau xanh': 'leaf', 'Củ quả': 'leaf', 'Rau gia vị': 'sparkles', 'Trái cây': 'leaf', 'Thịt': 'utensils', 'Thịt chế biến': 'utensils', 'Cá': 'droplet', 'Hải sản': 'droplet', 'Trứng': 'utensils', 'Sữa': 'droplet', 'Trứng sữa': 'droplet', 'Đậu': 'leaf', 'Hạt': 'leaf', 'Dầu mỡ': 'droplet', 'Gia vị': 'sliders', 'Đồ uống': 'droplet', 'Bánh kẹo': 'bowl', 'Nước dùng': 'bowl', 'Nấm': 'leaf' };
+    function categoryIconSvg(category, size, cls) {
+      var key = categoryIconMap[category] || 'utensils';
+      return '<svg class="ui-icon' + (cls ? ' ' + cls : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + iconPaths[key] + '</svg>';
+    }
     var stateLabels = { raw: 'Tươi/sống', cooked: 'Đã nấu', processed: 'Chế biến', dried: 'Sấy/khô', roasted: 'Rang/nướng' };
     var profileLabels = { diabetes: 'Mục tiêu: đái tháo đường', hypertension: 'Mục tiêu: huyết áp', ckd: 'Mục tiêu: bệnh thận', weight: 'Mục tiêu: cân nặng' };
     var reviewedStatuses = { source_verified: true, reviewed_keep_current: true };
@@ -500,35 +1304,14 @@ const clinicalQuickFilters = [
     function numberValue(element) { if (!element || element.value === '') return null; var value = Number(element.value); return Number.isFinite(value) ? value : null; }
     function tagsOf(item) { return String(item[10] || '').split(' ').filter(Boolean); }
     function knownNumber(item, index) { return typeof item[index] === 'number' && Number.isFinite(item[index]) ? item[index] : null; }
-    function metaOf(item) { return clinicalMeta[item[0]] || null; }
-    function phosphorusOf(item) {
-      var fromApi = knownNumber(item, 19);
-      if (fromApi !== null) return fromApi;
-      var meta = metaOf(item);
-      return meta && typeof meta[0] === 'number' && Number.isFinite(meta[0]) ? meta[0] : null;
-    }
-    function purineTierOf(item) {
-      if (typeof item[20] === 'string' && item[20]) return item[20];
-      var meta = metaOf(item);
-      return meta && typeof meta[1] === 'string' && meta[1] ? meta[1] : '';
-    }
-    function purineMgOf(item) {
-      var fromApi = knownNumber(item, 21);
-      if (fromApi !== null) return fromApi;
-      var meta = metaOf(item);
-      return meta && typeof meta[2] === 'number' && Number.isFinite(meta[2]) ? meta[2] : null;
-    }
+    function phosphorusOf(item) { return knownNumber(item, 19); }
+    function purineTierOf(item) { return typeof item[20] === 'string' && item[20] ? item[20] : ''; }
+    function purineMgOf(item) { return knownNumber(item, 21); }
     function servingWeightOf(item) {
       var fromApi = knownNumber(item, 22);
-      if (fromApi !== null && fromApi > 0) return fromApi;
-      var meta = metaOf(item);
-      return meta && typeof meta[3] === 'number' && Number.isFinite(meta[3]) && meta[3] > 0 ? meta[3] : null;
+      return fromApi !== null && fromApi > 0 ? fromApi : null;
     }
-    function servingLabelOf(item) {
-      if (typeof item[23] === 'string' && item[23].trim()) return item[23].trim();
-      var meta = metaOf(item);
-      return meta && typeof meta[4] === 'string' && meta[4].trim() ? meta[4].trim() : '';
-    }
+    function servingLabelOf(item) { return typeof item[23] === 'string' && item[23].trim() ? item[23].trim() : ''; }
     function glycemicIndexOf(item) {
       if (typeof item[11] === 'number' && Number.isFinite(item[11])) return item[11];
       if (typeof item[11] === 'string' && item[11].trim() !== '') {
@@ -632,7 +1415,7 @@ const clinicalQuickFilters = [
       if (!matches.length) { hideSuggestions(); return; }
       suggestionBox.innerHTML = matches.map(function(entry, index) {
         var item = entry.item;
-        return '<button type="button" id="food-search-option-' + index + '" class="food-search-suggestion" role="option" aria-selected="false" data-suggestion-slug="' + escapeHtml(item[0]) + '" data-suggestion-value="' + escapeHtml(item[1]) + '"><strong>' + (categoryIcons[item[2]] || '🍽️') + ' ' + escapeHtml(item[1]) + '</strong><small>' + escapeHtml(item[2]) + '</small></button>';
+        return '<button type="button" id="food-search-option-' + index + '" class="food-search-suggestion" role="option" aria-selected="false" data-suggestion-slug="' + escapeHtml(item[0]) + '" data-suggestion-value="' + escapeHtml(item[1]) + '"><strong>' + categoryIconSvg(item[2], 16, 'sug-ico') + '<span>' + escapeHtml(item[1]) + '</span></strong><small>' + escapeHtml(item[2]) + '</small></button>';
       }).join('');
       suggestionBox.hidden = false;
       foodSearch.setAttribute('aria-expanded', 'true');
@@ -707,7 +1490,7 @@ const clinicalQuickFilters = [
           if (sodiumB === null) return -1;
           return sodiumA - sodiumB;
         }
-        return String(a[1] || '').localeCompare(String(b[1] || ''), 'vi');
+        return String(a[1] || '').localeCompare(String(b[1]), 'vi');
       });
     }
     function renderCard(item) {
@@ -735,7 +1518,7 @@ const clinicalQuickFilters = [
       var state = stateLabels[item[13]] || '';
       var status = item[16] || '';
       var verified = reviewedStatuses[status] && item[15] === 'source_backed';
-      var trustLabel = verified ? '✓ Đã đối chiếu' : '△ Tham khảo';
+      var trustLabel = verified ? 'Đã đối chiếu' : 'Tham khảo';
       var trustClass = verified ? 'is-verified' : 'is-review';
       var purineHtml = purineTier && purineTierLabels[purineTier]
         ? '<span class="food-purine is-' + escapeHtml(purineTier) + '">' + escapeHtml(purineTierLabels[purineTier]) + '</span>'
@@ -749,7 +1532,7 @@ const clinicalQuickFilters = [
       var servingHtml = servingText
         ? '<div class="food-serving-row"><span class="food-serving-pill">' + escapeHtml(servingText) + '</span></div>'
         : '';
-      return '<a class="food-library-card" href="/thuc-pham/' + encodeURIComponent(item[0]) + '"><span class="food-library-card-icon" aria-hidden="true">' + (categoryIcons[item[2]] || '🍽️') + '</span><div class="food-library-card-body"><div class="food-library-card-topline"><h3>' + escapeHtml(item[1]) + '</h3><small class="food-library-card-base">100g</small></div><span class="food-library-category">' + escapeHtml(item[2]) + '</span><div class="food-library-card-meta">' + metaHtml + '</div>' + servingHtml + '<div class="food-library-metrics">' + metrics.join('') + '</div><div class="food-library-tags">' + tagHtml + '</div><span class="food-library-card-cta">Xem thông tin chi tiết →</span></div></a>';
+      return '<a class="food-library-card" href="/thuc-pham/' + encodeURIComponent(item[0]) + '"><span class="food-library-card-icon" aria-hidden="true">' + categoryIconSvg(item[2], 20, '') + '</span><div class="food-library-card-body"><div class="food-library-card-topline"><h3>' + escapeHtml(item[1]) + '</h3><small class="food-library-card-base">100g</small></div><span class="food-library-category">' + escapeHtml(item[2]) + '</span><div class="food-library-card-meta">' + metaHtml + '</div>' + servingHtml + '<div class="food-library-metrics">' + metrics.join('') + '</div><div class="food-library-tags">' + tagHtml + '</div><span class="food-library-card-cta">Xem thông tin chi tiết →</span></div></a>';
     }
     function hasFilters() {
       return Boolean(normalize(foodSearch && foodSearch.value) || activeClinical || activeTag !== 'all' || categoryFilter && categoryFilter.value !== 'all' || profileFilter && profileFilter.value !== 'all' || numberValue(maxKcal) !== null || numberValue(minProtein) !== null || numberValue(maxCarb) !== null || numberValue(maxSodium) !== null);

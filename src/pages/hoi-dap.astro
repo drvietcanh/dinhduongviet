@@ -1,600 +1,819 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/ui/Icon.astro";
+import type { IconName } from "../components/ui/icon-names";
+
 const title = "Hỏi nhanh – đáp gọn về dinh dưỡng bệnh lý";
 const desc = "Câu trả lời ngắn, trực diện cho các thắc mắc thường gặp: đái tháo đường ăn cơm được không? Gout ăn đậu hũ được không? Mỡ máu có ăn trứng không?";
+
+interface FaqItem {
+  id?: string;
+  dataQ: string;
+  icon: IconName;
+  questionHtml: string;
+  tone: "yes" | "no" | "caution";
+  answerText: string;
+  whyHtml: string;
+  howItems: string[];
+  whenText: string;
+  linkHref: string;
+  linkLabel: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    id: "tieu-duong",
+    dataQ: "đái tháo đường cơm tiểu đường cơm",
+    icon: "droplet",
+    questionHtml: "<strong>Đái tháo đường</strong> có được ăn cơm không?",
+    tone: "yes",
+    answerText: "Có, nhưng cần kiểm soát lượng và cách ăn.",
+    whyHtml: "Cơm là nguồn tinh bột chính của người Việt. Người đái tháo đường <em>không cần bỏ cơm hoàn toàn</em>. Vấn đề là <strong>bao nhiêu</strong> và <strong>ăn cùng gì</strong>.",
+    howItems: [
+      "Mỗi bữa: <strong>1/2-1 chén cơm</strong> (tùy thể trạng nam/nữ)",
+      "Ăn theo thứ tự: <strong>rau trước → đạm → cơm cuối</strong> — đường huyết tăng chậm hơn",
+      "Kết hợp rau xanh và đạm (thịt/cá/đậu) trong cùng bữa",
+      "Có thể thay 50% gạo trắng bằng <strong>gạo lứt</strong>",
+    ],
+    whenText: "Nếu đường huyết sau ăn vẫn > 10 mmol/L dù đã giảm cơm, hoặc khi đang dùng insulin.",
+    linkHref: "/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong/",
+    linkLabel: "Xem bài chi tiết",
+  },
+  {
+    id: "gout",
+    dataQ: "gout đậu hũ",
+    icon: "activity",
+    questionHtml: "<strong>Gout</strong> có được ăn đậu hũ không?",
+    tone: "yes",
+    answerText: "Thường vẫn được, không nên kiêng cực đoan.",
+    whyHtml: "Đậu hũ từng bị cho là nhiều purin, nhưng nghiên cứu mới cho thấy <strong>đạm thực vật ít gây tăng acid uric hơn đạm động vật</strong>. Đậu hũ còn cung cấp đạm tốt cho người gout.",
+    howItems: [
+      "Ăn <strong>100-150g đậu hũ/ngày</strong> (1-2 miếng) là an toàn",
+      "Tránh ăn kèm nội tạng, nước hầm xương, hải sản",
+      "Hạn chế <strong>đậu nành lên men</strong> (chao) — purin cao hơn",
+      "<strong>Thực phẩm cần kiêng thật sự:</strong> nội tạng, hải sản có vỏ, thịt đỏ, rượu bia, nước ngọt",
+    ],
+    whenText: "Nếu đau gout cấp > 3 lần/năm, hoặc acid uric > 480 µmol/L dù đã kiêng ăn.",
+    linkHref: "/kien-thuc-dinh-duong/gout/",
+    linkLabel: "Xem bài chi tiết",
+  },
+  {
+    id: "tim-mach",
+    dataQ: "mỡ máu trứng tim mạch",
+    icon: "heart",
+    questionHtml: "<strong>Mỡ máu cao</strong> có ăn trứng được không?",
+    tone: "yes",
+    answerText: "Không cần kiêng tuyệt đối — có thể ăn ở mức hợp lý tùy tình trạng.",
+    whyHtml: "Cholesterol từ trứng thường ít làm tăng LDL-C hơn so với chất béo bão hòa và chất béo chuyển hóa trong khẩu phần. Trứng cũng cung cấp đạm chất lượng cao, vitamin D, B12 và choline.",
+    howItems: [
+      "Người khỏe mạnh, mỡ máu bình thường: có thể ăn khoảng 1 quả/ngày trong bữa ăn cân đối",
+      "Người rối loạn mỡ máu, đái tháo đường hoặc bệnh tim mạch: thường cân nhắc <strong>3–4 quả/tuần</strong> (tùy tổng chất béo bão hòa và hướng dẫn bác sĩ)",
+      "Ưu tiên <strong>luộc, hấp</strong> — hạn chế chiên nhiều dầu hoặc ăn kèm thịt xông khói, xúc xích",
+      "<strong>Then chốt hơn:</strong> giảm mỡ bão hòa (thịt mỡ, da, đồ chiên rán) và tăng chất xơ hòa tan (rau xanh, đậu, yến mạch)",
+    ],
+    whenText: "Nếu LDL-C cao kéo dài, từng có nhồi máu cơ tim/đột quỵ, hoặc đái tháo đường kèm rối loạn lipid máu.",
+    linkHref: "/kien-thuc-dinh-duong/trung-thuc-pham",
+    linkLabel: "Xem bài chi tiết về trứng",
+  },
+  {
+    id: "huyet-ap",
+    dataQ: "tăng huyết áp muối natri",
+    icon: "sliders",
+    questionHtml: "<strong>Tăng huyết áp</strong> có phải bỏ muối hoàn toàn không?",
+    tone: "no",
+    answerText: "Không cần bỏ hoàn toàn — cần giảm muối về mức an toàn.",
+    whyHtml: "Natri vẫn cần cho dẫn truyền thần kinh và co cơ, nhưng người Việt trung bình ăn 9–12 g muối/ngày. WHO khuyến nghị người trưởng thành ăn <strong>&lt;5 g muối/ngày</strong> (tương đương <strong>&lt;2.000 mg natri/ngày</strong>); giảm từ từ giúp vị giác thích nghi và dễ duy trì.",
+    howItems: [
+      "Giảm dần lượng muối và gia vị mặn trong 4–6 tuần để đạt mục tiêu &lt;5 g muối/ngày",
+      "Pha loãng nước mắm (ví dụ 1 phần nước mắm + 3–4 phần nước + chanh/ớt), chấm nhẹ thay vì chan lên cơm",
+      "Hạn chế đồ kho mặn, dưa muối, đồ chế biến sẵn và mì ăn liền",
+      "Tăng gia vị thơm tự nhiên: hành, tỏi, gừng, sả, chanh, tiêu, thì là",
+    ],
+    whenText: "Nếu huyết áp >160/100 mmHg dù đã giảm muối, hoặc có kèm suy tim, suy thận cần mức natri cá thể hóa.",
+    linkHref: "/kien-thuc-dinh-duong/giam-muoi-mon-ngon",
+    linkLabel: "Xem bài cách giảm muối mà món vẫn ngon",
+  },
+  {
+    id: "da-day",
+    dataQ: "dạ dày chua",
+    icon: "stomach",
+    questionHtml: "<strong>Đau dạ dày</strong> có cần kiêng chua hoàn toàn không?",
+    tone: "caution",
+    answerText: "Tùy người, không nên kiêng máy móc.",
+    whyHtml: "Một số người có thể ăn chanh, cà chua mà không đau; số khác thì không. Vấn đề thường là <strong>ăn lúc đói hoặc ăn quá nhiều</strong> cùng lúc, chứ không phải riêng độ chua.",
+    howItems: [
+      "Nếu thấy đau sau ăn chua → hạn chế loại đó",
+      "Không ăn chua <strong>lúc đói</strong> — chỉ ăn sau khi đã có thức ăn",
+      "Tránh <strong>đồ chiên rán, cay nóng, rượu bia</strong> — tác hại hơn nhiều",
+      "Không nằm ít nhất 2 giờ sau ăn",
+      "Chia nhỏ bữa: 5-6 bữa/ngày thay vì 3 bữa to",
+    ],
+    whenText: "Nếu đau kéo dài > 2 tuần, sụt cân không rõ nguyên nhân, hoặc đi ngoài phân đen.",
+    linkHref: "/kien-thuc-dinh-duong/thuc-don-da-day",
+    linkLabel: "Xem thực đơn cho dạ dày",
+  },
+  {
+    id: "gan",
+    dataQ: "gan nhiễm mỡ mỡ",
+    icon: "liver",
+    questionHtml: "<strong>Gan nhiễm mỡ</strong> có phải do ăn mỡ không?",
+    tone: "no",
+    answerText: "Không chỉ do mỡ — chủ yếu do đường, tinh bột và rượu.",
+    whyHtml: "Gan nhiễm mỡ xảy ra khi mỡ tích tụ trong gan > 5%. Cơ chế chính: <strong>đường và tinh bột dư thừa</strong> được gan chuyển hóa thành mỡ — nhiều hơn lượng mỡ từ thực phẩm.",
+    howItems: [
+      "Giảm: nước ngọt, cơm trắng (bớt 1/3), bánh mì trắng, bún phở",
+      "Thay: gạo lứt, khoai lang, yến mạch, bánh mì nguyên cám",
+      "Tăng: rau xanh, cá béo, dầu olive, hạt, đậu phụ",
+      "Tập thể dục: 30 phút/ngày — đi bộ nhanh, đạp xe, bơi",
+      "Người <strong>gầy</strong> vẫn bị gan nhiễm mỡ nếu uống rượu, ăn nhiều đường, ngồi nhiều",
+    ],
+    whenText: "Nếu men gan ALT/AST cao > 2 lần, hoặc có siêu âm gan nhiễm mỡ độ 2-3.",
+    linkHref: "/kien-thuc-dinh-duong/sai-lam-gan-nhiem-mo-an-mo",
+    linkLabel: "Xem bài chi tiết",
+  },
+  {
+    id: "than",
+    dataQ: "suy thận đạm",
+    icon: "kidney",
+    questionHtml: "<strong>Suy thận</strong> có phải kiêng đạm hoàn toàn không?",
+    tone: "no",
+    answerText: "Không, cần điều chỉnh theo giai đoạn bệnh.",
+    whyHtml: "Suy thận kiêng đạm quá mức → <strong>suy dinh dưỡng, teo cơ, tử vong cao hơn</strong>. Mức đạm phụ thuộc vào <strong>giai đoạn suy thận</strong>.",
+    howItems: [
+      "<strong>Giai đoạn 1-2:</strong> 0.8-1.0g/kg/ngày (ăn bình thường)",
+      "<strong>Giai đoạn 3:</strong> 0.6-0.8g/kg/ngày (giảm nhẹ)",
+      "<strong>Giai đoạn 4-5 (chưa lọc máu):</strong> 0.4-0.6g/kg/ngày (giảm nhiều)",
+      "<strong>Đang lọc máu:</strong> 1.0-1.2g/kg/ngày (cần bù qua lọc)",
+    ],
+    whenText: "Không tự kiêng đạm, kali, phospho nếu chưa biết giai đoạn bệnh và xét nghiệm gần nhất. Luôn hỏi bác sĩ thận hoặc chuyên gia dinh dưỡng trước khi thay đổi.",
+    linkHref: "/kien-thuc-dinh-duong/suy-than",
+    linkLabel: "Xem bài viết về suy thận",
+  },
+  {
+    dataQ: "sữa hạt sữa bò",
+    icon: "bowl",
+    questionHtml: "<strong>Sữa hạt</strong> có thay thế được sữa bò không?",
+    tone: "no",
+    answerText: "Không hoàn toàn — sữa hạt ít đạm hơn nhiều.",
+    whyHtml: "Nhiều người nghĩ sữa hạt \"lành\" hơn, nhưng hàm lượng đạm chỉ bằng 1/3 đến 1/7 sữa bò: sữa bò 3-3.5g đạm/100ml, sữa hạt điều 0.5-1g, sữa gạo 0.3-0.5g.",
+    howItems: [
+      "Sữa hạt phù hợp cho người <strong>không dung nạp lactose</strong> hoặc ăn chay",
+      "Không thay sữa bò hoàn toàn cho trẻ em, người già, người bệnh cần nhiều đạm",
+      "Chọn loại <strong>có bổ sung canxi, vitamin D, B12</strong>",
+      "Sữa đậu nành có bổ sung canxi là lựa chọn thay thế tốt nhất (đạm ~3-4g/100ml)",
+    ],
+    whenText: "Nếu đầy hơi, tiêu chảy sau uống sữa bò → có thể không dung nạp lactose, cần đổi sang sữa không lactose.",
+    linkHref: "/kien-thuc-dinh-duong/sua-ai-nen-uong",
+    linkLabel: "Xem bài chi tiết",
+  },
+  {
+    id: "xuong-khop",
+    dataQ: "nước hầm xương canxi loãng xương",
+    icon: "bone",
+    questionHtml: "<strong>Nước hầm xương</strong> có thật sự bổ xương không?",
+    tone: "no",
+    answerText: "Không — nước hầm xương rất ít canxi.",
+    whyHtml: "Canxi trong xương tồn tại dạng hydroxyapatite — <strong>không tan vào nước</strong> dù hầm bao lâu. Nước hầm xương chủ yếu có chất béo và collagen (gelatin) tạo vị ngon.",
+    howItems: [
+      "Nước hầm xương: <strong>5-10mg canxi/bát</strong> — rất ít",
+      "Sữa: <strong>120mg canxi/100ml</strong>",
+      "Đậu hũ (có thạch cao): <strong>130-200mg canxi/miếng</strong>",
+      "Cá nhỏ ăn xương, tôm ăn vỏ, rau xanh đậm: nguồn canxi tốt",
+      "Cần <strong>vitamin D</strong> (nắng sáng, cá béo, trứng) để hấp thu canxi",
+    ],
+    whenText: "Nếu đã loãng xương, nên kiểm tra vitamin D máu và hỏi về liều bổ sung.",
+    linkHref: "/kien-thuc-dinh-duong/loang-xuong/",
+    linkLabel: "Xem bài chi tiết",
+  },
+  {
+    dataQ: "trà sữa nước ngọt đường",
+    icon: "droplet",
+    questionHtml: "<strong>Trà sữa, nước ngọt</strong> — một ly chứa bao nhiêu đường?",
+    tone: "caution",
+    answerText: "Nhiều hơn bạn nghĩ — 30-60g đường/ly.",
+    whyHtml: "WHO khuyến nghị tối đa <strong>25g đường/ngày</strong>. Một ly nước ngọt hoặc trà sữa thường chứa 30-60g — đã vượt quá giới hạn.",
+    howItems: [
+      "Trà sữa trân châu (500ml): <strong>~40-55g đường</strong>",
+      "Coca-cola (1 lon 330ml): <strong>~39g</strong>",
+      "Trà đào (500ml): <strong>~35-50g</strong>",
+      "Nước cam ép hộp (330ml): <strong>~27g</strong>",
+      "<strong>Mẹo:</strong> Gọi ít đường (30% hoặc không), uống 1/2 ly, tần suất 1-2 lần/tuần",
+    ],
+    whenText: "Nếu bạn bị đái tháo đường hoặc tiền đái tháo đường — tốt nhất nên tránh hoàn toàn nước ngọt, trà sữa.",
+    linkHref: "/cong-cu/duong-do-uong",
+    linkLabel: "Xem công cụ tra đường đồ uống",
+  },
+  {
+    dataQ: "tieu duong chuoi com",
+    icon: "leaf",
+    questionHtml: "<strong>Đái tháo đường</strong> có ăn chuối được không?",
+    tone: "yes",
+    answerText: "Có, chuối chưa chín hẳn thì tốt hơn chuối chín quá.",
+    whyHtml: "Chuối chín càng kỹ thì tinh bột chuyển hóa thành đường càng nhiều. Chuối xanh hơn có nhiều tinh bột kháng — GI thấp hơn.",
+    howItems: [
+      "Chuối chín tới (lốm đốm nâu): ăn 1/2-1 quả/bữa phụ",
+      "Chuối xanh hơn: ăn được 1 quả",
+      "Không ăn chuối chín mềm khi đường huyết đói >8 mmol/L",
+      "Thay 1 bữa cơm bằng 1 quả chuối + 1 hũ sữa chua không đường",
+    ],
+    whenText: "Nếu đường huyết tăng >10 mmol/L sau ăn chuối — chọn trái cây GI thấp hơn (ổi, thanh long, bưởi, táo).",
+    linkHref: "/kien-thuc-dinh-duong/sai-lam-trai-cay-nhieu-tot",
+    linkLabel: "Xem bài trái cây cho người đái tháo đường",
+  },
+  {
+    id: "da-day-cafe",
+    dataQ: "da-day cafe da-day",
+    icon: "stomach",
+    questionHtml: "<strong>Đau dạ dày</strong> có uống cà phê được không?",
+    tone: "caution",
+    answerText: "Nên hạn chế — đặc biệt khi đói.",
+    whyHtml: "Caffeine kích thích tiết acid dạ dày, làm nặng thêm đau và trào ngược.",
+    howItems: [
+      "Uống sau ăn no (không khi đói), tối đa 1 ly/ngày",
+      "Chọn cà phê ít acid (cold brew, cà phê rang nhạt)",
+      "Có thể thêm 1 ít sữa để giảm kích thích",
+      "Tốt nhất: chuyển sang trà thảo mộc (gừng, hoa cúc, cam thảo)",
+    ],
+    whenText: "Nếu đau kèm ợ nóng, ợ chua nhiều — ngừng cà phê 2 tuần xem có cải thiện không. Nếu đau dai dẳng, sụt cân — nội soi dạ dày.",
+    linkHref: "/kien-thuc-dinh-duong/trao-nguoc-da-day/",
+    linkLabel: "Xem bài dạ dày và ợ nóng",
+  },
+  {
+    dataQ: "than trai-cay than",
+    icon: "kidney",
+    questionHtml: "<strong>Suy thận</strong> có ăn trái cây được không?",
+    tone: "caution",
+    answerText: "Có, nhưng chọn loại. Trái cây giàu kali cần hạn chế nếu kali máu cao.",
+    whyHtml: "Suy thận giảm khả năng đào thải kali. Nếu kali máu cao (>5.5 mmol/L), trái cây giàu kali có thể gây rối loạn nhịp tim.",
+    howItems: [
+      "Nếu kali bình thường: ổi, thanh long, táo, lê, dưa hấu — 1 phần/ngày",
+      "Nếu kali cao (>5.5): hạn chế chuối, cam, bưởi, sầu riêng, mít, đu đủ",
+      "KHÔNG tự kiêng — cần xét nghiệm máu trước",
+    ],
+    whenText: "Suy thận giai đoạn 3-5 (eGFR dưới 60) — xét nghiệm kali mỗi 1-3 tháng. Hỏi bác sĩ trước khi thay đổi chế độ ăn.",
+    linkHref: "/kien-thuc-dinh-duong/suy-than",
+    linkLabel: "Xem bài suy thận",
+  },
+  {
+    dataQ: "gan-nhiem-mo thuoc-bo-gan gan",
+    icon: "pill",
+    questionHtml: "<strong>Gan nhiễm mỡ</strong> có cần uống thuốc bổ gan không?",
+    tone: "caution",
+    answerText: "Không. Thuốc bổ gan không chữa được gan nhiễm mỡ. Điều trị chính là giảm đường và giảm cân.",
+    whyHtml: "Gan nhiễm mỡ do dư thừa năng lượng (đường, tinh bột) và ít vận động. \"Thuốc bổ gan\" chỉ hỗ trợ, không thay thế thay đổi lối sống.",
+    howItems: [
+      "Bỏ đường và nước ngọt hoàn toàn",
+      "Hạn chế tinh bột trắng (cơm, bánh mì, bún, phở — giảm 1/2)",
+      "Tập thể dục 30 phút/ngày (đi bộ nhanh, đạp xe, bơi)",
+      "Giảm 5-10% cân nặng — cải thiện đáng kể men gan",
+      "Cá béo (cá hồi, cá thu) 3 bữa/tuần",
+    ],
+    whenText: "Nếu men gan tăng >2 lần dù đã thay đổi ăn uống 6 tháng, hoặc siêu âm gan nhiễm mỡ độ 2-3.",
+    linkHref: "/kien-thuc-dinh-duong/gan-nhiem-mo",
+    linkLabel: "Xem bài gan nhiễm mỡ",
+  },
+  {
+    id: "nguoi-gia",
+    dataQ: "nguoi-gia an-it bo-sung nguoi-gia",
+    icon: "elderly",
+    questionHtml: "<strong>Người già ăn ít</strong> thì nên bổ sung gì?",
+    tone: "yes",
+    answerText: "Tăng mật độ đạm: thêm trứng, sữa, dầu, hạt vào mỗi bữa.",
+    whyHtml: "Người già thường ăn 1/2-2/3 nhu cầu đạm — dẫn đến teo cơ, yếu sức, dễ ngã.",
+    howItems: [
+      "Thêm trứng vào cháo: khuấy 1 quả trứng + thịt băm",
+      "Pha sữa bột đặc hơn bình thường",
+      "Rưới dầu olive/dầu mè lên cháo, canh, rau luộc",
+      "Rắc hạt xay (hạnh nhân, hạt bí, đậu phộng) lên thức ăn",
+      "Sữa dinh dưỡng giữa các bữa nếu ăn quá ít",
+    ],
+    whenText: "Nếu sụt >3kg trong 3 tháng, hoặc khó nuốt, ho khi ăn.",
+    linkHref: "/kien-thuc-dinh-duong/them-dam-nguoi-gia",
+    linkLabel: "Xem bài thêm đạm cho người già",
+  },
+  {
+    dataQ: "thieu-mau bo-sung sat thieu-mau",
+    icon: "droplet",
+    questionHtml: "<strong>Thiếu máu</strong> — Uống sắt hay ăn thực phẩm giàu sắt là đủ?",
+    tone: "yes",
+    answerText: "Thiếu nhẹ: ăn thực phẩm giàu sắt + vitamin C là đủ. Thiếu nặng: cần uống sắt.",
+    whyHtml: "Sắt heme (thịt, cá) hấp thu 15-35%. Sắt non-heme (rau, đậu) hấp thu 2-20%. Vitamin C tăng hấp thu sắt non-heme gấp 3-6 lần.",
+    howItems: [
+      "Thực phẩm giàu sắt: thịt bò, rau dền, rau ngót, đậu đỗ, mè đen, lòng đỏ trứng",
+      "Kết hợp vitamin C (ổi, cam, bông cải) trong cùng bữa",
+      "Tránh trà/cà phê ngay sau bữa ăn giàu sắt",
+      "Nếu uống sắt: uống khi đói + nước cam để tăng hấp thu",
+    ],
+    whenText: "Nếu Hb dưới 90 g/L, uống sắt 3 tháng không cải thiện, hoặc thiếu máu kèm sụt cân.",
+    linkHref: "/kien-thuc-dinh-duong/thieu-mau/",
+    linkLabel: "Xem bài thiếu máu",
+  },
+  {
+    id: "beo-phi",
+    dataQ: "béo phì giảm cân nhịn bữa tối",
+    icon: "scale",
+    questionHtml: "<strong>Có nên nhịn bữa tối</strong> để giảm cân không?",
+    tone: "caution",
+    answerText: "Không bắt buộc — tổng năng lượng và chất lượng cả ngày quan trọng hơn.",
+    whyHtml: "Nhịn bữa tối có thể làm đói khuya, ăn bù hoặc mất khối cơ nếu thiếu đạm. Giảm cân bền vững cần thâm hụt năng lượng vừa phải, đủ đạm và ngủ đủ.",
+    howItems: [
+      "Ăn bữa tối nhẹ trước giờ ngủ 2–3 giờ, ưu tiên rau và đạm nạc, giảm tinh bột tinh chế",
+      "Giữ đủ 3 bữa đều hoặc điều chỉnh khẩu phần phù hợp nhịp sinh hoạt",
+    ],
+    whenText: "Nếu đang dùng thuốc hạ đường huyết, có tiền sử rối loạn ăn uống hoặc bệnh lý dạ dày.",
+    linkHref: "/kien-thuc-dinh-duong/giam-can-khoa-hoc",
+    linkLabel: "Xem bài giảm cân khoa học",
+  },
+  {
+    id: "tuyen-giap",
+    dataQ: "cường giáp tuyến giáp ăn nhiều",
+    icon: "activity",
+    questionHtml: "<strong>Cường giáp</strong> có cần ăn nhiều hơn không?",
+    tone: "yes",
+    answerText: "Thường cần tăng năng lượng và đạm nếu đang sụt cân.",
+    whyHtml: "Cường giáp làm tăng chuyển hóa cơ bản nên dễ sụt cân, teo cơ và mệt mỏi; nhưng không nên bù bằng đồ ngọt hay đồ chiên rán.",
+    howItems: [
+      "Chia 4–5 bữa nhỏ giàu đạm (cá, thịt nạc, trứng, đậu, sữa)",
+      "Hạn chế thực phẩm rất giàu iod (rong biển, tảo bẹ) và caffeine nếu hay hồi hộp",
+    ],
+    whenText: "Nếu sụt cân nhanh, tim đập nhanh >100 lần/phút hoặc chuẩn bị điều trị iod phóng xạ.",
+    linkHref: "/kien-thuc-dinh-duong/cuong-giap-basedow",
+    linkLabel: "Xem bài dinh dưỡng cường giáp",
+  },
+  {
+    id: "tieu-hoa",
+    dataQ: "táo bón tiêu hóa rau nước",
+    icon: "leaf",
+    questionHtml: "<strong>Táo bón</strong> có phải chỉ do thiếu rau không?",
+    tone: "no",
+    answerText: "Không — còn phụ thuộc nước uống, vận động, thuốc và thói quen đi tiêu.",
+    whyHtml: "Ăn nhiều chất xơ nhưng uống thiếu nước có thể làm phân khô cứng hơn. Táo bón còn liên quan ít vận động, nhịn đi tiêu hoặc một số thuốc.",
+    howItems: [
+      "Tăng chất xơ từ từ (rau, trái cây nguyên quả, đậu, ngũ cốc nguyên hạt) kèm uống đủ nước",
+      "Đi bộ nhẹ sau ăn và tập thói quen đi tiêu đúng giờ",
+    ],
+    whenText: "Nếu táo bón mới xuất hiện ở người >50 tuổi, kèm sụt cân, thiếu máu hoặc đi ngoài ra máu.",
+    linkHref: "/kien-thuc-dinh-duong/tao-bon-kinh-nien-an-rau-gi",
+    linkLabel: "Xem bài táo bón kinh niên",
+  },
+  {
+    id: "soi-than",
+    dataQ: "sỏi thận canxi nước",
+    icon: "kidney",
+    questionHtml: "<strong>Sỏi thận</strong> có phải kiêng canxi không?",
+    tone: "no",
+    answerText: "Không nên tự cắt sạch canxi từ thực phẩm.",
+    whyHtml: "Canxi từ thực phẩm trong bữa ăn giúp gắn kết oxalat tại ruột và làm giảm hấp thu oxalat; kiêng quá mức canxi từ thức ăn có thể tăng nguy cơ tạo sỏi canxi oxalat.",
+    howItems: [
+      "Uống đủ nước đều trong ngày (trừ khi có chỉ định hạn chế dịch)",
+      "Giảm muối, hạn chế đạm động vật quá mức và giữ canxi thực phẩm ở mức hợp lý",
+    ],
+    whenText: "Nếu có sỏi tái phát nhiều lần, đau quặn thận, tiểu máu hoặc muốn dùng viên uống canxi/vitamin D.",
+    linkHref: "/kien-thuc-dinh-duong/soi-than-dinh-duong",
+    linkLabel: "Xem bài dinh dưỡng sỏi thận",
+  },
+  {
+    id: "ung-thu",
+    dataQ: "ung thư kiêng đường dinh dưỡng",
+    icon: "ribbon",
+    questionHtml: "<strong>Bị ung thư</strong> có nên kiêng đường tuyệt đối để “bỏ đói khối u” không?",
+    tone: "no",
+    answerText: "Không — nhịn ăn hay cắt sạch tinh bột có thể gây suy kiệt.",
+    whyHtml: "Mọi tế bào khỏe mạnh đều cần glucose. Việc tự ý nhịn ăn hoặc kiêng khem cực đoan làm giảm khối cơ, giảm sức chống chịu với hóa xạ trị và tăng nguy cơ gián đoạn điều trị.",
+    howItems: [
+      "Hạn chế đường bổ sung và nước ngọt, nhưng vẫn giữ đủ năng lượng từ cơm, khoai, ngũ cốc và đủ đạm",
+      "Chia nhiều bữa nhỏ nếu chán ăn, buồn nôn trong quá trình điều trị",
+    ],
+    whenText: "Khi sụt cân nhanh, ăn kém dưới 50% khẩu phần nhiều ngày hoặc có đái tháo đường kèm theo.",
+    linkHref: "/kien-thuc-dinh-duong/tin-don-nhin-doi-ung-thu",
+    linkLabel: "Xem bài về tin đồn nhịn đói khi ung thư",
+  },
+  {
+    id: "mang-thai",
+    dataQ: "mang thai bà bầu sắt",
+    icon: "pregnant",
+    questionHtml: "<strong>Bà bầu</strong> có cần uống sắt mỗi ngày không?",
+    tone: "yes",
+    answerText: "Thường có chỉ định bổ sung theo khám thai, kết hợp thực phẩm giàu sắt.",
+    whyHtml: "Nhu cầu sắt trong thai kỳ tăng cao để tạo máu cho mẹ và thai nhi; chế độ ăn thông thường nhiều khi khó bù đủ nếu dự trữ sắt thấp.",
+    howItems: [
+      "Dùng viên sắt/acid folic theo đúng liều bác sĩ sản khoa kê",
+      "Uống tách thời điểm uống canxi hoặc sữa ít nhất 1–2 giờ để tránh cản trở hấp thu",
+    ],
+    whenText: "Nếu buồn nôn, táo bón nhiều khi uống sắt hoặc xét nghiệm cho thấy thiếu máu nặng.",
+    linkHref: "/kien-thuc-dinh-duong/phu-nu-mang-thai",
+    linkLabel: "Xem bài dinh dưỡng thai kỳ",
+  },
+];
+
+const toneIcons: Record<FaqItem["tone"], IconName> = {
+  yes: "check-circle",
+  no: "x-circle",
+  caution: "alert-triangle",
+};
 ---
 
 <BaseLayout title={title} description={desc} canonical="/hoi-dap">
   <div class="content-page">
-    <div class="page-header">
-      <h1>❓ Hỏi nhanh – đáp gọn</h1>
+    <header class="page-header">
+      <p class="faq-eyebrow">GIẢI ĐÁP THỰC HÀNH</p>
+      <h1>Hỏi nhanh – đáp gọn</h1>
       <p class="page-desc">{desc}</p>
       <div class="faq-search-wrap" role="search" aria-label="Tìm câu hỏi dinh dưỡng">
+        <label class="sr-only" for="faq-search">Tìm câu hỏi dinh dưỡng</label>
         <div class="faq-search-field">
-          <input id="faq-search" class="faq-search-input" type="search" placeholder="Ví dụ: cơm, gout, huyết áp, sữa…" autocomplete="off" aria-describedby="faq-search-summary">
-          <button id="faq-search-clear" type="button" hidden aria-label="Xóa từ khóa">×</button>
+          <span class="faq-search-icon" aria-hidden="true"><Icon name="search" size={19} /></span>
+          <input id="faq-search" class="faq-search-input" type="search" placeholder="Ví dụ: cơm, gout, huyết áp, sữa…" autocomplete="off" aria-describedby="faq-search-summary" />
+          <button id="faq-search-clear" class="faq-search-clear" type="button" hidden aria-label="Xóa từ khóa">
+            <Icon name="close" size={18} />
+          </button>
         </div>
-        <p id="faq-search-summary" class="faq-search-summary" role="status" aria-live="polite">Đang hiển thị toàn bộ câu hỏi.</p>
+        <p id="faq-search-summary" class="faq-search-summary tabular-nums" role="status" aria-live="polite">
+          Đang hiển thị toàn bộ {faqs.length} câu hỏi.
+        </p>
       </div>
-    </div>
+    </header>
 
     <div class="faq-list">
-      <div class="faq-item" id="tieu-duong" data-q="đái tháo đường cơm tiểu đường cơm">
-        <div class="faq-q">
-          <span class="faq-icon">🩸</span>
-          <span><strong>Đái tháo đường</strong> có được ăn cơm không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Có, nhưng cần kiểm soát lượng và cách ăn.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Cơm là nguồn tinh bột chính của người Việt. Người đái tháo đường <em>không cần bỏ cơm hoàn toàn</em>. Vấn đề là <strong>bao nhiêu</strong> và <strong>ăn cùng gì</strong>.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Mỗi bữa: <strong>1/2-1 chén cơm</strong> (tùy thể trạng nam/nữ)</li>
-            <li>Ăn theo thứ tự: <strong>rau trước → đạm → cơm cuối</strong> — đường huyết tăng chậm hơn</li>
-            <li>Kết hợp rau xanh và đạm (thịt/cá/đậu) trong cùng bữa</li>
-            <li>Có thể thay 50% gạo trắng bằng <strong>gạo lứt</strong></li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đường huyết sau ăn vẫn > 10 mmol/L dù đã giảm cơm, hoặc khi đang dùng insulin.</p>
-          <a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong/" class="faq-link">Xem bài chi tiết →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="gout" data-q="gout đậu hũ">
-        <div class="faq-q">
-          <span class="faq-icon">🦶</span>
-          <span><strong>Gout</strong> có được ăn đậu hũ không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Thường vẫn được, không nên kiêng cực đoan.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Đậu hũ từng bị cho là nhiều purin, nhưng nghiên cứu mới cho thấy <strong>đạm thực vật ít gây tăng acid uric hơn đạm động vật</strong>. Đậu hũ còn cung cấp đạm tốt cho người gout.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Ăn <strong>100-150g đậu hũ/ngày</strong> (1-2 miếng) là an toàn</li>
-            <li>Tránh ăn kèm nội tạng, nước hầm xương, hải sản</li>
-            <li>Hạn chế <strong>đậu nành lên men</strong> (chao) — purin cao hơn</li>
-            <li><strong>Thực phẩm cần kiêng thật sự:</strong> nội tạng, hải sản có vỏ, thịt đỏ, rượu bia, nước ngọt</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đau gout cấp > 3 lần/năm, hoặc acid uric > 480 µmol/L dù đã kiêng ăn.</p>
-          <a href="/kien-thuc-dinh-duong/gout/" class="faq-link">Xem bài chi tiết →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="tim-mach" data-q="mỡ máu trứng tim mạch">
-        <div class="faq-q">
-          <span class="faq-icon">🧪</span>
-          <span><strong>Mỡ máu cao</strong> có ăn trứng được không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Không cần kiêng tuyệt đối — có thể ăn ở mức hợp lý tùy tình trạng.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Cholesterol từ trứng thường ít làm tăng LDL-C hơn so với chất béo bão hòa và chất béo chuyển hóa trong khẩu phần. Trứng cũng cung cấp đạm chất lượng cao, vitamin D, B12 và choline.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Người khỏe mạnh, mỡ máu bình thường: có thể ăn khoảng 1 quả/ngày trong bữa ăn cân đối</li>
-            <li>Người rối loạn mỡ máu, đái tháo đường hoặc bệnh tim mạch: thường cân nhắc <strong>3–4 quả/tuần</strong> (tùy tổng chất béo bão hòa và hướng dẫn bác sĩ)</li>
-            <li>Ưu tiên <strong>luộc, hấp</strong> — hạn chế chiên nhiều dầu hoặc ăn kèm thịt xông khói, xúc xích</li>
-            <li><strong>Then chốt hơn:</strong> giảm mỡ bão hòa (thịt mỡ, da, đồ chiên rán) và tăng chất xơ hòa tan (rau xanh, đậu, yến mạch)</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu LDL-C cao kéo dài, từng có nhồi máu cơ tim/đột quỵ, hoặc đái tháo đường kèm rối loạn lipid máu.</p>
-          <a href="/kien-thuc-dinh-duong/trung-thuc-pham" class="faq-link">Xem bài chi tiết về trứng →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="huyet-ap" data-q="tăng huyết áp muối natri">
-        <div class="faq-q">
-          <span class="faq-icon">🫗</span>
-          <span><strong>Tăng huyết áp</strong> có phải bỏ muối hoàn toàn không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không cần bỏ hoàn toàn — cần giảm muối về mức an toàn.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Natri vẫn cần cho dẫn truyền thần kinh và co cơ, nhưng người Việt trung bình ăn 9–12 g muối/ngày. WHO khuyến nghị người trưởng thành ăn <strong>&lt;5 g muối/ngày</strong> (tương đương <strong>&lt;2.000 mg natri/ngày</strong>); giảm từ từ giúp vị giác thích nghi và dễ duy trì.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Giảm dần lượng muối và gia vị mặn trong 4–6 tuần để đạt mục tiêu &lt;5 g muối/ngày</li>
-            <li>Pha loãng nước mắm (ví dụ 1 phần nước mắm + 3–4 phần nước + chanh/ớt), chấm nhẹ thay vì chan lên cơm</li>
-            <li>Hạn chế đồ kho mặn, dưa muối, đồ chế biến sẵn và mì ăn liền</li>
-            <li>Tăng gia vị thơm tự nhiên: hành, tỏi, gừng, sả, chanh, tiêu, thì là</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu huyết áp &gt;160/100 mmHg dù đã giảm muối, hoặc có kèm suy tim, suy thận cần mức natri cá thể hóa.</p>
-          <a href="/kien-thuc-dinh-duong/giam-muoi-mon-ngon" class="faq-link">Xem bài cách giảm muối mà món vẫn ngon →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="da-day" data-q="dạ dày chua">
-        <div class="faq-q">
-          <span class="faq-icon">😣</span>
-          <span><strong>Đau dạ dày</strong> có cần kiêng chua hoàn toàn không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>⚠️ Tùy người, không nên kiêng máy móc.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Một số người có thể ăn chanh, cà chua mà không đau; số khác thì không. Vấn đề thường là <strong>ăn lúc đói hoặc ăn quá nhiều</strong> cùng lúc, chứ không phải riêng độ chua.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Nếu thấy đau sau ăn chua → hạn chế loại đó</li>
-            <li>Không ăn chua <strong>lúc đói</strong> — chỉ ăn sau khi đã có thức ăn</li>
-            <li>Tránh <strong>đồ chiên rán, cay nóng, rượu bia</strong> — tác hại hơn nhiều</li>
-            <li>Không nằm ít nhất 2 giờ sau ăn</li>
-            <li>Chia nhỏ bữa: 5-6 bữa/ngày thay vì 3 bữa to</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đau kéo dài > 2 tuần, sụt cân không rõ nguyên nhân, hoặc đi ngoài phân đen.</p>
-          <a href="/kien-thuc-dinh-duong/thuc-don-da-day" class="faq-link">Xem thực đơn cho dạ dày →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="gan" data-q="gan nhiễm mỡ mỡ">
-        <div class="faq-q">
-          <span class="faq-icon">🫁</span>
-          <span><strong>Gan nhiễm mỡ</strong> có phải do ăn mỡ không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không chỉ do mỡ — chủ yếu do đường, tinh bột và rượu.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Gan nhiễm mỡ xảy ra khi mỡ tích tụ trong gan > 5%. Cơ chế chính: <strong>đường và tinh bột dư thừa</strong> được gan chuyển hóa thành mỡ — nhiều hơn lượng mỡ từ thực phẩm.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Giảm: nước ngọt, cơm trắng (bớt 1/3), bánh mì trắng, bún phở</li>
-            <li>Thay: gạo lứt, khoai lang, yến mạch, bánh mì nguyên cám</li>
-            <li>Tăng: rau xanh, cá béo, dầu olive, hạt, đậu phụ</li>
-            <li>Tập thể dục: 30 phút/ngày — đi bộ nhanh, đạp xe, bơi</li>
-            <li>Người <strong>gầy</strong> vẫn bị gan nhiễm mỡ nếu uống rượu, ăn nhiều đường, ngồi nhiều</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu men gan ALT/AST cao > 2 lần, hoặc có siêu âm gan nhiễm mỡ độ 2-3.</p>
-          <a href="/kien-thuc-dinh-duong/sai-lam-gan-nhiem-mo-an-mo" class="faq-link">Xem bài chi tiết →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="than" data-q="suy thận đạm">
-        <div class="faq-q">
-          <span class="faq-icon">🫘</span>
-          <span><strong>Suy thận</strong> có phải kiêng đạm hoàn toàn không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không, cần điều chỉnh theo giai đoạn bệnh.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Suy thận kiêng đạm quá mức → <strong>suy dinh dưỡng, teo cơ, tử vong cao hơn</strong>. Mức đạm phụ thuộc vào <strong>giai đoạn suy thận</strong>.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li><strong>Giai đoạn 1-2:</strong> 0.8-1.0g/kg/ngày (ăn bình thường)</li>
-            <li><strong>Giai đoạn 3:</strong> 0.6-0.8g/kg/ngày (giảm nhẹ)</li>
-            <li><strong>Giai đoạn 4-5 (chưa lọc máu):</strong> 0.4-0.6g/kg/ngày (giảm nhiều)</li>
-            <li><strong>Đang lọc máu:</strong> 1.0-1.2g/kg/ngày (cần bù qua lọc)</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Không tự kiêng đạm, kali, phospho nếu chưa biết giai đoạn bệnh và xét nghiệm gần nhất. Luôn hỏi bác sĩ thận hoặc chuyên gia dinh dưỡng trước khi thay đổi.</p>
-          <a href="/kien-thuc-dinh-duong/suy-than" class="faq-link">Xem bài viết về suy thận →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="sữa hạt sữa bò">
-        <div class="faq-q">
-          <span class="faq-icon">🥛</span>
-          <span><strong>Sữa hạt</strong> có thay thế được sữa bò không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không hoàn toàn — sữa hạt ít đạm hơn nhiều.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Nhiều người nghĩ sữa hạt "lành" hơn, nhưng hàm lượng đạm chỉ bằng 1/3 đến 1/7 sữa bò: sữa bò 3-3.5g đạm/100ml, sữa hạt điều 0.5-1g, sữa gạo 0.3-0.5g.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Sữa hạt phù hợp cho người <strong>không dung nạp lactose</strong> hoặc ăn chay</li>
-            <li>Không thay sữa bò hoàn toàn cho trẻ em, người già, người bệnh cần nhiều đạm</li>
-            <li>Chọn loại <strong>có bổ sung canxi, vitamin D, B12</strong></li>
-            <li>Sữa đậu nành có bổ sung canxi là lựa chọn thay thế tốt nhất (đạm ~3-4g/100ml)</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đầy hơi, tiêu chảy sau uống sữa bò → có thể không dung nạp lactose, cần đổi sang sữa không lactose.</p>
-          <a href="/kien-thuc-dinh-duong/sua-ai-nen-uong" class="faq-link">Xem bài chi tiết →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="xuong-khop" data-q="nước hầm xương canxi loãng xương">
-        <div class="faq-q">
-          <span class="faq-icon">🦴</span>
-          <span><strong>Nước hầm xương</strong> có thật sự bổ xương không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không — nước hầm xương rất ít canxi.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Canxi trong xương tồn tại dạng hydroxyapatite — <strong>không tan vào nước</strong> dù hầm bao lâu. Nước hầm xương chủ yếu có chất béo và collagen (gelatin) tạo vị ngon.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Nước hầm xương: <strong>5-10mg canxi/bát</strong> — rất ít</li>
-            <li>Sữa: <strong>120mg canxi/100ml</strong></li>
-            <li>Đậu hũ (có thạch cao): <strong>130-200mg canxi/miếng</strong></li>
-            <li>Cá nhỏ ăn xương, tôm ăn vỏ, rau xanh đậm: nguồn canxi tốt</li>
-            <li>Cần <strong>vitamin D</strong> (nắng sáng, cá béo, trứng) để hấp thu canxi</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đã loãng xương, nên kiểm tra vitamin D máu và hỏi về liều bổ sung.</p>
-          <a href="/kien-thuc-dinh-duong/loang-xuong/" class="faq-link">Xem bài chi tiết →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="trà sữa nước ngọt đường">
-        <div class="faq-q">
-          <span class="faq-icon">🧋</span>
-          <span><strong>Trà sữa, nước ngọt</strong> — một ly chứa bao nhiêu đường?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Nhiều hơn bạn nghĩ — 30-60g đường/ly.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> WHO khuyến nghị tối đa <strong>25g đường/ngày</strong>. Một ly nước ngọt hoặc trà sữa thường chứa 30-60g — đã vượt quá giới hạn.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Trà sữa trân châu (500ml): <strong>~40-55g đường</strong></li>
-            <li>Coca-cola (1 lon 330ml): <strong>~39g</strong></li>
-            <li>Trà đào (500ml): <strong>~35-50g</strong></li>
-            <li>Nước cam ép hộp (330ml): <strong>~27g</strong></li>
-            <li><strong>Mẹo:</strong> Gọi ít đường (30% hoặc không), uống 1/2 ly, tần suất 1-2 lần/tuần</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu bạn bị đái tháo đường hoặc tiền đái tháo đường — tốt nhất nên tránh hoàn toàn nước ngọt, trà sữa.</p>
-          <a href="/cong-cu/duong-do-uong" class="faq-link">Xem công cụ tra đường đồ uống →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="tieu duong chuoi com">
-        <div class="faq-q">
-          <span class="faq-icon">🍌</span>
-          <span><strong>Đái tháo đường</strong> có ăn chuối được không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Có, chuối chưa chín hẳn thì tốt hơn chuối chín quá.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Chuối chín càng kỹ thì tinh bột chuyển hóa thành đường càng nhiều. Chuối xanh hơn có nhiều tinh bột kháng — GI thấp hơn.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Chuối chín tới (lốm đốm nâu): ăn 1/2-1 quả/bữa phụ</li>
-            <li>Chuối xanh hơn: ăn được 1 quả</li>
-            <li>Không ăn chuối chín mềm khi đường huyết đói >8 mmol/L</li>
-            <li>Thay 1 bữa cơm bằng 1 quả chuối + 1 hũ sữa chua không đường</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đường huyết tăng >10 mmol/L sau ăn chuối — chọn trái cây GI thấp hơn (ổi, thanh long, bưởi, táo).</p>
-          <a href="/kien-thuc-dinh-duong/sai-lam-trai-cay-nhieu-tot" class="faq-link">Xem bài trái cây cho người đái tháo đường →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="da-day-cafe" data-q="da-day cafe da-day">
-        <div class="faq-q">
-          <span class="faq-icon">☕</span>
-          <span><strong>Đau dạ dày</strong> có uống cà phê được không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>⚠️ Nên hạn chế — đặc biệt khi đói.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Caffeine kích thích tiết acid dạ dày, làm nặng thêm đau và trào ngược.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Uống sau ăn no (không khi đói), tối đa 1 ly/ngày</li>
-            <li>Chọn cà phê ít acid (cold brew, cà phê rang nhạt)</li>
-            <li>Có thể thêm 1 ít sữa để giảm kích thích</li>
-            <li>Tốt nhất: chuyển sang trà thảo mộc (gừng, hoa cúc, cam thảo)</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đau kèm ợ nóng, ợ chua nhiều — ngừng cà phê 2 tuần xem có cải thiện không. Nếu đau dai dẳng, sụt cân — nội soi dạ dày.</p>
-          <a href="/kien-thuc-dinh-duong/trao-nguoc-da-day/" class="faq-link">Xem bài dạ dày và ợ nóng →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="than trai-cay than">
-        <div class="faq-q">
-          <span class="faq-icon">🍎</span>
-          <span><strong>Suy thận</strong> có ăn trái cây được không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>⚠️ Có, nhưng chọn loại. Trái cây giàu kali cần hạn chế nếu kali máu cao.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Suy thận giảm khả năng đào thải kali. Nếu kali máu cao (>5.5 mmol/L), trái cây giàu kali có thể gây rối loạn nhịp tim.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Nếu kali bình thường: ổi, thanh long, táo, lê, dưa hấu — 1 phần/ngày</li>
-            <li>Nếu kali cao (>5.5): hạn chế chuối, cam, bưởi, sầu riêng, mít, đu đủ</li>
-            <li>KHÔNG tự kiêng — cần xét nghiệm máu trước</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Suy thận giai đoạn 3-5 (eGFR dưới 60) — xét nghiệm kali mỗi 1-3 tháng. Hỏi bác sĩ trước khi thay đổi chế độ ăn.</p>
-          <a href="/kien-thuc-dinh-duong/suy-than" class="faq-link">Xem bài suy thận →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="gan-nhiem-mo thuoc-bo-gan gan">
-        <div class="faq-q">
-          <span class="faq-icon">💊</span>
-          <span><strong>Gan nhiễm mỡ</strong> có cần uống thuốc bổ gan không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>⚠️ Không. Thuốc bổ gan không chữa được gan nhiễm mỡ. Điều trị chính là giảm đường và giảm cân.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Gan nhiễm mỡ do dư thừa năng lượng (đường, tinh bột) và ít vận động. "Thuốc bổ gan" chỉ hỗ trợ, không thay thế thay đổi lối sống.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Bỏ đường và nước ngọt hoàn toàn</li>
-            <li>Hạn chế tinh bột trắng (cơm, bánh mì, bún, phở — giảm 1/2)</li>
-            <li>Tập thể dục 30 phút/ngày (đi bộ nhanh, đạp xe, bơi)</li>
-            <li>Giảm 5-10% cân nặng — cải thiện đáng kể men gan</li>
-            <li>Cá béo (cá hồi, cá thu) 3 bữa/tuần</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu men gan tăng >2 lần dù đã thay đổi ăn uống 6 tháng, hoặc siêu âm gan nhiễm mỡ độ 2-3.</p>
-          <a href="/kien-thuc-dinh-duong/gan-nhiem-mo" class="faq-link">Xem bài gan nhiễm mỡ →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="nguoi-gia" data-q="nguoi-gia an-it bo-sung nguoi-gia">
-        <div class="faq-q">
-          <span class="faq-icon">👴</span>
-          <span><strong>Người già ăn ít</strong> thì nên bổ sung gì?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Tăng mật độ đạm: thêm trứng, sữa, dầu, hạt vào mỗi bữa.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Người già thường ăn 1/2-2/3 nhu cầu đạm — dẫn đến teo cơ, yếu sức, dễ ngã.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Thêm trứng vào cháo: khuấy 1 quả trứng + thịt băm</li>
-            <li>Pha sữa bột đặc hơn bình thường</li>
-            <li>Rưới dầu olive/dầu mè lên cháo, canh, rau luộc</li>
-            <li>Rắc hạt xay (hạnh nhân, hạt bí, đậu phộng) lên thức ăn</li>
-            <li>Sữa dinh dưỡng giữa các bữa nếu ăn quá ít</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu sụt >3kg trong 3 tháng, hoặc khó nuốt, ho khi ăn.</p>
-          <a href="/kien-thuc-dinh-duong/them-dam-nguoi-gia" class="faq-link">Xem bài thêm đạm cho người già →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" data-q="thieu-mau bo-sung sat thieu-mau">
-        <div class="faq-q">
-          <span class="faq-icon">🩸</span>
-          <span><strong>Thiếu máu</strong> — Uống sắt hay ăn thực phẩm giàu sắt là đủ?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Thiếu nhẹ: ăn thực phẩm giàu sắt + vitamin C là đủ. Thiếu nặng: cần uống sắt.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Sắt heme (thịt, cá) hấp thu 15-35%. Sắt non-heme (rau, đậu) hấp thu 2-20%. Vitamin C tăng hấp thu sắt non-heme gấp 3-6 lần.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Thực phẩm giàu sắt: thịt bò, rau dền, rau ngót, đậu đỗ, mè đen, lòng đỏ trứng</li>
-            <li>Kết hợp vitamin C (ổi, cam, bông cải) trong cùng bữa</li>
-            <li>Tránh trà/cà phê ngay sau bữa ăn giàu sắt</li>
-            <li>Nếu uống sắt: uống khi đói + nước cam để tăng hấp thu</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu Hb dưới 90 g/L, uống sắt 3 tháng không cải thiện, hoặc thiếu máu kèm sụt cân.</p>
-          <a href="/kien-thuc-dinh-duong/thieu-mau/" class="faq-link">Xem bài thiếu máu →</a>
-        </div>
-      </div>
-      <div class="faq-item" id="beo-phi" data-q="béo phì giảm cân nhịn bữa tối">
-        <div class="faq-q">
-          <span class="faq-icon">⚖️</span>
-          <span><strong>Có nên nhịn bữa tối</strong> để giảm cân không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>⚠️ Không bắt buộc — tổng năng lượng và chất lượng cả ngày quan trọng hơn.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Nhịn bữa tối có thể làm đói khuya, ăn bù hoặc mất khối cơ nếu thiếu đạm. Giảm cân bền vững cần thâm hụt năng lượng vừa phải, đủ đạm và ngủ đủ.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Ăn bữa tối nhẹ trước giờ ngủ 2–3 giờ, ưu tiên rau và đạm nạc, giảm tinh bột tinh chế</li>
-            <li>Giữ đủ 3 bữa đều hoặc điều chỉnh khẩu phần phù hợp nhịp sinh hoạt</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu đang dùng thuốc hạ đường huyết, có tiền sử rối loạn ăn uống hoặc bệnh lý dạ dày.</p>
-          <a href="/kien-thuc-dinh-duong/giam-can-khoa-hoc" class="faq-link">Xem bài giảm cân khoa học →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="tuyen-giap" data-q="cường giáp tuyến giáp ăn nhiều">
-        <div class="faq-q">
-          <span class="faq-icon">🦋</span>
-          <span><strong>Cường giáp</strong> có cần ăn nhiều hơn không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Thường cần tăng năng lượng và đạm nếu đang sụt cân.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Cường giáp làm tăng chuyển hóa cơ bản nên dễ sụt cân, teo cơ và mệt mỏi; nhưng không nên bù bằng đồ ngọt hay đồ chiên rán.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Chia 4–5 bữa nhỏ giàu đạm (cá, thịt nạc, trứng, đậu, sữa)</li>
-            <li>Hạn chế thực phẩm rất giàu iod (rong biển, tảo bẹ) và caffeine nếu hay hồi hộp</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu sụt cân nhanh, tim đập nhanh &gt;100 lần/phút hoặc chuẩn bị điều trị iod phóng xạ.</p>
-          <a href="/kien-thuc-dinh-duong/cuong-giap-basedow" class="faq-link">Xem bài dinh dưỡng cường giáp →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="tieu-hoa" data-q="táo bón tiêu hóa rau nước">
-        <div class="faq-q">
-          <span class="faq-icon">🥬</span>
-          <span><strong>Táo bón</strong> có phải chỉ do thiếu rau không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không — còn phụ thuộc nước uống, vận động, thuốc và thói quen đi tiêu.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Ăn nhiều chất xơ nhưng uống thiếu nước có thể làm phân khô cứng hơn. Táo bón còn liên quan ít vận động, nhịn đi tiêu hoặc một số thuốc.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Tăng chất xơ từ từ (rau, trái cây nguyên quả, đậu, ngũ cốc nguyên hạt) kèm uống đủ nước</li>
-            <li>Đi bộ nhẹ sau ăn và tập thói quen đi tiêu đúng giờ</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu táo bón mới xuất hiện ở người &gt;50 tuổi, kèm sụt cân, thiếu máu hoặc đi ngoài ra máu.</p>
-          <a href="/kien-thuc-dinh-duong/tao-bon-kinh-nien-an-rau-gi" class="faq-link">Xem bài táo bón kinh niên →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="soi-than" data-q="sỏi thận canxi nước">
-        <div class="faq-q">
-          <span class="faq-icon">💧</span>
-          <span><strong>Sỏi thận</strong> có phải kiêng canxi không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không nên tự cắt sạch canxi từ thực phẩm.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Canxi từ thực phẩm trong bữa ăn giúp gắn kết oxalat tại ruột và làm giảm hấp thu oxalat; kiêng quá mức canxi từ thức ăn có thể tăng nguy cơ tạo sỏi canxi oxalat.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Uống đủ nước đều trong ngày (trừ khi có chỉ định hạn chế dịch)</li>
-            <li>Giảm muối, hạn chế đạm động vật quá mức và giữ canxi thực phẩm ở mức hợp lý</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu có sỏi tái phát nhiều lần, đau quặn thận, tiểu máu hoặc muốn dùng viên uống canxi/vitamin D.</p>
-          <a href="/kien-thuc-dinh-duong/soi-than-dinh-duong" class="faq-link">Xem bài dinh dưỡng sỏi thận →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="ung-thu" data-q="ung thư kiêng đường dinh dưỡng">
-        <div class="faq-q">
-          <span class="faq-icon">🎗️</span>
-          <span><strong>Bị ung thư</strong> có nên kiêng đường tuyệt đối để “bỏ đói khối u” không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>❌ Không — nhịn ăn hay cắt sạch tinh bột có thể gây suy kiệt.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Mọi tế bào khỏe mạnh đều cần glucose. Việc tự ý nhịn ăn hoặc kiêng khem cực đoan làm giảm khối cơ, giảm sức chống chịu với hóa xạ trị và tăng nguy cơ gián đoạn điều trị.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Hạn chế đường bổ sung và nước ngọt, nhưng vẫn giữ đủ năng lượng từ cơm, khoai, ngũ cốc và đủ đạm</li>
-            <li>Chia nhiều bữa nhỏ nếu chán ăn, buồn nôn trong quá trình điều trị</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Khi sụt cân nhanh, ăn kém dưới 50% khẩu phần nhiều ngày hoặc có đái tháo đường kèm theo.</p>
-          <a href="/kien-thuc-dinh-duong/tin-don-nhin-doi-ung-thu" class="faq-link">Xem bài về tin đồn nhịn đói khi ung thư →</a>
-        </div>
-      </div>
-
-      <div class="faq-item" id="mang-thai" data-q="mang thai bà bầu sắt">
-        <div class="faq-q">
-          <span class="faq-icon">🤰</span>
-          <span><strong>Bà bầu</strong> có cần uống sắt mỗi ngày không?</span>
-          <span class="faq-arrow">▼</span>
-        </div>
-        <div class="faq-a">
-          <p class="answer"><strong>✅ Thường có chỉ định bổ sung theo khám thai, kết hợp thực phẩm giàu sắt.</strong></p>
-          <p class="why">🔄 <strong>Vì sao?</strong> Nhu cầu sắt trong thai kỳ tăng cao để tạo máu cho mẹ và thai nhi; chế độ ăn thông thường nhiều khi khó bù đủ nếu dự trữ sắt thấp.</p>
-          <p class="how">💡 <strong>Làm thế nào?</strong></p>
-          <ul>
-            <li>Dùng viên sắt/acid folic theo đúng liều bác sĩ sản khoa kê</li>
-            <li>Uống tách thời điểm uống canxi hoặc sữa ít nhất 1–2 giờ để tránh cản trở hấp thu</li>
-          </ul>
-          <p class="when">⚠️ <strong>Khi nào cần hỏi bác sĩ?</strong> Nếu buồn nôn, táo bón nhiều khi uống sắt hoặc xét nghiệm cho thấy thiếu máu nặng.</p>
-          <a href="/kien-thuc-dinh-duong/phu-nu-mang-thai" class="faq-link">Xem bài dinh dưỡng thai kỳ →</a>
-        </div>
-      </div>
+      {faqs.map((faq) => (
+        <details class="faq-item" id={faq.id} data-q={faq.dataQ}>
+          <summary class="faq-q">
+            <span class="faq-icon" aria-hidden="true"><Icon name={faq.icon} size={20} /></span>
+            <span class="faq-q-text" set:html={faq.questionHtml} />
+            <span class="faq-arrow" aria-hidden="true"><Icon name="chevron-down" size={18} /></span>
+          </summary>
+          <div class="faq-a">
+            <p class:list={["answer", `is-${faq.tone}`]}>
+              <span class="answer-icon" aria-hidden="true"><Icon name={toneIcons[faq.tone]} size={18} /></span>
+              <strong>{faq.answerText}</strong>
+            </p>
+            <p class="why">
+              <span class="faq-sub-head"><Icon name="info" size={16} /><strong>Vì sao?</strong></span>{" "}
+              <span set:html={faq.whyHtml} />
+            </p>
+            <p class="how">
+              <span class="faq-sub-head"><Icon name="check" size={16} /><strong>Làm thế nào?</strong></span>
+            </p>
+            <ul>
+              {faq.howItems.map((bullet) => <li set:html={bullet} />)}
+            </ul>
+            <div class="when" role="note">
+              <span class="faq-when-head"><Icon name="alert-triangle" size={16} /><strong>Khi nào cần hỏi bác sĩ?</strong></span>{" "}
+              <span>{faq.whenText}</span>
+            </div>
+            <a href={faq.linkHref} class="faq-link">
+              <span>{faq.linkLabel}</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </details>
+      ))}
     </div>
     <p id="faq-empty" class="faq-empty" hidden role="status">Chưa tìm thấy câu hỏi phù hợp. Thử từ khóa ngắn hơn hoặc bỏ dấu.</p>
   </div>
 
   <style>
-    .page-header { text-align:center; margin-bottom:24px; }
-    .page-desc { max-width:550px; margin:8px auto 0; color:var(--ink-secondary); font-size:0.9rem; }
-    .faq-search-wrap { max-width:480px; margin:12px auto 0; text-align:left; }
-    .faq-search-field { display:flex; align-items:center; gap:8px; }
-    .faq-search-input { flex:1; min-width:0; padding:12px 16px; border:1px solid var(--card-border); border-radius:var(--radius-lg); width:100%; background:var(--card); color:inherit; font-size:0.95rem; transition:all var(--transition); }
-    .faq-search-input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(5, 150, 105, 0.15); outline:none; }
-    .faq-search-field button { width:44px; height:44px; border:0; border-radius:999px; background:var(--bg-soft); color:var(--ink-secondary); cursor:pointer; font-size:1.2rem; line-height:1; }
-    .faq-search-field button:hover { background:var(--brand-light); color:var(--brand-dark); }
-    .faq-search-field button:focus-visible { outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent); outline-offset:2px; }
-    .faq-search-summary { margin:7px 0 0; color:var(--ink-secondary); font-size:.76rem; }
-    .faq-empty { max-width:720px; margin:0 auto 12px; padding:14px; border:1px dashed var(--brand-light2); border-radius:var(--radius); background:var(--brand-subtle); color:var(--ink-secondary); font-size:.84rem; }
-    .faq-list { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:8px; }
-    .faq-item { background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); transition:all var(--transition); }
-    .faq-item:hover { border-color:var(--brand-light2); box-shadow:var(--shadow); }
-    .faq-q { display:flex; align-items:center; gap:10px; padding:14px 16px; cursor:pointer; user-select:none; transition:background var(--transition); font-weight:500; }
-    .faq-q:hover { background:var(--bg-soft); }
-    .faq-q .faq-arrow { margin-left:auto; font-size:0.7rem; transition:transform var(--transition); color:var(--ink-tertiary); }
-    .faq-q.open .faq-arrow { transform:rotate(180deg); color:var(--brand); }
-    .faq-icon { font-size:1.3rem; }
-    .faq-a { display:none; padding:0 16px 16px; border-top:1px solid var(--card-border); }
-    .faq-a.open { display:block; animation: fadeIn 0.3s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-    .faq-a p { margin:10px 0; font-size:0.9rem; line-height:1.6; }
-    .faq-a ul { margin:6px 0; padding-left:20px; }
-    .faq-a li { font-size:0.88rem; margin:4px 0; color:var(--ink-secondary); }
-    .faq-link { display:inline-block; margin-top:6px; color:var(--brand); font-size:0.85rem; font-weight:600; text-decoration:none; transition:color var(--transition); }
-    .faq-link:hover { color:var(--brand-dark); text-decoration:underline; }
-    .answer { font-size:1.05rem; background:var(--brand-light); padding:10px 14px; border-radius:var(--radius); color:var(--brand-dark); border-left:3px solid var(--brand); }
-    .why { color:var(--ink-secondary); font-size:0.9rem; }
-    .how { font-weight:600; margin-top:14px !important; color:var(--ink); }
-    .when { margin-top:14px !important; padding:10px 14px; background:var(--bg-warning); border-radius:var(--radius); font-size:0.9rem; color:var(--text-danger); border-left:3px solid var(--border-danger); }
-    @media(max-width:480px){ .faq-q { padding:12px; font-size:0.95rem; } }
+    .content-page {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-eyebrow {
+      margin: 0 0 6px;
+      color: var(--brand-dark);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    :global([data-theme="dark"]) .faq-eyebrow { color: var(--brand); }
+    .page-header h1 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      letter-spacing: -0.03em;
+    }
+    .page-desc {
+      max-width: 600px;
+      margin: 10px auto 0;
+      color: var(--ink-secondary);
+      font-size: calc(1rem * var(--font-scale, 1));
+      line-height: 1.6;
+    }
+    .faq-search-wrap {
+      max-width: 520px;
+      margin: 16px auto 0;
+      text-align: left;
+    }
+    .faq-search-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 6px 0 14px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .faq-search-field:focus-within {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .faq-search-icon {
+      display: inline-flex;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .faq-search-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 4px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+    .faq-search-input::placeholder { color: var(--ink-tertiary); }
+    .faq-search-clear {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .faq-search-clear[hidden] { display: none; }
+    .faq-search-clear:hover { background: var(--brand-light); color: var(--brand-dark); }
+    :global([data-theme="dark"]) .faq-search-clear:hover { color: var(--brand); }
+    .faq-search-clear:focus-visible,
+    .faq-q:focus-visible,
+    .faq-link:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    .faq-search-summary {
+      margin: 8px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+    }
+    .faq-empty {
+      max-width: 720px;
+      margin: 12px auto;
+      padding: 16px;
+      border: 1px dashed var(--brand-light2);
+      border-radius: var(--radius);
+      background: var(--brand-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      text-align: center;
+    }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .faq-item:hover {
+      border-color: var(--brand-light2);
+      box-shadow: var(--shadow);
+    }
+    .faq-item[open] { border-color: var(--brand-light2); }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 14px 16px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      font-size: calc(1rem * var(--font-scale, 1));
+      line-height: 1.45;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background var(--transition);
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:hover { background: var(--bg-soft); }
+    .faq-icon {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      color: var(--brand);
+    }
+    .faq-q-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .faq-arrow {
+      display: inline-flex;
+      margin-left: auto;
+      flex-shrink: 0;
+      color: var(--ink-tertiary);
+      transition: transform var(--transition), color var(--transition);
+    }
+    .faq-item[open] .faq-arrow {
+      transform: rotate(180deg);
+      color: var(--brand);
+    }
+    .faq-a {
+      padding: 4px 16px 18px;
+      border-top: 1px solid var(--line-light);
+    }
+    .faq-a p {
+      margin: 12px 0;
+      font-size: calc(0.95rem * var(--font-scale, 1));
+      line-height: 1.65;
+    }
+    .faq-a ul {
+      margin: 6px 0 12px;
+      padding-left: 22px;
+    }
+    .faq-a li {
+      font-size: calc(0.95rem * var(--font-scale, 1));
+      line-height: 1.6;
+      margin: 6px 0;
+      color: var(--ink-secondary);
+    }
+    .answer {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: calc(1rem * var(--font-scale, 1));
+      line-height: 1.55;
+    }
+    .answer-icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .answer.is-yes {
+      background: var(--surface-info);
+      color: var(--text-info);
+      border-left: 3px solid var(--brand);
+    }
+    .answer.is-no {
+      background: var(--surface-danger);
+      color: var(--text-danger);
+      border-left: 3px solid var(--border-danger);
+    }
+    .answer.is-caution {
+      background: var(--warm-bg);
+      color: var(--warm-text);
+      border-left: 3px solid var(--warm-accent);
+    }
+    .faq-sub-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    .faq-sub-head :global(.ui-icon) { color: var(--brand); }
+    .why { color: var(--ink-secondary); }
+    .how {
+      font-weight: 600;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .when {
+      margin: 14px 0 12px;
+      padding: 12px 14px;
+      background: var(--surface-danger);
+      border-radius: var(--radius);
+      font-size: calc(0.95rem * var(--font-scale, 1));
+      line-height: 1.6;
+      color: var(--text-danger);
+      border-left: 3px solid var(--border-danger);
+    }
+    .faq-when-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+    }
+    .faq-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 6px 0;
+      color: var(--brand-dark);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    :global([data-theme="dark"]) .faq-link { color: var(--brand); }
+    .faq-link:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+    @media (max-width: 480px) {
+      .page-header { padding: 18px 14px; }
+      .faq-q { padding: 12px 14px; gap: 10px; }
+      .faq-a { padding: 4px 14px 16px; }
+    }
   </style>
 
   <script>
-  (function(){
-    var inp = document.getElementById("faq-search");
-    var clear = document.getElementById("faq-search-clear");
-    var summary = document.getElementById("faq-search-summary");
-    var empty = document.getElementById("faq-empty");
-    var items = Array.from(document.querySelectorAll(".faq-item"));
-    var params = new URLSearchParams(window.location.search);
+    (function () {
+      const inp = document.getElementById("faq-search") as HTMLInputElement | null;
+      const clear = document.getElementById("faq-search-clear") as HTMLButtonElement | null;
+      const summary = document.getElementById("faq-search-summary");
+      const empty = document.getElementById("faq-empty") as HTMLElement | null;
+      const items = Array.from(document.querySelectorAll<HTMLDetailsElement>(".faq-item"));
+      const params = new URLSearchParams(window.location.search);
 
-    function normalize(value: unknown) {
-      return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-    }
-
-    function syncUrl() {
-      var next = new URLSearchParams(window.location.search);
-      var query = inp && inp.value.trim();
-      if (query) next.set("q", query); else next.delete("q");
-      var nextUrl = window.location.pathname + (next.toString() ? "?" + next.toString() : "") + window.location.hash;
-      window.history.replaceState({}, "", nextUrl);
-    }
-
-    function toggleFaq(question: Element | null) {
-      var answer = question && question.nextElementSibling;
-      if (!answer) return;
-      var isOpen = answer.classList.toggle("open");
-      question.classList.toggle("open", isOpen);
-      question.setAttribute("aria-expanded", String(isOpen));
-    }
-
-    document.querySelectorAll(".faq-q").forEach(function(question, index) {
-      var answer = question.nextElementSibling;
-      question.removeAttribute("onclick");
-      question.querySelectorAll(".faq-icon, .faq-arrow").forEach(function(icon) {
-        icon.setAttribute("aria-hidden", "true");
-      });
-      question.setAttribute("role", "button");
-      question.setAttribute("tabindex", "0");
-      if (answer) {
-        answer.id = "faq-answer-" + (index + 1);
-        question.setAttribute("aria-controls", answer.id);
-        question.setAttribute("aria-expanded", String(answer.classList.contains("open")));
+      function normalize(value: unknown): string {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "d")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
       }
-      question.addEventListener("click", function() { toggleFaq(question); });
-      question.addEventListener("keydown", function(event: KeyboardEvent) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggleFaq(question);
+
+      function syncUrl() {
+        const next = new URLSearchParams(window.location.search);
+        const query = inp ? inp.value.trim() : "";
+        if (query) next.set("q", query);
+        else next.delete("q");
+        const nextUrl = window.location.pathname + (next.toString() ? "?" + next.toString() : "") + window.location.hash;
+        window.history.replaceState({}, "", nextUrl);
+      }
+
+      function applySearch() {
+        const query = normalize(inp ? inp.value : "");
+        let visible = 0;
+        items.forEach((item) => {
+          const searchable = normalize((item.getAttribute("data-q") || "") + " " + (item.textContent || ""));
+          const match = !query || searchable.indexOf(query) !== -1;
+          item.hidden = !match;
+          if (match) visible += 1;
+        });
+        if (clear) clear.hidden = !query;
+        if (summary) {
+          summary.textContent = query
+            ? `Tìm thấy ${visible.toLocaleString("vi-VN")} / ${items.length.toLocaleString("vi-VN")} câu hỏi phù hợp.`
+            : `Đang hiển thị toàn bộ ${items.length.toLocaleString("vi-VN")} câu hỏi.`;
         }
-      });
-    });
-
-    function applySearch() {
-      var query = normalize(inp && inp.value);
-      var visible = 0;
-      items.forEach(function(item) {
-        var searchable = normalize((item.getAttribute("data-q") || "") + " " + item.textContent);
-        var match = !query || searchable.indexOf(query) !== -1;
-        (item as HTMLElement).hidden = !match;
-        if (match) visible += 1;
-      });
-      if (clear) clear.hidden = !query;
-      if (summary) summary.textContent = query
-        ? "Tìm thấy " + visible.toLocaleString("vi-VN") + " / " + items.length.toLocaleString("vi-VN") + " câu hỏi phù hợp."
-        : "Đang hiển thị toàn bộ câu hỏi.";
-      if (empty) empty.hidden = visible !== 0;
-      syncUrl();
-    }
-
-    if (inp && params.get("q")) inp.value = params.get("q");
-    inp && inp.addEventListener("input", applySearch);
-    clear && clear.addEventListener("click", function() {
-      if (inp) inp.value = "";
-      inp && inp.focus();
-      applySearch();
-    });
-    applySearch();
-    if (window.location.hash) {
-      var targetItem = document.getElementById(window.location.hash.slice(1));
-      var targetQ = targetItem && targetItem.querySelector(".faq-q");
-      var targetA = targetQ && targetQ.nextElementSibling;
-      if (targetQ && targetA && !targetA.classList.contains("open")) {
-        toggleFaq(targetQ);
+        if (empty) empty.hidden = visible !== 0;
+        syncUrl();
       }
-    }
-  })();
+
+      const initialQ = params.get("q");
+      if (inp && initialQ) inp.value = initialQ;
+      inp?.addEventListener("input", applySearch);
+      clear?.addEventListener("click", () => {
+        if (inp) {
+          inp.value = "";
+          inp.focus();
+        }
+        applySearch();
+      });
+      applySearch();
+
+      if (window.location.hash) {
+        const targetItem = document.getElementById(window.location.hash.slice(1));
+        if (targetItem instanceof HTMLDetailsElement) {
+          targetItem.open = true;
+        }
+      }
+    })();
   </script>
 </BaseLayout>
