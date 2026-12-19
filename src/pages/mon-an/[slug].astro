@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Icon, { type IconName } from "../../components/ui/Icon.astro";
 import NutritionChart from "../../components/NutritionChart.astro";
 import PortionCalculator from "../../components/PortionCalculator.astro";
 import HealthAlert from "../../components/HealthAlert.astro";
@@ -8,19 +9,27 @@ import GlycemicLoad from "../../components/GlycemicLoad.astro";
 import VNHealthScore from "../../components/VNHealthScore.astro";
 import AddToDiary from "../../components/AddToDiary.astro";
 import { nutrientLabels, recipes } from "../../data/nutrition";
-import { calculateRecipe, confidenceLabel, detailNutrients, foodById, recipeBySlug, sourceFor, allTags, tagLabel, recipePublicNote } from "../../lib/nutrition";
+import { calculateRecipe, detailNutrients, foodById, recipeBySlug, sourceFor, allTags, tagLabel, recipePublicNote } from "../../lib/nutrition";
 
 export function getStaticPaths() {
   return recipes.map((recipe) => ({ params: { slug: recipe.slug } }));
 }
 
+function formatMetricNumber(value: number, decimals: number): string {
+  if (decimals === 0 || value >= 100) return Math.round(value).toLocaleString("vi-VN");
+  const rounded = Math.round(value * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
 const recipe = recipeBySlug(Astro.params.slug ?? "");
 if (!recipe) return Astro.redirect("/tim-kiem");
+
 const nutrients = calculateRecipe(recipe);
 const publicNote = recipePublicNote(recipe, nutrients);
 const source = sourceFor(recipe.sourceId);
 const sourceHref = source?.url ?? "/phuong-phap";
 const reviewMailto = `mailto:drvietcanh@gmail.com?subject=${encodeURIComponent(`Rà soát dữ liệu món ăn: ${recipe.name}`)}`;
+
 const nextRecipeLinks = [
   { href: `/cong-cu/so-sanh-thuc-pham?tab=meals&left=${recipe.slug}`, label: "So sánh món ăn", note: "Đặt cạnh món khác để so sánh calo, đạm, carb và natri." },
   { href: `/cong-cu/danh-gia-bua-an?add=recipe:${recipe.slug}:${recipe.servingWeightG}`, label: "Đánh giá bữa ăn", note: "Đặt món này vào cả bữa để đọc tổng thể hơn." },
@@ -33,23 +42,154 @@ const recipeBreadcrumbs = [
   { label: recipe.name },
 ];
 const pageDescription = `Tra cứu ${recipe.servingName} ${recipe.name}: khoảng ${Math.round(nutrients.energyKcal ?? 0)} kcal, ${Math.round(nutrients.proteinG ?? 0)}g đạm, ${Math.round(nutrients.carbG ?? 0)}g carb và ${Math.round(nutrients.fatG ?? 0)}g chất béo mỗi khẩu phần.`;
-const heroMetrics = [
-  { label: "Năng lượng", value: `${Math.round(nutrients.energyKcal ?? 0)} kcal` },
-  { label: "Protein", value: `${Math.round(nutrients.proteinG ?? 0)} g` },
-  { label: "Carb", value: `${Math.round(nutrients.carbG ?? 0)} g` },
-  { label: "Natri", value: nutrients.sodiumMg == null ? "Chưa có dữ liệu" : `${Math.round(nutrients.sodiumMg)} mg` }
-];
 const heroTags = allTags({ tags: recipe.tags, nutrients }).slice(0, 3);
-const detailMeta = [
-  { label: "Khẩu phần", value: recipe.servingName },
-  { label: "Khối lượng ước tính", value: `${recipe.servingWeightG} g` },
-  { label: "Độ tin cậy", value: confidenceLabel(recipe.confidence) },
-];
-const qualityBadge = recipe.confidence === "high"
-  ? { label: "Dữ liệu chắc", tone: "good" }
-  : recipe.confidence === "medium"
-    ? { label: "Cần đối chiếu khẩu phần", tone: "watch" }
-    : { label: "Ước tính theo công thức", tone: "caution" };
+
+// Softened calm quality badge
+const qualityBadge: { label: string; tone: "is-verified" | "is-reference" | "is-review"; icon: IconName } =
+  recipe.confidence === "high"
+    ? { label: "Công thức đã đối chiếu", tone: "is-verified", icon: "check-circle" }
+    : recipe.confidence === "medium"
+      ? { label: "Công thức VN tham chiếu", tone: "is-reference", icon: "database" }
+      : { label: "Ước tính theo công thức", tone: "is-reference", icon: "info" };
+
+const hasServingToggle = Number.isFinite(recipe.servingWeightG) && recipe.servingWeightG > 0 && recipe.servingWeightG !== 100;
+const servingLabelText = `${recipe.servingName} (~${Math.round(recipe.servingWeightG)} g)`;
+const per100gScale = hasServingToggle ? 100 / recipe.servingWeightG : 1;
+
+// Macro breakdown
+const energyVal = nutrients.energyKcal ?? 0;
+const proteinVal = nutrients.proteinG ?? 0;
+const carbVal = nutrients.carbG ?? 0;
+const fatVal = nutrients.fatG ?? 0;
+const fiberVal = nutrients.fiberG;
+const proteinKcal = proteinVal * 4;
+const carbKcal = carbVal * 4;
+const fatKcal = fatVal * 9;
+const totalMacroKcal = proteinKcal + carbKcal + fatKcal;
+const proteinPct = totalMacroKcal > 0 ? Math.round((proteinKcal / totalMacroKcal) * 100) : 0;
+const carbPct = totalMacroKcal > 0 ? Math.round((carbKcal / totalMacroKcal) * 100) : 0;
+const fatPct = totalMacroKcal > 0 ? Math.max(0, 100 - proteinPct - carbPct) : 0;
+
+// Clinical traffic-light strip (Natri, Kali, Phốt-pho, GI, Purin — render only present nutrients)
+type TrafficLevel = "low" | "moderate" | "high" | "very-high";
+interface TrafficItem {
+  id: string;
+  label: string;
+  condition: string;
+  icon: IconName;
+  level: TrafficLevel;
+  levelText: string;
+  levelIcon: IconName;
+  baseValue: number;
+  unit: string;
+  decimals: number;
+  scalable: boolean;
+}
+
+function levelInfo(level: TrafficLevel): { text: string; icon: IconName } {
+  if (level === "low") return { text: "Thấp", icon: "check-circle" };
+  if (level === "moderate") return { text: "Trung bình", icon: "info" };
+  if (level === "high") return { text: "Cao", icon: "alert-triangle" };
+  return { text: "Rất cao", icon: "alert-triangle" };
+}
+
+const trafficLights: TrafficItem[] = [];
+
+const sodiumVal = nutrients.sodiumMg;
+if (typeof sodiumVal === "number" && Number.isFinite(sodiumVal)) {
+  const lvl: TrafficLevel = sodiumVal <= 300 ? "low" : sodiumVal <= 600 ? "moderate" : sodiumVal <= 1000 ? "high" : "very-high";
+  const info = levelInfo(lvl);
+  trafficLights.push({
+    id: "sodium",
+    label: "Natri",
+    condition: "Huyết áp",
+    icon: "heart",
+    level: lvl,
+    levelText: info.text,
+    levelIcon: info.icon,
+    baseValue: sodiumVal,
+    unit: "mg",
+    decimals: 0,
+    scalable: true,
+  });
+}
+
+const potassiumVal = nutrients.potassiumMg;
+if (typeof potassiumVal === "number" && Number.isFinite(potassiumVal)) {
+  const lvl: TrafficLevel = potassiumVal <= 250 ? "low" : potassiumVal <= 400 ? "moderate" : potassiumVal <= 600 ? "high" : "very-high";
+  const info = levelInfo(lvl);
+  trafficLights.push({
+    id: "potassium",
+    label: "Kali",
+    condition: "Thận",
+    icon: "kidney",
+    level: lvl,
+    levelText: info.text,
+    levelIcon: info.icon,
+    baseValue: potassiumVal,
+    unit: "mg",
+    decimals: 0,
+    scalable: true,
+  });
+}
+
+const phosphorusVal = nutrients.phosphorusMg;
+if (typeof phosphorusVal === "number" && Number.isFinite(phosphorusVal)) {
+  const lvl: TrafficLevel = phosphorusVal <= 150 ? "low" : phosphorusVal <= 250 ? "moderate" : phosphorusVal <= 350 ? "high" : "very-high";
+  const info = levelInfo(lvl);
+  trafficLights.push({
+    id: "phosphorus",
+    label: "Phốt-pho",
+    condition: "Thận",
+    icon: "kidney",
+    level: lvl,
+    levelText: info.text,
+    levelIcon: info.icon,
+    baseValue: phosphorusVal,
+    unit: "mg",
+    decimals: 0,
+    scalable: true,
+  });
+}
+
+const giVal = nutrients.glycemicIndex;
+if (typeof giVal === "number" && Number.isFinite(giVal)) {
+  const lvl: TrafficLevel = giVal <= 55 ? "low" : giVal < 70 ? "moderate" : "high";
+  const info = levelInfo(lvl);
+  trafficLights.push({
+    id: "gi",
+    label: "GI",
+    condition: "Đường huyết",
+    icon: "droplet",
+    level: lvl,
+    levelText: info.text,
+    levelIcon: info.icon,
+    baseValue: giVal,
+    unit: "",
+    decimals: 0,
+    scalable: false,
+  });
+}
+
+const purineVal = nutrients.purineMg;
+if (typeof purineVal === "number" && Number.isFinite(purineVal) && purineVal >= 0) {
+  const lvl: TrafficLevel = purineVal < 50 ? "low" : purineVal < 150 ? "moderate" : purineVal < 300 ? "high" : "very-high";
+  const info = levelInfo(lvl);
+  trafficLights.push({
+    id: "purine",
+    label: "Purin",
+    condition: "Gout",
+    icon: "flame",
+    level: lvl,
+    levelText: info.text,
+    levelIcon: info.icon,
+    baseValue: purineVal,
+    unit: "mg",
+    decimals: 0,
+    scalable: true,
+  });
+}
+
 const presentDetailKeys = detailNutrients.filter((key) => nutrients[key] != null);
 const missingDetailKeys = detailNutrients.filter((key) => nutrients[key] == null);
 const completenessPct = Math.round((presentDetailKeys.length / detailNutrients.length) * 100);
@@ -63,7 +203,7 @@ const missingPreview = missingDetailKeys
   .map((key) => nutrientLabels[key]?.label.toLowerCase() ?? String(key))
   .join(", ");
 
-// Build JSON-LD Recipe schema object (will be stringified in template)
+// Build JSON-LD Recipe schema object
 const recipeSchema = {
   "@context": "https://schema.org",
   "@type": "Recipe",
@@ -81,7 +221,7 @@ const recipeSchema = {
     ...(nutrients.sodiumMg == null ? {} : { "sodiumContent": Math.round(nutrients.sodiumMg) + " mg" })
   },
   "recipeIngredient": recipe.items.map(function(item) {
-    var food = foodById(item.foodId);
+    const food = foodById(item.foodId);
     return item.amountG + "g " + (food ? food.name : item.foodId);
   }),
   "recipeYield": recipe.servingName || "1 suất"
@@ -95,67 +235,254 @@ const recipeSchema = {
   suppressBreadcrumbSchema={true}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(recipeSchema)}></script>
+
   <section class="detail-hero">
     <Breadcrumbs items={recipeBreadcrumbs} emitSchema={true} />
+
     <div class="detail-topline">
-      <a href="/mon-an" class="back-link">Danh sách món ăn</a>
-      <div class="quality-cluster" aria-label="Chất lượng dữ liệu">
-        <span class="badge">Món ăn</span>
-        <span class={`quality-badge ${qualityBadge.tone}`}>{qualityBadge.label}</span>
-      </div>
+      <a href="/mon-an" class="back-link">
+        <Icon name="arrow-left" size={16} />
+        <span>Danh sách món ăn</span>
+      </a>
+      <a href="#nguon-du-lieu" class={`source-pill ${qualityBadge.tone}`}>
+        <Icon name={qualityBadge.icon} size={15} />
+        <span>Món ăn · {qualityBadge.label}</span>
+      </a>
     </div>
+
     <div class="detail-heading">
       <div class="detail-copy">
         <p class="eyebrow">Theo {recipe.servingName.toLowerCase()}</p>
         <h1>{recipe.servingName} {recipe.name}</h1>
         <p class="lead">{publicNote}</p>
+        {heroTags.length > 0 && (
+          <div class="detail-tags">
+            {heroTags.map((tag) => <span class="tag">{tagLabel(tag)}</span>)}
+          </div>
+        )}
         <div class="detail-actions">
-          <button type="button" class="action-chip" id="shareRecipeBtn" title="Chia sẻ">Chia sẻ</button>
-          <button type="button" class="action-chip" id="printRecipeBtn" title="In / Xuất PDF">In / PDF</button>
+          <button type="button" class="action-chip" id="shareRecipeBtn" title="Chia sẻ">
+            <Icon name="share" size={16} />
+            <span>Chia sẻ</span>
+          </button>
+          <button type="button" class="action-chip" id="printRecipeBtn" title="In / Xuất PDF">
+            <Icon name="print" size={16} />
+            <span>In / PDF</span>
+          </button>
           <span id="shareRecipeStatus" class="sr-only" role="status" aria-live="polite"></span>
         </div>
       </div>
+
       <div class="detail-media">
-        {recipe.imageUrl && <img src={recipe.imageUrl} alt={recipe.name} class="food-img detail-image" loading="lazy" decoding="async" fetchpriority="low" onerror="this.closest('.detail-media')?.classList.add('is-fallback'); this.remove();" />}
+        {recipe.imageUrl && (
+          <img
+            src={recipe.imageUrl}
+            alt={recipe.name}
+            class="food-img detail-image"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+            onerror="this.closest('.detail-media')?.classList.add('is-fallback'); this.remove();"
+          />
+        )}
         <div class="detail-media-fallback" aria-hidden="true">
-          <span>🍲</span>
+          <Icon name="utensils" size={32} />
           <strong>{recipe.name}</strong>
         </div>
       </div>
     </div>
-    <div class="detail-metrics" aria-label="Tóm tắt dinh dưỡng">
-      {heroMetrics.map((metric) => (
-        <div class="metric-card">
-          <span>{metric.label}</span>
-          <strong>{metric.value}</strong>
+
+    <!-- Clinical Nutrition Summary Card: 1-Tap Serving Toggle + Macro Bar + Traffic Lights -->
+    <div class="nutrition-summary-card" data-serving-summary>
+      <div class="summary-top-bar">
+        <div class="basis-info">
+          <span class="basis-kicker">Tóm tắt dinh dưỡng</span>
+          <strong class="basis-caption" data-basis-caption>Đang xem theo {servingLabelText}</strong>
         </div>
-      ))}
-    </div>
-    {heroTags.length > 0 && (
-      <div class="detail-tags">
-        {heroTags.map((tag) => <span class="tag">{tagLabel(tag)}</span>)}
+        {hasServingToggle && (
+          <div class="serving-toggle" role="group" aria-label="Chọn đơn vị khẩu phần hiển thị">
+            <button
+              type="button"
+              class="serving-toggle-btn is-active"
+              data-serving-btn
+              data-scale="1"
+              data-caption={`Đang xem theo ${servingLabelText}`}
+              aria-pressed="true"
+            >
+              {servingLabelText}
+            </button>
+            <button
+              type="button"
+              class="serving-toggle-btn"
+              data-serving-btn
+              data-scale={per100gScale.toFixed(4)}
+              data-caption="Đang xem quy đổi theo 100 g món ăn"
+              aria-pressed="false"
+            >
+              Theo 100 g
+            </button>
+          </div>
+        )}
       </div>
-    )}
-    <div class="detail-meta-strip" aria-label="Thông tin đọc nhanh">
-      {detailMeta.map((item) => (
-        <div class="meta-pill">
-          <span>{item.label}</span>
-          <strong>{item.value}</strong>
+
+      <div class="macro-kpi-grid tabular-nums" aria-label="Chỉ số năng lượng và đa lượng">
+        <div class="macro-kpi macro-kpi-energy">
+          <span class="macro-kpi-label">Năng lượng</span>
+          <strong
+            class="macro-kpi-value"
+            data-nutri-base={energyVal}
+            data-nutri-decimals="0"
+            data-nutri-unit="kcal"
+          >
+            {formatMetricNumber(energyVal, 0)} kcal
+          </strong>
         </div>
-      ))}
+        <div class="macro-kpi">
+          <span class="macro-kpi-label"><span class="macro-dot dot-protein" aria-hidden="true"></span>Đạm</span>
+          <strong
+            class="macro-kpi-value"
+            data-nutri-base={proteinVal}
+            data-nutri-decimals="1"
+            data-nutri-unit="g"
+          >
+            {formatMetricNumber(proteinVal, 1)} g
+          </strong>
+        </div>
+        <div class="macro-kpi">
+          <span class="macro-kpi-label"><span class="macro-dot dot-carb" aria-hidden="true"></span>Carb</span>
+          <strong
+            class="macro-kpi-value"
+            data-nutri-base={carbVal}
+            data-nutri-decimals="1"
+            data-nutri-unit="g"
+          >
+            {formatMetricNumber(carbVal, 1)} g
+          </strong>
+        </div>
+        <div class="macro-kpi">
+          <span class="macro-kpi-label"><span class="macro-dot dot-fat" aria-hidden="true"></span>Chất béo</span>
+          <strong
+            class="macro-kpi-value"
+            data-nutri-base={fatVal}
+            data-nutri-decimals="1"
+            data-nutri-unit="g"
+          >
+            {formatMetricNumber(fatVal, 1)} g
+          </strong>
+        </div>
+        <div class="macro-kpi">
+          <span class="macro-kpi-label"><span class="macro-dot dot-fiber" aria-hidden="true"></span>Chất xơ</span>
+          {fiberVal != null ? (
+            <strong
+              class="macro-kpi-value"
+              data-nutri-base={fiberVal}
+              data-nutri-decimals="1"
+              data-nutri-unit="g"
+            >
+              {formatMetricNumber(fiberVal, 1)} g
+            </strong>
+          ) : (
+            <strong class="macro-kpi-value is-missing">Chưa có</strong>
+          )}
+        </div>
+      </div>
+
+      {totalMacroKcal > 0 && (
+        <div class="macro-proportion-block">
+          <div
+            class="macro-proportion-bar"
+            role="img"
+            aria-label={`Tỷ lệ năng lượng: Đạm ${proteinPct}%, Carb ${carbPct}%, Chất béo ${fatPct}%`}
+          >
+            {proteinPct > 0 && <span class="macro-seg seg-protein" style={`width: ${proteinPct}%;`}></span>}
+            {carbPct > 0 && <span class="macro-seg seg-carb" style={`width: ${carbPct}%;`}></span>}
+            {fatPct > 0 && <span class="macro-seg seg-fat" style={`width: ${fatPct}%;`}></span>}
+          </div>
+          <div class="macro-proportion-legend tabular-nums">
+            <span class="legend-chip"><span class="macro-dot dot-protein" aria-hidden="true"></span>Đạm <strong>{proteinPct}%</strong></span>
+            <span class="legend-chip"><span class="macro-dot dot-carb" aria-hidden="true"></span>Carb <strong>{carbPct}%</strong></span>
+            <span class="legend-chip"><span class="macro-dot dot-fat" aria-hidden="true"></span>Béo <strong>{fatPct}%</strong></span>
+          </div>
+        </div>
+      )}
+
+      {trafficLights.length > 0 && (
+        <div class="traffic-light-section" aria-label="Đèn tín hiệu chỉ số theo dõi bệnh mạn">
+          <div class="traffic-light-head">
+            <span>Theo dõi bệnh mạn</span>
+            <span class="traffic-light-sub">Màu + biểu tượng + mức rõ ràng</span>
+          </div>
+          <div class="traffic-light-grid">
+            {trafficLights.map((item) => (
+              <div class={`traffic-chip is-${item.level}`}>
+                <div class="traffic-chip-top">
+                  <span class="traffic-chip-name">
+                    <Icon name={item.icon} size={15} />
+                    <span>{item.label}</span>
+                  </span>
+                  <span class="traffic-chip-condition">{item.condition}</span>
+                </div>
+                <div class="traffic-chip-bottom">
+                  <strong
+                    class="traffic-chip-value tabular-nums"
+                    data-nutri-base={item.scalable ? item.baseValue : undefined}
+                    data-nutri-decimals={item.scalable ? item.decimals : undefined}
+                    data-nutri-unit={item.scalable ? item.unit : undefined}
+                  >
+                    {formatMetricNumber(item.baseValue, item.decimals)}{item.unit ? ` ${item.unit}` : ""}
+                  </strong>
+                  <span class="traffic-level-pill">
+                    <Icon name={item.levelIcon} size={14} />
+                    <span>{item.levelText}</span>
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
-    <div class="detail-note-card">
-      <h2>Đọc nhanh</h2>
-      <p>Đây là ước tính theo một khẩu phần phổ biến. Sai số thường đến từ lượng cơm, dầu mỡ, nước sốt và kích thước tô hoặc đĩa thực tế. Nếu dùng cho người bệnh mạn tính, hãy xem thêm cảnh báo bên dưới và đối chiếu khẩu phần thật.</p>
-      {recipe.weightNote && <p class="muted weight-note"><strong>Ghi chú khối lượng:</strong> {recipe.weightNote}</p>}
+
+    <!-- Consolidated Calm Summary Strip (replaces meta pills + Đọc nhanh + safety box stack) -->
+    <div class="quick-summary-strip">
+      <div class="quick-meta-row">
+        <span><strong>Khẩu phần:</strong> {recipe.servingName}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="tabular-nums"><strong>Khối lượng:</strong> ~{recipe.servingWeightG} g</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="tabular-nums"><strong>Độ phủ:</strong> {presentDetailKeys.length}/{detailNutrients.length} chỉ số</span>
+      </div>
+      <details class="quick-read-disclosure">
+        <summary class="quick-read-trigger">
+          <span class="quick-read-trigger-label">
+            <Icon name="info" size={16} />
+            <span>Đọc nhanh & lưu ý an toàn khẩu phần</span>
+          </span>
+          <span class="quick-read-chevron">
+            <Icon name="chevron-down" size={16} />
+          </span>
+        </summary>
+        <div class="quick-read-body">
+          <p>
+            Đây là ước tính theo một khẩu phần phổ biến. Sai số thường đến từ lượng cơm/bún, dầu mỡ, nước sốt, nước dùng và kích thước tô hoặc đĩa thực tế.
+          </p>
+          {recipe.weightNote && (
+            <p><strong>Ghi chú khối lượng:</strong> {recipe.weightNote}</p>
+          )}
+          <p class="safety-inline-note">
+            <Icon name="shield" size={16} />
+            <span>
+              <strong>Lưu ý an toàn:</strong> Thông tin dinh dưỡng chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng. Người có bệnh nền, đang dùng thuốc hoặc mang thai nên cá nhân hóa theo chỉ định.
+            </span>
+          </p>
+        </div>
+      </details>
     </div>
-    <aside class="detail-safety-note" role="note">
-      <strong>Lưu ý an toàn:</strong> Thông tin dinh dưỡng của món chỉ mang tính tham khảo, không thay thế bác sĩ hoặc chuyên gia dinh dưỡng. Người có bệnh nền, đang dùng thuốc, mang thai hoặc cần chế độ điều trị nên cá nhân hóa theo chỉ định.
-    </aside>
+
     <AddToDiary type="recipe" itemId={recipe.slug} defaultAmount={recipe.servingWeightG} />
   </section>
 
-  <HealthAlert nutrients={nutrients} name={recipe.name} />
+  <HealthAlert nutrients={nutrients} name={recipe.name} basisLabel="khẩu phần" />
 
   {nutrients.glycemicIndex != null && (
     <section class="section">
@@ -175,7 +502,7 @@ const recipeSchema = {
   <section class="section card next-step-card">
     <div class="section-head">
       <h2>Bước tiếp theo</h2>
-      <p>Sau khi xem một món riêng lẻ, đây là ba hướng đi rõ nhất để quyết định tiếp.</p>
+      <p>Sau khi xem một món riêng lẻ, đây là các công cụ liên quan để quyết định tiếp.</p>
     </div>
     <div class="next-step-grid">
       {nextRecipeLinks.map((link) => (
@@ -215,10 +542,14 @@ const recipeSchema = {
               <tr>
                 <td>
                   {food ? <a class="ingredient-link" href={`/thuc-pham/${food.slug}`}>{food.name}</a> : item.foodId}
-                  <br />
-                  <span class="muted">{item.note}</span>
+                  {item.note && (
+                    <>
+                      <br />
+                      <span class="muted">{item.note}</span>
+                    </>
+                  )}
                 </td>
-                <td>{item.amountG}g</td>
+                <td class="tabular-nums">{item.amountG} g</td>
               </tr>
             );
           })}
@@ -230,14 +561,14 @@ const recipeSchema = {
   {recipe.commonPortions && (
     <section class="section card">
       <h2>Khẩu phần thường gặp</h2>
-      <p class="muted portion-note">{recipe.portionNote}</p>
+      {recipe.portionNote && <p class="muted portion-note">{recipe.portionNote}</p>}
       <div class="grid three">
         {recipe.commonPortions.map((portion) => (
           <div class="stat">
             <span class="muted">{portion.label}</span>
             {portion.beefAmountG != null && (
               <>
-                <strong>{portion.beefAmountG}g</strong>
+                <strong class="tabular-nums">{portion.beefAmountG} g</strong>
                 <span class="muted">thịt bò chín</span>
               </>
             )}
@@ -248,7 +579,7 @@ const recipeSchema = {
     </section>
   )}
 
-  <section class="section card source-card">
+  <section class="section card source-card" id="nguon-du-lieu">
     <div class="section-head">
       <h2>Nguồn dữ liệu</h2>
       <p>Đọc nhanh nguồn và giới hạn của số liệu ước tính theo công thức mẫu.</p>
@@ -264,20 +595,20 @@ const recipeSchema = {
       </div>
       <div class="source-fact">
         <span>Khẩu phần tính</span>
-        <strong>{recipe.servingName} · {recipe.servingWeightG} g</strong>
+        <strong class="tabular-nums">{recipe.servingName} · {recipe.servingWeightG} g</strong>
       </div>
       <div class="source-fact">
         <span>Thành phần đã có</span>
-        <strong>{presentDetailKeys.length}/{detailNutrients.length} chỉ số</strong>
+        <strong class="tabular-nums">{presentDetailKeys.length}/{detailNutrients.length} chỉ số</strong>
       </div>
     </div>
     <div class="data-completeness-card">
       <div>
         <span class="data-completeness-kicker">Độ đầy đủ dữ liệu</span>
-        <strong>{completenessLabel} · {completenessPct}%</strong>
+        <strong class="tabular-nums">{completenessLabel} · {completenessPct}%</strong>
       </div>
       <p>
-        Món ăn được cộng từ dữ liệu từng nguyên liệu. Các chỉ số như natri, kali, phốt pho, vitamin hoặc GI chỉ hiển thị khi nguyên liệu nguồn có dữ liệu.
+        Món ăn được cộng từ dữ liệu từng nguyên liệu. Các chỉ số như natri, kali, phốt-pho, vitamin hoặc GI chỉ hiển thị khi nguyên liệu nguồn có dữ liệu.
         {missingPreview && ` Một số chỉ số còn thiếu: ${missingPreview}.`}
       </p>
     </div>
@@ -285,26 +616,72 @@ const recipeSchema = {
       <p><strong>Lưu ý sai số:</strong> Giá trị có thể thay đổi theo lượng tinh bột, đạm, dầu mỡ, nước chấm và kích thước khẩu phần thực tế.</p>
     </div>
     <div class="source-actions">
-      <a href={sourceHref} target={source?.url ? "_blank" : undefined} rel={source?.url ? "noreferrer" : undefined}>{source?.url ? "Mở nguồn gốc dữ liệu" : "Xem phương pháp và nguồn dữ liệu"}</a>
+      <a href={sourceHref} target={source?.url ? "_blank" : undefined} rel={source?.url ? "noreferrer" : undefined}>
+        {source?.url ? "Mở nguồn gốc dữ liệu" : "Xem phương pháp và nguồn dữ liệu"}
+      </a>
       <a href={reviewMailto}>Báo dữ liệu cần rà soát</a>
     </div>
   </section>
+
   <script>
     import "../../scripts/detail-widgets";
+
+    function formatScaledValue(value: number, decimals: number): string {
+      if (decimals === 0 || value >= 100) return Math.round(value).toLocaleString("vi-VN");
+      const rounded = Math.round(value * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function initRecipeServingToggle(): void {
+      document.querySelectorAll<HTMLElement>("[data-serving-summary]").forEach((root) => {
+        if (root.dataset.servingInit === "true") return;
+        root.dataset.servingInit = "true";
+
+        const buttons = root.querySelectorAll<HTMLButtonElement>("[data-serving-btn]");
+        const caption = root.querySelector<HTMLElement>("[data-basis-caption]");
+        const fields = root.querySelectorAll<HTMLElement>("[data-nutri-base]");
+        if (buttons.length === 0) return;
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const scale = Number(btn.dataset.scale ?? "1");
+            if (!Number.isFinite(scale) || scale <= 0) return;
+
+            buttons.forEach((other) => {
+              const isActive = other === btn;
+              other.classList.toggle("is-active", isActive);
+              other.setAttribute("aria-pressed", isActive ? "true" : "false");
+            });
+
+            if (caption && btn.dataset.caption) {
+              caption.textContent = btn.dataset.caption;
+            }
+
+            fields.forEach((el) => {
+              const base = Number(el.dataset.nutriBase);
+              if (!Number.isFinite(base)) return;
+              const decimals = Number(el.dataset.nutriDecimals ?? "0");
+              const unit = el.dataset.nutriUnit ?? "";
+              const formatted = formatScaledValue(base * scale, decimals);
+              el.textContent = unit ? `${formatted} ${unit}` : formatted;
+            });
+          });
+        });
+      });
+    }
+
+    initRecipeServingToggle();
   </script>
 </BaseLayout>
 
 <style>
   .detail-hero {
-    position: relative;
-    isolation: isolate;
     display: grid;
-    gap: 18px;
+    gap: 16px;
     margin-bottom: 10px;
-    padding: clamp(18px, 3vw, 30px);
-    overflow: hidden;
+    padding: clamp(16px, 2.6vw, 26px);
     border: 1px solid var(--card-border);
-    border-radius: 24px;
+    border-radius: var(--radius-lg);
     background: var(--card);
     box-shadow: var(--shadow-sm);
   }
@@ -318,138 +695,167 @@ const recipeSchema = {
   }
 
   .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
     color: var(--ink-secondary);
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
-    transition: color 0.18s ease, transform 0.18s ease;
+    transition: color var(--transition);
   }
 
   .back-link:hover {
     color: var(--brand);
-    transform: translateX(-2px);
   }
 
-  .back-link:focus-visible,
-  .action-chip:focus-visible,
-  .next-step-link:focus-visible,
-  .ingredient-link:focus-visible,
-  .source-actions a:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--brand) 40%, transparent);
-    outline-offset: 3px;
-  }
-
-  .quality-cluster {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: flex-end;
-  }
-
-  .quality-badge {
+  .source-pill {
     display: inline-flex;
     align-items: center;
-    min-height: 30px;
-    padding: 5px 10px;
+    gap: 6px;
+    min-height: 36px;
+    padding: 5px 12px;
     border: 1px solid var(--card-border);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--bg-soft);
     color: var(--ink-secondary);
-    font-size: 0.78rem;
-    font-weight: 800;
+    font-size: 0.8125rem;
+    font-weight: 600;
     line-height: 1.35;
+    text-decoration: none;
+    transition: border-color var(--transition), background var(--transition);
   }
 
-  .quality-badge.good {
-    border-color: color-mix(in srgb, var(--brand) 28%, var(--card-border));
-    background: color-mix(in srgb, var(--brand) 10%, var(--card));
-    color: var(--brand-dark);
+  .source-pill:hover {
+    border-color: var(--brand-light2);
+    background: var(--brand-subtle);
   }
 
-  .quality-badge.watch {
-    border-color: color-mix(in srgb, #f59e0b 32%, var(--card-border));
-    background: color-mix(in srgb, #f59e0b 12%, var(--card));
-    color: color-mix(in srgb, #92400e 72%, var(--ink));
+  .source-pill.is-verified {
+    background: var(--surface-info);
+    border-color: var(--border-info);
+    color: var(--text-info);
   }
 
-  .quality-badge.caution {
-    border-color: color-mix(in srgb, #ef4444 26%, var(--card-border));
-    background: color-mix(in srgb, #ef4444 9%, var(--card));
-    color: color-mix(in srgb, #991b1b 70%, var(--ink));
+  .source-pill.is-reference {
+    background: var(--bg-soft);
+    border-color: var(--card-border);
+    color: var(--ink-secondary);
+  }
+
+  .source-pill.is-review {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
   }
 
   .detail-heading {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 360px);
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 340px);
     gap: 20px;
     align-items: start;
   }
 
   .detail-copy h1 {
     max-width: 720px;
-    margin: 4px 0 12px;
+    margin: 4px 0 10px;
     color: var(--ink);
-    font-size: clamp(1.65rem, 3.2vw, 2.65rem);
-    letter-spacing: -0.035em;
-    line-height: 1.08;
+    font-size: clamp(1.5rem, 3vw, 2.35rem);
+    letter-spacing: -0.025em;
+    line-height: 1.14;
   }
 
   .eyebrow {
     margin: 0;
     color: var(--ink-secondary);
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .detail-tags .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
   }
 
   .detail-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 14px;
   }
 
   .action-chip {
-    min-height: 42px;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--line));
-    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
     background: var(--card);
     padding: 9px 14px;
     color: var(--ink);
+    font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--ink) 6%, transparent);
-    transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color var(--transition), background var(--transition);
   }
 
   .action-chip:hover {
     border-color: var(--brand);
-    background: color-mix(in srgb, var(--brand) 8%, var(--card));
-    transform: none;
-    box-shadow: 0 7px 16px color-mix(in srgb, var(--brand) 14%, transparent);
+    background: var(--brand-subtle);
   }
 
-  .detail-image {
-    width: 100%;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
-    border-radius: 18px;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--line));
-    box-shadow: 0 14px 30px color-mix(in srgb, var(--ink) 14%, transparent);
+  .back-link:focus-visible,
+  .source-pill:focus-visible,
+  .action-chip:focus-visible,
+  .serving-toggle-btn:focus-visible,
+  .quick-read-trigger:focus-visible,
+  .next-step-link:focus-visible,
+  .ingredient-link:focus-visible,
+  .source-actions a:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 
   .detail-media {
     width: 100%;
   }
 
+  .detail-image {
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+  }
+
   .detail-media-fallback {
     display: none;
     width: 100%;
     aspect-ratio: 16 / 11;
-    border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--line));
-    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
     background: var(--bg-soft);
-    color: var(--ink);
+    color: var(--ink-secondary);
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -458,187 +864,484 @@ const recipeSchema = {
     padding: 16px;
   }
 
-  .detail-media-fallback span {
-    font-size: 2rem;
+  .detail-media-fallback strong {
+    color: var(--ink);
+    font-size: 0.95rem;
   }
 
   .detail-media.is-fallback .detail-media-fallback {
     display: flex;
   }
 
-  .detail-metrics {
+  /* ---- Clinical Nutrition Summary Card ---- */
+  .nutrition-summary-card {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .metric-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card);
-    padding: 14px 15px 13px;
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--ink) 5%, transparent);
-  }
-
-  .metric-card::before {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 3px;
-    background: var(--brand);
-    content: "";
-  }
-
-  .metric-card:nth-child(2)::before { background: #0891b2; }
-  .metric-card:nth-child(3)::before { background: #f59e0b; }
-  .metric-card:nth-child(4)::before { background: #8b5cf6; }
-
-  .metric-card strong {
-    display: block;
-    color: var(--ink);
-    font-size: 1.16rem;
-    letter-spacing: -0.02em;
-  }
-
-  .metric-card span {
-    display: block;
-    color: var(--ink-secondary);
-    font-size: 0.82rem;
-    margin-bottom: 6px;
-  }
-
-  .detail-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .detail-tags .tag {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--bg-soft);
+    gap: 16px;
+    padding: 16px;
     border: 1px solid var(--card-border);
-    color: var(--ink-secondary);
-    font-size: 0.78rem;
-    font-weight: 600;
-    line-height: 1.35;
+    border-radius: var(--radius-md);
+    background: var(--bg-soft);
   }
 
-  .detail-meta-strip {
+  .summary-top-bar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .basis-info {
+    display: grid;
+    gap: 2px;
+  }
+
+  .basis-kicker {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--ink-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .basis-caption {
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    color: var(--ink);
+  }
+
+  .serving-toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--line);
+    max-width: 100%;
+  }
+
+  .serving-toggle-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) - 3px);
+    background: transparent;
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+  }
+
+  .serving-toggle-btn:hover:not(.is-active) {
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+
+  .serving-toggle-btn.is-active {
+    background: var(--brand);
+    color: var(--on-brand);
+    border-color: var(--brand);
+  }
+
+  .macro-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .meta-pill {
-    display: inline-flex;
-    min-height: 46px;
-    align-items: flex-start;
-    justify-content: center;
-    flex-direction: column;
-    padding: 8px 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
+  .macro-kpi {
+    display: grid;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--card-border);
     background: var(--card);
   }
 
-  .meta-pill span {
+  .macro-kpi-energy {
+    background: var(--brand-subtle);
+    border-color: var(--brand-light2);
+  }
+
+  .macro-kpi-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .macro-kpi-value {
+    font-size: calc(1.125rem * var(--font-scale, 1));
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .macro-kpi-energy .macro-kpi-value {
+    color: var(--brand-dark);
+  }
+
+  .macro-kpi-value.is-missing {
+    font-size: 0.875rem;
+    font-weight: 600;
     color: var(--ink-tertiary);
-    font-size: 0.74rem;
-    line-height: 1.3;
   }
 
-  .meta-pill strong {
-    margin-top: 3px;
-    font-size: 0.84rem;
-    line-height: 1.35;
+  .macro-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
   }
 
-  .detail-note-card {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--brand) 7%, var(--card));
-    padding: 14px 16px;
-    box-shadow: inset 4px 0 0 color-mix(in srgb, var(--brand) 55%, transparent);
+  .dot-protein,
+  .seg-protein {
+    background: var(--brand);
   }
 
-  .detail-note-card h2,
-  .section-head h2 {
-    margin: 0 0 6px;
-    font-size: 1.02rem;
+  .dot-carb,
+  .seg-carb {
+    background: var(--accent);
   }
 
-  .detail-note-card p,
-  .section-head p {
-    margin: 0;
+  .dot-fat,
+  .seg-fat {
+    background: var(--warm-accent);
+  }
+
+  .dot-fiber {
+    background: var(--brand-strong);
+  }
+
+  .macro-proportion-block {
+    display: grid;
+    gap: 8px;
+  }
+
+  .macro-proportion-bar {
+    display: flex;
+    gap: 2px;
+    height: 12px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: var(--bg-elevated);
+  }
+
+  .macro-seg {
+    display: block;
+    height: 100%;
+  }
+
+  .macro-proportion-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 0.875rem;
     color: var(--ink-secondary);
   }
 
-  .detail-safety-note {
-    padding: 12px 14px;
-    border: 1px solid color-mix(in srgb, #f59e0b 42%, var(--card-border));
-    border-radius: 10px;
-    background: color-mix(in srgb, #f59e0b 9%, var(--card));
-    color: var(--ink-secondary);
-    font-size: 0.88rem;
-    line-height: 1.55;
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  .detail-safety-note strong {
+  .legend-chip strong {
     color: var(--ink);
   }
 
+  /* ---- Clinical Traffic-Light Strip ---- */
+  .traffic-light-section {
+    display: grid;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .traffic-light-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .traffic-light-sub {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-tertiary);
+  }
+
+  .traffic-light-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+  }
+
+  .traffic-chip {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--card-border);
+    background: var(--card);
+  }
+
+  .traffic-chip.is-low {
+    background: var(--surface-info);
+    border-color: var(--border-info);
+    color: var(--text-info);
+  }
+
+  .traffic-chip.is-moderate {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
+  }
+
+  .traffic-chip.is-high,
+  .traffic-chip.is-very-high {
+    background: var(--surface-danger);
+    border-color: var(--border-danger);
+    color: var(--text-danger);
+  }
+
+  .traffic-chip.is-very-high {
+    background: var(--surface-danger-strong);
+  }
+
+  .traffic-chip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .traffic-chip-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .traffic-chip-condition {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .traffic-chip-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .traffic-chip-value {
+    font-size: calc(0.98rem * var(--font-scale, 1));
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .traffic-level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid currentColor;
+    background: color-mix(in srgb, var(--card) 75%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  /* ---- Consolidated Calm Summary Strip ---- */
+  .quick-summary-strip {
+    display: grid;
+    gap: 6px;
+    padding: 12px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+
+  .quick-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+  }
+
+  .quick-meta-row strong {
+    color: var(--ink);
+  }
+
+  .meta-sep {
+    color: var(--ink-tertiary);
+  }
+
+  .quick-read-disclosure {
+    border-top: 1px solid var(--line);
+    margin-top: 4px;
+  }
+
+  .quick-read-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  .quick-read-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .quick-read-trigger-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .quick-read-chevron {
+    display: inline-flex;
+    color: var(--ink-secondary);
+    transition: transform var(--transition);
+  }
+
+  .quick-read-disclosure[open] .quick-read-chevron {
+    transform: rotate(180deg);
+  }
+
+  .quick-read-body {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 4px;
+    font-size: calc(0.9rem * var(--font-scale, 1));
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .quick-read-body p {
+    margin: 0;
+  }
+
+  .safety-inline-note {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--warm-border);
+    background: var(--warm-bg);
+    color: var(--warm-text);
+    font-size: 0.875rem;
+  }
+
+  .safety-inline-note strong {
+    color: var(--ink);
+  }
+
+  /* ---- Secondary Sections ---- */
   .section-head {
     margin-bottom: 12px;
   }
-  .next-step-card { padding: 18px; }
+
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: calc(1.125rem * var(--font-scale, 1));
+  }
+
+  .section-head p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: calc(0.9rem * var(--font-scale, 1));
+    line-height: 1.55;
+  }
+
+  .next-step-card {
+    padding: 18px;
+  }
+
   .next-step-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
   .next-step-link {
     display: flex;
-    min-height: 88px;
+    min-height: 84px;
     flex-direction: column;
     justify-content: space-between;
-    padding: 12px 13px;
+    padding: 13px 14px;
     border: 1px solid var(--card-border);
-    border-radius: 14px;
+    border-radius: var(--radius-sm);
     background: var(--card);
     color: var(--ink);
     text-decoration: none;
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
   }
 
   .next-step-link strong {
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     line-height: 1.35;
   }
 
   .next-step-link span {
-    margin-top: 10px;
+    margin-top: 8px;
     color: var(--ink-secondary);
-    font-size: 0.79rem;
-    line-height: 1.45;
+    font-size: 0.8125rem;
+    line-height: 1.48;
   }
 
   .next-step-link:hover {
     border-color: var(--brand-light2);
     background: var(--brand-light);
     color: var(--brand-dark);
-    transform: none;
-    box-shadow: 0 9px 20px color-mix(in srgb, var(--brand) 12%, transparent);
   }
 
-  .next-step-link {
-    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  .ingredient-link {
+    color: var(--brand-dark);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .ingredient-link:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+
+  .portion-note {
+    margin: 6px 0 12px;
+  }
+
+  .portion-description {
+    margin-top: 8px;
   }
 
   .source-card {
@@ -648,7 +1351,8 @@ const recipeSchema = {
 
   .source-facts {
     display: grid;
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .source-fact {
@@ -656,39 +1360,28 @@ const recipeSchema = {
     gap: 3px;
     padding: 10px 12px;
     border: 1px solid var(--card-border);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--bg-soft);
   }
 
   .source-fact span {
     color: var(--ink-tertiary);
-    font-size: 0.74rem;
-    line-height: 1.3;
+    font-size: 0.8125rem;
+    line-height: 1.35;
   }
 
   .source-fact strong {
     font-size: 0.92rem;
     line-height: 1.4;
-  }
-
-  .ingredient-link {
-    color: var(--brand-dark);
-    font-weight: 800;
-    text-decoration: none;
-  }
-
-  .ingredient-link:hover {
-    color: var(--brand);
-    text-decoration: underline;
+    color: var(--ink);
   }
 
   .data-completeness-card {
     display: grid;
-    gap: 8px;
-    margin-top: 4px;
+    gap: 6px;
     padding: 13px 14px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--card);
   }
 
@@ -696,56 +1389,55 @@ const recipeSchema = {
     display: block;
     margin-bottom: 3px;
     color: var(--ink-tertiary);
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    line-height: 1.3;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
   }
 
   .data-completeness-card strong {
     display: block;
     color: var(--ink);
-    font-size: 1rem;
-    line-height: 1.35;
+    font-size: 0.95rem;
+    line-height: 1.4;
   }
 
   .data-completeness-card p {
     margin: 0;
     color: var(--ink-secondary);
-    font-size: 0.88rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .source-copy p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.875rem;
     line-height: 1.55;
   }
 
   .source-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 12px 18px;
   }
 
   .source-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--brand-dark);
-    font-size: 0.86rem;
-    font-weight: 800;
-  }
-
-  .source-copy p {
-    margin: 0;
-    color: var(--ink-secondary);
-    font-size: 0.9rem;
-    line-height: 1.6;
-  }
-  .portion-note {
-    margin: 6px 0 12px;
-  }
-  .portion-description {
-    margin-top: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
   }
 
   @media (max-width: 900px) {
-    .detail-heading,
-    .detail-metrics {
+    .detail-heading {
       grid-template-columns: 1fr;
+    }
+
+    .macro-kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .next-step-grid {
@@ -756,176 +1448,53 @@ const recipeSchema = {
   @media (max-width: 640px) {
     .detail-hero {
       gap: 12px;
-      margin-bottom: 4px;
-    }
-
-    .section.grid.two {
-      grid-template-columns: 1fr;
+      padding: 14px;
+      border-radius: var(--radius-md);
     }
 
     .detail-topline {
-      flex-direction: column;
       align-items: flex-start;
-      justify-content: flex-start;
     }
 
-    .quality-cluster {
-      justify-content: flex-start;
+    .detail-image,
+    .detail-media-fallback {
+      aspect-ratio: 16 / 9;
     }
 
-    .badge {
-      max-width: 100%;
-      white-space: normal;
+    .nutrition-summary-card {
+      padding: 13px;
+      gap: 13px;
     }
 
-    .detail-copy h1 {
-      line-height: 1.15;
+    .serving-toggle {
+      width: 100%;
     }
 
-    .detail-actions {
-      gap: 8px;
-      margin-top: 14px;
+    .serving-toggle-btn {
+      flex: 1 1 auto;
+      text-align: center;
     }
 
-    .action-chip,
-    #shareRecipeBtn,
-    #printRecipeBtn {
-      min-height: 44px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-    }
-
-    .detail-metrics {
+    .macro-kpi-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .metric-card {
-      padding: 9px 10px;
+    .macro-kpi-energy {
+      grid-column: 1 / -1;
     }
 
-    .metric-card span {
-      font-size: 0.74rem;
-      margin-bottom: 3px;
-    }
-
-    .metric-card strong {
-      font-size: 0.9rem;
-    }
-
-    .detail-meta-strip {
-      gap: 6px;
-    }
-
-    .meta-pill {
-      padding: 7px 9px;
-    }
-
-    .detail-note-card,
-    .next-step-card {
-      padding: 12px;
-    }
-
-    .source-card {
-      gap: 10px;
-    }
-
-    .source-fact {
-      padding: 9px 10px;
-    }
-
-    .source-copy p {
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .detail-note-card h2,
-    .section-head h2 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .detail-note-card p,
-    .section-head p {
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    .section {
-      margin-top: 14px;
-    }
-
-    .detail-tags .tag {
-      font-size: 0.74rem;
-      min-height: 28px;
-    }
-
-    .next-step-links {
-      display: grid;
+    .traffic-light-grid {
       grid-template-columns: 1fr;
       gap: 8px;
     }
 
-    .next-step-links a {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-      min-height: 42px;
+    .source-facts {
+      grid-template-columns: 1fr;
     }
 
-    .next-step-link {
-      min-height: 78px;
-      padding: 10px 11px;
+    .quick-summary-strip {
+      padding: 11px 13px;
     }
-  }
-  @media (max-width: 480px) {
-    .detail-copy h1 {
-      font-size: 1.32rem;
-    }
-
-    .detail-actions {
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .action-chip,
-    #shareRecipeBtn,
-    #printRecipeBtn {
-      min-height: 44px;
-      padding: 8px 12px;
-      font-size: 0.8125rem;
-    }
-
-    .detail-metrics {
-      gap: 7px;
-    }
-
-    .metric-card {
-      padding: 8px 9px;
-    }
-
-    .metric-card span {
-      font-size: 0.72rem;
-    }
-
-    .metric-card strong {
-      font-size: 0.86rem;
-    }
-
-    .detail-note-card,
-    .next-step-card {
-      padding: 11px;
-    }
-
-    .section-head { margin-bottom: 10px; }
-    .section-head p { font-size: 0.84rem; line-height: 1.45; }
-    .next-step-grid { gap: 6px; }
-    .next-step-link { min-height: 62px; padding: 8px 10px; }
-    .next-step-link strong { font-size: 0.84rem; }
-    .next-step-link span { font-size: 0.74rem; line-height: 1.35; margin-top: 7px; }
-    .source-facts { gap: 7px; }
-    .source-fact span { font-size: 0.72rem; }
-    .source-fact strong { font-size: 0.86rem; }
-    .source-copy p { font-size: 0.82rem; line-height: 1.45; }
   }
 </style>
