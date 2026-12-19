@@ -1,22 +1,9 @@
 ---
 // VNHealthScore.astro — Điểm tóm tắt tham khảo, không phải thang điểm lâm sàng.
+import Icon, { type IconName } from "./ui/Icon.astro";
 
-interface Props {
-  nutrients: {
-    energyKcal?: number;
-    proteinG?: number;
-    carbG?: number;
-    fatG?: number;
-    fiberG?: number;
-    sugarG?: number;
-    sodiumMg?: number;
-    saturatedFatG?: number;
-    calciumMg?: number;
-    ironMg?: number;
-    vitaminCMg?: number;
-    vitaminAUg?: number;
-    [key: string]: any;
-  };
+export interface Props {
+  nutrients: Record<string, number | null | undefined>;
   name: string;
   isRecipe?: boolean;
   servingKcal?: number;
@@ -24,33 +11,56 @@ interface Props {
 
 const { nutrients, name, isRecipe, servingKcal } = Astro.props;
 
+type CriterionStatus = "pass" | "moderate" | "high" | "missing";
+
+interface ScoreDetail {
+  label: string;
+  points: number;
+  max: number;
+  status: CriterionStatus;
+  statusLabel: string;
+  statusIcon: IconName;
+  reason: string;
+}
+
 // --- NHÓM ĐIỂM ---
-// Dựa trên khuyến nghị Bộ Y Tế VN (BMR 2000kcal, RDI tham khảo)
+// Dựa trên mốc tham khảo người trưởng thành (~2000 kcal)
 let score = 0;
 const maxScore = 10;
-const details: { label: string; points: number; max: number; reason: string }[] = [];
+const details: ScoreDetail[] = [];
 
 // 1. Chất xơ (+2 tối đa)
 let fiberPoints = 0;
 const fiber = nutrients.fiberG;
-if (fiber != null && fiber >= 6) { fiberPoints = 2; }
-else if (fiber != null && fiber >= 4) { fiberPoints = 1.5; }
-else if (fiber != null && fiber >= 2) { fiberPoints = 1; }
-else if (fiber != null && fiber > 0) { fiberPoints = 0.5; }
+if (fiber != null && fiber >= 6) fiberPoints = 2;
+else if (fiber != null && fiber >= 4) fiberPoints = 1.5;
+else if (fiber != null && fiber >= 2) fiberPoints = 1;
+else if (fiber != null && fiber > 0) fiberPoints = 0.5;
 score += fiberPoints;
-details.push({ label: "Chất xơ", points: fiberPoints, max: 2, reason: fiber == null
-  ? `⚪ Chưa có dữ liệu — không được xem là 0g`
-  : fiber >= 2 ? `✅ ${fiber.toFixed(1)}g — có thể đóng góp chất xơ cho khẩu phần`
-  : fiber > 0 ? `🟡 Chỉ ${fiber.toFixed(1)}g — cân nhắc thêm nguồn chất xơ khác`
-  : `Không ghi nhận chất xơ trong dữ liệu nguồn` });
+details.push({
+  label: "Chất xơ",
+  points: fiberPoints,
+  max: 2,
+  status: fiber == null ? "missing" : fiber >= 2 ? "pass" : fiber > 0 ? "moderate" : "high",
+  statusLabel: fiber == null ? "Chưa có dữ liệu" : fiber >= 2 ? "Đạt" : fiber > 0 ? "Vừa" : "Thấp",
+  statusIcon: fiber == null ? "info" : fiber >= 2 ? "check-circle" : fiber > 0 ? "info" : "alert-triangle",
+  reason:
+    fiber == null
+      ? "Chưa có dữ liệu — không được xem là 0 g"
+      : fiber >= 2
+        ? `${fiber.toFixed(1)} g — đóng góp chất xơ tốt cho khẩu phần`
+        : fiber > 0
+          ? `${fiber.toFixed(1)} g — nên phối hợp thêm rau củ hoặc ngũ cốc nguyên hạt`
+          : "Không ghi nhận chất xơ trong dữ liệu nguồn",
+});
 
 // 2. Đạm vừa phải (+1.5)
 let proteinPoints = 0;
 const protein = nutrients.proteinG;
 if (isRecipe) {
-  const kcal = servingKcal || nutrients.energyKcal;
+  const kcal = servingKcal ?? nutrients.energyKcal;
   if (protein != null && kcal != null && kcal > 0) {
-    const pct = (protein * 4 / kcal) * 100;
+    const pct = ((protein * 4) / kcal) * 100;
     if (pct >= 15 && pct <= 30) proteinPoints = 1.5;
     else if (pct >= 10 && pct <= 35) proteinPoints = 1;
     else if (pct > 0) proteinPoints = 0.5;
@@ -61,13 +71,24 @@ if (isRecipe) {
   else if (protein > 0) proteinPoints = 0.5;
 }
 score += proteinPoints;
-details.push({ label: "Đạm", points: proteinPoints, max: 1.5, reason: protein == null
-  ? `⚪ Chưa có dữ liệu — không được xem là 0g`
-  : proteinPoints >= 1.5
-  ? `✅ ${protein.toFixed(1)}g — tỷ lệ hợp lý`
-  : proteinPoints >= 1 ? `🟡 ${protein.toFixed(1)}g — tạm ổn`
-  : protein > 0 ? `🟡 ${protein.toFixed(1)}g — thấp, thiếu đạm`
-  : `❌ Không có đạm` });
+details.push({
+  label: "Đạm",
+  points: proteinPoints,
+  max: 1.5,
+  status: protein == null ? "missing" : proteinPoints >= 1.5 ? "pass" : proteinPoints >= 0.5 ? "moderate" : "high",
+  statusLabel: protein == null ? "Chưa có dữ liệu" : proteinPoints >= 1.5 ? "Đạt" : proteinPoints >= 0.5 ? "Vừa" : "Thấp",
+  statusIcon: protein == null ? "info" : proteinPoints >= 1.5 ? "check-circle" : proteinPoints >= 0.5 ? "info" : "x-circle",
+  reason:
+    protein == null
+      ? "Chưa có dữ liệu — không được xem là 0 g"
+      : proteinPoints >= 1.5
+        ? `${protein.toFixed(1)} g — tỷ lệ đạm hợp lý`
+        : proteinPoints >= 1
+          ? `${protein.toFixed(1)} g — mức chấp nhận được`
+          : protein > 0
+            ? `${protein.toFixed(1)} g — lượng đạm còn ít, cần phối hợp thêm nguồn đạm`
+            : "Không ghi nhận đạm trong dữ liệu nguồn",
+});
 
 // 3. Ít đường (+1.5)
 let sugarPoints = 0;
@@ -76,12 +97,22 @@ if (sugar != null && sugar <= 2) sugarPoints = 1.5;
 else if (sugar != null && sugar <= 5) sugarPoints = 1;
 else if (sugar != null && sugar <= 10) sugarPoints = 0.5;
 score += sugarPoints;
-details.push({ label: "Đường", points: sugarPoints, max: 1.5, reason: sugarPoints >= 1
-  ? `✅ ${sugar.toFixed(1)}g — thấp theo ngưỡng tham khảo, không đồng nghĩa an toàn cho mọi người`
-  : sugarPoints > 0 ? `🟡 ${sugar.toFixed(1)}g — hơi nhiều đường`
-  : sugar == null ? `⚪ Chưa có dữ liệu — không được xem là 0g`
-  : sugar > 10 ? `🔴 ${sugar.toFixed(1)}g — lượng đường cao trong dữ liệu tham khảo`
-  : `Không ghi nhận đường trong dữ liệu nguồn` });
+details.push({
+  label: "Đường",
+  points: sugarPoints,
+  max: 1.5,
+  status: sugar == null ? "missing" : sugarPoints >= 1 ? "pass" : sugarPoints > 0 ? "moderate" : "high",
+  statusLabel: sugar == null ? "Chưa có dữ liệu" : sugarPoints >= 1 ? "Đạt" : sugarPoints > 0 ? "Vừa" : "Cao",
+  statusIcon: sugar == null ? "info" : sugarPoints >= 1 ? "check-circle" : sugarPoints > 0 ? "info" : "alert-triangle",
+  reason:
+    sugar == null
+      ? "Chưa có dữ liệu — không được xem là 0 g"
+      : sugarPoints >= 1
+        ? `${sugar.toFixed(1)} g — thấp theo ngưỡng tham khảo, vẫn cần xét tổng carb nếu có bệnh lý`
+        : sugarPoints > 0
+          ? `${sugar.toFixed(1)} g — đường ở mức trung bình`
+          : `${sugar.toFixed(1)} g — lượng đường cao trong dữ liệu tham khảo`,
+});
 
 // 4. Ít natri (+1.5)
 let sodiumPoints = 0;
@@ -90,11 +121,22 @@ if (sodium != null && sodium <= 120) sodiumPoints = 1.5;
 else if (sodium != null && sodium <= 300) sodiumPoints = 1;
 else if (sodium != null && sodium <= 600) sodiumPoints = 0.5;
 score += sodiumPoints;
-details.push({ label: "Muối (Natri)", points: sodiumPoints, max: 1.5, reason: sodiumPoints >= 1
-  ? `✅ ${sodium?.toFixed(0)}mg — lượng muối thấp`
-  : sodiumPoints > 0 ? `🟡 ${sodium?.toFixed(0)}mg — muối trung bình`
-  : sodium == null ? `⚪ Chưa có dữ liệu natri — chưa thể chấm tiêu chí này`
-  : `🔴 ${sodium.toFixed(0)}mg — nhiều muối (nguy cơ THA)` });
+details.push({
+  label: "Muối (Natri)",
+  points: sodiumPoints,
+  max: 1.5,
+  status: sodium == null ? "missing" : sodiumPoints >= 1 ? "pass" : sodiumPoints > 0 ? "moderate" : "high",
+  statusLabel: sodium == null ? "Chưa có dữ liệu" : sodiumPoints >= 1 ? "Đạt" : sodiumPoints > 0 ? "Vừa" : "Cao",
+  statusIcon: sodium == null ? "info" : sodiumPoints >= 1 ? "check-circle" : sodiumPoints > 0 ? "info" : "alert-triangle",
+  reason:
+    sodium == null
+      ? "Chưa có dữ liệu natri — chưa thể chấm tiêu chí này"
+      : sodiumPoints >= 1
+        ? `${Math.round(sodium)} mg — lượng natri thấp`
+        : sodiumPoints > 0
+          ? `${Math.round(sodium)} mg — lượng natri trung bình`
+          : `${Math.round(sodium)} mg — nhiều natri, cần lưu ý huyết áp`,
+});
 
 // 5. Ít chất béo bão hòa (+1)
 let satPoints = 0;
@@ -102,14 +144,24 @@ const satFat = nutrients.saturatedFatG;
 if (satFat != null && satFat <= 1.5) satPoints = 1;
 else if (satFat != null && satFat <= 3) satPoints = 0.5;
 score += satPoints;
-details.push({ label: "Chất béo bão hòa", points: satPoints, max: 1, reason: satPoints >= 1
-  ? `✅ ${satFat.toFixed(1)}g — rất ít`
-  : satPoints > 0 ? `🟡 ${satFat.toFixed(1)}g — mức vừa`
-  : satFat == null ? `⚪ Chưa có dữ liệu — không được xem là 0g`
-  : `🔴 ${satFat.toFixed(1)}g — lượng cao theo ngưỡng tham khảo` });
+details.push({
+  label: "Béo bão hòa",
+  points: satPoints,
+  max: 1,
+  status: satFat == null ? "missing" : satPoints >= 1 ? "pass" : satPoints > 0 ? "moderate" : "high",
+  statusLabel: satFat == null ? "Chưa có dữ liệu" : satPoints >= 1 ? "Đạt" : satPoints > 0 ? "Vừa" : "Cao",
+  statusIcon: satFat == null ? "info" : satPoints >= 1 ? "check-circle" : satPoints > 0 ? "info" : "alert-triangle",
+  reason:
+    satFat == null
+      ? "Chưa có dữ liệu — không được xem là 0 g"
+      : satPoints >= 1
+        ? `${satFat.toFixed(1)} g — mức rất ít`
+        : satPoints > 0
+          ? `${satFat.toFixed(1)} g — mức vừa`
+          : `${satFat.toFixed(1)} g — lượng cao theo ngưỡng tham khảo`,
+});
 
 // 6. Giàu vi chất (canxi + sắt + vitamin C + A) (+1.5)
-let microPoints = 0;
 const calcium = nutrients.calciumMg;
 const iron = nutrients.ironMg;
 const vitC = nutrients.vitaminCMg;
@@ -120,249 +172,567 @@ const micros = [
   { val: vitC, threshold: 10, label: "Vit C" },
   { val: vitA, threshold: 100, label: "Vit A" },
 ];
-const richMicros = micros.filter(m => m.val != null && m.val >= m.threshold);
-const knownMicros = micros.filter(m => m.val != null);
-const missingMicros = micros.filter(m => m.val == null);
-microPoints = Math.min(richMicros.length * 0.375, 1.5);
+const richMicros = micros.filter((m) => m.val != null && m.val >= m.threshold);
+const knownMicros = micros.filter((m) => m.val != null);
+const missingMicros = micros.filter((m) => m.val == null);
+const microPoints = Math.min(richMicros.length * 0.375, 1.5);
 score += microPoints;
-details.push({ label: "Vi chất", points: microPoints, max: 1.5, reason: microPoints >= 1
-  ? `✅ Giàu ${richMicros.map(m => m.label).join(", ")}`
-  : microPoints > 0
-  ? `🟡 Có ${richMicros.map(m => m.label).join(", ")}${missingMicros.length ? `; chưa có số liệu ${missingMicros.map(m => m.label).join(", ")}` : ""}`
-  : knownMicros.length === 0 ? `⚪ Chưa có dữ liệu vi chất — không được xem là bằng 0`
-  : `Chưa ghi nhận mức giàu theo ngưỡng tham khảo${missingMicros.length ? `; chưa có số liệu ${missingMicros.map(m => m.label).join(", ")}` : ""}` });
+details.push({
+  label: "Vi chất",
+  points: Math.round(microPoints * 100) / 100,
+  max: 1.5,
+  status: knownMicros.length === 0 ? "missing" : microPoints >= 1 ? "pass" : microPoints > 0 ? "moderate" : "moderate",
+  statusLabel: knownMicros.length === 0 ? "Chưa có dữ liệu" : microPoints >= 1 ? "Đạt" : microPoints > 0 ? "Vừa" : "Ít",
+  statusIcon: knownMicros.length === 0 ? "info" : microPoints >= 1 ? "check-circle" : "info",
+  reason:
+    knownMicros.length === 0
+      ? "Chưa có dữ liệu vi chất — không được xem là bằng 0"
+      : microPoints >= 1
+        ? `Giàu ${richMicros.map((m) => m.label).join(", ")}`
+        : microPoints > 0
+          ? `Có ${richMicros.map((m) => m.label).join(", ")}${missingMicros.length ? `; chưa có số liệu ${missingMicros.map((m) => m.label).join(", ")}` : ""}`
+          : `Chưa ghi nhận mức giàu theo ngưỡng tham khảo${missingMicros.length ? `; chưa có số liệu ${missingMicros.map((m) => m.label).join(", ")}` : ""}`,
+});
 
 // 7. Tỷ lệ calo từ chất béo hợp lý (+1)
 let fatPctPoints = 0;
 const fat = nutrients.fatG;
 const kcal = nutrients.energyKcal;
 if (fat != null && kcal != null && kcal > 0) {
-  const fatPct = (fat * 9 / kcal) * 100;
+  const fatPct = ((fat * 9) / kcal) * 100;
   if (fatPct >= 15 && fatPct <= 30) fatPctPoints = 1;
   else if (fatPct >= 10 && fatPct <= 35) fatPctPoints = 0.5;
-  if (fatPct < 5 && fatPctPoints > 0) fatPctPoints = 0.3; // quá ít béo cũng không tốt
+  if (fatPct < 5 && fatPctPoints > 0) fatPctPoints = 0.3;
 }
 score += fatPctPoints;
-details.push({ label: "% calo từ béo", points: fatPctPoints, max: 1, reason: fat == null || kcal == null || kcal <= 0
-  ? `⚪ Chưa đủ dữ liệu chất béo/năng lượng để tính`
-  : fatPctPoints >= 0.5
-  ? `✅ Tỷ lệ hợp lý`
-  : `🟡 Chưa cân đối` });
+const fatMissing = fat == null || kcal == null || kcal <= 0;
+details.push({
+  label: "% calo từ béo",
+  points: fatPctPoints,
+  max: 1,
+  status: fatMissing ? "missing" : fatPctPoints >= 0.5 ? "pass" : "moderate",
+  statusLabel: fatMissing ? "Chưa có dữ liệu" : fatPctPoints >= 0.5 ? "Đạt" : "Vừa",
+  statusIcon: fatMissing ? "info" : fatPctPoints >= 0.5 ? "check-circle" : "info",
+  reason: fatMissing
+    ? "Chưa đủ dữ liệu chất béo hoặc năng lượng để tính"
+    : fatPctPoints >= 0.5
+      ? "Tỷ lệ năng lượng từ chất béo hợp lý"
+      : "Tỷ lệ chất béo chưa cân đối, cần xem cùng cả bữa ăn",
+});
 
-// Làm tròn
 score = Math.round(score * 10) / 10;
+const scorePct = Math.max(0, Math.min(100, Math.round((score / maxScore) * 100)));
 
-// Phân loại
-let grade = "", gradeColor = "", gradeIcon = "";
-const scoreInputsComplete = [fiber, protein, sugar, sodium, satFat, calcium, iron, vitC, vitA, fat, kcal].every((value) => value != null);
-const scoreMissingLabels = [
-  [fiber, "chất xơ"], [sugar, "đường"], [sodium, "natri"], [satFat, "béo bão hòa"],
-  [protein, "đạm"], [fat, "chất béo"], [kcal, "năng lượng"], [calcium, "canxi"], [iron, "sắt"], [vitC, "vitamin C"], [vitA, "vitamin A"],
-].filter(([value]) => value == null).map(([, label]) => label);
-if (!scoreInputsComplete) { grade = "Chưa đủ dữ liệu"; gradeColor = "#64748b"; gradeIcon = "⚪"; }
-else if (score >= 9) { grade = "Xuất sắc"; gradeColor = "#16a34a"; gradeIcon = "🏆"; }
-else if (score >= 8) { grade = "Rất tốt"; gradeColor = "#22c55e"; gradeIcon = "🌟"; }
-else if (score >= 6.5) { grade = "Tốt"; gradeColor = "#65a30d"; gradeIcon = "👍"; }
-else if (score >= 5) { grade = "Trung bình"; gradeColor = "#d97706"; gradeIcon = "🫤"; }
-else if (score >= 3.5) { grade = "Kém"; gradeColor = "#ea580c"; gradeIcon = "⚠️"; }
-else { grade = "Cần cân nhắc"; gradeColor = "#dc2626"; gradeIcon = "🔴"; }
+type GradeTone = "good" | "moderate" | "low" | "incomplete";
+let grade = "";
+let gradeTone: GradeTone = "incomplete";
+let gradeIcon: IconName = "info";
 
-const starCount = Math.round(score / 2);
-const stars = "★".repeat(starCount) + "☆".repeat(5 - starCount);
+const scoreInputsComplete = [fiber, protein, sugar, sodium, satFat, calcium, iron, vitC, vitA, fat, kcal].every(
+  (value) => value != null
+);
+const scoreMissingLabels = (
+  [
+    [fiber, "chất xơ"],
+    [sugar, "đường"],
+    [sodium, "natri"],
+    [satFat, "béo bão hòa"],
+    [protein, "đạm"],
+    [fat, "chất béo"],
+    [kcal, "năng lượng"],
+    [calcium, "canxi"],
+    [iron, "sắt"],
+    [vitC, "vitamin C"],
+    [vitA, "vitamin A"],
+  ] as const
+)
+  .filter(([value]) => value == null)
+  .map(([, label]) => label);
+
+if (!scoreInputsComplete) {
+  grade = "Chưa đủ dữ liệu";
+  gradeTone = "incomplete";
+  gradeIcon = "info";
+} else if (score >= 9) {
+  grade = "Xuất sắc";
+  gradeTone = "good";
+  gradeIcon = "check-circle";
+} else if (score >= 8) {
+  grade = "Rất tốt";
+  gradeTone = "good";
+  gradeIcon = "check-circle";
+} else if (score >= 6.5) {
+  grade = "Tốt";
+  gradeTone = "good";
+  gradeIcon = "check-circle";
+} else if (score >= 5) {
+  grade = "Trung bình";
+  gradeTone = "moderate";
+  gradeIcon = "info";
+} else if (score >= 3.5) {
+  grade = "Cần cải thiện";
+  gradeTone = "low";
+  gradeIcon = "alert-triangle";
+} else {
+  grade = "Cần cân nhắc";
+  gradeTone = "low";
+  gradeIcon = "alert-triangle";
+}
 ---
 
-<div class="vn-score-widget">
+<section class="vn-score-widget" aria-label="Điểm dinh dưỡng tham khảo">
   <div class="vn-score-header">
-    <span class="vn-score-icon">🇻🇳</span>
-    <span class="vn-score-title">Điểm dinh dưỡng tham khảo</span>
-    <span class="vn-score-badge">{gradeIcon} {grade}</span>
+    <span class="vn-score-header-title">
+      <span class="vn-score-icon">
+        <Icon name="clipboard" size={18} />
+      </span>
+      <span>Điểm dinh dưỡng tham khảo</span>
+    </span>
+    <span class={`vn-score-badge is-${gradeTone}`}>
+      <Icon name={gradeIcon} size={15} />
+      <span>{grade}</span>
+    </span>
   </div>
-  
+
   <div class="vn-score-body">
-    <div class="vn-score-main">
-      <div class="vn-score-circle" style={`--score-pct: ${(score / maxScore * 100).toFixed(0)}%; --score-color: ${gradeColor};`}>
-        <span class="vn-score-value">{score.toFixed(1)}</span>
+    <div class="vn-score-overview">
+      <div class="vn-score-readout tabular-nums">
+        <strong class={`vn-score-value is-${gradeTone}`}>{score.toFixed(1)}</strong>
         <span class="vn-score-max">/{maxScore}</span>
       </div>
-      <div class="vn-score-text">
-        <div class="vn-score-stars">{stars}</div>
+      <div class="vn-score-summary">
         <div class="vn-score-label">{name}</div>
+        <div
+          class="vn-score-meter"
+          role="progressbar"
+          aria-label={`Điểm tham khảo ${score.toFixed(1)} trên ${maxScore}`}
+          aria-valuenow={score}
+          aria-valuemin={0}
+          aria-valuemax={maxScore}
+        >
+          <span class={`vn-score-meter-fill is-${gradeTone}`} style={`width: ${scorePct}%;`}></span>
+        </div>
       </div>
     </div>
 
-    <div class="vn-score-details">
-      {details.map(d => (
-        <div class="vn-score-row">
-          <div class="vn-score-row-label">{d.label}</div>
-          <div class="vn-score-bar-wrapper">
-            <div class="vn-score-bar-bg">
-              <div class="vn-score-bar-fill" style={`width: ${(d.points / d.max * 100).toFixed(0)}%;`}></div>
+    <details class="vn-score-disclosure" open>
+      <summary class="vn-score-disclosure-trigger">
+        <span>Chi tiết 7 tiêu chí chấm điểm</span>
+        <span class="vn-score-chevron">
+          <Icon name="chevron-down" size={16} />
+        </span>
+      </summary>
+      <div class="vn-score-details">
+        {details.map((d) => {
+          const pct = Math.max(0, Math.min(100, Math.round((d.points / d.max) * 100)));
+          return (
+            <div class="vn-score-row">
+              <div class="vn-score-row-top">
+                <span class="vn-score-row-label">{d.label}</span>
+                <span class={`vn-status-pill is-${d.status}`}>
+                  <Icon name={d.statusIcon} size={13} />
+                  <span>{d.statusLabel}</span>
+                </span>
+                <span class="vn-score-row-pts tabular-nums">{d.points}/{d.max}</span>
+              </div>
+              <div class="vn-score-bar-bg" aria-hidden="true">
+                <span class={`vn-score-bar-fill is-${d.status}`} style={`width: ${pct}%;`}></span>
+              </div>
+              <p class="vn-score-row-reason tabular-nums">{d.reason}</p>
             </div>
-          </div>
-          <div class="vn-score-row-pts">{d.points}/{d.max}</div>
-          <div class="vn-score-row-reason">{d.reason}</div>
-        </div>
-      ))}
-    </div>
+          );
+        })}
+      </div>
+    </details>
 
     {!scoreInputsComplete && (
-      <div class="vn-score-warning">
-        Chưa thể xếp hạng đầy đủ vì thiếu: {scoreMissingLabels.join(", ")}. Những trường này không được xem là 0; điểm tạm tính không dùng để kết luận thực phẩm tốt/xấu hay phù hợp với bệnh lý.
+      <div class="vn-score-callout is-neutral" role="note">
+        <Icon name="info" size={16} />
+        <p>
+          Chưa thể xếp hạng đầy đủ vì thiếu: {scoreMissingLabels.join(", ")}. Những trường này không được xem là 0; điểm tạm tính không dùng để kết luận thực phẩm tốt/xấu hay phù hợp với bệnh lý.
+        </p>
       </div>
     )}
+
     {scoreInputsComplete && score < 5 && (
-      <div class="vn-score-warning">
-        ⚠️ Điểm tổng hợp đang thấp. Hãy đọc kỹ lại phần chất xơ, đường, natri,
-        chất béo bão hòa và cân nhắc phối hợp món hoặc khẩu phần cho cân bằng
-        hơn.
+      <div class="vn-score-callout is-danger" role="note">
+        <Icon name="alert-triangle" size={16} />
+        <p>
+          Điểm tổng hợp đang thấp. Hãy đọc kỹ lại phần chất xơ, đường, natri, chất béo bão hòa và cân nhắc phối hợp món hoặc khẩu phần cho cân bằng hơn.
+        </p>
       </div>
     )}
+
     {scoreInputsComplete && score >= 8 && (
-      <div class="vn-score-tip">
-        💪 Điểm tổng hợp đang tốt. Dùng khối này như ảnh chụp nhanh về chất
-        lượng dinh dưỡng tổng thể, rồi đối chiếu thêm cảnh báo bệnh lý nếu bạn
-        cần cá thể hóa.
+      <div class="vn-score-callout is-good" role="note">
+        <Icon name="check-circle" size={16} />
+        <p>
+          Điểm tổng hợp đang tích cực. Dùng khối này như ảnh chụp nhanh về chất lượng dinh dưỡng tổng thể, rồi đối chiếu thêm cảnh báo bệnh lý nếu bạn cần cá thể hóa.
+        </p>
       </div>
     )}
-    <p class="muted" style="margin: 10px 0 0; font-size: 0.78rem; line-height: 1.5;">
+
+    <p class="vn-score-footnote">
       Đây là thang điểm tham khảo nội bộ, không phải thang điểm chính thức của Bộ Y tế, công cụ sàng lọc hay khuyến nghị điều trị. Thực phẩm tính theo 100 g; món ăn tính theo khẩu phần.
     </p>
   </div>
-</div>
+</section>
 
 <style>
   .vn-score-widget {
     border: 1px solid var(--card-border);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     overflow: hidden;
     background: var(--card);
     color: var(--ink);
   }
+
   .vn-score-header {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 12px 16px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .vn-score-header-title {
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 14px;
-    background: var(--brand-subtle);
-    border-bottom: 1px solid var(--brand-light2);
+    font-weight: 700;
+    font-size: calc(0.98rem * var(--font-scale, 1));
     color: var(--ink);
-    font-weight: 600;
-    font-size: 0.95em;
   }
-  .vn-score-icon { font-size: 1.2em; }
-  .vn-score-badge {
-    margin-left: auto;
-    font-size: 0.8em;
-    padding: 2px 10px;
-    border-radius: 10px;
-    font-weight: 600;
-    background: var(--bg-elevated);
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  .vn-score-body { padding: 14px; }
-  .vn-score-main {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-  .vn-score-circle {
-    flex-shrink: 0;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
+
+  .vn-score-icon {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: conic-gradient(var(--score-color) 0% var(--score-pct), var(--line) var(--score-pct) 100%);
-    position: relative;
+    color: var(--brand-dark);
   }
-  .vn-score-circle::before {
-    content: '';
-    position: absolute;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: var(--card);
-  }
-  .vn-score-value {
+
+  .vn-score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8125rem;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
     font-weight: 700;
-    font-size: 1.1em;
-    color: var(--ink);
-    z-index: 1;
-    line-height: 1;
-  }
-  .vn-score-max {
-    font-size: 0.7em;
-    color: var(--ink-tertiary);
-    z-index: 1;
-  }
-  .vn-score-text { flex: 1; }
-  .vn-score-stars {
-    font-size: 1.1em;
-    letter-spacing: 2px;
-    color: #f59e0b;
-  }
-  .vn-score-label {
-    font-size: 0.85em;
+    border: 1px solid var(--line);
+    background: var(--card);
     color: var(--ink-secondary);
-    margin-top: 2px;
   }
-  .vn-score-details {
+
+  .vn-score-badge.is-good {
+    background: var(--surface-info);
+    border-color: var(--border-info);
+    color: var(--text-info);
+  }
+
+  .vn-score-badge.is-moderate {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
+  }
+
+  .vn-score-badge.is-low {
+    background: var(--surface-danger);
+    border-color: var(--border-danger);
+    color: var(--text-danger);
+  }
+
+  .vn-score-badge.is-incomplete {
+    background: var(--bg-elevated);
+    border-color: var(--card-border);
+    color: var(--ink-secondary);
+  }
+
+  .vn-score-body {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .vn-score-overview {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .vn-score-readout {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .vn-score-value {
+    font-size: calc(1.65rem * var(--font-scale, 1));
+    font-weight: 800;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .vn-score-value.is-good {
+    color: var(--brand-strong);
+  }
+
+  .vn-score-value.is-moderate {
+    color: var(--warm-accent);
+  }
+
+  .vn-score-value.is-low {
+    color: var(--text-danger);
+  }
+
+  .vn-score-max {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-tertiary);
+  }
+
+  .vn-score-summary {
+    flex: 1 1 200px;
+    min-width: 0;
+    display: grid;
     gap: 8px;
   }
+
+  .vn-score-label {
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .vn-score-meter {
+    width: 100%;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+
+  .vn-score-meter-fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    transition: width var(--transition);
+  }
+
+  .vn-score-meter-fill.is-good {
+    background: var(--brand-strong);
+  }
+
+  .vn-score-meter-fill.is-moderate {
+    background: var(--warm-accent);
+  }
+
+  .vn-score-meter-fill.is-low {
+    background: var(--text-danger);
+  }
+
+  .vn-score-meter-fill.is-incomplete {
+    background: var(--ink-tertiary);
+  }
+
+  .vn-score-disclosure {
+    border-top: 1px solid var(--line-light);
+    padding-top: 10px;
+  }
+
+  .vn-score-disclosure-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 2px;
+    cursor: pointer;
+    list-style: none;
+    font-size: calc(0.9rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .vn-score-disclosure-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .vn-score-disclosure-trigger:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .vn-score-chevron {
+    display: inline-flex;
+    color: var(--ink-secondary);
+    transition: transform var(--transition);
+  }
+
+  .vn-score-disclosure[open] .vn-score-chevron {
+    transform: rotate(180deg);
+  }
+
+  .vn-score-details {
+    display: grid;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
   .vn-score-row {
     display: grid;
-    grid-template-columns: 90px 1fr 50px;
     gap: 6px;
-    align-items: center;
-    font-size: 0.83em;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-light);
+    background: var(--bg-soft);
   }
-  .vn-score-row-label { color: var(--ink); font-weight: 500; }
-  .vn-score-bar-wrapper { min-width: 0; }
+
+  .vn-score-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+
+  .vn-score-row-label {
+    font-size: calc(0.875rem * var(--font-scale, 1));
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .vn-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-secondary);
+  }
+
+  .vn-status-pill.is-pass {
+    background: var(--surface-info);
+    border-color: var(--border-info);
+    color: var(--text-info);
+  }
+
+  .vn-status-pill.is-moderate {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
+  }
+
+  .vn-status-pill.is-high {
+    background: var(--surface-danger);
+    border-color: var(--border-danger);
+    color: var(--text-danger);
+  }
+
+  .vn-status-pill.is-missing {
+    background: var(--bg-elevated);
+    border-color: var(--card-border);
+    color: var(--ink-secondary);
+  }
+
+  .vn-score-row-pts {
+    margin-left: auto;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
   .vn-score-bar-bg {
     height: 6px;
     background: var(--line);
-    border-radius: 3px;
+    border-radius: var(--radius-pill);
     overflow: hidden;
   }
+
   .vn-score-bar-fill {
+    display: block;
     height: 100%;
+    border-radius: var(--radius-pill);
     background: var(--brand);
-    border-radius: 3px;
-    transition: width 0.3s;
+    transition: width var(--transition);
   }
-  .vn-score-row-pts {
-    text-align: right;
-    color: var(--ink);
-    font-weight: 500;
+
+  .vn-score-bar-fill.is-pass {
+    background: var(--brand-strong);
   }
+
+  .vn-score-bar-fill.is-moderate {
+    background: var(--warm-accent);
+  }
+
+  .vn-score-bar-fill.is-high {
+    background: var(--text-danger);
+  }
+
+  .vn-score-bar-fill.is-missing {
+    background: var(--ink-tertiary);
+  }
+
   .vn-score-row-reason {
-    grid-column: 1 / -1;
-    font-size: 0.8em;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.48;
     color: var(--ink-secondary);
-    margin-top: -4px;
   }
-  .vn-score-warning {
-    margin-top: 12px;
-    padding: 8px 10px;
+
+  .vn-score-callout {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 11px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--card-border);
+    font-size: calc(0.875rem * var(--font-scale, 1));
+    line-height: 1.5;
+  }
+
+  .vn-score-callout p {
+    margin: 0;
+  }
+
+  .vn-score-callout.is-neutral {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink-secondary);
+  }
+
+  .vn-score-callout.is-danger {
     background: var(--surface-danger);
-    border: 1px solid var(--border-danger);
-    border-radius: 8px;
-    font-size: 0.85em;
+    border-color: var(--border-danger);
     color: var(--text-danger);
   }
-  .vn-score-tip {
-    margin-top: 12px;
-    padding: 8px 10px;
+
+  .vn-score-callout.is-good {
     background: var(--surface-info);
-    border: 1px solid var(--border-info);
-    border-radius: 8px;
-    font-size: 0.85em;
+    border-color: var(--border-info);
     color: var(--text-info);
+  }
+
+  .vn-score-footnote {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--ink-tertiary);
   }
 </style>
