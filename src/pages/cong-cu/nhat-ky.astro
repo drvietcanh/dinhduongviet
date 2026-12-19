@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
@@ -9,6 +12,7 @@ const breadcrumbs = [
 ];
 ---
 <BaseLayout title="Nhật ký ăn uống & Thống kê 7 ngày | Dinh dưỡng Việt" description="Ghi chép bữa ăn hằng ngày, tổng hợp dữ liệu dinh dưỡng và xem biểu đồ 7 ngày trên thiết bị." canonical="/cong-cu/nhat-ky" robots="noindex,follow" suppressBreadcrumbSchema={true}>
+  <div class="tool-page tool-page--narrow">
   <PageHeader
     variant="tool"
     eyebrow="Theo dõi cá nhân"
@@ -18,67 +22,86 @@ const breadcrumbs = [
     emitBreadcrumbSchema={true}
   />
   <div id="mt-root">
-    <div style="margin-bottom:16px">
-      <div class="mt-safety-note">
+    <div class="mt-safety-wrap">
+      <Callout variant="info" title="Lưu trữ cục bộ trên thiết bị">
         Nhật ký này chỉ lưu cục bộ trên trình duyệt của bạn. Nếu có bệnh nền, đang dùng thuốc, mang thai hoặc cần chế độ ăn điều trị, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.
-        <a href="/du-lieu-cua-toi" style="margin-left:8px;font-weight:700;color:var(--brand);">Quản lý &amp; sao lưu dữ liệu →</a>
-      </div>
+        <a href="/du-lieu-cua-toi" class="mt-inline-link">Quản lý &amp; sao lưu dữ liệu →</a>
+      </Callout>
     </div>
 
-    <div class="mt-tabs" role="tablist" aria-label="Chế độ xem nhật ký">
-      <button type="button" role="tab" class="mt-tab is-active" id="mt-tab-btn-day" data-tab="day" aria-selected="true">Nhật ký ngày</button>
-      <button type="button" role="tab" class="mt-tab" id="mt-tab-btn-week" data-tab="week" aria-selected="false">Thống kê 7 ngày</button>
+    <div class="tool-tabs mt-tabs" role="tablist" aria-label="Chế độ xem nhật ký">
+      <button type="button" role="tab" class="tool-tab mt-tab is-active" id="mt-tab-btn-day" data-tab="day" aria-selected="true">
+        <Icon name="journal" size={18} />
+        <span>Nhật ký ngày</span>
+      </button>
+      <button type="button" role="tab" class="tool-tab mt-tab" id="mt-tab-btn-week" data-tab="week" aria-selected="false">
+        <Icon name="chart" size={18} />
+        <span>Thống kê 7 ngày</span>
+      </button>
     </div>
 
-    <div id="mt-status" class="mt-status" role="status" aria-live="polite" hidden></div>
+    <div id="mt-status" class="tool-status mt-status" role="status" aria-live="polite" hidden></div>
 
     <div id="mt-panel-day" role="tabpanel" aria-labelledby="mt-tab-btn-day">
     <div class="mt-nav">
-      <button type="button" class="mt-btn mt-btn-icon" id="mt-prev-date" title="Ngày trước" aria-label="Ngày trước">◀</button>
-      <div style="flex:1;text-align:center;">
+      <button type="button" class="mt-btn mt-btn-icon" id="mt-prev-date" title="Ngày trước" aria-label="Ngày trước">
+        <Icon name="arrow-left" size={18} />
+      </button>
+      <div class="mt-date-wrap">
         <label class="sr-only" for="mt-date">Ngày ghi nhật ký</label>
         <input type="date" id="mt-date" aria-label="Ngày ghi nhật ký" />
       </div>
-      <button type="button" class="mt-btn mt-btn-icon" id="mt-next-date" title="Ngày sau" aria-label="Ngày sau">▶</button>
+      <button type="button" class="mt-btn mt-btn-icon" id="mt-next-date" title="Ngày sau" aria-label="Ngày sau">
+        <Icon name="arrow-right" size={18} />
+      </button>
       <button type="button" class="mt-btn" id="mt-today-btn">Hôm nay</button>
-      <button type="button" class="mt-btn" id="mt-copy-btn" title="Sao chép từ hôm qua" style="display:none;">Sao chép hôm qua</button>
-      <button type="button" class="mt-btn" id="mt-export-csv" title="Xuất CSV tất cả nhật ký">Xuất CSV</button>
-      <button type="button" class="mt-btn" id="mt-export-pdf" title="Xuất PDF ngày hiện tại">In / PDF</button>
-      <button type="button" class="mt-btn" id="mt-clear-data" title="Xóa toàn bộ nhật ký đang lưu trên thiết bị">Xóa nhật ký</button>
+      <button type="button" class="mt-btn tool-hidden" id="mt-copy-btn" title="Sao chép từ hôm qua">Sao chép hôm qua</button>
+      <button type="button" class="mt-btn" id="mt-export-csv" title="Xuất CSV tất cả nhật ký">
+        <Icon name="download" size={16} />
+        <span>Xuất CSV</span>
+      </button>
+      <button type="button" class="mt-btn" id="mt-export-pdf" title="Xuất PDF ngày hiện tại">
+        <Icon name="print" size={16} />
+        <span>In / PDF</span>
+      </button>
+      <button type="button" class="mt-btn mt-btn-danger" id="mt-clear-data" title="Xóa toàn bộ nhật ký đang lưu trên thiết bị">
+        <Icon name="trash" size={16} />
+        <span>Xóa nhật ký</span>
+      </button>
     </div>
 
-    <div class="mt-summary" id="mt-summary"></div>
+    <div class="tool-result-card mt-summary" id="mt-summary"></div>
     <div class="mt-week-summary" id="mt-week-summary"></div>
     <div id="mt-meals"></div>
 
-    <div style="text-align:center;margin:20px 0;">
-      <button type="button" class="mt-btn mt-add-btn" id="mt-add-btn">+ Thêm thực phẩm / món ăn</button>
+    <div class="mt-add-cta-wrap">
+      <button type="button" class="tool-btn-primary mt-add-btn" id="mt-add-btn">+ Thêm thực phẩm / món ăn</button>
     </div>
     </div>
 
     <div id="mt-panel-week" role="tabpanel" aria-labelledby="mt-tab-btn-week" hidden>
-      <div id="mt-week-empty" class="mt-empty-banner" hidden>
+      <div id="mt-week-empty" class="tool-empty mt-empty-banner" hidden>
         <p>Chưa có dữ liệu nhật ký trong 7 ngày gần nhất.</p>
       </div>
       <div class="mt-week-cards">
-        <div class="mt-week-stat"><span class="muted">Trung bình năng lượng</span><strong id="wk-avg-calo">0 kcal</strong></div>
-        <div class="mt-week-stat"><span class="muted">Ngày cao nhất</span><strong id="wk-max-calo">0 kcal</strong></div>
-        <div class="mt-week-stat"><span class="muted">Trung bình Đạm / Carb / Béo</span><strong id="wk-avg-macros">0g P · 0g C · 0g F</strong></div>
-        <div class="mt-week-stat"><span class="muted">Số ngày đã ghi</span><strong id="wk-logged-days">0 / 7 ngày</strong></div>
+        <div class="tool-metric-tile mt-week-stat"><span class="tool-metric-tile__label">Trung bình năng lượng</span><strong id="wk-avg-calo">0 kcal</strong></div>
+        <div class="tool-metric-tile mt-week-stat"><span class="tool-metric-tile__label">Ngày cao nhất</span><strong id="wk-max-calo">0 kcal</strong></div>
+        <div class="tool-metric-tile mt-week-stat"><span class="tool-metric-tile__label">Trung bình Đạm / Carb / Béo</span><strong id="wk-avg-macros">0g P · 0g C · 0g F</strong></div>
+        <div class="tool-metric-tile mt-week-stat"><span class="tool-metric-tile__label">Số ngày đã ghi</span><strong id="wk-logged-days">0 / 7 ngày</strong></div>
       </div>
-      <div id="wk-chart-card" class="mt-week-chart-card" hidden>
+      <div id="wk-chart-card" class="tool-card mt-week-chart-card" hidden>
         <div class="mt-week-chart-head">
           <div>
             <h2>Năng lượng 7 ngày qua (kcal)</h2>
-            <p class="muted" id="wk-target-status"></p>
+            <p class="tool-help" id="wk-target-status"></p>
           </div>
-          <a href="/cong-cu/muc-tieu-dinh-duong" style="font-weight:700;color:var(--brand);font-size:0.88rem;">Chỉnh mục tiêu →</a>
+          <a href="/cong-cu/muc-tieu-dinh-duong" class="mt-inline-link">Chỉnh mục tiêu →</a>
         </div>
         <div id="wk-calo-chart" class="mt-svg-chart-wrap" role="img" aria-label="Biểu đồ năng lượng 7 ngày qua"></div>
       </div>
-      <div id="wk-table-card" class="mt-week-chart-card" hidden>
+      <div id="wk-table-card" class="tool-card mt-week-chart-card" hidden>
         <h2>Chi tiết 7 ngày gần nhất</h2>
-        <div style="overflow-x:auto;">
+        <div class="table-scroll tool-mt-sm">
           <table class="mt-daily-table">
             <thead>
               <tr><th>Ngày</th><th>Năng lượng</th><th>Đạm (P)</th><th>Carb (C)</th><th>Béo (F)</th></tr>
@@ -90,23 +113,28 @@ const breadcrumbs = [
     </div>
 
   </div>
+  </div>
 
   <div id="mt-overlay" class="mt-overlay" role="presentation">
     <div class="mt-dialog" role="dialog" aria-modal="true" aria-labelledby="mt-add-title">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong id="mt-add-title">➕ Thêm thực phẩm / món ăn</strong>
-        <button type="button" class="mt-btn-close" id="mt-close-add" aria-label="Đóng hộp thoại thêm thực phẩm">✕</button>
+      <div class="mt-dialog-head">
+        <strong id="mt-add-title">Thêm thực phẩm / món ăn</strong>
+        <button type="button" class="mt-btn-close" id="mt-close-add" aria-label="Đóng hộp thoại thêm thực phẩm">
+          <Icon name="close" size={20} />
+        </button>
       </div>
-      <input type="text" id="mt-search" class="mt-search-input" placeholder="Gõ tên thực phẩm hoặc món ăn..." autocomplete="off" />
+      <input type="text" id="mt-search" class="tool-input mt-search-input" placeholder="Gõ tên thực phẩm hoặc món ăn..." autocomplete="off" />
       <div class="mt-search-results" id="mt-search-results"><div class="mt-hint">Gõ tên để tìm kiếm...</div></div>
     </div>
   </div>
 
   <div id="mt-overlay-port" class="mt-overlay" role="presentation">
     <div class="mt-dialog" role="dialog" aria-modal="true" aria-labelledby="mt-port-title">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong id="mt-port-title">⚖️ Chọn khẩu phần</strong>
-        <button type="button" class="mt-btn-close" id="mt-close-port" aria-label="Đóng hộp thoại khẩu phần">✕</button>
+      <div class="mt-dialog-head">
+        <strong id="mt-port-title">Chọn khẩu phần</strong>
+        <button type="button" class="mt-btn-close" id="mt-close-port" aria-label="Đóng hộp thoại khẩu phần">
+          <Icon name="close" size={20} />
+        </button>
       </div>
       <div id="mt-port-body"></div>
     </div>
@@ -114,9 +142,11 @@ const breadcrumbs = [
 
   <div id="mt-overlay-edit" class="mt-overlay" role="presentation">
     <div class="mt-dialog" role="dialog" aria-modal="true" aria-labelledby="mt-edit-title">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong id="mt-edit-title">✏️ Sửa khẩu phần</strong>
-        <button type="button" class="mt-btn-close" id="mt-close-edit" aria-label="Đóng hộp thoại sửa khẩu phần">✕</button>
+      <div class="mt-dialog-head">
+        <strong id="mt-edit-title">Sửa khẩu phần</strong>
+        <button type="button" class="mt-btn-close" id="mt-close-edit" aria-label="Đóng hộp thoại sửa khẩu phần">
+          <Icon name="close" size={20} />
+        </button>
       </div>
       <div id="mt-edit-body"></div>
     </div>
@@ -131,11 +161,11 @@ const breadcrumbs = [
   const SK = "mt-diary-v2";
   const TARGET_SK = "mt-target-v2";
   const MEAL_SLOTS = [
-    { id: "sang", icon: "🌅", name: "Sáng" },
-    { id: "trua", icon: "🌞", name: "Trưa" },
-    { id: "chieu", icon: "🌆", name: "Chiều" },
-    { id: "toi", icon: "🌙", name: "Tối" },
-    { id: "phu", icon: "🍿", name: "Phụ" },
+    { id: "sang", tag: "Bữa 1", name: "Bữa sáng" },
+    { id: "trua", tag: "Bữa 2", name: "Bữa trưa" },
+    { id: "chieu", tag: "Bữa 3", name: "Bữa chiều" },
+    { id: "toi", tag: "Bữa 4", name: "Bữa tối" },
+    { id: "phu", tag: "Phụ", name: "Bữa phụ" },
   ];
 
   const SAFETY_MESSAGE = "Nếu bạn có bệnh nền, đang dùng thuốc, mang thai, là trẻ em, người cao tuổi hoặc cần chế độ ăn điều trị, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi thay đổi chế độ ăn dựa vào nhật ký này.";
@@ -334,10 +364,17 @@ const breadcrumbs = [
     });
   }
 
-  function metricChip(icon, label, value) {
+  function metricChip(label, value) {
     var chip = document.createElement("div");
-    chip.className = "mt-neutral-chip";
-    chip.textContent = icon + " " + label + " " + value;
+    chip.className = "tool-metric-tile mt-neutral-chip";
+    var lbl = document.createElement("span");
+    lbl.className = "tool-metric-tile__label";
+    lbl.textContent = label;
+    var val = document.createElement("strong");
+    val.className = "tool-metric-tile__val";
+    val.textContent = value;
+    chip.appendChild(lbl);
+    chip.appendChild(val);
     return chip;
   }
 
@@ -390,14 +427,14 @@ const breadcrumbs = [
     top.appendChild(kcalEl);
 
     var body = document.createElement("div");
-    body.className = "mt-neutral-summary";
+    body.className = "tool-metric-grid mt-neutral-summary";
 
-    body.appendChild(metricChip("🔥", "Năng lượng", totals.kcal + " kcal"));
-    body.appendChild(metricChip("🥩", "Đạm", totals.protein + "g"));
-    body.appendChild(metricChip("🧈", "Béo", totals.fat + "g"));
-    body.appendChild(metricChip("🍚", "Carb", totals.carb + "g"));
-    body.appendChild(metricChip("🌿", "Chất xơ", displayNutrient(totals.fiber == null ? null : totals.fiber.toFixed(1), "g")));
-    body.appendChild(metricChip("🧂", "Natri", displayNutrient(totals.sodium, "mg")));
+    body.appendChild(metricChip("Năng lượng", totals.kcal + " kcal"));
+    body.appendChild(metricChip("Đạm", totals.protein + " g"));
+    body.appendChild(metricChip("Chất béo", totals.fat + " g"));
+    body.appendChild(metricChip("Carb", totals.carb + " g"));
+    body.appendChild(metricChip("Chất xơ", displayNutrient(totals.fiber == null ? null : totals.fiber.toFixed(1), " g")));
+    body.appendChild(metricChip("Natri", displayNutrient(totals.sodium, " mg")));
 
     var note = document.createElement("div");
     note.className = "mt-summary-note";
@@ -411,10 +448,10 @@ const breadcrumbs = [
     el.appendChild(body);
 
     var targetRows = [
-      { key: "kcal", label: "Năng lượng", value: totals.kcal, unit: " kcal", color: "#f97316" },
-      { key: "protein", label: "Đạm", value: totals.protein, unit: "g", color: "#ef4444" },
-      { key: "carb", label: "Carb", value: totals.carb, unit: "g", color: "#3b82f6" },
-      { key: "fat", label: "Chất béo", value: totals.fat, unit: "g", color: "#eab308" },
+      { key: "kcal", label: "Năng lượng", value: totals.kcal, unit: " kcal", color: "var(--brand)" },
+      { key: "protein", label: "Đạm", value: totals.protein, unit: " g", color: "var(--brand-strong)" },
+      { key: "carb", label: "Carb", value: totals.carb, unit: " g", color: "var(--accent)" },
+      { key: "fat", label: "Chất béo", value: totals.fat, unit: " g", color: "var(--warm-accent)" },
     ].filter(function(metric) { return targetFor(metric.key) !== null; });
 
     var targetBox = document.createElement("div");
@@ -502,8 +539,8 @@ const breadcrumbs = [
       });
 
       var icon = document.createElement("span");
-      icon.className = "mt-meal-icon";
-      icon.textContent = slot.icon;
+      icon.className = "mt-meal-tag";
+      icon.textContent = slot.tag;
 
       var name = document.createElement("span");
       name.className = "mt-meal-name";
@@ -511,7 +548,7 @@ const breadcrumbs = [
 
       var sumText = document.createElement("span");
       sumText.className = "mt-meal-sum";
-      sumText.textContent = "🔥 " + Math.round(sum.kcal) + " kcal · Đạm " + Math.round(sum.protein) + "g";
+      sumText.textContent = Math.round(sum.kcal) + " kcal · Đạm " + Math.round(sum.protein) + " g";
 
       var toggle = document.createElement("span");
       toggle.className = "mt-meal-toggle";
@@ -586,24 +623,26 @@ const breadcrumbs = [
 
     var nutri = document.createElement("div");
     nutri.className = "mt-item-nutri";
-    nutri.textContent = "🔥" + Math.round(n.kcal) + " · P" + Math.round(n.protein) + " · F" + Math.round(n.fat) + " · C" + Math.round(n.carb);
+    nutri.textContent = Math.round(n.kcal) + " kcal · P " + Math.round(n.protein) + "g · F " + Math.round(n.fat) + "g · C " + Math.round(n.carb) + "g";
 
     var actions = document.createElement("div");
     actions.className = "mt-item-actions";
 
     var editBtn = document.createElement("button");
+    editBtn.type = "button";
     editBtn.className = "mt-btn-sm";
-    editBtn.title = "Sửa";
-    editBtn.textContent = "✏️";
+    editBtn.title = "Sửa khẩu phần";
+    editBtn.textContent = "Sửa";
     editBtn.addEventListener("click", function(e) {
       e.stopPropagation();
       editItem(slotId, idx);
     });
 
     var delBtn = document.createElement("button");
-    delBtn.className = "mt-btn-sm";
-    delBtn.title = "Xóa";
-    delBtn.textContent = "🗑️";
+    delBtn.type = "button";
+    delBtn.className = "mt-btn-sm mt-btn-sm-danger";
+    delBtn.title = "Xóa món";
+    delBtn.textContent = "Xóa";
     delBtn.addEventListener("click", function(e) {
       e.stopPropagation();
       deleteItem(slotId, idx);
@@ -623,7 +662,7 @@ const breadcrumbs = [
     if (!btn) return;
     var y = new Date(cur); y.setDate(y.getDate() - 1);
     var yl = log[fmt(y)];
-    btn.style.display = (yl && Object.values(yl).some(function(a) { return a.length > 0; })) ? "" : "none";
+    btn.classList.toggle("tool-hidden", !(yl && Object.values(yl).some(function(a) { return a.length > 0; })));
   }
 
   function renderHint(message) {
@@ -645,9 +684,9 @@ const breadcrumbs = [
         showPortionDialog(item.type, item.id);
       });
 
-      var icon = document.createElement("div");
-      icon.className = "mt-si-icon";
-      icon.textContent = item.type === "food" ? "🥬" : "🍲";
+      var icon = document.createElement("span");
+      icon.className = "mt-si-tag";
+      icon.textContent = item.type === "food" ? "TP" : "Món";
 
       var info = document.createElement("div");
       info.className = "mt-si-info";
@@ -664,7 +703,7 @@ const breadcrumbs = [
 
       var kcal = document.createElement("div");
       kcal.className = "mt-si-kcal";
-      kcal.textContent = "🔥 " + Math.round(item.kcal) + " kcal" + (item.type === "food" ? "/100g" : "/" + (item.servingName || "khẩu phần"));
+      kcal.textContent = Math.round(item.kcal) + " kcal" + (item.type === "food" ? "/100g" : "/" + (item.servingName || "khẩu phần"));
 
       row.appendChild(icon);
       row.appendChild(info);
@@ -676,22 +715,22 @@ const breadcrumbs = [
   function renderPortionDialog(type, id) {
     pending = { type: type, id: id };
     var name = getName(pending);
-    document.getElementById("mt-port-title").textContent = type === "food" ? "🥬 Thêm thực phẩm" : "🍲 Thêm món ăn";
+    document.getElementById("mt-port-title").textContent = type === "food" ? "Thêm thực phẩm" : "Thêm món ăn";
 
     var body = document.getElementById("mt-port-body");
     body.replaceChildren();
 
     var intro = document.createElement("p");
-    intro.style.marginBottom = "8px";
-    intro.style.color = "var(--ink-secondary)";
-    intro.style.fontSize = "0.9rem";
+    intro.className = "mt-dialog-intro";
     intro.textContent = name;
 
     var amountLabel = document.createElement("label");
+    amountLabel.className = "mt-dialog-field";
     amountLabel.textContent = "Khẩu phần (g) ";
     var amountInput = document.createElement("input");
     amountInput.type = "number";
     amountInput.id = "mt-port-amount";
+    amountInput.className = "tool-input";
     var selected = lookupItem({ type: type, id: id });
     amountInput.value = String(type === "recipe" && selected ? (selected.servingWeightG || 100) : 100);
     amountInput.min = "1";
@@ -699,13 +738,15 @@ const breadcrumbs = [
     amountLabel.appendChild(amountInput);
 
     var slotLabel = document.createElement("label");
+    slotLabel.className = "mt-dialog-field";
     slotLabel.textContent = "Bữa ăn ";
     var slotSelect = document.createElement("select");
     slotSelect.id = "mt-port-slot";
+    slotSelect.className = "tool-select";
     MEAL_SLOTS.forEach(function(slot) {
       var opt = document.createElement("option");
       opt.value = slot.id;
-      opt.textContent = slot.icon + " " + slot.name;
+      opt.textContent = slot.name;
       slotSelect.appendChild(opt);
     });
     slotSelect.value = addSlot;
@@ -713,21 +754,20 @@ const breadcrumbs = [
 
     var preview = document.createElement("div");
     preview.id = "mt-port-preview";
-    preview.style.fontSize = "0.85rem";
-    preview.style.color = "var(--ink-tertiary)";
-    preview.style.marginBottom = "12px";
+    preview.className = "mt-port-preview";
 
     var actions = document.createElement("div");
-    actions.style.display = "flex";
-    actions.style.gap = "8px";
+    actions.className = "tool-actions tool-mt-sm";
 
     var ok = document.createElement("button");
-    ok.className = "mt-btn";
-    ok.textContent = "✅ Thêm";
+    ok.type = "button";
+    ok.className = "tool-btn-primary";
+    ok.textContent = "Thêm vào nhật ký";
     ok.addEventListener("click", confirmAdd);
 
     var cancel = document.createElement("button");
-    cancel.className = "mt-btn mt-btn-secondary";
+    cancel.type = "button";
+    cancel.className = "tool-btn-ghost";
     cancel.textContent = "Hủy";
     cancel.addEventListener("click", hidePortionDialog);
 
@@ -749,45 +789,45 @@ const breadcrumbs = [
     var amt = parseFloat(document.getElementById("mt-port-amount").value) || 100;
     var n = getN({ type: type, id: id, amount: amt });
     document.getElementById("mt-port-preview").textContent =
-      "🔥 " + Math.round(n.kcal) + " kcal · P" + Math.round(n.protein) + "g · F" + Math.round(n.fat) + "g · C" + Math.round(n.carb) + "g";
+      Math.round(n.kcal) + " kcal · Đạm " + Math.round(n.protein) + " g · Béo " + Math.round(n.fat) + " g · Carb " + Math.round(n.carb) + " g";
   }
 
   function renderEditDialog(slotId, idx) {
     var it = ensureDayLog(ds())[slotId][idx];
     if (!it) return;
-    document.getElementById("mt-edit-title").textContent = "✏️ Sửa khẩu phần";
+    document.getElementById("mt-edit-title").textContent = "Sửa khẩu phần";
 
     var body = document.getElementById("mt-edit-body");
     body.replaceChildren();
 
     var intro = document.createElement("p");
-    intro.style.marginBottom = "8px";
-    intro.style.color = "var(--ink-secondary)";
-    intro.style.fontSize = "0.9rem";
+    intro.className = "mt-dialog-intro";
     intro.textContent = getName(it);
 
     var amountLabel = document.createElement("label");
+    amountLabel.className = "mt-dialog-field";
     amountLabel.textContent = "Khẩu phần (g) ";
     var amountInput = document.createElement("input");
     amountInput.type = "number";
     amountInput.id = "mt-edit-amount";
+    amountInput.className = "tool-input";
     amountInput.value = String(it.amount);
     amountInput.min = "1";
     amountInput.step = "5";
     amountLabel.appendChild(amountInput);
 
     var actions = document.createElement("div");
-    actions.style.display = "flex";
-    actions.style.gap = "8px";
-    actions.style.marginTop = "12px";
+    actions.className = "tool-actions tool-mt-md";
 
     var ok = document.createElement("button");
-    ok.className = "mt-btn";
-    ok.textContent = "💾 Lưu";
+    ok.type = "button";
+    ok.className = "tool-btn-primary";
+    ok.textContent = "Lưu thay đổi";
     ok.addEventListener("click", function() { confirmEdit(slotId, idx); });
 
     var cancel = document.createElement("button");
-    cancel.className = "mt-btn mt-btn-secondary";
+    cancel.type = "button";
+    cancel.className = "tool-btn-ghost";
     cancel.textContent = "Hủy";
     cancel.addEventListener("click", hideEditDialog);
 
@@ -1023,12 +1063,12 @@ const breadcrumbs = [
     var dl = ensureDayLog(d);
     var totals = sumDay(dl);
     var h = '<html><head><meta charset="utf-8"><title>Nhật ký ăn uống - ' + d + '</title>';
-    h += '<style>body{font-family:sans-serif;max-width:700px;margin:20px auto;padding:20px;color:#222;}h1{font-size:20px;margin-bottom:4px;}.sub{color:#666;font-size:13px;margin-bottom:20px;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid #ddd;font-size:13px;}th{background:#f5f5f5;font-size:12px;}.slot{background:#eef7f2;padding:6px 10px;margin-top:16px;font-weight:bold;font-size:14px;}.sum{background:#f6f8fa;padding:10px;border-radius:6px;margin-top:16px;font-size:13px;}@media print{body{margin:0;padding:15px;}}</style></head><body>';
-    h += '<h1>📓 Nhật ký ăn uống</h1><div class="sub">' + dayLabel(cur) + ' — ' + d + '</div>';
+    h += '<style>body{font-family:sans-serif;max-width:700px;margin:20px auto;padding:20px;color:CanvasText;}h1{font-size:20px;margin-bottom:4px;}.sub{color:GrayText;font-size:13px;margin-bottom:20px;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{padding:6px 8px;text-align:left;border-bottom:1px solid lightgray;font-size:13px;}th{background:whitesmoke;font-size:13px;}.slot{background:whitesmoke;padding:6px 10px;margin-top:16px;font-weight:bold;font-size:14px;}.sum{background:whitesmoke;padding:10px;border-radius:6px;margin-top:16px;font-size:13px;}.foot{margin-top:12px;font-size:13px;color:GrayText;}@media print{body{margin:0;padding:15px;}}</style></head><body>';
+    h += '<h1>Nhật ký ăn uống</h1><div class="sub">' + dayLabel(cur) + ' — ' + d + '</div>';
     MEAL_SLOTS.forEach(function(slot) {
       var items = dl[slot.id] || [];
       if (!items.length) return;
-      h += '<div class="slot">' + slot.icon + ' ' + slot.name + '</div>';
+      h += '<div class="slot">' + slot.name + '</div>';
       h += '<table><tr><th>Tên</th><th>Loại</th><th>Khẩu phần</th><th>Kcal</th><th>Đạm</th><th>Béo</th><th>Carb</th></tr>';
       items.forEach(function(it) {
         var n = getN(it);
@@ -1036,8 +1076,8 @@ const breadcrumbs = [
       });
       h += '</table>';
     });
-    h += '<div class="sum"><b>Tổng hợp dữ liệu đã nhập:</b> 🔥 ' + totals.kcal + ' kcal | 🥩 Đạm ' + totals.protein + 'g | 🧈 Béo ' + totals.fat + 'g | 🍚 Carb ' + totals.carb + 'g | 🌿 Chất xơ ' + displayNutrient(totals.fiber == null ? null : totals.fiber.toFixed(1), 'g') + ' | 🧂 Natri ' + displayNutrient(totals.sodium, 'mg') + '</div>';
-    h += '<div style="margin-top:12px;font-size:11px;color:#666;">' + SAFETY_MESSAGE + '</div>';
+    h += '<div class="sum"><b>Tổng hợp dữ liệu đã nhập:</b> ' + totals.kcal + ' kcal | Đạm ' + totals.protein + ' g | Béo ' + totals.fat + ' g | Carb ' + totals.carb + ' g | Chất xơ ' + displayNutrient(totals.fiber == null ? null : totals.fiber.toFixed(1), ' g') + ' | Natri ' + displayNutrient(totals.sodium, ' mg') + '</div>';
+    h += '<div class="foot">' + SAFETY_MESSAGE + '</div>';
     h += '</body></html>';
 
     var win = window.open('', '_blank', 'width=700,height=600,scrollbars=yes');
@@ -1287,146 +1327,106 @@ const breadcrumbs = [
 </BaseLayout>
 
 <style is:global>
-  #mt-root { max-width: 720px; margin: 0 auto; padding: 0 0 40px; }
-  .mt-nav { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; }
-  .mt-nav input[type=date] { border: 1px solid var(--card-border); border-radius: var(--radius); padding: 8px 12px; font-size: 0.95rem; background: var(--card); color: var(--ink); width: 100%; max-width: 220px; transition: border-color var(--transition); }
-  .mt-nav input[type=date]:focus { outline: none; border-color: var(--brand); }
-  .mt-btn { padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--card-border); background: var(--card); color: var(--ink); cursor: pointer; font-size: 0.88rem; transition: all var(--transition); white-space: nowrap; font-weight: 600; }
-  .mt-btn:hover { border-color: var(--brand); background: var(--brand-light); color: var(--brand-dark); transform: translateY(-1px); }
-  .mt-btn:active { transform: translateY(0); }
-  .mt-btn-icon { font-size: 1.1rem; padding: 8px 10px; }
-  .mt-btn-sm { background: none; border: none; cursor: pointer; padding: 4px 6px; opacity: 0.6; font-size: 0.85rem; transition: opacity var(--transition); }
-  .mt-btn-sm:hover { opacity: 1; }
-  .mt-btn-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--ink-tertiary); transition: color var(--transition); }
-  .mt-btn-close:hover { color: #ef4444; }
-  .mt-btn-secondary { background: transparent; }
-  .mt-add-btn { width: 100%; padding: 12px; background: var(--brand); color: var(--on-brand, #ffffff); border: none; border-radius: var(--radius); font-size: 1rem; cursor: pointer; font-weight: 700; transition: all var(--transition); }
-  [data-theme="dark"] .mt-add-btn { color: var(--on-brand, #052e1f); }
-  .mt-add-btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
-  .mt-add-btn:active { transform: translateY(0); }
-  .mt-summary { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
-  .mt-summary-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
-  .mt-summary-date { font-weight: 600; font-size: 1rem; }
-  .mt-summary-kcal { font-size: 0.9rem; color: var(--ink-secondary); }
-  .mt-summary-kcal strong { font-size: 1.4rem; color: var(--brand); }
-  .mt-target-summary { border-top: 1px solid var(--card-border); display: grid; gap: 9px; margin-top: 14px; padding-top: 12px; }
-  .mt-target-title { color: var(--ink-secondary); font-size: 0.82rem; font-weight: 700; margin: 0; }
-  .mt-target-metric { display: grid; gap: 5px; }
-  .mt-target-metric-head { align-items: center; color: var(--ink-secondary); display: flex; font-size: 0.78rem; gap: 8px; justify-content: space-between; }
-  .mt-target-metric-head strong { color: var(--ink); font-size: 0.8rem; }
-  .mt-target-track { background: var(--bg-elevated); border-radius: 999px; height: 7px; overflow: hidden; }
+  #mt-root { width: 100%; margin: 0 auto; padding: 0 0 36px; }
+  .mt-safety-wrap { margin-bottom: 16px; }
+  .mt-inline-link { margin-left: 6px; font-weight: 700; color: var(--brand-dark); }
+  [data-theme="dark"] .mt-inline-link { color: var(--brand); }
+  .mt-date-wrap { flex: 1 1 180px; text-align: center; }
+  .mt-add-cta-wrap { text-align: center; margin: 20px 0; }
+  .mt-dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
+  .mt-dialog-intro { margin: 0 0 10px; color: var(--ink); font-weight: 700; font-size: 1rem; }
+  .mt-dialog-field { display: grid; gap: 6px; margin-bottom: 12px; font-size: 0.9375rem; font-weight: 700; color: var(--ink); }
+  .mt-port-preview { padding: 10px 12px; border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--card-border); font-size: 0.9375rem; font-weight: 700; color: var(--brand-dark); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+  [data-theme="dark"] .mt-port-preview { color: var(--brand); }
+
+  .mt-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .mt-nav input[type=date] { min-height: 48px; border: 1px solid var(--card-border); border-radius: var(--radius); padding: 8px 12px; font-size: 1rem; background: var(--card); color: var(--ink); width: 100%; transition: border-color var(--transition), box-shadow var(--transition); }
+  .mt-nav input[type=date]:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--focus-ring); }
+  .mt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--card-border); background: var(--card); color: var(--ink); cursor: pointer; font-size: 0.875rem; transition: background-color var(--transition), border-color var(--transition), color var(--transition); font-weight: 700; }
+  .mt-btn:hover { border-color: var(--brand); background: var(--brand-light); color: var(--brand-dark); }
+  [data-theme="dark"] .mt-btn:hover { color: var(--brand); }
+  .mt-btn-danger { background: var(--surface-danger); border-color: var(--border-danger); color: var(--text-danger); }
+  .mt-btn-danger:hover { background: var(--surface-danger-strong); border-color: var(--border-danger); color: var(--text-danger); }
+  .mt-btn-icon { min-width: 48px; padding: 8px 10px; }
+  .mt-btn-sm { min-height: 44px; padding: 6px 12px; border-radius: var(--radius); border: 1px solid var(--card-border); background: var(--bg-soft); color: var(--ink); cursor: pointer; font-size: 0.875rem; font-weight: 700; transition: background-color var(--transition), border-color var(--transition); }
+  .mt-btn-sm:hover { border-color: var(--brand); background: var(--brand-light); }
+  .mt-btn-sm-danger { background: var(--surface-danger); border-color: var(--border-danger); color: var(--text-danger); }
+  .mt-btn-close { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: var(--radius); background: var(--bg-soft); border: 1px solid var(--card-border); cursor: pointer; color: var(--ink-secondary); transition: background-color var(--transition), color var(--transition); }
+  .mt-btn-close:hover { background: var(--surface-danger); border-color: var(--border-danger); color: var(--text-danger); }
+  .mt-add-btn { width: 100%; }
+
+  .mt-summary-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line-light); }
+  .mt-summary-date { font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+  .mt-summary-kcal { font-size: 0.9375rem; color: var(--ink-secondary); }
+  .mt-summary-note { font-size: 0.875rem; color: var(--ink-secondary); line-height: 1.55; }
+  .mt-summary-safety { padding: 12px 14px; border-radius: var(--radius); background: var(--warm-bg); border: 1px solid var(--warm-border); color: var(--warm-text); font-size: 0.875rem; line-height: 1.55; }
+
+  .mt-target-summary { border-top: 1px solid var(--line-light); display: grid; gap: 10px; padding-top: 12px; }
+  .mt-target-title { color: var(--ink); font-size: 0.9375rem; font-weight: 800; margin: 0; }
+  .mt-target-metric { display: grid; gap: 6px; }
+  .mt-target-metric-head { align-items: center; color: var(--ink-secondary); display: flex; font-size: 0.875rem; gap: 8px; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .mt-target-metric-head strong { color: var(--ink); font-size: 0.875rem; }
+  .mt-target-track { background: var(--bg-elevated); border-radius: var(--radius-pill); height: 10px; overflow: hidden; }
   .mt-target-fill { border-radius: inherit; height: 100%; transition: width 0.25s ease; }
-  .mt-target-empty { color: var(--ink-secondary); font-size: 0.82rem; line-height: 1.45; margin: 0; }
-  .mt-target-summary a { color: var(--brand-dark); font-size: 0.82rem; font-weight: 800; }
-  .mt-week-summary { margin: -8px 0 18px; }
-  .mt-week-card { background: var(--brand-subtle); border: 1px solid var(--brand-light2); border-radius: var(--radius); color: var(--ink); padding: 12px 14px; }
-  .mt-week-card strong { color: var(--brand-dark); font-size: 0.9rem; }
-  .mt-week-card p { color: var(--ink-secondary); font-size: 0.84rem; line-height: 1.45; margin: 5px 0 0; }
-  .mt-week-target { color: var(--ink-tertiary); display: block; font-size: 0.78rem; margin-top: 5px; }
+  .mt-target-empty { color: var(--ink-secondary); font-size: 0.875rem; line-height: 1.5; margin: 0; }
+  .mt-target-summary a { color: var(--brand-dark); font-size: 0.9375rem; font-weight: 800; }
+  [data-theme="dark"] .mt-target-summary a { color: var(--brand); }
 
-  .mt-summary-body { display: flex; gap: 14px; align-items: flex-start; }
-  .mt-macro-pie { flex-shrink: 0; text-align: center; }
-  .mt-pie-legend { display: flex; flex-direction: column; gap: 2px; font-size: 0.72rem; margin-top: 4px; color: var(--ink-secondary); }
-  .mt-pie-legend span { display: flex; align-items: center; gap: 4px; }
-  .mt-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-  .mt-summary-bars { flex: 1; min-width: 0; }
-  .mt-summary-bars { display: flex; flex-direction: column; gap: 5px; }
-  .mt-bar-row { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; }
-  .mt-bar-label { width: 72px; flex-shrink: 0; color: var(--ink-secondary); }
-  .mt-bar-track { flex: 1; height: 10px; background: var(--card-border); border-radius: 999px; overflow: hidden; }
-  .mt-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
-  .mt-bar-val { width: 130px; text-align: right; flex-shrink: 0; color: var(--ink-tertiary); }
-  .mt-bar-val small { font-size: 0.75rem; }
+  .mt-week-summary { margin-bottom: 18px; }
+  .mt-week-card { background: var(--surface-info); border: 1px solid var(--border-info); border-radius: var(--radius); color: var(--ink); padding: 14px 16px; }
+  .mt-week-card strong { color: var(--text-info); font-size: 0.9375rem; }
+  .mt-week-card p { color: var(--ink-secondary); font-size: 0.9375rem; line-height: 1.5; margin: 6px 0 0; }
+  .mt-week-target { color: var(--ink-secondary); display: block; font-size: 0.875rem; margin-top: 6px; }
 
-  .mt-suggestions { margin-top: 10px; padding: 10px 12px; background: var(--brand-light); border-radius: var(--radius); border: 1px solid var(--brand-light2); }
-  .mt-suggestion { font-size: 0.82rem; padding: 3px 0; color: var(--ink-secondary); line-height: 1.4; }
-  .mt-sug-link { color: var(--brand); font-weight:700; cursor: pointer; border-bottom: 1px dashed var(--brand); }
-  .mt-sug-link:hover { opacity: 0.8; }
-  .mt-suggestion-none { margin-top: 10px; font-size: 0.82rem; color: var(--brand-dark); text-align: center; padding: 6px; }
-
-  .mt-meal { margin-bottom: 12px; border: 1px solid var(--card-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .mt-meal { margin-bottom: 12px; border: 1px solid var(--card-border); border-radius: var(--radius-md); overflow: hidden; background: var(--card); box-shadow: var(--shadow-sm); }
   .mt-meal.collapsed .mt-meal-items { display: none; }
   .mt-meal.collapsed .mt-meal-toggle { transform: rotate(-90deg); }
-  .mt-meal-header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; background: var(--card); cursor: pointer; user-select: none; transition: background var(--transition); }
+  .mt-meal-header { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 16px; background: var(--card); cursor: pointer; user-select: none; transition: background-color var(--transition); }
   .mt-meal-header:hover { background: var(--bg-soft); }
-  .mt-meal-icon { font-size: 1.2rem; }
-  .mt-meal-name { font-weight: 700; flex: 1; }
-  .mt-meal-sum { font-size: 0.82rem; color: var(--ink-tertiary); }
-  .mt-meal-toggle { transition: transform 0.2s; font-size: 0.8rem; }
-  .mt-meal-items { padding: 0 14px 10px; }
-  .mt-empty { color: var(--ink-tertiary); font-size: 0.85rem; padding: 8px 0; text-align: center; }
+  .mt-meal-tag { padding: 3px 9px; border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark); font-size: 0.8125rem; font-weight: 800; }
+  [data-theme="dark"] .mt-meal-tag { color: var(--brand); }
+  .mt-meal-name { font-weight: 800; flex: 1; color: var(--ink); font-size: 1rem; }
+  .mt-meal-sum { font-size: 0.875rem; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+  .mt-meal-toggle { transition: transform 0.2s; font-size: 0.8125rem; color: var(--ink-tertiary); }
+  .mt-meal-items { padding: 0 16px 12px; }
+  .mt-empty { color: var(--ink-secondary); font-size: 0.9375rem; padding: 10px 0; text-align: center; }
 
-  .mt-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--card-border); }
+  .mt-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-light); flex-wrap: wrap; }
   .mt-item:last-child { border-bottom: none; }
-  .mt-item-info { flex: 1; }
-  .mt-item-info strong { font-size: 0.9rem; display: block; }
-  .mt-item-tag { font-size: 0.72rem; color: var(--ink-tertiary); background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--card-border); }
-  .mt-item-amount { font-size: 0.78rem; color: var(--ink-tertiary); margin-left: 4px; }
-  .mt-item-nutri { font-size: 0.8rem; color: var(--ink-secondary); white-space: nowrap; }
-  .mt-item-actions { display: flex; gap: 2px; }
-  .mt-add-small { display: block; width: 100%; padding: 8px; margin-top: 6px; background: none; border: 1px dashed var(--card-border); border-radius: var(--radius); color: var(--ink-tertiary); cursor: pointer; font-size: 0.85rem; text-align: center; transition: all var(--transition); }
-  .mt-add-small:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+  .mt-item-info { flex: 1 1 200px; min-width: 0; }
+  .mt-item-info strong { font-size: 0.9375rem; display: block; color: var(--ink); }
+  .mt-item-tag { display: inline-block; font-size: 0.8125rem; color: var(--ink-secondary); background: var(--bg-soft); padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid var(--card-border); margin-top: 4px; }
+  .mt-item-amount { font-size: 0.875rem; color: var(--ink-secondary); margin-left: 6px; font-variant-numeric: tabular-nums; }
+  .mt-item-nutri { font-size: 0.875rem; color: var(--ink-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .mt-item-actions { display: flex; gap: 6px; }
+  .mt-add-small { display: block; width: 100%; min-height: 48px; padding: 10px; margin-top: 8px; background: var(--bg-soft); border: 1px dashed var(--brand-light2); border-radius: var(--radius); color: var(--brand-dark); cursor: pointer; font-size: 0.9375rem; font-weight: 700; text-align: center; transition: background-color var(--transition), border-color var(--transition); }
+  [data-theme="dark"] .mt-add-small { color: var(--brand); }
+  .mt-add-small:hover { border-color: var(--brand); background: var(--brand-light); }
 
-  .mt-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; justify-content: center; align-items: center; }
-  .mt-dialog { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 20px; width: 90%; max-width: 480px; max-height: 80vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
-  .mt-search-input { width: 100%; padding: 10px 14px; border: 1px solid var(--card-border); border-radius: var(--radius); font-size: 1rem; background: var(--bg); color: var(--ink); box-sizing: border-box; transition: border-color var(--transition), box-shadow var(--transition); }
-  .mt-search-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); outline: none; }
-  .mt-search-results { margin-top: 8px; }
-  .mt-hint { color: var(--ink-tertiary); font-size: 0.88rem; text-align: center; padding: 20px; }
-  .mt-search-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius); cursor: pointer; transition: background 0.15s; }
+  .mt-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.45); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
+  .mt-dialog { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 20px; width: 100%; max-width: 500px; max-height: 84vh; overflow-y: auto; box-shadow: var(--shadow-lg); }
+  .mt-search-results { margin-top: 10px; }
+  .mt-hint { color: var(--ink-secondary); font-size: 0.9375rem; text-align: center; padding: 20px; }
+  .mt-search-item { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border-radius: var(--radius); cursor: pointer; transition: background-color 0.15s; border-bottom: 1px solid var(--line-light); }
   .mt-search-item:hover { background: var(--bg-soft); }
-  .mt-si-icon { font-size: 1.3rem; }
-  .mt-si-info { flex: 1; }
-  .mt-si-info strong { display: block; font-size: 0.92rem; }
-  .mt-si-type { font-size: 0.75rem; color: var(--ink-tertiary); }
-  .mt-si-kcal { font-size: 0.82rem; color: var(--ink-tertiary); white-space: nowrap; }
+  .mt-si-tag { padding: 3px 8px; border-radius: var(--radius-pill); background: var(--brand-light); color: var(--brand-dark); font-size: 0.8125rem; font-weight: 800; flex-shrink: 0; }
+  [data-theme="dark"] .mt-si-tag { color: var(--brand); }
+  .mt-si-info { flex: 1; min-width: 0; }
+  .mt-si-info strong { display: block; font-size: 0.9375rem; color: var(--ink); }
+  .mt-si-type { font-size: 0.8125rem; color: var(--ink-secondary); }
+  .mt-si-kcal { font-size: 0.875rem; color: var(--ink-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-  .mt-settings { margin-top: 24px; }
-  .mt-settings-body { padding: 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); margin-top: 8px; }
-  .mt-settings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
-  .mt-settings-grid label { font-size: 0.82rem; color: var(--ink-secondary); display: flex; flex-direction: column; gap: 4px; }
-  .mt-settings-grid input, .mt-settings-grid select { padding: 6px 10px; border: 1px solid var(--card-border); border-radius: var(--radius); font-size: 0.92rem; background: var(--bg); color: var(--ink); }
-
-  @media (max-width: 600px) {
-    .mt-nav { flex-wrap: wrap; }
-    .mt-nav > div { flex: 1 0 100%; order: -1; }
-    .mt-nav input[type=date] { max-width: none; }
-    .mt-summary-body { flex-direction: column; align-items: stretch; }
-    .mt-macro-pie { display: flex; align-items: center; gap: 12px; }
-    .mt-summary-detail { flex-direction: column; gap: 4px; }
-    .mt-bar-label { width: 56px; font-size: 0.75rem; }
-    .mt-bar-val { width: 110px; font-size: 0.75rem; }
-    .mt-item { flex-wrap: wrap; }
-    .mt-item-nutri { width: 100%; padding-left: 0; }
-  }
-
-  .mt-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .mt-tab {
-    min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--card); color: var(--ink-secondary); font-weight: 700; font-size: 0.9rem; cursor: pointer;
-  }
-  .mt-tab.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand, #ffffff); }
-  .mt-status {
-    margin-bottom: 14px; padding: 10px 14px; border-radius: var(--radius);
-    border: 1px solid var(--brand); background: var(--bg-soft); color: var(--ink); font-size: 0.9rem;
-  }
-  .mt-status.is-warn { border-color: var(--amber, #d97706); }
-  .mt-empty-banner {
-    padding: 20px; border: 1px dashed var(--line); border-radius: 12px;
-    background: var(--bg-soft); text-align: center; margin-bottom: 16px;
-  }
+  .mt-tab.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .mt-status.is-warn { background: var(--warm-bg); border-color: var(--warm-border); color: var(--warm-text); }
   .mt-week-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .mt-week-stat {
-    padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
-    display: flex; flex-direction: column; gap: 4px;
-  }
-  .mt-week-stat strong { font-size: 1.1rem; color: var(--brand); }
-  .mt-week-chart-card {
-    padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin-bottom: 16px;
-  }
-  .mt-week-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-  .mt-week-chart-head h2, .mt-week-chart-card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  .mt-week-stat strong { font-size: 1.15rem; color: var(--brand-dark); font-variant-numeric: tabular-nums; }
+  [data-theme="dark"] .mt-week-stat strong { color: var(--brand); }
+  .mt-week-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .mt-week-chart-head h2, .mt-week-chart-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
   .mt-svg-chart-wrap svg { width: 100%; height: auto; display: block; }
-  .mt-daily-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  .mt-daily-table th, .mt-daily-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 640px) {
+    .mt-date-wrap { flex: 1 0 100%; order: -1; }
+    .mt-item-nutri { width: 100%; }
+  }
 </style>

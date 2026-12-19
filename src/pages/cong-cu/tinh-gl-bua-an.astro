@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
 import { GL_CLINICAL_CONTEXT_NOTE, GL_GLOBAL_SAFETY_NOTE, GL_METHOD_NOTE } from "../../lib/glycemic-load-calculator";
 
 const title = "Tính GL & Carb bữa ăn";
@@ -13,69 +16,78 @@ const breadcrumbs = [
 ---
 
 <BaseLayout title={`${title} - Dinh dưỡng Việt`} description={desc} canonical="/cong-cu/tinh-gl-bua-an" suppressBreadcrumbSchema={true}>
-  <PageHeader
-    variant="tool"
-    eyebrow="Đánh giá bữa ăn"
-    title={title}
-    description={desc}
-    breadcrumbs={breadcrumbs}
-    emitBreadcrumbSchema={true}
-  />
-  <main class="content-page">
-    <div class="gl-mode-tabs" role="tablist" aria-label="Chế độ tính GL hoặc Carb">
-      <button type="button" role="tab" class="gl-mode-tab active" id="gl-tab-btn" data-tab="gl" aria-selected="true">Tính GL bữa ăn</button>
-      <button type="button" role="tab" class="gl-mode-tab" id="carb-tab-btn" data-tab="carb" aria-selected="false">Đếm Carb (15g / phần)</button>
+  <div class="tool-page tool-page--wide gl-page">
+    <PageHeader
+      variant="tool"
+      eyebrow="Đánh giá bữa ăn"
+      title={title}
+      description={desc}
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
+
+    <div class="tool-tabs gl-mode-tabs" role="tablist" aria-label="Chế độ tính GL hoặc Carb">
+      <button type="button" role="tab" class="tool-tab gl-mode-tab active" id="gl-tab-btn" data-tab="gl" aria-selected="true">
+        <Icon name="chart" size={18} />
+        <span>Tính GL bữa ăn</span>
+      </button>
+      <button type="button" role="tab" class="tool-tab gl-mode-tab" id="carb-tab-btn" data-tab="carb" aria-selected="false">
+        <Icon name="calculator" size={18} />
+        <span>Đếm Carb (15g / phần)</span>
+      </button>
     </div>
 
-    <div class="gl-guide" id="carb-guide" aria-label="Mốc giáo dục đếm carb" style="display:none;">
+    <div class="gl-guide tool-hidden" id="carb-guide" aria-label="Mốc giáo dục đếm carb">
       <div class="gl-card low">
-        <div class="gl-range">15 g</div>
+        <div class="gl-range tabular-nums">15 g</div>
         <div class="gl-label">1 phần carb</div>
-        <div class="gl-desc">quy đổi giáo dục phổ thông</div>
+        <div class="gl-desc">Quy đổi giáo dục phổ thông</div>
       </div>
       <div class="gl-card mid">
-        <div class="gl-range">45–60 g</div>
+        <div class="gl-range tabular-nums">45–60 g</div>
         <div class="gl-label">Ví dụ một bữa</div>
-        <div class="gl-desc">không phải mục tiêu chung cho mọi người</div>
+        <div class="gl-desc">Không phải mục tiêu chung cho mọi người</div>
       </div>
       <div class="gl-card">
-        <div class="gl-range" id="carb-units-badge">0 phần</div>
+        <div class="gl-range tabular-nums" id="carb-units-badge">0 phần</div>
         <div class="gl-label">Carb ước tính hiện tại</div>
-        <div class="gl-desc">chia 15 g từ tổng carb bữa ăn</div>
+        <div class="gl-desc">Chia 15 g từ tổng carb bữa ăn</div>
       </div>
     </div>
 
     <div class="gl-guide" id="gl-guide" aria-label="Phân loại GL tham khảo">
       <div class="gl-card low">
-        <div class="gl-range">≤ 10</div>
+        <div class="gl-range tabular-nums">≤ 10</div>
         <div class="gl-label">GL thấp</div>
-        <div class="gl-desc">phân loại giáo dục theo từng món/khẩu phần</div>
+        <div class="gl-desc">Phân loại giáo dục theo từng món/khẩu phần</div>
       </div>
       <div class="gl-card mid">
-        <div class="gl-range">&gt; 10 đến &lt; 20</div>
+        <div class="gl-range tabular-nums">&gt; 10 đến &lt; 20</div>
         <div class="gl-label">GL trung bình</div>
-        <div class="gl-desc">cần xem cùng lượng carb và bối cảnh cá nhân</div>
+        <div class="gl-desc">Cần xem cùng lượng carb và bối cảnh cá nhân</div>
       </div>
       <div class="gl-card high">
-        <div class="gl-range">≥ 20</div>
+        <div class="gl-range tabular-nums">≥ 20</div>
         <div class="gl-label">GL cao</div>
-        <div class="gl-desc">không đồng nghĩa dự đoán chắc chắn đường huyết</div>
+        <div class="gl-desc">Không đồng nghĩa dự đoán chắc chắn đường huyết</div>
       </div>
     </div>
 
-    <div class="info-note">
-      <strong>Cách hiểu GL.</strong> {GL_METHOD_NOTE}
-      <br />
-      <span>GL bữa ăn được tính bằng cách cộng GL từng món. Cách chế biến, thành phần bữa ăn và cơ địa có thể khiến đáp ứng thực tế khác với con số này. Tham khảo <a href="https://nutritionsource.hsph.harvard.edu/carbohydrates/glycemic-index/" target="_blank" rel="noopener noreferrer">Harvard T.H. Chan School of Public Health</a> và <a href="https://ajcn.nutrition.org/article/S0002-9165%2822%2900494-4/fulltext" target="_blank" rel="noopener noreferrer">bảng GI/GL quốc tế 2021</a>.</span>
-    </div>
+    <Callout variant="info" title="Cách hiểu GL">
+      <p>{GL_METHOD_NOTE}</p>
+      <p>GL bữa ăn được tính bằng cách cộng GL từng món. Cách chế biến, thành phần bữa ăn và cơ địa có thể khiến đáp ứng thực tế khác với con số này. Tham khảo <a href="https://nutritionsource.hsph.harvard.edu/carbohydrates/glycemic-index/" target="_blank" rel="noopener noreferrer">Harvard T.H. Chan School of Public Health</a> và <a href="https://ajcn.nutrition.org/article/S0002-9165%2822%2900494-4/fulltext" target="_blank" rel="noopener noreferrer">bảng GI/GL quốc tế 2021</a>.</p>
+    </Callout>
 
-    <div class="builder-layout">
-      <section class="builder-main">
-        <div class="section-label"><span class="sl-num">1</span> Chọn thực phẩm hoặc món ăn</div>
+    <div class="builder-layout tool-mt-md">
+      <section class="builder-main tool-card">
+        <div class="tool-section-label">
+          <span class="tool-step-num">1</span>
+          <span>Chọn thực phẩm hoặc món ăn</span>
+        </div>
         <div class="builder">
           <div class="builder-top">
             <label class="sr-only" for="food-search">Tìm thực phẩm hoặc món ăn để thêm vào bữa</label>
-            <input id="food-search" type="search" placeholder="Tìm cơm, bún, phở, bánh mì, khoai, bắp, chuối..." class="builder-search" autocomplete="off" />
+            <input id="food-search" type="search" placeholder="Tìm cơm, bún, phở, bánh mì, khoai, bắp, chuối..." class="tool-input builder-search" autocomplete="off" />
             <div class="filter-chips" id="filter-chips">
               <button class="chip active" type="button" data-group="all">Tất cả</button>
               <button class="chip" type="button" data-group="tinh-bot">Tinh bột</button>
@@ -87,53 +99,65 @@ const breadcrumbs = [
             </div>
           </div>
           <div class="food-list" id="food-list">
-            <div class="empty-state" role="status" aria-live="polite">Đang tải danh sách thực phẩm và món ăn...</div>
+            <div class="tool-loading" role="status" aria-live="polite">Đang tải danh sách thực phẩm và món ăn...</div>
           </div>
         </div>
       </section>
 
       <aside class="builder-side">
-        <div class="section-label builder-side-label"><span class="sl-num">2</span> Kết quả GL ước tính</div>
-        <div class="meal-total" id="meal-total" style="display:none;">
-          <div class="meal-head">
-            <h2>Tổng bữa ăn</h2>
-            <button class="reset-btn" id="reset-btn" type="button">Làm lại</button>
+        <div class="tool-section-label builder-side-label">
+          <span class="tool-step-num">2</span>
+          <span>Kết quả GL ước tính</span>
+        </div>
+
+        <div class="tool-result-card meal-total tool-hidden" id="meal-total">
+          <div class="tool-result-hero meal-head">
+            <div class="tool-result-metric">
+              <span class="tool-result-kicker">Tổng GL ước tính</span>
+              <span class="tool-result-value total-gl" id="total-gl">0</span>
+            </div>
+            <button class="tool-btn-ghost reset-btn" id="reset-btn" type="button">
+              <Icon name="refresh" size={16} />
+              <span>Làm lại</span>
+            </button>
           </div>
-          <div class="total-items" id="total-items"></div>
+
           <div class="total-bar">
             <div class="total-row">
-              <span>Tổng GL ước tính</span>
-              <span class="total-gl" id="total-gl">0</span>
-            </div>
-            <div class="total-row">
               <span>Carbohydrate khả dụng</span>
-              <span id="total-carb">0 g</span>
+              <strong id="total-carb" class="tabular-nums">0 g</strong>
             </div>
-            <div class="reference-band">
-              <div class="reference-fill" id="reference-fill"></div>
+            <div class="tool-progress-track reference-band">
+              <div class="tool-progress-fill reference-fill" id="reference-fill"></div>
             </div>
+          </div>
+
+          <div class="tool-result-meaning">
             <div class="total-note" id="total-note">Phân loại GL là thông tin giáo dục, không phải mục tiêu điều trị chung.</div>
           </div>
-          <div class="warning-list" id="warning-list" style="display:none;"></div>
+
+          <div class="total-items" id="total-items"></div>
+          <div class="warning-list tool-hidden" id="warning-list"></div>
         </div>
-        <div class="meal-total-empty" id="meal-total-empty">
+
+        <div class="tool-empty meal-total-empty" id="meal-total-empty">
           <strong>Chưa có món nào</strong>
           <span>Thêm thực phẩm hoặc món ăn để xem tổng GL ngay tại đây.</span>
         </div>
       </aside>
     </div>
 
-    <button class="mobile-summary-bar" id="mobile-summary-bar" type="button" style="display:none;" aria-label="Xem tổng GL của bữa ăn">
+    <button class="mobile-summary-bar tool-hidden" id="mobile-summary-bar" type="button" aria-label="Xem tổng GL của bữa ăn">
       <span class="msb-main">
         <strong id="mobile-total-gl" aria-live="polite">0</strong>
         <span id="mobile-item-count">0 món</span>
       </span>
-      <span class="msb-sub">Chạm để xem</span>
+      <span class="msb-sub">Chạm để xem chi tiết</span>
     </button>
 
-    <details class="quick-ref">
+    <details class="quick-ref tool-card">
       <summary>Bảng GI tham khảo đang dùng</summary>
-      <div class="table-wrap">
+      <div class="table-scroll tool-mt-sm">
         <table class="ref-table">
           <thead>
             <tr><th>Mục</th><th>Carb khả dụng/100g</th><th>GI</th><th>Mức khớp</th><th>Ghi chú</th></tr>
@@ -143,174 +167,566 @@ const breadcrumbs = [
       </div>
     </details>
 
-    <div class="safety-note">
-      <div class="safety-icon-col">⚠️</div>
+    <aside class="tool-clinical-disclaimer tool-mt-md">
+      <Icon name="alert-triangle" size={20} />
       <div class="safety-text-col">
         <p>{GL_GLOBAL_SAFETY_NOTE}</p>
         <p>{GL_CLINICAL_CONTEXT_NOTE}</p>
         <p>Kết quả không thay thế theo dõi đường huyết cá nhân hoặc tư vấn dinh dưỡng cá thể.</p>
       </div>
-    </div>
+    </aside>
 
-    <div class="related-links">
-      <a href="/cong-cu/chi-so-gi" class="rl-btn">Tra chỉ số GI</a>
-      <a href="/cong-cu/danh-gia-bua-an" class="rl-btn">Đánh giá bữa ăn</a>
-      <a href="/kien-thuc-dinh-duong/dai-thao-duong" class="rl-btn">Dinh dưỡng đái tháo đường</a>
-      <a href="/kien-thuc-dinh-duong/tien-dai-thao-duong" class="rl-btn">Tiền đái tháo đường</a>
-    </div>
-  </main>
+    <section class="tool-card tool-mt-md">
+      <h2>Công cụ và kiến thức liên quan</h2>
+      <div class="tool-next-links tool-mt-sm">
+        <a href="/cong-cu/chi-so-gi" class="tool-next-link">
+          <strong>Tra chỉ số GI</strong>
+          <span>Tra cứu chỉ số đường huyết của từng thực phẩm</span>
+        </a>
+        <a href="/cong-cu/danh-gia-bua-an" class="tool-next-link">
+          <strong>Đánh giá bữa ăn</strong>
+          <span>Xem tổng năng lượng, đạm, chất xơ và natri</span>
+        </a>
+        <a href="/kien-thuc-dinh-duong/dai-thao-duong" class="tool-next-link">
+          <strong>Dinh dưỡng đái tháo đường</strong>
+          <span>Nguyên tắc chọn tinh bột và cân đối bữa ăn</span>
+        </a>
+        <a href="/kien-thuc-dinh-duong/tien-dai-thao-duong" class="tool-next-link">
+          <strong>Tiền đái tháo đường</strong>
+          <span>Kiểm soát khẩu phần và phòng tiến triển</span>
+        </a>
+      </div>
+    </section>
+  </div>
 
   <style>
-    .content-page { max-width: 900px; margin:0 auto; padding:12px 0 32px; }
-    .gl-mode-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
-    .gl-mode-tab { min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-secondary); font-weight:700; font-size:0.9rem; cursor:pointer; }
-    .gl-mode-tab.active { background:var(--brand); border-color:var(--brand); color:var(--on-brand, #ffffff); }
-    .page-header h1 { display:flex; align-items:center; justify-content:center; gap:12px; margin:0 0 10px; }
-    .h-icon { font-size:1.8rem; line-height:1; }
-    .h-text { font-size:1.65rem; font-weight:800; letter-spacing:0; line-height:1.2; }
-    .page-desc { max-width:660px; margin:0 auto; color:var(--ink-secondary); font-size:0.94rem; line-height:1.6; }
-    .section-label { display:flex; align-items:center; gap:10px; font-weight:700; font-size:0.92rem; margin:24px 0 12px; color:var(--ink); }
-    .sl-num { width:28px; height:28px; border-radius:50%; background:var(--brand-light); color:var(--brand); display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800; flex-shrink:0; }
-    .gl-guide { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
-    .gl-card { text-align:center; padding:14px 12px; border-radius:var(--radius-lg); border:1px solid var(--card-border); background:var(--card); box-shadow:var(--shadow-sm); }
-    .gl-card.low { border-color:#a5d6a7; }
-    .gl-card.mid { border-color:#ffcc80; }
-    .gl-card.high { border-color:#ef9a9a; }
-    .gl-range { font-size:1.18rem; font-weight:800; }
-    .gl-label { font-weight:700; margin:3px 0; }
-    .gl-desc { font-size:0.76rem; color:var(--ink-secondary); line-height:1.4; }
-    .info-note { padding:14px 16px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius-lg); color:var(--ink-secondary); font-size:0.86rem; line-height:1.55; margin-bottom:24px; }
-    .builder { margin-bottom:20px; }
-    .builder-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,0.86fr); gap:18px; align-items:start; }
-    .builder-side { position:sticky; top:88px; }
-    .builder-side-label { margin-top:0; }
-    .meal-total-empty { display:flex; flex-direction:column; gap:6px; padding:16px 18px; border:1px dashed var(--card-border); border-radius:var(--radius-lg); background:var(--bg-soft); color:var(--ink-secondary); font-size:0.84rem; line-height:1.5; }
-    .meal-total-empty strong { color:var(--ink); font-size:0.88rem; }
-    .builder-top { margin-bottom:14px; }
-    .builder-search { width:100%; min-height:46px; padding:12px 16px; border:1px solid var(--card-border); border-radius:var(--radius-lg); background:var(--card); color:inherit; font-size:1rem; box-sizing:border-box; transition: border-color var(--transition), box-shadow var(--transition); }
-    .builder-search:focus { outline:none; border-color:var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
-    .filter-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-    .chip { min-height:44px; padding:8px 14px; border:1px solid var(--card-border); border-radius:var(--radius-lg); background:var(--card); color:var(--ink-secondary); font-size:0.84rem; cursor:pointer; transition:all var(--transition); font-family:inherit; }
-    .chip:hover { border-color:var(--brand); }
-    .chip.active { background:var(--brand-light); color:var(--brand-dark); border-color:var(--brand-light2); font-weight:600; }
-    [data-theme="dark"] .chip.active { color:var(--brand); }
-    .food-list { display:flex; flex-direction:column; gap:8px; }
-    :global(.food-item) { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:12px; padding:13px 16px; background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg); transition:all var(--transition); box-shadow: var(--shadow-sm); }
-    :global(.food-item:hover) { border-color:var(--brand-light2); transform: translateY(-2px); box-shadow: var(--shadow); }
-    :global(.food-icon) { font-size:1.45rem; }
-    :global(.food-info) { min-width:0; }
-    :global(.food-name) { font-weight:700; font-size:0.94rem; }
-    :global(.food-detail) { font-size:0.78rem; color:var(--ink-secondary); line-height:1.45; }
-    :global(.food-meta) { color:var(--ink-tertiary); }
-    :global(.badge-row) { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
-    :global(.badge) { display:inline-flex; align-items:center; min-height:22px; padding:2px 7px; border-radius:999px; background:var(--bg-soft); border:1px solid var(--card-border); font-size:0.72rem; color:var(--ink-secondary); }
-    :global(.badge.exact) { color:#2e7d32; border-color:#a5d6a7; }
-    :global(.badge.close) { color:#00796b; border-color:#80cbc4; }
-    :global(.badge.generic) { color:#334155; background:var(--surface-2, var(--bg-soft)); border-color:#ffcc80; }
-    :global([data-theme="dark"] .badge.generic) { color:#cbd5e1; border-color:#9a5b13; }
-    :global(.badge.no_gi), :global(.badge.estimated) { color:#6d4c41; border-color:#bcaaa4; }
-    :global(.gi-source-link) { color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
-    :global(.gram-wrap) { display:flex; align-items:center; gap:6px; border:1px solid var(--card-border); border-radius:var(--radius); padding:0 9px; background:var(--bg); transition: border-color var(--transition), box-shadow var(--transition); }
-    :global(.gram-wrap:focus-within) { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
-    :global(.gram-input) { width:74px; min-height:38px; border:none; background:transparent; color:var(--ink); font-size:0.9rem; outline:none; text-align:right; }
-    :global(.gram-unit) { color:var(--ink-tertiary); font-size:0.8rem; }
-    :global(.food-gl) { min-width:88px; text-align:right; font-weight:800; font-size:0.98rem; color:var(--brand); }
-    :global(.food-add) { min-height:44px; padding:8px 14px; border:none; border-radius:var(--radius); background:var(--brand); color:white; font-weight:700; font-size:0.84rem; cursor:pointer; transition:all var(--transition); white-space:nowrap; font-family:inherit; }
-    :global(.food-add:hover) { background:var(--brand-dark); transform:translateY(-1px); box-shadow:var(--shadow-sm); }
-    :global(.food-add:active) { transform:translateY(0); box-shadow:none; }
-    :global(.empty-state) { text-align:center; padding:22px; color:var(--ink-secondary); background:var(--card); border:1px dashed var(--card-border); border-radius:var(--radius-lg); }
-    .meal-total { background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg); padding:20px; margin-bottom:20px; box-shadow: var(--shadow-sm); }
-    .meal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
-    .meal-head h2 { font-size:1.08rem; margin:0; }
-    .total-items { margin-bottom:14px; }
-    :global(.total-item) { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--card-border); font-size:0.9rem; }
-    :global(.total-item:last-child) { border-bottom:none; }
-    :global(.ti-del) { cursor:pointer; opacity:0.55; min-width:32px; min-height:32px; border:none; border-radius:var(--radius); background:transparent; color:var(--ink-secondary); font-size:1rem; transition: all var(--transition); }
-    :global(.ti-del:hover) { opacity:1; background:var(--bg-soft); }
-    :global(.ti-name) { min-width:0; }
-    :global(.ti-sub) { display:block; font-size:0.76rem; color:var(--ink-tertiary); margin-top:2px; line-height:1.45; }
-    :global(.ti-share) { font-size:0.8rem; color:var(--ink-secondary); text-align:right; }
-    :global(.ti-gl) { font-weight:700; min-width:62px; text-align:right; }
-    .total-row { display:flex; justify-content:space-between; font-size:0.94rem; padding:5px 0; gap:16px; }
-    .total-gl { font-size:1.25rem; font-weight:800; color:var(--brand); }
-    .reference-band { position:relative; height:10px; background:var(--card-border); border-radius:6px; margin:12px 0 6px; overflow:hidden; }
-    .reference-fill { height:100%; border-radius:6px; background:var(--brand); transition:width 0.3s; }
-    .total-note { font-size:0.82rem; color:var(--ink-secondary); text-align:center; line-height:1.5; }
-    .warning-list { margin-top:12px; padding:12px 14px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius-lg); color:var(--ink-secondary); font-size:0.82rem; line-height:1.5; }
-    .reset-btn { min-height:44px; padding:8px 16px; border:1px solid var(--card-border); border-radius:var(--radius); background:var(--card); color:var(--ink-secondary); font-size:0.85rem; cursor:pointer; transition:all var(--transition); font-family:inherit; }
-    .reset-btn:hover { border-color:var(--brand); color:var(--brand); box-shadow:var(--shadow-sm); }
-    .reset-btn:focus-visible { outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent); outline-offset:2px; }
-    .mobile-summary-bar { position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom, 0px)); z-index:40; border:none; border-radius:14px; background:rgba(5,150,105,0.96); color:#fff; padding:10px 12px; box-shadow:0 12px 28px rgba(0,0,0,0.14); text-align:left; display:none; }
-    .msb-main { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:0.88rem; }
-    .msb-main strong { font-size:0.96rem; }
-    .msb-sub { display:block; margin-top:3px; font-size:0.72rem; opacity:0.9; }
-    .quick-ref { margin-top:24px; }
-    .quick-ref summary { cursor:pointer; font-weight:700; color:var(--ink-secondary); min-height:40px; display:flex; align-items:center; }
-    .table-wrap { overflow-x:auto; margin-top:12px; }
-    .ref-table { width:100%; border-collapse:collapse; font-size:0.85rem; }
-    .ref-table th, .ref-table td { border:1px solid var(--card-border); padding:8px 12px; text-align:left; vertical-align:top; }
-    .ref-table th { background:var(--brand-light); font-weight:700; color:var(--brand); }
-    .ref-table tr:nth-child(even) { background:var(--bg-soft); }
-    .safety-note { display:flex; align-items:flex-start; gap:12px; margin-top:20px; padding:16px 18px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius); font-size:0.84rem; line-height:1.6; }
-    .safety-icon-col { flex-shrink:0; font-size:1.1rem; }
-    .safety-text-col { flex:1; color:var(--ink-secondary); }
-    .safety-text-col p { margin:0 0 8px; }
-    .safety-text-col p:last-child { margin-bottom:0; }
-    .related-links { margin-top:32px; display:flex; flex-wrap:wrap; gap:10px; }
-    .rl-btn { display:inline-flex; align-items:center; gap:4px; min-height:38px; padding:8px 16px; border:1px solid var(--card-border); border-radius:var(--radius-lg); background:var(--card); color:var(--brand); text-decoration:none; font-size:0.85rem; font-weight:500; transition:all var(--transition); }
-    .rl-btn:hover { background:var(--brand-light); border-color:var(--brand); box-shadow:var(--shadow-sm); }
-    @media (max-width:768px) {
-      :global(a.badge.gi-source-link) { min-height:44px; padding:6px 12px; }
+    .gl-page {
+      padding-bottom: 36px;
     }
-    @media (max-width:720px) {
-      .content-page { padding:20px 14px; }
-      .page-header { margin-bottom:18px; }
-      .page-header h1 { gap:10px; margin-bottom:8px; }
-      .h-icon { font-size:1.45rem; }
-      .h-text { font-size:1.26rem; }
-      .page-desc { font-size:0.88rem; line-height:1.55; }
-      .gl-guide { grid-template-columns:1fr; }
-      .gl-card { padding:11px 12px; border-radius:16px; }
-      .gl-range { font-size:1rem; }
-      .gl-label { font-size:0.94rem; }
-      .gl-desc { font-size:0.72rem; line-height:1.35; }
-      .info-note { font-size:0.8rem; padding:11px 13px; margin-bottom:18px; line-height:1.5; }
-      .section-label { margin:18px 0 10px; font-size:0.88rem; }
-      .builder-layout { grid-template-columns:1fr; }
-      .builder-side { position:static; }
-      .builder-side-label { display:none; }
-      .quick-ref, .safety-note, .related-links { margin-bottom:78px; }
-      .meal-total { padding:16px; }
-      .meal-head h2 { font-size:1rem; }
-      .warning-list { font-size:0.8rem; }
-      :global(.food-item) { grid-template-columns:auto minmax(0,1fr); }
-      :global(.food-name) { font-size:0.9rem; }
-      :global(.food-detail) { font-size:0.76rem; }
-      :global(.gram-wrap), :global(.food-gl), :global(.food-add) { grid-column:2; justify-self:stretch; }
-      :global(.food-gl) { text-align:left; }
-      :global(.food-add) { width:100%; }
-      :global(.total-item) { grid-template-columns:auto minmax(0,1fr) auto; }
-      :global(.ti-share) { grid-column:2 / span 2; text-align:left; }
-      .mobile-summary-bar { left:10px; right:10px; bottom:calc(8px + env(safe-area-inset-bottom, 0px)); max-width:520px; margin:0 auto; }
-      .msb-main { font-size:0.84rem; }
-      .msb-main strong { font-size:0.92rem; }
-      .msb-sub { font-size:0.68rem; }
+
+    .gl-guide {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    @media (max-width:480px) {
-      .content-page { padding:16px 12px; }
-      .page-header { margin-bottom:14px; }
-      .h-text { font-size:1.12rem; line-height:1.16; }
-      .page-desc { font-size:0.84rem; line-height:1.48; }
-      .gl-guide { gap:8px; margin-bottom:12px; }
-      .gl-card { padding:10px 11px; }
-      .gl-range { font-size:0.96rem; }
-      .gl-label { margin:2px 0; }
-      .info-note { font-size:0.78rem; padding:10px 12px; margin-bottom:14px; }
-      .section-label { margin:16px 0 8px; font-size:0.84rem; gap:8px; }
-      .sl-num { width:26px; height:26px; font-size:0.74rem; }
-      .builder-top { margin-bottom:10px; }
-      .builder-search { min-height:44px; padding:10px 14px; font-size:0.92rem; }
-      .chip { min-height:44px; padding:7px 12px; font-size:0.8rem; }
+
+    .gl-card {
+      text-align: center;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gl-card.low {
+      border-color: var(--border-info);
+      background: var(--surface-info);
+    }
+
+    .gl-card.mid {
+      border-color: var(--warm-border);
+      background: var(--warm-bg);
+    }
+
+    .gl-card.high {
+      border-color: var(--border-danger);
+      background: var(--surface-danger);
+    }
+
+    .gl-range {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .gl-label {
+      font-weight: 700;
+      margin: 4px 0;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .gl-desc {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .builder-main {
+      margin-bottom: 0;
+    }
+
+    .builder-side {
+      position: sticky;
+      top: 84px;
+    }
+
+    .builder-side-label {
+      margin-top: 0;
+    }
+
+    .meal-total-empty {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .meal-total-empty strong {
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .builder-top {
+      margin-bottom: 14px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    :global([data-theme="dark"]) .chip:hover {
+      color: var(--brand);
+    }
+
+    .chip.active {
+      background: var(--brand);
+      color: var(--on-brand);
+      border-color: var(--brand);
+      font-weight: 700;
+    }
+
+    .food-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    :global(.food-item) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    :global(.food-item:hover) {
+      border-color: var(--brand-light2);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    :global(.food-info) {
+      min-width: 0;
+    }
+
+    :global(.food-group-tag) {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    :global([data-theme="dark"] .food-group-tag) {
+      color: var(--brand);
+    }
+
+    :global(.food-name) {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    :global(.food-detail) {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    :global(.food-meta) {
+      color: var(--ink-tertiary);
+    }
+
+    :global(.badge-row) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    :global(.gl-badge) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    :global(.gl-badge.exact),
+    :global(.gl-badge.close) {
+      background: var(--surface-info);
+      color: var(--text-info);
+      border-color: var(--border-info);
+    }
+
+    :global(.gl-badge.generic) {
+      background: var(--warm-bg);
+      color: var(--warm-text);
+      border-color: var(--warm-border);
+    }
+
+    :global(.gl-badge.no_gi),
+    :global(.gl-badge.estimated) {
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      border-color: var(--card-border);
+    }
+
+    :global(.gi-source-link) {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    :global(.gram-wrap) {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 0 10px;
+      background: var(--card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    :global(.gram-wrap:focus-within) {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    :global(.gram-input) {
+      width: 72px;
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      outline: none;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.gram-unit) {
+      color: var(--ink-tertiary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    :global(.food-gl) {
+      min-width: 84px;
+      text-align: right;
+      font-weight: 800;
+      font-size: 0.9375rem;
+      color: var(--brand-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global([data-theme="dark"] .food-gl) {
+      color: var(--brand);
+    }
+
+    :global(.food-add) {
+      min-height: 48px;
+      padding: 8px 16px;
+      border: 1px solid var(--brand);
+      border-radius: var(--radius);
+      background: var(--brand);
+      color: var(--on-brand);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--transition);
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    :global(.food-add:hover) {
+      background: var(--brand-hover);
+    }
+
+    :global(.gl-retry-msg) {
+      margin: 0 0 10px;
+    }
+
+    .meal-total {
+      margin-bottom: 0;
+    }
+
+    .reset-btn {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+    }
+
+    .total-items {
+      display: grid;
+      gap: 2px;
+    }
+
+    :global(.total-item) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 0.9375rem;
+    }
+
+    :global(.total-item:last-child) {
+      border-bottom: none;
+    }
+
+    :global(.ti-del) {
+      cursor: pointer;
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      color: var(--ink-secondary);
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    :global(.ti-del:hover) {
+      background: var(--surface-danger);
+      border-color: var(--border-danger);
+      color: var(--text-danger);
+    }
+
+    :global(.ti-name) {
+      min-width: 0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    :global(.ti-sub) {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    :global(.ti-share) {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.ti-gl) {
+      font-weight: 800;
+      min-width: 64px;
+      text-align: right;
+      color: var(--brand-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global([data-theme="dark"] .ti-gl) {
+      color: var(--brand);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.9375rem;
+      padding: 4px 0;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .reference-band {
+      margin: 10px 0 4px;
+    }
+
+    .total-note {
+      font-size: 0.9375rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .warning-list {
+      padding: 12px 14px;
+      background: var(--warm-bg);
+      border: 1px solid var(--warm-border);
+      border-radius: var(--radius);
+      color: var(--warm-text);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      display: grid;
+      gap: 6px;
+    }
+
+    .mobile-summary-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      border: 1px solid var(--brand-dark);
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: var(--on-brand);
+      padding: 12px 16px;
+      min-height: 52px;
+      box-shadow: var(--shadow-lg);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .msb-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .msb-main strong {
+      font-size: 1rem;
+    }
+
+    .msb-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      opacity: 0.92;
+    }
+
+    .quick-ref {
+      margin-top: 20px;
+      margin-bottom: 0;
+    }
+
+    .quick-ref summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--ink);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .safety-text-col p {
+      margin: 0 0 8px;
+    }
+
+    .safety-text-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 860px) {
+      .builder-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .builder-side {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .gl-guide {
+        grid-template-columns: 1fr;
+      }
+
+      .builder-side-label {
+        display: none;
+      }
+
+      .gl-page {
+        padding-bottom: 92px;
+      }
+
+      :global(.food-item) {
+        grid-template-columns: 1fr;
+      }
+
+      :global(.food-gl) {
+        text-align: left;
+      }
+
+      :global(.food-add) {
+        width: 100%;
+      }
+
+      :global(.total-item) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+
+      :global(.ti-share) {
+        grid-column: 2 / span 2;
+        text-align: left;
+      }
+
+      .mobile-summary-bar {
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        max-width: 520px;
+        margin: 0 auto;
+      }
     }
   </style>
 
@@ -371,7 +787,7 @@ const breadcrumbs = [
       glycemicIndex: GlPayload;
       sourceConfidence: string;
       dataQuality?: string;
-      icon: string;
+      groupLabel: string;
     }> = [];
     let nextId = 0;
     let currentFilter = "all";
@@ -388,13 +804,13 @@ const breadcrumbs = [
       return "khac";
     }
 
-    function iconFor(group: string, type: string) {
-      if (type === "recipe") return "🍲";
-      if (group === "tinh-bot") return "🍚";
-      if (group === "trai-cay") return "🍎";
-      if (group === "do-uong") return "🥛";
-      if (group === "banh-keo") return "🍪";
-      return "🥗";
+    function groupLabelFor(group: string, type: string) {
+      if (type === "recipe") return "Món ăn";
+      if (group === "tinh-bot") return "Tinh bột";
+      if (group === "trai-cay") return "Trái cây";
+      if (group === "do-uong") return "Đồ uống";
+      if (group === "banh-keo") return "Bánh/ngọt";
+      return "Thực phẩm";
     }
 
     function giPayload(slug: string, name: string): GlPayload {
@@ -432,8 +848,8 @@ const breadcrumbs = [
           aliases: food.aliases || [],
           category: food.category || "",
           group,
-          icon: iconFor(group, "food"),
-          carbPer100g: food.carb,
+          groupLabel: groupLabelFor(group, "food"),
+          carbPer100g: food.carb ?? null,
           availableCarbPer100g: food.availableCarbG ?? null,
           glycemicIndex: giPayload(food.slug, food.name),
           defaultGrams: 100,
@@ -449,7 +865,9 @@ const breadcrumbs = [
 
       const recipeOptions = (Array.isArray(rawRecipes) ? rawRecipes : []).map((recipe) => {
         const servingWeight = recipe.servingWeightG || 100;
-        const carbPer100g = servingWeight > 0 && Number.isFinite(recipe.carb) ? (recipe.carb / servingWeight) * 100 : null;
+        const carbPer100g = servingWeight > 0 && typeof recipe.carb === "number" && Number.isFinite(recipe.carb)
+          ? (recipe.carb / servingWeight) * 100
+          : null;
         const group = groupFor("Món ăn", recipe.name || "");
         return {
           id: `recipe:${recipe.slug}`,
@@ -459,7 +877,7 @@ const breadcrumbs = [
           aliases: recipe.aliases || [],
           category: "Món ăn",
           group,
-          icon: iconFor(group, "recipe"),
+          groupLabel: groupLabelFor(group, "recipe"),
           carbPer100g,
           availableCarbPer100g: recipe.availableCarbPer100g ?? null,
           glycemicIndex: giPayload(recipe.slug, recipe.name),
@@ -550,16 +968,16 @@ const breadcrumbs = [
       const el = document.getElementById("food-list");
       if (!el) return;
       if (isLoading) {
-        el.innerHTML = '<div class="empty-state" role="status" aria-live="polite">Đang tải danh sách thực phẩm và món ăn...</div>';
+        el.innerHTML = '<div class="tool-loading" role="status" aria-live="polite">Đang tải danh sách thực phẩm và món ăn...</div>';
         return;
       }
       if (loadError) {
-        el.innerHTML = '<div class="empty-state" role="status" aria-live="polite"><p style="margin:0 0 10px;">Không thể tải dữ liệu thực phẩm. Vui lòng kiểm tra kết nối mạng.</p><button type="button" class="chip" id="gl-retry-btn">Thử tải lại</button></div>';
+        el.innerHTML = '<div class="tool-error" role="status" aria-live="polite"><p class="gl-retry-msg">Không thể tải dữ liệu thực phẩm. Vui lòng kiểm tra kết nối mạng.</p><button type="button" class="tool-btn-ghost" id="gl-retry-btn">Thử tải lại</button></div>';
         document.getElementById("gl-retry-btn")?.addEventListener("click", () => loadData());
         return;
       }
       if (list.length === 0) {
-        el.innerHTML = '<div class="empty-state" role="status" aria-live="polite">Không tìm thấy thực phẩm hoặc món ăn phù hợp.</div>';
+        el.innerHTML = '<div class="tool-empty" role="status" aria-live="polite">Không tìm thấy thực phẩm hoặc món ăn phù hợp.</div>';
         return;
       }
       el.innerHTML = list.slice(0, 80).map((food, idx) => {
@@ -568,8 +986,8 @@ const breadcrumbs = [
         const searchText = [food.name, food.category, food.basis, ...(food.aliases || [])].join(" ");
         return `
           <div class="food-item" data-idx="${idx}" data-search="${escapeHtml(normalize(searchText))}">
-            <div class="food-icon">${food.icon}</div>
             <div class="food-info">
+              <span class="food-group-tag">${escapeHtml(food.groupLabel)}</span>
               <div class="food-name">${escapeHtml(food.name)}</div>
               <div class="food-detail">
                 ${food.availableCarbPer100g == null
@@ -578,10 +996,10 @@ const breadcrumbs = [
                 <span class="food-meta">· ${escapeHtml(food.category)} · ${escapeHtml(food.basis || "100g phần ăn được")}</span>
               </div>
               <div class="badge-row">
-                <span class="badge ${escapeHtml(gi.matchQuality || "no_gi")}">${escapeHtml(matchQualityLabel(gi.matchQuality || "no_gi"))}</span>
-                <span class="badge">${gi.gi == null ? "Chưa có GI" : `GI ${formatNumber(gi.gi)} · ${categoryLabel(gi.giCategory)}`}</span>
+                <span class="gl-badge ${escapeHtml(gi.matchQuality || "no_gi")}">${escapeHtml(matchQualityLabel(gi.matchQuality || "no_gi"))}</span>
+                <span class="gl-badge">${gi.gi == null ? "Chưa có GI" : `GI ${formatNumber(gi.gi)} · ${categoryLabel(gi.giCategory)}`}</span>
                 ${gi.gi != null && gi.sourceUrl
-                  ? `<a class="badge gi-source-link" href="${escapeHtml(gi.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Nguồn GI cho ${escapeHtml(food.name)}" title="${escapeHtml(gi.sourceLabel || "Nguồn dữ liệu GI")}">Nguồn GI</a>`
+                  ? `<a class="gl-badge gi-source-link" href="${escapeHtml(gi.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Nguồn GI cho ${escapeHtml(food.name)}" title="${escapeHtml(gi.sourceLabel || "Nguồn dữ liệu GI")}">Nguồn GI</a>`
                   : ""}
               </div>
             </div>
@@ -598,13 +1016,13 @@ const breadcrumbs = [
       el.querySelectorAll(".food-item").forEach((item) => {
         const idx = Number(item.getAttribute("data-idx"));
         const food = filteredFoods[idx];
-        const input = item.querySelector(".gram-input");
+        const input = item.querySelector<HTMLInputElement>(".gram-input");
         const glEl = item.querySelector(".food-gl");
         const addBtn = item.querySelector(".food-add");
         input?.addEventListener("input", () => {
           const grams = Number(input.value);
           const estimate = estimateFoodGL(food, grams);
-          glEl.textContent = estimate?.gl == null ? "Kiểm tra dữ liệu" : `~GL ${formatNumber(estimate.gl)}`;
+          if (glEl) glEl.textContent = estimate?.gl == null ? "Kiểm tra dữ liệu" : `~GL ${formatNumber(estimate.gl)}`;
         });
         addBtn?.addEventListener("click", () => {
           const grams = Number(input?.value);
@@ -619,7 +1037,7 @@ const breadcrumbs = [
             glycemicIndex: food.glycemicIndex,
             sourceConfidence: food.sourceConfidence,
             dataQuality: food.dataQuality,
-            icon: food.icon,
+            groupLabel: food.groupLabel,
           });
           renderTotal();
         });
@@ -641,12 +1059,17 @@ const breadcrumbs = [
       if (!el || !itemsEl || !glEl || !carbEl || !fillEl || !noteEl || !warningEl) return;
 
       if (selected.length === 0) {
+        el.classList.add("tool-hidden");
         el.style.display = "none";
         if (emptyEl) emptyEl.style.display = "flex";
-        if (mobileBar) mobileBar.style.display = "none";
+        if (mobileBar) {
+          mobileBar.classList.add("tool-hidden");
+          mobileBar.style.display = "none";
+        }
         return;
       }
-      el.style.display = "block";
+      el.classList.remove("tool-hidden");
+      el.style.display = "grid";
       if (emptyEl) emptyEl.style.display = "none";
 
       const result = calculateGlycemicLoadMeal(selected);
@@ -667,7 +1090,10 @@ const breadcrumbs = [
           mobileTotalGl.textContent = hasAnyCarb ? `Carb ${formatNumber(carbResult.totalCarbGrams)} g` : "Carb —";
         }
         if (mobileItemCount) mobileItemCount.textContent = `${selected.length} món`;
-        if (mobileBar) mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+        if (mobileBar) {
+          mobileBar.classList.toggle("tool-hidden", window.innerWidth > 720);
+          mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+        }
 
         itemsEl.innerHTML = carbResult.items.map((carbItem, index) => {
           const row = selected[index];
@@ -679,7 +1105,7 @@ const breadcrumbs = [
             <div class="total-item">
               <button class="ti-del" type="button" data-id="${row.rowId}" aria-label="Xóa ${escapeHtml(carbItem.name)}">×</button>
               <span class="ti-name">
-                ${escapeHtml(row.icon || "")} ${escapeHtml(carbItem.name)}
+                ${escapeHtml(carbItem.name)}
                 <span class="ti-sub">${formatNumber(carbItem.grams)} g · tổng carb ${carbItem.carbGrams == null ? "—" : `${formatNumber(carbItem.carbGrams)} g`}${glItem?.gi != null ? ` · GI ${formatNumber(glItem.gi)}` : ""}${sourceLink ? ` · ${sourceLink}` : ""}</span>
               </span>
               <span class="ti-share">${carbItem.contributionPercent == null ? "" : `${formatNumber(carbItem.contributionPercent)}%`}</span>
@@ -700,7 +1126,10 @@ const breadcrumbs = [
         }
         if (mobileTotalGl) mobileTotalGl.textContent = result.totalGL == null ? "GL —" : `GL ${formatNumber(result.totalGL)}`;
         if (mobileItemCount) mobileItemCount.textContent = `${selected.length} món`;
-        if (mobileBar) mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+        if (mobileBar) {
+          mobileBar.classList.toggle("tool-hidden", window.innerWidth > 720);
+          mobileBar.style.display = window.innerWidth <= 720 ? "block" : "none";
+        }
 
         itemsEl.innerHTML = result.items.map((item, index) => {
           const row = selected[index];
@@ -711,7 +1140,7 @@ const breadcrumbs = [
             <div class="total-item">
               <button class="ti-del" type="button" data-id="${row.rowId}" aria-label="Xóa ${escapeHtml(item.name)}">×</button>
               <span class="ti-name">
-                ${escapeHtml(row.icon || "")} ${escapeHtml(item.name)}
+                ${escapeHtml(item.name)}
                 <span class="ti-sub">${formatNumber(item.grams)} g · carb khả dụng ${item.availableCarbGrams == null ? "—" : `${formatNumber(item.availableCarbGrams)} g`} · GI ${item.gi == null ? "-" : formatNumber(item.gi)} · ${escapeHtml(matchQualityLabel(item.matchQuality))} ${sourceLink ? `· ${sourceLink}` : ""} · ${glCategoryText(item.glCategory)}</span>
               </span>
               <span class="ti-share">${item.contributionPercent == null ? "" : `${formatNumber(item.contributionPercent)}%`}</span>
@@ -738,9 +1167,11 @@ const breadcrumbs = [
         }
         const uniqueWarnings = Array.from(new Set(carbResult.warnings)).slice(0, 12);
         if (uniqueWarnings.length) {
-          warningEl.style.display = "block";
+          warningEl.classList.remove("tool-hidden");
+          warningEl.style.display = "grid";
           warningEl.innerHTML = uniqueWarnings.map((warning) => `<div>${escapeHtml(warning)}</div>`).join("");
         } else {
+          warningEl.classList.add("tool-hidden");
           warningEl.style.display = "none";
           warningEl.innerHTML = "";
         }
@@ -761,9 +1192,11 @@ const breadcrumbs = [
 
       const uniqueWarnings = Array.from(new Set(result.warnings)).slice(0, 12);
       if (uniqueWarnings.length) {
-        warningEl.style.display = "block";
+        warningEl.classList.remove("tool-hidden");
+        warningEl.style.display = "grid";
         warningEl.innerHTML = uniqueWarnings.map((warning) => `<div>${escapeHtml(warning)}</div>`).join("");
       } else {
+        warningEl.classList.add("tool-hidden");
         warningEl.style.display = "none";
         warningEl.innerHTML = "";
       }
@@ -801,7 +1234,7 @@ const breadcrumbs = [
       }).join("");
     }
 
-    const search = document.getElementById("food-search");
+    const search = document.getElementById("food-search") as HTMLInputElement | null;
     search?.addEventListener("input", function () {
       currentSearch = this.value;
       applyFilters();
@@ -809,7 +1242,7 @@ const breadcrumbs = [
 
     const chips = document.querySelectorAll(".filter-chips .chip");
     chips.forEach((chip) => {
-      chip.addEventListener("click", function () {
+      chip.addEventListener("click", function (this: Element) {
         if (this.hasAttribute("data-gi")) {
           currentGiFilter = currentGiFilter === "mapped" ? "all" : "mapped";
           this.classList.toggle("active", currentGiFilter === "mapped");
@@ -834,7 +1267,6 @@ const breadcrumbs = [
     });
     window.addEventListener("resize", renderTotal);
 
-    // Tab switching (?tab=gl | ?tab=carb)
     const glGuide = document.getElementById("gl-guide");
     const carbGuide = document.getElementById("carb-guide");
     const modeTabs = Array.from(document.querySelectorAll(".gl-mode-tab"));
@@ -846,8 +1278,14 @@ const breadcrumbs = [
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-selected", active ? "true" : "false");
       });
-      if (glGuide) glGuide.style.display = target === "gl" ? "" : "none";
-      if (carbGuide) carbGuide.style.display = target === "carb" ? "" : "none";
+      if (glGuide) {
+        glGuide.classList.toggle("tool-hidden", target !== "gl");
+        glGuide.style.display = target === "gl" ? "" : "none";
+      }
+      if (carbGuide) {
+        carbGuide.classList.toggle("tool-hidden", target !== "carb");
+        carbGuide.style.display = target === "carb" ? "" : "none";
+      }
       if (syncUrl) {
         const url = new URL(window.location.href);
         if (target === "gl") url.searchParams.delete("tab");
@@ -887,7 +1325,7 @@ const breadcrumbs = [
             glycemicIndex: match.glycemicIndex,
             sourceConfidence: match.sourceConfidence,
             dataQuality: match.dataQuality,
-            icon: match.icon,
+            groupLabel: match.groupLabel,
           });
         }
       });
@@ -908,7 +1346,7 @@ const breadcrumbs = [
         const quickSlugs = ["com-trang", "com-gao-lut", "bun-tuoi", "banh-pho-chin", "banh-mi", "khoai-lang", "bap-nep-luoc", "chuoi", "tao", "cam"];
         quickRefs = quickSlugs
           .map((slug) => foods.find((item) => item.slug === slug || item.id === slug))
-          .filter(Boolean);
+          .filter((item): item is GlItem => Boolean(item));
         isLoading = false;
         applyUrlPrefill();
         renderQuickRefs();
