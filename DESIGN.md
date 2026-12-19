@@ -92,18 +92,68 @@ Mọi nút điều chỉnh cỡ chữ ở header (`.top-bar`) hoặc thanh công
 
 ---
 
-## 5. Hệ thống biểu tượng (`src/components/ui/Icon.astro`)
+## 5. Hệ thống biểu tượng (`src/components/ui/Icon.astro`) & Kỷ luật không emoji
 
 - Dùng duy nhất bộ biểu tượng SVG nét mảnh (`stroke-width="1.8"`, `viewBox="0 0 24 24"`) tại `src/components/ui/Icon.astro` với danh sách tên có kiểm tra kiểu tại `src/components/ui/icon-names.ts`.
-- **Không dùng emoji trang trí** trên tiêu đề y khoa, cảnh báo an toàn, nút hành động hoặc thanh điều hướng.
-- Mọi nút chỉ có biểu tượng hoặc nhãn viết tắt (`A-`, `A`, `A+`, `Aa`, nút sáng/tối) bắt buộc có `aria-label` rõ ràng bằng tiếng Việt phổ thông; SVG bên trong đặt `aria-hidden="true"`.
+- **Quy tắc tuyệt đối không dùng emoji trang trí (Zero-Decorative-Emoji):** không đặt emoji Unicode (`🩸`, `⚠️`, `✅`, `🟡`, `🔴`, `🍜`, `🔥`, v.v.) trên tiêu đề y khoa, thẻ lọc, nhóm Hỏi đáp, cảnh báo lâm sàng (`HealthAlert.astro`, `VNHealthScore.astro`), nút hành động, trạng thái trống, thẻ công cụ hoặc thanh điều hướng. Với chuỗi render động phía client không gọi trực tiếp `<Icon>`, dùng nhãn chữ tiếng Việt rõ ràng hoặc SVG nội tuyến cùng nét `stroke-width="1.8"` (`aria-hidden="true"`).
+- Mọi nút chỉ có biểu tượng hoặc nhãn viết tắt (`A`, `A+`, `A++`, `Aa`, nút sáng/tối) bắt buộc có `aria-label` rõ ràng bằng tiếng Việt phổ thông; SVG bên trong đặt `aria-hidden="true"`.
 
 ---
 
-## 6. Cổng kiểm duyệt Responsive, Chuyển động & Truy cập (WCAG)
+## 6. Mẫu giao diện lâm sàng Wave 6
+
+### 6.1. Đèn giao thông lâm sàng truy cập (Màu + `<Icon>` + Nhãn tiếng Việt)
+
+Không bao giờ truyền đạt ngưỡng dinh dưỡng hoặc cảnh báo bệnh lý chỉ bằng màu sắc (người mù màu hoặc in đen trắng vẫn phải hiểu ngay). Mọi thẻ trạng thái trên trang chi tiết thực phẩm/món ăn (`Natri`, `Kali`, `Phốt-pho`, `GI`, `Purin`), `HealthAlert.astro`, `VNHealthScore.astro` và thẻ kết quả công cụ bắt buộc kết hợp đủ 3 tín hiệu: **Token màu + `<Icon>` + Nhãn tiếng Việt**:
+
+| Mức độ lâm sàng | Token nền / viền / chữ | `<Icon>` khuyến nghị | Nhãn tiếng Việt chuẩn |
+| :--- | :--- | :--- | :--- |
+| An toàn / Đạt / Thấp | `--surface-info` / `--border-info` / `--text-info` | `check-circle` hoặc `info` | `Thấp` · `Đạt` · `Phù hợp` |
+| Thận trọng / Trung bình | `--warm-bg` / `--warm-border` / `--warm-text` (`--warm-accent`) | `alert-triangle` | `Trung bình` · `Vừa` · `Thận trọng` |
+| Cao / Rất cao / Cảnh báo đỏ | `--surface-danger` / `--border-danger` / `--text-danger` | `x-circle` hoặc `alert-triangle` | `Cao` · `Rất cao` · `Cảnh báo` |
+| Thiếu dữ liệu đo thực tế | `--bg-soft` / `--line` / `--ink-secondary` | `info` | `Chưa có dữ liệu` |
+
+> **Nguyên tắc an toàn dữ liệu:** Không suy diễn giá trị chưa đo (ví dụ: cảnh báo Purin cho bệnh Gout chỉ phát khi `purineMg != null`, tuyệt đối không suy đoán từ lượng đạm).
+
+### 6.2. Khối nhấn `Callout.astro` đồng bộ token (0 mã màu hex cứng)
+
+4 biến thể của [`src/components/ui/Callout.astro`](./src/components/ui/Callout.astro) ánh xạ hoàn toàn sang `src/styles/tokens.css`, tự thích ứng Light (`#f6f8f5`) và Dark (`#0e1614`):
+
+- `variant="info"`: `--brand-subtle` / `--brand-light2` / viền trái `--brand` — ghi chú hướng dẫn, phạm vi dữ liệu.
+- `variant="tip"`: `--surface-info` / `--border-info` / viền trái `--brand-strong` — tóm tắt TL;DR, khuyến nghị tích cực.
+- `variant="warning"`: `--warm-bg` / `--warm-border` / viền trái `--warm-accent` — lưu ý cá thể hóa, ngưỡng theo dõi.
+- `variant="danger"`: `--surface-danger` / `--border-danger` / viền trái `--text-danger` — dấu hiệu nguy hiểm cần gặp bác sĩ ngay.
+
+### 6.3. Quy ước chuyển khẩu phần Việt Nam 1 chạm (1-Tap Serving Toggle)
+
+Trên trang chi tiết thực phẩm (`src/pages/thuc-pham/[slug].astro`), khi thực phẩm có khẩu phần dân gian thực tế (`hasPracticalServing`, ví dụ `1 chén vừa (~150 g)`), đặt bộ chuyển 1 chạm ngay đầu bảng tóm tắt dinh dưỡng giữa **Khẩu phần thực tế** và **Theo 100 g**:
+
+- Nút chuyển có `min-height: 44px`, đồng bộ `aria-pressed="true" | "false"`, không gây nhảy bố cục.
+- Chạm 1 lần cập nhật tức thì chỉ số năng lượng, thanh tỷ lệ Đạm/Carb/Béo, chất xơ và các vi chất lâm sàng (`Natri`, `Kali`, `Phốt-pho`, `Purin`) với `tabular-nums`.
+- Hoạt động độc lập, không phá vỡ `PortionCalculator` tùy chỉnh gram/khẩu phần bên dưới.
+
+### 6.4. Hệ thống công cụ lâm sàng (`src/styles/tools.css`) & Thẻ kết quả 3 tầng
+
+Các trang công cụ trong `src/pages/cong-cu/` dùng chung [`src/styles/tools.css`](./src/styles/tools.css) để đồng nhất trải nghiệm thân thiện với người bệnh trung niên và cao tuổi:
+
+- **Ô nhập & nút điều khiển:** chiều cao tối thiểu `48px` (`min-height: 48px`), viền `var(--card-border)`, hậu tố đơn vị rõ ràng (`kg`, `cm`, `g`, `ml`), nhãn chữ `>= 0.9375rem` (`15px`), trạng thái `:focus-visible` nổi `3px` màu `--focus-ring`, có trạng thái trống/lỗi/đang tải điềm tĩnh.
+- **Mẫu Thẻ kết quả lâm sàng 3 tầng (3-Tier Clinical Result Card):**
+  1. **`.tool-result-hero` (Con số chính):** số liệu lớn dùng `tabular-nums` đi kèm huy hiệu trạng thái theo quy ước đèn giao thông (màu + `<Icon>` + nhãn tiếng Việt).
+  2. **`.tool-result-meaning` (Ý nghĩa bằng tiếng Việt phổ thông):** giải thích ngắn gọn con số đó có nghĩa gì với người bệnh/người nhà, giải nghĩa từ viết tắt ở lần xuất hiện đầu tiên (BMI, GI, GL, BMR, TDEE, CKD).
+  3. **`.tool-result-actions` (Bước tiếp theo an toàn & Miễn trừ):** nút hành động tiếp theo (`>= 44px`) kết hợp dòng miễn trừ y khoa điềm tĩnh (công cụ mang tính tham khảo giáo dục, không thay thế chẩn đoán hay chỉ định điều trị của bác sĩ).
+
+### 6.5. Chế độ in A4 phát cho người bệnh (`@media print`)
+
+Bài viết kiến thức (`ArticleLayout.astro`) và các khối tóm tắt lâm sàng hỗ trợ in giấy A4 dán tủ lạnh hoặc mang theo tái khám: ẩn toàn bộ thanh điều hướng, thanh công cụ, nút chia sẻ và footer tương tác; chuyển nền về trắng tinh, chữ đen rõ ràng, không cắt đôi khối cảnh báo (`break-inside: avoid`), và hiển thị chân trang nguồn trích dẫn.
+
+---
+
+## 7. Cổng kiểm duyệt Responsive, Chuyển động & Truy cập (WCAG)
 
 1. **Khung hình kiểm tra bắt buộc:** `360px`, `390px`, `768px`, `1024px`, và `1280px+` ở cả chế độ Sáng, Tối và cỡ chữ `xl` (`130%`).
-2. **Không tràn ngang (`0px` horizontal overflow):** kiểm tra trên mọi khung hình, đặc biệt bảng dinh dưỡng và thanh header di động (`360px`).
-3. **Vùng chạm tối thiểu `44×44px`:** mọi nút điều khiển tương tác (`#hamburger-btn`, `.font-scale-btn`, `.font-scale-cycle`, `#theme-toggle`, mục `.mobile-bottom-bar`, liên kết trong menu thả xuống).
-4. **Tập trung bàn phím rõ ràng:** `:focus-visible` hiển thị viền nổi `3px` màu `--focus-ring`, thứ tự Tab tự nhiên, hỗ trợ `Escape` để đóng menu/dropdown và liên kết `.skip-link` bỏ qua đến `#main-content`.
-5. **Tôn trọng giảm chuyển động:** quy tắc `@media (prefers-reduced-motion: reduce)` trong `src/styles/tokens.css` tắt cuộn mượt và rút gọn thời lượng animation/transition về `0.01ms`.
+2. **Không tràn ngang (`0px` horizontal overflow):** kiểm tra trên mọi khung hình, đặc biệt bảng dinh dưỡng (`.table-scroll`), lưới thẻ (`minmax(min(..., 100%), 1fr)`), nhãn `.ui-badge` cho phép xuống dòng trên màn hình hẹp và thanh header di động (`360px`).
+3. **Cỡ chữ tối thiểu cho người lớn tuổi:** mọi chữ chú thích/nhãn phụ đạt tối thiểu `0.8125rem` (`13px`), nội dung đọc và mô tả thẻ đạt `>= 0.9rem–1rem` và phóng to đồng bộ theo `var(--font-scale, 1)`.
+4. **Vùng chạm tối thiểu `44×44px`:** mọi nút điều khiển tương tác (`#hamburger-btn`, `.font-scale-btn`, `.font-scale-cycle`, `#theme-toggle`, mục `.mobile-bottom-bar`, tab lọc, chip gợi ý, nút `<summary>`, liên kết danh sách).
+5. **Tập trung bàn phím rõ ràng:** `:focus-visible` hiển thị viền nổi `3px` màu `--focus-ring`, thứ tự Tab tự nhiên, hỗ trợ `Escape` để đóng menu/dropdown và liên kết `.skip-link` bỏ qua đến `#main-content`.
+6. **Tôn trọng giảm chuyển động:** quy tắc `@media (prefers-reduced-motion: reduce)` trong `src/styles/tokens.css` tắt cuộn mượt và rút gọn thời lượng animation/transition về `0.01ms`.
+7. **Kỹ năng kiểm duyệt nội bộ cố định:** mọi thay đổi giao diện mới trong kho mã phải tuân thủ [`giao-dien-y-khoa`](./.agents/skills/giao-dien-y-khoa/SKILL.md).
