@@ -311,6 +311,20 @@ const rawRenderedContent = marked.parse(normalized, { async: false, gfm: true, b
 
 const articleToc: { id: string; text: string }[] = [];
 const leadingEmojiRe = /^(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
+const decodeHtmlEntities = (value: string) =>
+  value
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+const escapeHtmlAttr = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 const slugifyHeading = (text: string) =>
   text
     .toLowerCase()
@@ -323,12 +337,12 @@ const slugifyHeading = (text: string) =>
     .slice(0, 72);
 const renderedContent = rawRenderedContent.replace(/<h2>(.*?)<\/h2>/g, (_match, inner) => {
   const cleanedInner = String(inner).replace(leadingEmojiRe, "").trimStart();
-  const text = cleanedInner.replace(/<[^>]+>/g, "").trim();
+  const text = decodeHtmlEntities(cleanedInner.replace(/<[^>]+>/g, "")).trim();
   const baseId = slugifyHeading(text) || `muc-${articleToc.length + 1}`;
   const duplicateCount = articleToc.filter((item) => item.id === baseId || item.id.startsWith(`${baseId}-`)).length;
   const id = duplicateCount ? `${baseId}-${duplicateCount + 1}` : baseId;
   articleToc.push({ id, text });
-  return `<h2 id="${id}">${cleanedInner}<a class="heading-anchor" href="#${id}" aria-label="Liên kết đến mục ${text}">#</a></h2>`;
+  return `<h2 id="${id}">${cleanedInner}<a class="heading-anchor" href="#${id}" aria-label="Liên kết đến mục ${escapeHtmlAttr(text)}">#</a></h2>`;
 });
 
 const jsonLd = {
