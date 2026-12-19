@@ -49,21 +49,20 @@ const dropdownId = `ac-suggestions-${variant}`;
     <div class="ac-dropdown" id={dropdownId} role="listbox" aria-label="Gợi ý tìm kiếm" style="display: none;"></div>
   </div>
   {variant === "hero" && (
-    <div class="ac-suggestions">
+    <div class="ac-suggestions" aria-label="Gợi ý tìm kiếm nhanh">
       <span class="ac-suggestion-label">Gợi ý nhanh:</span>
-      <button type="button" class="ac-chip" data-q="bmi">BMI</button>
       <button type="button" class="ac-chip" data-q="đái tháo đường">Đái tháo đường</button>
-      <button type="button" class="ac-chip" data-q="đạm">Nhu cầu đạm</button>
+      <button type="button" class="ac-chip" data-q="tăng huyết áp">Tăng huyết áp</button>
       <button type="button" class="ac-chip" data-q="phở bò">Phở bò</button>
-      <button type="button" class="ac-chip" data-q="trứng">Trứng</button>
-      <button type="button" class="ac-chip" data-q="bún">Bún</button>
+      <button type="button" class="ac-chip" data-q="cơm trắng">Cơm trắng</button>
+      <button type="button" class="ac-chip" data-q="bmi">BMI</button>
     </div>
   )}
 </autocomplete-search>
 
 <style>
-  autocomplete-search { display: block; }
-  .ac-search-wrapper { position: relative; z-index: 50; }
+  autocomplete-search { display: block; min-width: 0; }
+  .ac-search-wrapper { position: relative; z-index: 50; min-width: 0; }
   .ac-backdrop {
     position: fixed; inset: 0;
     background: rgba(15, 23, 42, 0.36);
@@ -72,43 +71,56 @@ const dropdownId = `ac-suggestions-${variant}`;
   .ac-search-row {
     display: flex; align-items: center;
     width: 100%; min-width: 0;
-    border: 1px solid var(--card-border);
-    border-radius: 24px;
+    border: 1.5px solid var(--card-border, var(--line));
+    border-radius: 999px;
     background: var(--card);
-    box-shadow: var(--shadow-sm);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    padding: 4px 8px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    padding: 4px 6px 4px 8px;
+  }
+  .ac-search-row:hover {
+    border-color: color-mix(in srgb, var(--brand) 42%, var(--card-border, var(--line)));
   }
   .ac-search-row:focus-within {
     background: var(--card);
     border-color: var(--brand);
-    box-shadow: 0 0 0 4px var(--brand-light);
+    box-shadow: 0 0 0 4px var(--brand-light), var(--shadow-sm);
   }
   .ac-search-icon {
-    display: inline-flex; align-items: center;
-    padding: 0 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 10px 0 12px;
     color: var(--ink-tertiary);
     flex-shrink: 0;
+    transition: color 0.18s ease;
+  }
+  .ac-search-row:focus-within .ac-search-icon {
+    color: var(--brand-dark);
+  }
+  :global([data-theme="dark"]) .ac-search-row:focus-within .ac-search-icon {
+    color: var(--brand);
   }
   .ac-input {
     flex: 1;
     width: 100%; min-width: 0;
     border: none;
     min-height: 48px;
-    padding: 0 8px;
+    padding: 0 8px 0 4px;
     font-size: 1rem;
     background: transparent;
     color: var(--ink);
   }
-  .ac-input:focus { outline: none; box-shadow: none; }
-  .ac-input:focus-visible { outline: 3px solid var(--focus-ring, #059669); outline-offset: 2px; }
-  .ac-actions { display: flex; align-items: center; gap: 6px; padding-right: 6px; flex-shrink: 0; }
+  .ac-input::placeholder {
+    color: var(--ink-tertiary);
+  }
+  .ac-input:focus,
+  .ac-input:focus-visible { outline: none; box-shadow: none; }
+  .ac-actions { display: flex; align-items: center; gap: 6px; padding-right: 4px; flex-shrink: 0; }
   .ac-hotkey {
     background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    border: 1px solid var(--card-border, var(--line));
+    border-radius: 8px;
     padding: 4px 8px;
-    font-size: 0.8125rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--ink-secondary);
     pointer-events: none;
@@ -116,26 +128,32 @@ const dropdownId = `ac-suggestions-${variant}`;
   }
   .ac-clear {
     background: var(--bg-soft);
-    border: none;
+    border: 1px solid transparent;
     border-radius: 50%;
-    width: 36px; height: 36px;
+    width: 44px; height: 44px;
+    min-width: 44px; min-height: 44px;
     display: flex; align-items: center; justify-content: center;
-    color: var(--ink-tertiary);
+    color: var(--ink-secondary);
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
-  .ac-clear:hover { background: var(--line-light); color: var(--ink); }
+  .ac-clear:hover {
+    background: var(--bg-elevated, var(--line-light));
+    border-color: var(--card-border, var(--line));
+    color: var(--ink);
+  }
   .ac-submit {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 44px; min-width: 44px; min-height: 44px;
+    width: 44px; height: 44px;
+    min-width: 44px; min-height: 44px;
     background: var(--brand);
     color: var(--on-brand);
     border: none;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background-color 0.18s ease;
   }
-  .ac-submit:hover { background: var(--brand-dark); }
+  .ac-submit:hover { background: var(--brand-hover, var(--brand-dark)); }
   .ac-submit:focus-visible, .ac-clear:focus-visible, .ac-chip:focus-visible {
     outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
     outline-offset: 2px;
@@ -148,17 +166,23 @@ const dropdownId = `ac-suggestions-${variant}`;
     min-width: 180px;
   }
   autocomplete-search[data-variant="nav"] .ac-search-row {
-    border-radius: 12px;
+    border-width: 1px;
+    border-radius: 999px;
     padding: 2px 6px;
     background: var(--bg-soft);
     box-shadow: none;
   }
+  autocomplete-search[data-variant="nav"] .ac-search-row:hover {
+    background: var(--card);
+    border-color: color-mix(in srgb, var(--brand) 38%, var(--card-border, var(--line)));
+  }
   autocomplete-search[data-variant="nav"] .ac-search-row:focus-within {
     background: var(--card);
+    border-color: var(--brand);
     box-shadow: 0 0 0 3px var(--brand-light);
   }
   autocomplete-search[data-variant="nav"] .ac-search-icon {
-    padding: 0 8px;
+    padding: 0 6px 0 8px;
   }
   autocomplete-search[data-variant="nav"] .ac-input {
     min-height: 38px;
@@ -168,10 +192,13 @@ const dropdownId = `ac-suggestions-${variant}`;
   autocomplete-search[data-variant="nav"] .ac-hotkey {
     font-size: 0.7rem;
     padding: 2px 6px;
+    border-radius: 6px;
   }
   autocomplete-search[data-variant="nav"] .ac-clear {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
   }
   autocomplete-search[data-variant="nav"] .ac-dropdown {
     min-width: min(360px, 90vw);
@@ -179,12 +206,15 @@ const dropdownId = `ac-suggestions-${variant}`;
     left: 0;
   }
 
-  mark {
+  .ac-dropdown :global(mark) {
     background: var(--brand-light);
     color: var(--brand-dark);
     border-radius: 3px;
     padding: 0 2px;
     font-weight: 700;
+  }
+  :global([data-theme="dark"]) .ac-dropdown :global(mark) {
+    color: var(--brand);
   }
   .ac-dropdown {
     position: absolute;
@@ -192,7 +222,7 @@ const dropdownId = `ac-suggestions-${variant}`;
     left: 0;
     right: 0;
     background: var(--card);
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--card-border, var(--line));
     border-radius: 16px;
     box-shadow: var(--shadow-lg);
     z-index: 60;
@@ -200,27 +230,29 @@ const dropdownId = `ac-suggestions-${variant}`;
     max-height: 420px;
     overflow-y: auto;
   }
-  .ac-item {
+  .ac-dropdown :global(.ac-item) {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     padding: 12px 16px;
     min-height: 44px;
-    transition: background 0.15s;
-    border-bottom: 1px solid var(--line-light);
+    transition: background-color 0.15s ease;
+    border-bottom: 1px solid var(--line-light, var(--line));
     color: var(--ink);
-  }
-  .ac-item:last-child { border-bottom: none; }
-  .ac-item:hover, .ac-item.is-active {
-    background: var(--line-light);
     text-decoration: none;
   }
-  .ac-item.is-active {
-    outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  .ac-dropdown :global(.ac-item:last-child) { border-bottom: none; }
+  .ac-dropdown :global(.ac-item:hover),
+  .ac-dropdown :global(.ac-item.is-active) {
+    background: var(--bg-soft);
+    text-decoration: none;
+  }
+  .ac-dropdown :global(.ac-item.is-active) {
+    outline: 2px solid color-mix(in srgb, var(--brand) 38%, transparent);
     outline-offset: -2px;
   }
-  .ac-item-name {
+  .ac-dropdown :global(.ac-item-name) {
     font-weight: 600;
     font-size: 0.92rem;
     display: flex;
@@ -228,62 +260,96 @@ const dropdownId = `ac-suggestions-${variant}`;
     gap: 6px;
     min-width: 0;
   }
-  .ac-item-meta { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-  .ac-item-type {
+  .ac-dropdown :global(.ac-item-meta) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .ac-dropdown :global(.ac-item-type) {
     font-size: 0.8125rem;
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 999px;
     background: var(--brand-light);
-    color: var(--brand);
+    color: var(--brand-dark);
     font-weight: 600;
     white-space: nowrap;
   }
-  .ac-item-kcal {
+  :global([data-theme="dark"]) .ac-dropdown :global(.ac-item-type) {
+    color: var(--brand);
+  }
+  .ac-dropdown :global(.ac-item-kcal) {
     font-size: 0.8125rem;
     color: var(--ink-tertiary);
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
-  .ac-item-type.bai-viet {
-    background: color-mix(in srgb, #3b82f6 14%, var(--card));
+  .ac-dropdown :global(.ac-item-type.bai-viet) {
+    background: color-mix(in srgb, var(--accent, #0ea5e9) 14%, var(--card));
     color: color-mix(in srgb, #1d4ed8 80%, var(--ink));
   }
-  .ac-item-type.cong-cu {
+  .ac-dropdown :global(.ac-item-type.cong-cu) {
     background: color-mix(in srgb, #ec4899 13%, var(--card));
     color: color-mix(in srgb, #be185d 78%, var(--ink));
   }
-  .ac-item-type.theo-benh {
-    background: color-mix(in srgb, #f59e0b 14%, var(--card));
-    color: color-mix(in srgb, #b45309 85%, var(--ink));
+  .ac-dropdown :global(.ac-item-type.theo-benh) {
+    background: var(--warm-bg, color-mix(in srgb, #f59e0b 14%, var(--card)));
+    color: var(--warm-text, var(--warm-accent, #b45309));
   }
   .ac-suggestions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
     margin-top: 12px;
     align-items: center;
   }
   .ac-suggestion-label {
     font-size: 0.82rem;
     color: var(--ink-tertiary);
-    font-weight: 500;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-right: 2px;
   }
   .ac-chip {
-    padding: 8px 14px;
-    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    min-height: 44px;
+    min-width: 44px;
     border-radius: 999px;
-    border: 1px solid var(--card-border);
-    background: var(--bg-elevated);
+    border: 1px solid var(--card-border, var(--line));
+    background: var(--card);
     color: var(--ink-secondary);
     font-size: 0.82rem;
+    line-height: 1.2;
     cursor: pointer;
-    transition: all 0.15s;
-    font-weight: 500;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .ac-chip:hover {
     border-color: var(--brand);
-    color: var(--brand);
+    color: var(--brand-dark);
     background: var(--brand-light);
+  }
+  .ac-chip:active {
+    background: var(--brand-light2, var(--brand-light));
+  }
+  :global([data-theme="dark"]) .ac-chip:hover {
+    color: var(--brand);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-search-row,
+    .ac-search-icon,
+    .ac-clear,
+    .ac-submit,
+    .ac-dropdown :global(.ac-item),
+    .ac-chip {
+      transition: none;
+    }
   }
   @media (max-width: 768px) {
     input.ac-input,
@@ -293,6 +359,12 @@ const dropdownId = `ac-suggestions-${variant}`;
     autocomplete-search[data-variant="nav"] {
       max-width: none;
       min-width: 0;
+    }
+    autocomplete-search[data-variant="nav"] .ac-clear {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
     }
     autocomplete-search[data-variant="nav"] .ac-hotkey { display: none; }
     autocomplete-search[data-variant="nav"] .ac-dropdown {
@@ -305,5 +377,10 @@ const dropdownId = `ac-suggestions-${variant}`;
     .ac-search-icon { padding-inline: 8px; }
     .ac-input { padding-inline: 6px; }
     .ac-hotkey { display: none; }
+    .ac-chip {
+      white-space: normal;
+      text-align: center;
+      padding: 6px 12px;
+    }
   }
 </style>
