@@ -1,6 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
@@ -25,75 +28,94 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   canonical="/cong-cu/lap-thuc-don-tuan"
   suppressBreadcrumbSchema={true}
 >
-  <PageHeader
-    variant="tool"
-    eyebrow="Thực đơn & đi chợ"
-    title="Lập thực đơn tuần & gợi ý 1 ngày"
-    description="Gợi ý khung thực đơn 7 ngày hoặc 1 ngày ở mức tham khảo từ món Việt quen thuộc, không thay thế tư vấn chuyên môn."
-    breadcrumbs={breadcrumbs}
-    emitBreadcrumbSchema={true}
-  />
+  <div class="tool-page tool-page--wide">
+    <PageHeader
+      variant="tool"
+      eyebrow="Thực đơn & đi chợ"
+      title="Lập thực đơn tuần & gợi ý 1 ngày"
+      description="Gợi ý khung thực đơn 7 ngày hoặc 1 ngày ở mức tham khảo từ món Việt quen thuộc, không thay thế tư vấn chuyên môn."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
 
-  <div class="plan-mode-tabs" role="tablist" aria-label="Chế độ lập thực đơn">
-    <button type="button" role="tab" class="plan-mode-tab active" id="mode-week-btn" data-mode="week" aria-selected="true">Thực đơn 7 ngày</button>
-    <button type="button" role="tab" class="plan-mode-tab" id="mode-day-btn" data-mode="day" aria-selected="false">Gợi ý 1 ngày</button>
+    <div class="tool-tabs plan-mode-tabs" role="tablist" aria-label="Chế độ lập thực đơn">
+      <button type="button" role="tab" class="tool-tab plan-mode-tab active" id="mode-week-btn" data-mode="week" aria-selected="true">
+        <Icon name="calendar" size={18} />
+        <span>Thực đơn 7 ngày</span>
+      </button>
+      <button type="button" role="tab" class="tool-tab plan-mode-tab" id="mode-day-btn" data-mode="day" aria-selected="false">
+        <Icon name="utensils" size={18} />
+        <span>Gợi ý 1 ngày</span>
+      </button>
+    </div>
+
+    <Callout variant="warning" title="Lưu ý tham khảo">
+      Khung thực đơn và các con số trong trang này chỉ là ước tính tham khảo. Nếu bạn có bệnh nền, dùng thuốc, mang thai, đang nuôi con bú, là trẻ em, người cao tuổi hoặc cần chế độ ăn theo dõi riêng, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi áp dụng.
+    </Callout>
+
+    <section class="tool-card tool-card--interactive config-section tool-mt-md">
+      <div class="tool-grid-2 config-grid">
+        <div class="tool-field conf-item">
+          <label class="tool-label" for="calTarget">Mức năng lượng tham khảo mỗi ngày</label>
+          <select id="calTarget" class="tool-select">
+            <option value="1500">1500 kcal — Mốc tham khảo nhẹ</option>
+            <option value="1800">1800 kcal — Mốc tham khảo vừa</option>
+            <option value="2000" selected>2000 kcal — Mốc tham khảo phổ biến</option>
+            <option value="2300">2300 kcal — Mốc tham khảo cao hơn</option>
+            <option value="2600">2600 kcal — Mốc tham khảo cho ngày hoạt động nhiều</option>
+            <option value="3000">3000 kcal — Mốc tham khảo rất cao</option>
+          </select>
+        </div>
+        <div class="tool-field conf-item">
+          <label class="tool-label" for="diseaseFilter">Trường hợp cần hỏi chuyên môn</label>
+          <select id="diseaseFilter" class="tool-select">
+            <option value="">Không có</option>
+            {ALL_SAFETY_KEYS.map((k) => <option value={k}>{SAFETY_GROUPS[k]}</option>)}
+          </select>
+        </div>
+        <div class="tool-field conf-item">
+          <label class="tool-label" for="breakfastMode">Bữa sáng</label>
+          <select id="breakfastMode" class="tool-select">
+            <option value="auto">Tự động</option>
+            <option value="none">Không ăn sáng</option>
+            <option value="light">Nhẹ (cháo/bánh mì)</option>
+            <option value="heavy">Lớn (phở/bún/xôi)</option>
+          </select>
+        </div>
+        <div class="tool-field conf-item">
+          <label class="tool-label" for="dietMode">Ưu tiên tham khảo</label>
+          <select id="dietMode" class="tool-select">
+            <option value="">Không</option>
+            <option value="it-natri">Ít natri</option>
+            <option value="it-mo">Ít chất béo bão hòa</option>
+            <option value="nhieu-xo">Nhiều chất xơ</option>
+            <option value="it-do-ngot">Ít đường</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tool-actions gen-row tool-mt-md">
+        <button type="button" class="tool-btn-primary btn-gen" id="generatePlanBtn">
+          <Icon name="sparkles" size={18} />
+          <span class="gen-btn-label">Tạo thực đơn tuần</span>
+        </button>
+        <button type="button" class="tool-btn-ghost btn-outline tool-hidden" id="exportBtn">
+          <Icon name="copy" size={18} />
+          <span>Xuất văn bản</span>
+        </button>
+        <button type="button" class="tool-btn-secondary btn-outline tool-hidden" id="shoppingBtn">
+          <Icon name="shopping-bag" size={18} />
+          <span>Tạo danh sách đi chợ</span>
+        </button>
+      </div>
+      <div id="planStatus" class="tool-status plan-status" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <div id="loading" class="tool-loading loading-state">Đang tải dữ liệu món ăn...</div>
+    <div id="planContainer" aria-live="polite"></div>
+    <div id="weekSummary" class="tool-result-card week-summary tool-hidden"></div>
+    <div id="healthTip" class="tool-clinical-disclaimer health-tip tool-hidden"></div>
   </div>
-
-  <div class="disclaimer">Khung thực đơn và các con số trong trang này chỉ là ước tính tham khảo. Nếu bạn có bệnh nền, dùng thuốc, mang thai, đang nuôi con bú, là trẻ em, người cao tuổi hoặc cần chế độ ăn cần theo dõi riêng, hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng trước khi áp dụng.</div>
-
-  <section class="card config-section">
-    <div class="config-grid">
-      <div class="conf-item">
-        <label for="calTarget">Mức năng lượng tham khảo mỗi ngày</label>
-        <select id="calTarget">
-          <option value="1500">1500 kcal — Mốc tham khảo nhẹ</option>
-          <option value="1800">1800 kcal — Mốc tham khảo vừa</option>
-          <option value="2000" selected>2000 kcal — Mốc tham khảo phổ biến</option>
-          <option value="2300">2300 kcal — Mốc tham khảo cao hơn</option>
-          <option value="2600">2600 kcal — Mốc tham khảo cho ngày hoạt động nhiều</option>
-          <option value="3000">3000 kcal — Mốc tham khảo rất cao</option>
-        </select>
-      </div>
-      <div class="conf-item">
-        <label for="diseaseFilter">Trường hợp cần hỏi chuyên môn</label>
-        <select id="diseaseFilter">
-          <option value="">Không có</option>
-          {ALL_SAFETY_KEYS.map((k) => <option value={k}>{SAFETY_GROUPS[k]}</option>)}
-        </select>
-      </div>
-      <div class="conf-item">
-        <label for="breakfastMode">Bữa sáng</label>
-        <select id="breakfastMode">
-          <option value="auto">Tự động</option>
-          <option value="none">Không ăn sáng</option>
-          <option value="light">Nhẹ (cháo/bánh mì)</option>
-          <option value="heavy">Lớn (phở/bún/xôi)</option>
-        </select>
-      </div>
-      <div class="conf-item">
-        <label for="dietMode">Ưu tiên tham khảo</label>
-        <select id="dietMode">
-          <option value="">Không</option>
-          <option value="it-natri">Ít natri</option>
-          <option value="it-mo">Ít chất béo bão hòa</option>
-          <option value="nhieu-xo">Nhiều chất xơ</option>
-          <option value="it-do-ngot">Ít đường</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="gen-row">
-      <button type="button" class="btn-gen" id="generatePlanBtn">✨ Tạo thực đơn tuần</button>
-      <button type="button" class="btn-outline" id="exportBtn" style="display:none;">📤 Xuất văn bản</button>
-      <button type="button" class="btn-outline" id="shoppingBtn" style="display:none;">🛒 Tạo danh sách đi chợ</button>
-    </div>
-    <div id="planStatus" class="plan-status" role="status" aria-live="polite" hidden></div>
-  </section>
-
-  <div id="loading" class="loading-state">Đang tải dữ liệu món ăn...</div>
-  <div id="planContainer" aria-live="polite"></div>
-  <div id="weekSummary" class="week-summary" style="display:none;"></div>
-  <div id="healthTip" class="health-tip" style="display:none;"></div>
 </BaseLayout>
 
 <script>
@@ -185,11 +207,11 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
   const MEAL_KEYS: MainMealKey[] = ["sang", "trua", "chieu", "toi"];
   const MEAL_VI: Record<MealSlot, string> = {
-    sang: "🌅 Sáng",
-    trua: "🌞 Trưa",
-    chieu: "🌆 Chiều",
-    toi: "🌙 Tối",
-    phu: "🍿 Phụ",
+    sang: "Bữa sáng",
+    trua: "Bữa trưa",
+    chieu: "Bữa chiều",
+    toi: "Bữa tối",
+    phu: "Bữa phụ",
   };
   const MEAL_PCT: Record<MainMealKey, number> = {
     sang: 0.25,
@@ -324,13 +346,12 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     const container = document.getElementById("planContainer");
     if (!container) return;
     const empty = document.createElement("div");
-    empty.className = "empty";
+    empty.className = "tool-error";
     const msg = document.createElement("p");
     msg.textContent = "Không tải được danh sách món ăn. Vui lòng kiểm tra kết nối và thử lại.";
     const retryBtn = document.createElement("button");
     retryBtn.type = "button";
-    retryBtn.className = "btn-gen";
-    retryBtn.style.marginTop = "12px";
+    retryBtn.className = "tool-btn-primary tool-mt-sm";
     retryBtn.textContent = "Tải lại dữ liệu";
     retryBtn.addEventListener("click", () => {
       void initPlanner();
@@ -386,7 +407,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
       if (pool.length < 7) {
         if (loadingEl) loadingEl.style.display = "none";
-        renderEmptyState("😕 Chưa đủ món cho bộ lọc đang chọn. Hãy thử đổi mốc tham khảo hoặc bỏ bớt ưu tiên lọc.");
+        renderEmptyState("Chưa đủ món cho bộ lọc đang chọn. Hãy thử đổi mốc tham khảo hoặc bỏ bớt ưu tiên lọc.");
         renderWeekSummary(null);
         renderTip(disease, dietMode);
         return;
@@ -541,8 +562,8 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
       const exportBtn = document.getElementById("exportBtn");
       const shoppingBtn = document.getElementById("shoppingBtn");
-      if (exportBtn) exportBtn.style.display = "inline-block";
-      if (shoppingBtn) shoppingBtn.style.display = "inline-block";
+      exportBtn?.classList.remove("tool-hidden");
+      shoppingBtn?.classList.remove("tool-hidden");
       if (loadingEl) loadingEl.style.display = "none";
       showPlanStatus(currentPlanMode === "day" ? "Đã tạo và lưu gợi ý thực đơn." : "Đã tạo và lưu thực đơn tuần.");
     }, 60);
@@ -593,7 +614,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
         const label = document.createElement("span");
         label.className = "meal-lbl";
-        label.textContent = MEAL_VI[m.meal] || "🍿 Phụ";
+        label.textContent = MEAL_VI[m.meal] || "Bữa phụ";
 
         const itemsWrap = document.createElement("div");
         itemsWrap.className = "meal-items";
@@ -619,10 +640,10 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       total.className = "day-total";
       total.textContent =
         "Ước tính tham khảo: " +
-        "Đạm " + day.protein.toFixed(0) + "g · " +
-        "Béo " + day.fat.toFixed(0) + "g · " +
-        "Carb " + day.carb.toFixed(0) + "g · " +
-        "Xơ " + day.fiber.toFixed(0) + "g";
+        "Đạm " + day.protein.toFixed(0) + " g · " +
+        "Béo " + day.fat.toFixed(0) + " g · " +
+        "Carb " + day.carb.toFixed(0) + " g · " +
+        "Xơ " + day.fiber.toFixed(0) + " g";
 
       dayBody.appendChild(total);
       dayCard.appendChild(dayHead);
@@ -632,7 +653,8 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
     container.replaceChildren(grid);
     if (shouldScroll) {
-      container.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      container.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     }
   }
 
@@ -641,6 +663,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     if (!summary) return;
     if (!totals) {
       summary.replaceChildren();
+      summary.classList.add("tool-hidden");
       summary.style.display = "none";
       return;
     }
@@ -652,41 +675,57 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       carb: totals.carb / 7,
       fiber: totals.fiber / 7,
     };
-    const header = document.createElement("div");
-    header.className = "ws-header";
-    header.textContent = "📊 Tổng kết tuần (tham khảo)";
+
+    const hero = document.createElement("div");
+    hero.className = "tool-result-hero";
+    const metric = document.createElement("div");
+    metric.className = "tool-result-metric";
+    const kicker = document.createElement("span");
+    kicker.className = "tool-result-kicker";
+    kicker.textContent = "Tổng kết tuần (ước tính trung bình/ngày)";
+    const value = document.createElement("strong");
+    value.className = "tool-result-value";
+    value.textContent = `${Math.round(avg.kcal)} kcal/ngày`;
+    metric.append(kicker, value);
+
+    const badge = document.createElement("span");
+    badge.className = "tool-status-badge tool-status-badge--ok";
+    badge.textContent = `7 ngày · ${Math.round(totals.kcal)} kcal`;
+    hero.append(metric, badge);
 
     const grid = document.createElement("div");
-    grid.className = "ws-grid";
+    grid.className = "ws-grid tool-metric-grid";
 
     const entries: Array<[string, string]> = [
-      ["🔥 " + Math.round(avg.kcal), "kcal/ngày (TB)"],
-      ["🥩 " + avg.protein.toFixed(0) + "g", "Đạm/ngày"],
-      ["🧈 " + avg.fat.toFixed(0) + "g", "Béo/ngày"],
-      ["🌾 " + avg.carb.toFixed(0) + "g", "Carb/ngày"],
-      ["🌱 " + avg.fiber.toFixed(0) + "g", "Xơ/ngày"],
-      ["🗓️ 7 ngày", Math.round(totals.kcal) + " tổng kcal ước tính"],
+      [Math.round(avg.kcal) + " kcal", "Năng lượng / ngày"],
+      [avg.protein.toFixed(0) + " g", "Đạm / ngày"],
+      [avg.fat.toFixed(0) + " g", "Chất béo / ngày"],
+      [avg.carb.toFixed(0) + " g", "Carb / ngày"],
+      [avg.fiber.toFixed(0) + " g", "Chất xơ / ngày"],
+      [Math.round(totals.kcal) + " kcal", "Tổng 7 ngày"],
     ];
 
     entries.forEach(([valText, lblText]) => {
       const item = document.createElement("div");
-      item.className = "ws-item";
-
-      const val = document.createElement("div");
-      val.className = "ws-val";
-      val.textContent = valText;
+      item.className = "tool-metric-tile ws-item";
 
       const lbl = document.createElement("div");
-      lbl.className = "ws-lbl";
+      lbl.className = "tool-metric-tile__label ws-lbl";
       lbl.textContent = lblText;
 
-      item.appendChild(val);
+      const val = document.createElement("div");
+      val.className = "tool-metric-tile__val ws-val";
+      val.textContent = valText;
+
       item.appendChild(lbl);
+      item.appendChild(val);
       grid.appendChild(item);
     });
 
-    summary.replaceChildren(header, grid);
-    summary.style.display = currentPlanMode === "day" ? "none" : "block";
+    summary.replaceChildren(hero, grid);
+    const hide = currentPlanMode === "day";
+    summary.classList.toggle("tool-hidden", hide);
+    summary.style.display = hide ? "none" : "grid";
   }
 
   function renderTip(disease: string, dietMode: string): void {
@@ -712,16 +751,19 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
 
     fragments.push("Không tự đổi thuốc, insulin, lợi tiểu hoặc chế độ ăn đang theo dõi dựa vào trang này.");
 
+    const wrap = document.createElement("div");
     const title = document.createElement("h3");
-    title.textContent = "💡 Lưu ý an toàn";
-    tipEl.appendChild(title);
+    title.textContent = "Lưu ý an toàn";
+    wrap.appendChild(title);
 
     fragments.forEach((text) => {
       const p = document.createElement("p");
       p.textContent = text;
-      tipEl.appendChild(p);
+      wrap.appendChild(p);
     });
 
+    tipEl.appendChild(wrap);
+    tipEl.classList.remove("tool-hidden");
     tipEl.style.display = "block";
   }
 
@@ -729,7 +771,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     const container = document.getElementById("planContainer");
     if (!container) return;
     const empty = document.createElement("div");
-    empty.className = "empty";
+    empty.className = "tool-empty empty";
     empty.textContent = message;
     container.replaceChildren(empty);
   }
@@ -851,10 +893,8 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     renderWeekSummary(weekTotals);
     renderTip(saved.disease || "", saved.dietMode || "");
 
-    const exportBtn = document.getElementById("exportBtn");
-    const shoppingBtn = document.getElementById("shoppingBtn");
-    if (exportBtn) exportBtn.style.display = "inline-block";
-    if (shoppingBtn) shoppingBtn.style.display = "inline-block";
+    document.getElementById("exportBtn")?.classList.remove("tool-hidden");
+    document.getElementById("shoppingBtn")?.classList.remove("tool-hidden");
     showPlanStatus("Đã khôi phục thực đơn tuần đã lưu gần nhất.");
     return true;
   }
@@ -869,14 +909,14 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showPlanStatus("✅ Đã tải xuống tệp thuc-don-tuan.txt.");
+    showPlanStatus("Đã tải xuống tệp thuc-don-tuan.txt.");
   }
 
   function exportPlan(): void {
     const calEl = document.getElementById("calTarget") as HTMLSelectElement | null;
     const disEl = document.getElementById("diseaseFilter") as HTMLSelectElement | null;
 
-    let text = "🗓️ THỰC ĐƠN TUẦN\n";
+    let text = "THỰC ĐƠN TUẦN\n";
     text += "Ngày: " + new Date().toLocaleDateString("vi-VN") + "\n";
     text += "Mốc năng lượng tham khảo: " + (calEl?.value || "2000") + " kcal/ngày\n";
 
@@ -884,7 +924,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       text += "Nhóm cần hỏi chuyên môn: " + disEl.options[disEl.selectedIndex].text + "\n";
     }
     text += "Lưu ý: đây là khung tham khảo, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.\n";
-    text += "━━━━━━━━━━━━━━━━\n\n";
+    text += "--------------------------------\n\n";
 
     const cards = document.querySelectorAll<HTMLElement>(".day-card");
     cards.forEach((card, idx) => {
@@ -909,7 +949,7 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       navigator.clipboard
         .writeText(text)
         .then(() => {
-          showPlanStatus("✅ Đã sao chép thực đơn! Dán vào ghi chú hoặc chat.");
+          showPlanStatus("Đã sao chép thực đơn. Bạn có thể dán vào ghi chú hoặc tin nhắn.");
         })
         .catch(() => {
           downloadPlanFallback(text);
@@ -942,15 +982,17 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
-    const genBtn = document.getElementById("generatePlanBtn");
-    if (genBtn) genBtn.textContent = currentPlanMode === "day" ? "Gợi ý thực đơn 1 ngày" : "Tạo thực đơn tuần";
+    const genLabel = document.querySelector("#generatePlanBtn .gen-btn-label");
+    if (genLabel) genLabel.textContent = currentPlanMode === "day" ? "Gợi ý thực đơn 1 ngày" : "Tạo thực đơn tuần";
     const cards = document.querySelectorAll<HTMLElement>("#planContainer .day-card");
     cards.forEach((card, idx) => {
       card.style.display = currentPlanMode === "day" && idx > 0 ? "none" : "";
     });
     const summary = document.getElementById("weekSummary");
     if (summary && summary.childElementCount > 0) {
-      summary.style.display = currentPlanMode === "day" ? "none" : "block";
+      const hide = currentPlanMode === "day";
+      summary.classList.toggle("tool-hidden", hide);
+      summary.style.display = hide ? "none" : "grid";
     }
     if (syncUrl) {
       const url = new URL(window.location.href);
@@ -1016,62 +1058,167 @@ const ALL_SAFETY_KEYS = Object.keys(SAFETY_GROUPS);
   void initPlanner();
 </script>
 
-<style is:global>
-  .plan-mode-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
-  .plan-mode-tab { min-height:44px; padding:0 16px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink-secondary); font-weight:700; font-size:0.9rem; cursor:pointer; }
-  .plan-mode-tab.active { background:var(--brand); border-color:var(--brand); color:var(--on-brand, #ffffff); }
-  .config-section { padding: 20px; margin-bottom: 16px; }
-  .config-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .conf-item { }
-  .conf-item label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:4px; color:var(--ink-secondary); }
-  .conf-item select { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--card-border); border-radius:var(--radius); background:var(--card); font-size:1rem; color:var(--ink); transition: border-color var(--transition), box-shadow var(--transition); }
-  .conf-item select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
-  .gen-row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
-  .btn-gen { padding:11px 28px; background:var(--brand); color:white; border:none; border-radius:var(--radius); font-weight:700; font-size:0.95rem; cursor:pointer; transition:all var(--transition); }
-  .btn-gen:hover { background:var(--brand-dark); transform:translateY(-1px); }
-  .btn-gen:active { transform:translateY(0); }
-  .plan-status { margin-top:12px; padding:10px 14px; border-radius:var(--radius); background:var(--brand-light); border:1px solid var(--brand); color:var(--brand-dark); font-size:0.88rem; font-weight:600; }
-  .plan-status.is-warn { background:var(--bg-soft); border-color:var(--card-border); color:var(--ink-secondary); }
+<style>
+  .plan-status.is-warn {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
+  }
 
-  .loading-state { text-align:center; padding:20px; color:var(--ink-tertiary); display:none; font-size:0.95rem; }
-  .empty { text-align:center; padding:40px; font-size:1.1rem; color:var(--ink-tertiary); }
+  .loading-state {
+    display: none;
+    text-align: center;
+    margin-bottom: 16px;
+  }
 
-  /* Plan grid */
-  .plan-grid { display:grid; grid-template-columns:1fr; gap:10px; }
-  .day-card { background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius-lg); overflow:hidden; box-shadow: var(--shadow-sm); }
-  .day-head { display:flex; align-items:center; gap:12px; width:100%; border:0; text-align:left; padding:12px 16px; background:var(--brand-light); cursor:pointer; transition:background var(--transition); color:var(--ink); }
-  .day-head:hover { background:var(--brand-light2); }
-  [data-theme="dark"] .day-head { background:#1a2e21; }
-  .day-name { flex:1; font-weight:700; font-size:1rem; }
-  .day-cal { }
-  .day-toggle { font-size:0.75rem; color:var(--ink-tertiary); transition:transform 0.2s; }
-  .day-head.collapsed .day-toggle { transform:rotate(-90deg); }
-  .day-body.collapsed { display:none; }
-  .day-body { padding:12px 16px; }
-  .meal-row { display:flex; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
-  .meal-lbl { min-width:70px; font-weight:600; font-size:0.85rem; color:var(--ink-secondary); padding-top:5px; flex-shrink:0; }
-  .meal-items { flex:1; display:flex; flex-wrap:wrap; gap:5px; }
-  .meal-badge { display:inline-flex; align-items:center; gap:4px; padding:4px 12px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius); font-size:0.83rem; color:var(--brand); text-decoration:none; transition:all var(--transition); }
-  .meal-badge:hover { border-color:var(--brand); background:var(--brand-light); transform: translateY(-1px); }
-  .meal-badge:active { transform: translateY(0); }
-  .meal-badge small { color:var(--ink-tertiary); font-size:0.72rem; }
-  .day-total { margin-top:8px; padding-top:8px; border-top:1px solid var(--card-border); font-size:0.82rem; color:var(--ink-secondary); }
+  :global(.plan-grid) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 
-  /* Week summary */
-  .week-summary { margin-top:16px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius-lg); padding:20px; box-shadow: var(--shadow-sm); }
-  .ws-header { font-weight:700; font-size:1rem; margin-bottom:12px; }
-  .ws-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .ws-item { text-align:center; padding:10px; background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius); }
-  .ws-val { font-size:1.15rem; font-weight:700; color:var(--brand); }
-  .ws-lbl { font-size:0.78rem; color:var(--ink-tertiary); margin-top:2px; }
+  :global(.day-card) {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
 
-  .health-tip { margin-top:12px; padding:16px 20px; background:var(--bg-soft); border:1px solid var(--card-border); border-radius:var(--radius-lg); font-size:0.9rem; line-height:1.6; color:var(--ink-secondary); }
-  .health-tip h3 { font-size:0.95rem; color:var(--ink); font-weight:600; margin:0 0 4px; }
-  .health-tip p { margin:6px 0 0; }
+  :global(.day-head) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    text-align: left;
+    padding: 12px 18px;
+    background: var(--brand-light);
+    cursor: pointer;
+    transition: background-color var(--transition);
+    color: var(--ink);
+  }
 
-  @media (max-width:600px) {
-    .config-grid { grid-template-columns:1fr; }
-    .ws-grid { grid-template-columns:repeat(2,1fr); }
-    .day-head { padding:10px 12px; }
+  :global(.day-head:hover) {
+    background: var(--brand-light2);
+  }
+
+  :global(.day-name) {
+    flex: 1;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  :global(.day-cal) {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--brand-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global([data-theme="dark"] .day-cal) {
+    color: var(--brand);
+  }
+
+  :global(.day-toggle) {
+    font-size: 0.8125rem;
+    color: var(--ink-secondary);
+    transition: transform 0.2s ease;
+  }
+
+  :global(.day-head.collapsed .day-toggle) {
+    transform: rotate(-90deg);
+  }
+
+  :global(.day-body.collapsed) {
+    display: none;
+  }
+
+  :global(.day-body) {
+    padding: 14px 18px;
+  }
+
+  :global(.meal-row) {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  :global(.meal-lbl) {
+    min-width: 84px;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+
+  :global(.meal-items) {
+    flex: 1 1 200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :global(.meal-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+    text-decoration: none;
+    transition: border-color var(--transition), background-color var(--transition);
+  }
+
+  :global([data-theme="dark"] .meal-badge) {
+    color: var(--brand);
+  }
+
+  :global(.meal-badge:hover) {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    text-decoration: none;
+  }
+
+  :global(.meal-badge small) {
+    color: var(--ink-secondary);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global(.day-total) {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-light);
+    font-size: 0.875rem;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .week-summary {
+    margin-top: 18px;
+  }
+
+  .health-tip {
+    margin-top: 14px;
+  }
+
+  .health-tip :global(h3) {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--warm-text);
+  }
+
+  .health-tip :global(p) {
+    margin: 6px 0 0;
   }
 </style>

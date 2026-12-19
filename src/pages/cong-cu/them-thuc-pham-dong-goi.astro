@@ -1,799 +1,1063 @@
 ---
 // Thêm thực phẩm đóng gói từ nhãn sản phẩm
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
+
 const siteTitle = "Thêm thực phẩm đóng gói | Dinh dưỡng Việt";
 const siteDesc = "Nhập và lưu dữ liệu từ nhãn thực phẩm đóng gói ở mức tham khảo, không thay thế tư vấn chuyên môn.";
 const domain = "dinhduongviet.vn";
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Thêm thực phẩm đóng gói" },
+];
 ---
-<BaseLayout title={siteTitle} description={siteDesc} canonical={"https://" + domain + "/cong-cu/them-thuc-pham-dong-goi"} robots="noindex,follow">
- <style is:global>
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); margin: 0; padding: 0; }
-  .main { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
-  h1 { text-align: center; color: #1a365d; font-size: 1.8rem; margin-bottom: 4px; }
-  .sub { text-align: center; color: #4a5568; font-size: 0.95rem; margin-bottom: 24px; }
-  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .card h2 { font-size: 1.1rem; color: #2d3748; margin-top: 0; margin-bottom: 12px; }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
-  .form-group { margin-bottom: 6px; }
-  .form-group label { display: block; font-size: 0.8rem; color: #4a5568; font-weight: 600; margin-bottom: 2px; }
-  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 7px 10px; border: 1.5px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box; }
-  .form-group input:focus, .form-group select:focus { border-color: #4299e1; outline: none; }
-  .form-group .hint { font-size: 0.7rem; color: #a0aec0; }
-  .field-inline { display: flex; gap: 6px; align-items: stretch; }
-  .field-inline input { flex: 1; min-width: 0; }
-  .scan-btn { white-space: nowrap; padding: 7px 10px; border: 1px solid #cbd5e0; border-radius: 6px; background: #f7fafc; color: #2d3748; cursor: pointer; font-size: 0.8rem; }
-  .scan-btn:hover { background: #edf2f7; }
-  .btn-primary { background: #4299e1; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
-  .btn-primary:hover { background: #3182ce; }
-  .btn-secondary { background: #e2e8f0; color: #2d3748; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
-  .btn-secondary:hover { background: #cbd5e0; }
-  .btn-danger { background: #fc8181; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
-  .btn-danger:hover { background: #f56565; }
-  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-  .food-list { }
-  .food-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #edf2f7; gap: 8px; }
-  .food-item:last-child { border-bottom: none; }
-  .food-item .info { flex: 1; }
-  .food-item .fname { font-weight: 600; font-size: 0.9rem; color: #2d3748; }
-  .food-item .fbrand { font-size: 0.8rem; color: #718096; }
-  .food-item .fstats { font-size: 0.78rem; color: #a0aec0; margin-top: 2px; }
-  .food-item .faction { display: flex; gap: 4px; }
-  .food-item .faction button { min-width: 44px; min-height: 44px; background: none; border: none; cursor: pointer; font-size: 1rem; padding: 6px 10px; border-radius: 8px; }
-  .food-item .faction button:focus-visible { outline: 3px solid color-mix(in srgb, #3182ce 45%, transparent); outline-offset: 2px; }
-  .food-item .faction .edit-btn:hover { background: #ebf8ff; }
-  .food-item .faction .del-btn:hover { background: #fef2f2; color: #e53e3e; }
-  .empty-state { text-align: center; padding: 30px 0; color: #a0aec0; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .tag { background: #ebf8ff; color: #2b6cb0; border-radius: 4px; padding: 1px 6px; font-size: 0.72rem; }
-  .info-note { background: #ebf4ff; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #2b6cb0; margin-bottom: 16px; line-height: 1.5; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #22543d; color: white; padding: 10px 20px; border-radius: 8px; font-size: 0.9rem; z-index: 999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-  .full-width { grid-column: 1 / -1; }
-  .search-bar { margin-bottom: 12px; }
-  .search-bar input { width: 100%; padding: 8px 12px; border: 1.5px solid #e2e8f0; border-radius: 6px; font-size: 0.9rem; box-sizing: border-box; }
-  .badge { display: inline-block; background: #edf2f7; border-radius: 99px; padding: 1px 8px; font-size: 0.75rem; color: #4a5568; margin-left: 4px; }
-  .trust-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .trust-pill { border-radius: 99px; padding: 2px 8px; font-size: 0.7rem; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; }
-  .trust-pill.warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
-  .trust-pill.ok { background: #ecfdf5; border-color: #bbf7d0; color: #166534; }
-  .count-bar { font-size: 0.85rem; color: #718096; margin-bottom: 8px; }
-  .safety-shell { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #9a3412; margin-bottom: 16px; line-height: 1.6; }
-  .data-shell { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; font-size: 0.85rem; color: #475569; margin-bottom: 16px; line-height: 1.6; }
-  .diary-quick-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-  .diary-quick-title { font-size: 0.88rem; font-weight: 700; color: #166534; margin-bottom: 8px; }
-  .diary-quick-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .diary-quick-grid label { display: block; font-size: 0.75rem; font-weight: 600; color: #374151; margin-bottom: 3px; }
-  .diary-quick-grid select, .diary-quick-grid input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; box-sizing: border-box; background: #fff; }
-  @media (max-width: 600px) { .diary-quick-grid { grid-template-columns: 1fr; } }
- </style>
 
- <div class="main">
-  <h1>📦 Thêm thực phẩm đóng gói</h1>
-  <p class="sub">Nhập và lưu dữ liệu từ nhãn sản phẩm đóng gói ở mức tham khảo trên thiết bị của bạn.</p>
+<BaseLayout
+  title={siteTitle}
+  description={siteDesc}
+  canonical={"https://" + domain + "/cong-cu/them-thuc-pham-dong-goi"}
+  robots="noindex,follow"
+  suppressBreadcrumbSchema={true}
+>
+  <div class="tool-page tool-page--wide pkg-page">
+    <PageHeader
+      variant="tool"
+      eyebrow="Dữ liệu cá nhân"
+      title="Thêm thực phẩm đóng gói"
+      description="Nhập và lưu dữ liệu từ nhãn sản phẩm đóng gói ở mức tham khảo trên thiết bị của bạn."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
 
-  <div class="data-shell">
-   <strong>📌 Phạm vi dữ liệu:</strong> Công cụ này chỉ giúp nhập, lưu và chuẩn hóa dữ liệu từ nhãn thực phẩm đóng gói ở mức tham khảo.
-   Dữ liệu là do bạn nhập từ bao bì và cần đối chiếu lại với nhãn sản phẩm thực tế. Kết quả không xác nhận sản phẩm tốt, xấu, an toàn hay phù hợp cho bệnh nền.
+    <div class="pkg-callouts">
+      <Callout variant="info" title="Phạm vi dữ liệu">
+        Công cụ này chỉ giúp nhập, lưu và chuẩn hóa dữ liệu từ nhãn thực phẩm đóng gói ở mức tham khảo. Dữ liệu do bạn nhập từ bao bì và cần đối chiếu lại với nhãn sản phẩm thực tế. Kết quả không xác nhận sản phẩm tốt, xấu, an toàn hay phù hợp cho bệnh nền.
+      </Callout>
+
+      <Callout variant="warning" title="Lưu ý y khoa">
+        Người có bệnh nền, đang dùng thuốc, thai kỳ, trẻ em, người cao tuổi hoặc cần chế độ ăn điều trị nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng. Không tự dùng dữ liệu này để chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị.
+      </Callout>
+
+      <Callout variant="tip" title="Cách dùng & lưu trữ cục bộ">
+        Nhập thông tin từ nhãn dinh dưỡng vào biểu mẫu bên phải. Dữ liệu được lưu cục bộ trên trình duyệt của bạn (<strong>localStorage</strong>) và có thể <strong>xuất JSON</strong> để sao lưu hoặc nhập lại sau.
+      </Callout>
+    </div>
+
+    <div class="pkg-layout tool-mt-md">
+      <!-- Left: My foods list -->
+      <section class="tool-card pkg-panel">
+        <div class="pkg-head">
+          <h2 class="tool-heading">
+            <span class="tool-heading-icon"><Icon name="clipboard" size={18} /></span>
+            <span>Thực phẩm của tôi</span>
+            <span class="pkg-count-badge" id="foodCount">0</span>
+          </h2>
+        </div>
+
+        <div class="tool-field tool-mt-sm">
+          <label class="sr-only" for="listSearch">Tìm trong thực phẩm của tôi</label>
+          <input type="text" id="listSearch" class="tool-input" aria-label="Tìm trong thực phẩm của tôi" placeholder="Tìm trong thực phẩm của tôi..." />
+        </div>
+
+        <div id="diaryQuickBox" class="diary-quick-box tool-mt-md" hidden>
+          <div class="diary-quick-title" id="dqTitle">Ghi vào nhật ký hôm nay</div>
+          <div class="diary-quick-grid">
+            <div class="tool-field">
+              <label class="tool-label" for="dqMeal">Bữa ăn</label>
+              <select id="dqMeal" class="tool-select">
+                <option value="sang">Bữa sáng</option>
+                <option value="trua">Bữa trưa</option>
+                <option value="chieu">Bữa chiều</option>
+                <option value="toi">Bữa tối</option>
+                <option value="phu" selected>Bữa phụ</option>
+              </select>
+            </div>
+            <div class="tool-field">
+              <label class="tool-label" for="dqMultiplier">Hệ số khẩu phần</label>
+              <input type="number" id="dqMultiplier" class="tool-input" min="0.25" step="0.25" value="1" />
+            </div>
+            <div class="tool-field">
+              <label class="tool-label" for="dqGrams">Khối lượng (g)</label>
+              <input type="number" id="dqGrams" class="tool-input" min="1" step="1" value="100" />
+            </div>
+          </div>
+          <div class="tool-actions tool-mt-sm">
+            <button type="button" class="tool-btn-primary" id="dqSaveBtn">
+              <Icon name="check" size={18} />
+              <span>Ghi vào nhật ký</span>
+            </button>
+            <button type="button" class="tool-btn-ghost" id="dqCancelBtn">Hủy</button>
+          </div>
+        </div>
+
+        <div id="foodListContainer" class="food-list tool-mt-md">
+          <div class="tool-empty">Chưa có thực phẩm nào. Nhập thông tin sản phẩm ở biểu mẫu bên phải để bắt đầu.</div>
+        </div>
+
+        <div class="tool-actions tool-mt-md">
+          <button type="button" class="tool-btn-ghost" id="exportAllBtn">
+            <Icon name="download" size={18} />
+            <span>Xuất JSON</span>
+          </button>
+          <button type="button" class="tool-btn-ghost" id="importTriggerBtn">
+            <Icon name="upload" size={18} />
+            <span>Nhập JSON</span>
+          </button>
+          <button type="button" class="tool-btn-danger" id="clearAllBtn">
+            <Icon name="trash" size={18} />
+            <span>Xóa dữ liệu local</span>
+          </button>
+          <input type="file" id="importInput" accept=".json" class="tool-hidden" />
+        </div>
+      </section>
+
+      <!-- Right: Form -->
+      <section class="tool-card tool-card--interactive pkg-panel" id="formCard">
+        <h2 class="tool-heading" id="formTitle">
+          <span class="tool-heading-icon"><Icon name="layers" size={18} /></span>
+          <span>Thêm mới</span>
+        </h2>
+
+        <div class="tool-grid-2 tool-mt-md">
+          <div class="tool-field">
+            <label class="tool-label" for="fName">Tên sản phẩm *</label>
+            <input type="text" id="fName" class="tool-input" placeholder="VD: Mì gói Hảo Hảo tôm chua cay" />
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fBrand">Thương hiệu</label>
+            <input type="text" id="fBrand" class="tool-input" placeholder="VD: Acecook" />
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fBarcode">Mã vạch / barcode</label>
+            <div class="field-inline">
+              <input type="text" id="fBarcode" class="tool-input" inputmode="numeric" placeholder="VD: 893..." />
+              <button type="button" class="tool-btn-ghost scan-btn" id="scanBarcodeBtn" title="Chọn ảnh có mã vạch để quét">
+                <Icon name="search" size={16} />
+                <span>Quét</span>
+              </button>
+              <input type="file" id="barcodeImageInput" accept="image/*" capture="environment" hidden />
+            </div>
+            <span class="tool-footnote">Có thể chọn ảnh mã vạch; trình duyệt hỗ trợ BarcodeDetector sẽ tự điền số.</span>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fLabelDate">Ngày đọc nhãn</label>
+            <input type="date" id="fLabelDate" class="tool-input" />
+          </div>
+          <div class="tool-field tool-span-full">
+            <label class="tool-label" for="fCategory">Danh mục</label>
+            <select id="fCategory" class="tool-select">
+              <option value="Mì, bún, phở ăn liền">Mì, bún, phở ăn liền</option>
+              <option value="Đồ uống đóng chai">Đồ uống đóng chai</option>
+              <option value="Sữa & sản phẩm từ sữa">Sữa &amp; sản phẩm từ sữa</option>
+              <option value="Bánh kẹo">Bánh kẹo</option>
+              <option value="Snack & đồ ăn vặt">Snack &amp; đồ ăn vặt</option>
+              <option value="Gia vị đóng chai">Gia vị đóng chai</option>
+              <option value="Đồ hộp">Đồ hộp</option>
+              <option value="Ngũ cốc ăn sáng">Ngũ cốc ăn sáng</option>
+              <option value="Thực phẩm đông lạnh">Thực phẩm đông lạnh</option>
+              <option value="Sốt, gia vị chế biến sẵn">Sốt, gia vị chế biến sẵn</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="tool-field tool-span-full">
+            <label class="tool-label" for="fSourceStatus">Trạng thái nguồn</label>
+            <select id="fSourceStatus" class="tool-select">
+              <option value="label-entered">Đã nhập từ nhãn sản phẩm</option>
+              <option value="needs-photo-review">Cần đối chiếu lại ảnh nhãn</option>
+              <option value="brand-website">Đối chiếu thêm với website hãng</option>
+              <option value="estimate">Ước tính, chưa đủ nguồn</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="pkg-subhead tool-mt-md">Dữ liệu theo khẩu phần trên nhãn</h3>
+
+        <div class="tool-grid-2 tool-mt-sm">
+          <div class="tool-field">
+            <label class="tool-label" for="fServing">Khẩu phần trên nhãn</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fServing" placeholder="100" value="100" step="1" />
+              <span class="tool-input-suffix">g/ml</span>
+            </div>
+            <span class="tool-footnote">Theo khẩu phần ghi trên bao bì.</span>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fKcal">Năng lượng *</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fKcal" placeholder="450" step="1" />
+              <span class="tool-input-suffix">kcal</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fProtein">Đạm *</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fProtein" placeholder="8" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fCarb">Carb *</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fCarb" placeholder="60" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fSugar">Đường</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fSugar" placeholder="5" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fFiber">Chất xơ</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fFiber" placeholder="2" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fFat">Chất béo *</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fFat" placeholder="18" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fSatFat">Béo bão hòa</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fSatFat" placeholder="8" step="0.1" />
+              <span class="tool-input-suffix">g</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fChol">Cholesterol</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fChol" placeholder="0" step="1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fSodium">Natri</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fSodium" placeholder="800" step="1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fKali">Kali</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fKali" placeholder="100" step="1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fCalcium">Canxi</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fCalcium" placeholder="80" step="1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fIron">Sắt</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fIron" placeholder="2" step="0.1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field">
+            <label class="tool-label" for="fVitC">Vitamin C</label>
+            <div class="tool-input-wrap">
+              <input type="number" id="fVitC" placeholder="0" step="1" />
+              <span class="tool-input-suffix">mg</span>
+            </div>
+          </div>
+          <div class="tool-field tool-span-full">
+            <label class="tool-label" for="fNote">Ghi chú</label>
+            <textarea id="fNote" class="tool-textarea" rows="2" placeholder="Ví dụ: vị, dạng đóng gói, ghi chú cần đối chiếu lại với nhãn..."></textarea>
+          </div>
+        </div>
+
+        <div class="tool-actions tool-mt-md">
+          <button type="button" class="tool-btn-primary" id="saveBtn">Lưu sản phẩm</button>
+          <button type="button" class="tool-btn-ghost" id="resetFormBtn">Làm lại</button>
+          <input type="hidden" id="editId" value="" />
+        </div>
+      </section>
+    </div>
   </div>
 
-  <div class="safety-shell">
-   Người có bệnh nền, đang dùng thuốc, thai kỳ, trẻ em, người cao tuổi hoặc cần chế độ ăn điều trị nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.
-   Không tự dùng dữ liệu này để chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị.
-  </div>
+  <div id="toast" class="pkg-toast" role="status" aria-live="polite"></div>
 
-  <div class="info-note">
-   <strong>💡 Cách dùng:</strong> Nhập thông tin từ nhãn dinh dưỡng vào form bên phải.
-   Dữ liệu được lưu cục bộ trên trình duyệt của bạn (<strong>localStorage</strong>) và có thể <strong>xuất JSON</strong> để sao lưu hoặc nhập lại sau.
-  </div>
-
-  <div class="layout">
-   <!-- Left: My foods list -->
-   <div class="card">
-    <h2>📋 Thực phẩm của tôi <span class="badge" id="foodCount">0</span></h2>
-    <div class="search-bar">
-     <input type="text" id="listSearch" aria-label="Tìm trong thực phẩm của tôi" placeholder="Tìm trong thực phẩm của tôi..." />
-    </div>
-    <div id="diaryQuickBox" class="diary-quick-box" hidden>
-     <div class="diary-quick-title" id="dqTitle">➕ Ghi vào nhật ký hôm nay</div>
-     <div class="diary-quick-grid">
-      <div>
-       <label for="dqMeal">Bữa ăn</label>
-       <select id="dqMeal">
-        <option value="sang">🌅 Bữa sáng</option>
-        <option value="trua">🌞 Bữa trưa</option>
-        <option value="chieu">🌆 Bữa chiều</option>
-        <option value="toi">🌙 Bữa tối</option>
-        <option value="phu" selected>🍿 Bữa phụ</option>
-       </select>
-      </div>
-      <div>
-       <label for="dqMultiplier">Hệ số khẩu phần</label>
-       <input type="number" id="dqMultiplier" min="0.25" step="0.25" value="1" />
-      </div>
-      <div>
-       <label for="dqGrams">Khối lượng (g)</label>
-       <input type="number" id="dqGrams" min="1" step="1" value="100" />
-      </div>
-     </div>
-     <div class="actions" style="margin-top:0;">
-      <button type="button" class="btn-primary" id="dqSaveBtn">✅ Ghi vào nhật ký</button>
-      <button type="button" class="btn-secondary" id="dqCancelBtn">Hủy</button>
-     </div>
-    </div>
-    <div id="foodListContainer" class="food-list">
-     <div class="empty-state">Chưa có thực phẩm nào. Nhập bên phải để bắt đầu! 👉</div>
-    </div>
-    <div class="actions">
-     <button type="button" class="btn-secondary" id="exportAllBtn">📤 Xuất JSON</button>
-     <button type="button" class="btn-secondary" id="importTriggerBtn">📥 Nhập JSON</button>
-     <button type="button" class="btn-danger" id="clearAllBtn">🧹 Xóa dữ liệu local</button>
-     <input type="file" id="importInput" accept=".json" style="display:none" />
-    </div>
-   </div>
-
-   <!-- Right: Form -->
-   <div class="card" id="formCard">
-    <h2 id="formTitle">✏️ Thêm mới</h2>
-    <div class="form-grid">
-     <div class="form-group">
-      <label for="fName">Tên sản phẩm *</label>
-      <input type="text" id="fName" placeholder="VD: Mì gói Hảo Hảo tôm chua cay" />
-     </div>
-     <div class="form-group">
-      <label for="fBrand">Thương hiệu</label>
-      <input type="text" id="fBrand" placeholder="VD: Acecook" />
-     </div>
-     <div class="form-group">
-      <label for="fBarcode">Mã vạch / barcode</label>
-      <div class="field-inline">
-       <input type="text" id="fBarcode" inputmode="numeric" placeholder="VD: 893..." />
-       <button type="button" class="scan-btn" id="scanBarcodeBtn" title="Chọn ảnh có mã vạch để quét">📷 Quét</button>
-       <input type="file" id="barcodeImageInput" accept="image/*" capture="environment" hidden />
-      </div>
-      <span class="hint">Có thể chọn ảnh mã vạch; trình duyệt hỗ trợ BarcodeDetector sẽ tự điền số.</span>
-     </div>
-     <div class="form-group">
-      <label for="fLabelDate">Ngày đọc nhãn</label>
-      <input type="date" id="fLabelDate" />
-     </div>
-     <div class="form-group full-width">
-      <label for="fCategory">Danh mục</label>
-      <select id="fCategory">
-       <option value="Mì, bún, phở ăn liền">Mì, bún, phở ăn liền</option>
-       <option value="Đồ uống đóng chai">Đồ uống đóng chai</option>
-       <option value="Sữa & sản phẩm từ sữa">Sữa &amp; sản phẩm từ sữa</option>
-       <option value="Bánh kẹo">Bánh kẹo</option>
-       <option value="Snack & đồ ăn vặt">Snack &amp; đồ ăn vặt</option>
-       <option value="Gia vị đóng chai">Gia vị đóng chai</option>
-       <option value="Đồ hộp">Đồ hộp</option>
-       <option value="Ngũ cốc ăn sáng">Ngũ cốc ăn sáng</option>
-       <option value="Thực phẩm đông lạnh">Thực phẩm đông lạnh</option>
-       <option value="Sốt, gia vị chế biến sẵn">Sốt, gia vị chế biến sẵn</option>
-       <option value="Khác">Khác</option>
-      </select>
-     </div>
-     <div class="form-group full-width">
-      <label for="fSourceStatus">Trạng thái nguồn</label>
-      <select id="fSourceStatus">
-       <option value="label-entered">Đã nhập từ nhãn sản phẩm</option>
-       <option value="needs-photo-review">Cần đối chiếu lại ảnh nhãn</option>
-       <option value="brand-website">Đối chiếu thêm với website hãng</option>
-       <option value="estimate">Ước tính, chưa đủ nguồn</option>
-      </select>
-     </div>
-    </div>
-
-    <h3 style="font-size:0.9rem;color:#4a5568;margin:12px 0 8px;">📊 Dữ liệu theo khẩu phần trên nhãn</h3>
-    <div class="form-grid">
-     <div class="form-group">
-      <label for="fServing">Khẩu phần trên nhãn (g/ml)</label>
-      <input type="number" id="fServing" placeholder="100" value="100" step="1" />
-      <span class="hint">Hiển thị là theo khẩu phần bạn nhập từ bao bì.</span>
-     </div>
-     <div class="form-group">
-      <label for="fKcal">Năng lượng (kcal) *</label>
-      <input type="number" id="fKcal" placeholder="450" step="1" />
-     </div>
-     <div class="form-group">
-      <label for="fProtein">Đạm (g) *</label>
-      <input type="number" id="fProtein" placeholder="8" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fCarb">Carb (g) *</label>
-      <input type="number" id="fCarb" placeholder="60" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fSugar">Đường (g)</label>
-      <input type="number" id="fSugar" placeholder="5" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fFiber">Chất xơ (g)</label>
-      <input type="number" id="fFiber" placeholder="2" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fFat">Chất béo (g) *</label>
-      <input type="number" id="fFat" placeholder="18" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fSatFat">Béo bão hòa (g)</label>
-      <input type="number" id="fSatFat" placeholder="8" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fChol">Cholesterol (mg)</label>
-      <input type="number" id="fChol" placeholder="0" step="1" />
-     </div>
-     <div class="form-group">
-      <label for="fSodium">Natri (mg)</label>
-      <input type="number" id="fSodium" placeholder="800" step="1" />
-     </div>
-     <div class="form-group">
-      <label for="fKali">Kali (mg)</label>
-      <input type="number" id="fKali" placeholder="100" step="1" />
-     </div>
-     <div class="form-group">
-      <label for="fCalcium">Canxi (mg)</label>
-      <input type="number" id="fCalcium" placeholder="80" step="1" />
-     </div>
-     <div class="form-group">
-      <label for="fIron">Sắt (mg)</label>
-      <input type="number" id="fIron" placeholder="2" step="0.1" />
-     </div>
-     <div class="form-group">
-      <label for="fVitC">Vitamin C (mg)</label>
-      <input type="number" id="fVitC" placeholder="0" step="1" />
-     </div>
-     <div class="form-group full-width">
-      <label for="fNotes">Ghi chú</label>
-      <textarea id="fNote" rows="2" placeholder="Ví dụ: vị, dạng đóng gói, ghi chú cần đối chiếu lại với nhãn..." style="resize:vertical;"></textarea>
-     </div>
-    </div>
-
-    <div class="actions">
-     <button type="button" class="btn-primary" id="saveBtn">💾 Lưu</button>
-     <button type="button" class="btn-secondary" id="resetFormBtn">↩️ Làm lại</button>
-     <input type="hidden" id="editId" value="" />
-    </div>
-   </div>
-  </div>
- </div>
- <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
- <script is:inline>
- (() => {
-  const STORAGE_KEY = 'ddv_packaged_foods_v1';
-  let foods = [];
-
-  function loadData() {
-   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    foods = raw ? JSON.parse(raw) : [];
-   } catch(e) { foods = []; }
-  }
-  function saveData() {
-   localStorage.setItem(STORAGE_KEY, JSON.stringify(foods));
-  }
-
-  function normalizeText(value) {
-   return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase()
-    .trim();
-  }
-
-  function parseNullableNumber(id) {
-   const raw = document.getElementById(id).value.trim();
-   if (raw === '') return null;
-   const num = Number(raw);
-   return Number.isFinite(num) ? num : null;
-  }
-
-  function fmtValue(value, suffix) {
-   if (value === null || value === undefined || value === '') return '—';
-   return `${value}${suffix || ''}`;
-  }
-
-  loadData();
-
-  // Progressive barcode scan: dùng ảnh trên thiết bị, không gửi dữ liệu ra ngoài.
-  const scanBarcodeBtn = document.getElementById('scanBarcodeBtn');
-  const barcodeImageInput = document.getElementById('barcodeImageInput');
-  if (scanBarcodeBtn && barcodeImageInput) {
-   scanBarcodeBtn.addEventListener('click', () => {
-    if (!('BarcodeDetector' in window)) {
-     showToast('ℹ️ Trình duyệt chưa hỗ trợ quét tự động. Bạn có thể nhập barcode thủ công.');
-     return;
+  <style>
+    .pkg-page {
+      padding-bottom: 32px;
     }
-    barcodeImageInput.click();
-   });
-   barcodeImageInput.addEventListener('change', async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-    try {
-     const Detector = window.BarcodeDetector;
-     const detector = new Detector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
-     const bitmap = await createImageBitmap(file);
-     const codes = await detector.detect(bitmap);
-     bitmap.close();
-     const value = codes?.[0]?.rawValue;
-     if (!value) {
-      showToast('⚠️ Không nhận diện được mã vạch. Thử ảnh rõ hơn hoặc nhập thủ công.');
-      return;
-     }
-     document.getElementById('fBarcode').value = value;
-     showToast('✅ Đã nhận diện barcode: ' + value);
-    } catch {
-     showToast('⚠️ Không thể quét ảnh này. Bạn có thể nhập barcode thủ công.');
+
+    .pkg-callouts {
+      display: grid;
+      gap: 10px;
     }
-   });
-  }
 
-  // category emoji
-  function catEmoji(cat) {
-   const map = {
-    'Mì, bún, phở ăn liền': '🍜',
-    'Đồ uống đóng chai': '🥤',
-    'Sữa & sản phẩm từ sữa': '🥛',
-    'Sữa &amp; sản phẩm từ sữa': '🥛',
-    'Bánh kẹo': '🍪',
-    'Snack & đồ ăn vặt': '🍿',
-    'Snack &amp; đồ ăn vặt': '🍿',
-    'Gia vị đóng chai': '🧂',
-    'Đồ hộp': '🥫',
-    'Ngũ cốc ăn sáng': '🥣',
-    'Thực phẩm đông lạnh': '🧊',
-    'Sốt, gia vị chế biến sẵn': '🥫',
-   };
-   return map[cat] || '📦';
-  }
-
-  function renderList() {
-   const q = normalizeText(document.getElementById('listSearch').value || '');
-   const filtered = q ? foods.filter(f => 
-     normalizeText(f.name).includes(q) || normalizeText(f.brand || '').includes(q)
-   ) : [...foods];
-
-   filtered.sort((a,b) => b.created - a.created);
-
-   const $container = document.getElementById('foodListContainer');
-   const $count = document.getElementById('foodCount');
-   $count.textContent = foods.length;
-
-   if (filtered.length === 0) {
-    $container.replaceChildren(makeEmptyState(foods.length === 0 ? 'Chưa có thực phẩm nào. Nhập bên phải để bắt đầu! 👉' : 'Không tìm thấy kết quả'));
-    return;
-   }
-
-   const fragment = document.createDocumentFragment();
-   filtered.forEach((f) => {
-    fragment.appendChild(makeFoodItem(f));
-   });
-   $container.replaceChildren(fragment);
-  }
-
-  function makeEmptyState(message) {
-   const box = document.createElement('div');
-   box.className = 'empty-state';
-   box.textContent = message;
-   return box;
-  }
-
-  function makeFoodItem(f) {
-   const kcal = fmtValue(f.kcal, 'kcal');
-   const protein = fmtValue(f.protein, 'g');
-   const carb = fmtValue(f.carb, 'g');
-   const fat = fmtValue(f.fat, 'g');
-   const category = f.category || 'Khác';
-   const serving = f.serving ? ` · Khẩu phần ${f.serving}${f.servingUnit || 'g/ml'}` : '';
-
-   const item = document.createElement('div');
-   item.className = 'food-item';
-
-   const info = document.createElement('div');
-   info.className = 'info';
-
-   const name = document.createElement('div');
-   name.className = 'fname';
-   name.textContent = `${catEmoji(category)} ${f.name}`;
-
-   const brand = document.createElement('div');
-   brand.className = 'fbrand';
-   brand.textContent = f.brand || 'Chưa nhập thương hiệu';
-
-   const stats = document.createElement('div');
-   stats.className = 'fstats';
-   stats.textContent = `${kcal} · P${protein} · C${carb} · F${fat}${serving}`;
-
-   const tagWrap = document.createElement('span');
-   tagWrap.className = 'tag';
-   tagWrap.textContent = category;
-   stats.appendChild(document.createTextNode(' '));
-   stats.appendChild(tagWrap);
-
-   info.appendChild(name);
-   info.appendChild(brand);
-   info.appendChild(stats);
-   info.appendChild(makeTrustRow(f));
-
-   const action = document.createElement('div');
-   action.className = 'faction';
-
-   const editBtn = document.createElement('button');
-   editBtn.className = 'edit-btn';
-   editBtn.type = 'button';
-   editBtn.title = 'Sửa';
-   editBtn.textContent = '✏️';
-   editBtn.addEventListener('click', () => window.editFood(f.id));
-
-   const delBtn = document.createElement('button');
-   delBtn.className = 'del-btn';
-   delBtn.type = 'button';
-   delBtn.title = 'Xóa';
-   delBtn.textContent = '🗑️';
-   delBtn.addEventListener('click', () => window.deleteFood(f.id));
-
-   const diaryBtn = document.createElement('button');
-   diaryBtn.className = 'diary-btn';
-   diaryBtn.type = 'button';
-   diaryBtn.title = 'Ghi nhanh 1 khẩu phần vào nhật ký';
-   diaryBtn.textContent = '➕';
-   diaryBtn.addEventListener('click', () => window.addPackagedToDiary(f.id));
-
-   action.appendChild(diaryBtn);
-   action.appendChild(editBtn);
-   action.appendChild(delBtn);
-   item.appendChild(info);
-   item.appendChild(action);
-   return item;
-  }
-
-  function makeTrustRow(f) {
-   const row = document.createElement('div');
-   row.className = 'trust-row';
-
-   const barcode = document.createElement('span');
-   barcode.className = 'trust-pill';
-   barcode.textContent = f.barcode ? `Barcode ${f.barcode}` : 'Chưa có barcode';
-
-   const labelDate = document.createElement('span');
-   labelDate.className = f.labelDate ? 'trust-pill ok' : 'trust-pill warn';
-   labelDate.textContent = f.labelDate ? `Nhãn ${f.labelDate}` : 'Chưa có ngày nhãn';
-
-   const source = document.createElement('span');
-   source.className = f.sourceStatus === 'label-entered' || f.sourceStatus === 'brand-website' ? 'trust-pill ok' : 'trust-pill warn';
-   source.textContent = sourceStatusLabel(f.sourceStatus);
-
-   row.append(barcode, labelDate, source);
-   return row;
-  }
-
-  function sourceStatusLabel(status) {
-   const map = {
-    'label-entered': 'Nguồn: nhãn',
-    'needs-photo-review': 'Cần so ảnh nhãn',
-    'brand-website': 'Đã đối chiếu hãng',
-    'estimate': 'Ước tính',
-   };
-   return map[status] || 'Nguồn chưa rõ';
-  }
-
-  // Generate unique ID
-  function genId(name, brand) {
-   const base = (name + '-' + (brand || '')).toLowerCase()
-     .replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, 'a')
-     .replace(/[èéẹẻẽêềếệểễ]/g, 'e')
-     .replace(/[ìíịỉĩ]/g, 'i')
-     .replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, 'o')
-     .replace(/[ùúụủũưừứựửữ]/g, 'u')
-     .replace(/[ỳýỵỷỹ]/g, 'y')
-     .replace(/đ/g, 'd')
-     .replace(/[^a-z0-9\s-]/g, '')
-     .replace(/\s+/g, '-')
-     .replace(/-+/g, '-')
-     .replace(/^-|-$/g, '') || 'sp-' + Date.now();
-   // ensure unique
-   let slug = base;
-   let i = 1;
-   while (foods.some(f => f.id === slug)) {
-    slug = base + '-' + (i++);
-   }
-   return 'bd-' + slug;
-  }
-
-  window.saveFood = function() {
-   const name = document.getElementById('fName').value.trim();
-   const brand = document.getElementById('fBrand').value.trim();
-   const barcode = document.getElementById('fBarcode').value.trim();
-   const labelDate = document.getElementById('fLabelDate').value;
-   const category = document.getElementById('fCategory').value;
-   const sourceStatus = document.getElementById('fSourceStatus').value;
-   const serving = parseNullableNumber('fServing');
-   const kcal = parseNullableNumber('fKcal');
-   const protein = parseNullableNumber('fProtein');
-   const carb = parseNullableNumber('fCarb');
-   const fat = parseNullableNumber('fFat');
-   const fiber = parseNullableNumber('fFiber');
-   const sugar = parseNullableNumber('fSugar');
-   const satFat = parseNullableNumber('fSatFat');
-   const chol = parseNullableNumber('fChol');
-   const sodium = parseNullableNumber('fSodium');
-   const potassium = parseNullableNumber('fKali');
-   const calcium = parseNullableNumber('fCalcium');
-   const iron = parseNullableNumber('fIron');
-   const vitC = parseNullableNumber('fVitC');
-   const note = document.getElementById('fNote').value.trim();
-   const editId = document.getElementById('editId').value;
-
-   // Validate
-   if (!name) { showToast('⚠️ Vui lòng nhập tên sản phẩm'); return; }
-   if (kcal === null && protein === null && carb === null && fat === null) { showToast('⚠️ Nhập ít nhất năng lượng hoặc đạm/carb/béo'); return; }
-   if (barcode && !/^[0-9A-Za-z -]{6,32}$/.test(barcode)) { showToast('⚠️ Mã vạch nên gồm 6-32 ký tự số/chữ'); return; }
-
-   if (editId) {
-    // Update existing
-    const idx = foods.findIndex(f => f.id === editId);
-    if (idx >= 0) {
-     foods[idx] = { ...foods[idx], name, brand, barcode, labelDate, category, sourceStatus, serving, servingUnit: 'g/ml', kcal, protein, carb, fat, fiber, sugar, satFat, chol, sodium, potassium, calcium, iron, vitC, note, modified: Date.now() };
-     saveData();
-     showToast('✅ Đã cập nhật: ' + name);
+    .pkg-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: start;
     }
-   } else {
-    // Add new
-    const id = genId(name, brand);
-    const food = { id, name, brand, barcode, labelDate, category, sourceStatus, serving, servingUnit: 'g/ml', kcal, protein, carb, fat, fiber, sugar, satFat, chol, sodium, potassium, calcium, iron, vitC, note, created: Date.now(), modified: Date.now() };
-    foods.push(food);
-    saveData();
-    showToast('✅ Đã thêm: ' + name);
-   }
 
-   resetForm();
-   renderList();
-  };
+    .pkg-panel {
+      margin-bottom: 0;
+    }
 
-  window.editFood = function(id) {
-   const f = foods.find(f => f.id === id);
-   if (!f) return;
-   document.getElementById('editId').value = f.id;
-   document.getElementById('fName').value = f.name;
-   document.getElementById('fBrand').value = f.brand || '';
-   document.getElementById('fBarcode').value = f.barcode || '';
-   document.getElementById('fLabelDate').value = f.labelDate || '';
-   document.getElementById('fCategory').value = f.category || 'Khác';
-   document.getElementById('fSourceStatus').value = f.sourceStatus || 'label-entered';
-   document.getElementById('fServing').value = f.serving ?? 100;
-   document.getElementById('fKcal').value = f.kcal ?? '';
-   document.getElementById('fProtein').value = f.protein ?? '';
-   document.getElementById('fCarb').value = f.carb ?? '';
-   document.getElementById('fFat').value = f.fat ?? '';
-   document.getElementById('fFiber').value = f.fiber ?? '';
-   document.getElementById('fSugar').value = f.sugar ?? '';
-   document.getElementById('fSatFat').value = f.satFat ?? '';
-   document.getElementById('fChol').value = f.chol ?? '';
-   document.getElementById('fSodium').value = f.sodium ?? '';
-   document.getElementById('fKali').value = f.potassium ?? '';
-   document.getElementById('fCalcium').value = f.calcium ?? '';
-   document.getElementById('fIron').value = f.iron ?? '';
-   document.getElementById('fVitC').value = f.vitC ?? '';
-   document.getElementById('fNote').value = f.note || '';
-   document.getElementById('formTitle').textContent = '✏️ Chỉnh sửa';
-   document.getElementById('saveBtn').textContent = '💾 Cập nhật';
-   document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
-  };
+    .pkg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-  window.deleteFood = function(id) {
-   if (!confirm('Xoá thực phẩm này?')) return;
-   foods = foods.filter(f => f.id !== id);
-   saveData();
-   renderList();
-   showToast('🗑️ Đã xoá');
-  };
+    .pkg-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
 
-  window.resetForm = function() {
-   document.getElementById('editId').value = '';
-   document.getElementById('fName').value = '';
-   document.getElementById('fBrand').value = '';
-   document.getElementById('fBarcode').value = '';
-   document.getElementById('fLabelDate').value = todayLocalISO();
-   document.getElementById('fCategory').value = 'Mì, bún, phở ăn liền';
-   document.getElementById('fSourceStatus').value = 'label-entered';
-   document.getElementById('fServing').value = '100';
-   document.getElementById('fKcal').value = '';
-   document.getElementById('fProtein').value = '';
-   document.getElementById('fCarb').value = '';
-   document.getElementById('fFat').value = '';
-   document.getElementById('fFiber').value = '';
-   document.getElementById('fSugar').value = '';
-   document.getElementById('fSatFat').value = '';
-   document.getElementById('fChol').value = '';
-   document.getElementById('fSodium').value = '';
-   document.getElementById('fKali').value = '';
-   document.getElementById('fCalcium').value = '';
-   document.getElementById('fIron').value = '';
-   document.getElementById('fVitC').value = '';
-   document.getElementById('fNote').value = '';
-   document.getElementById('formTitle').textContent = '✏️ Thêm mới';
-   document.getElementById('saveBtn').textContent = '💾 Lưu';
-   renderList();
-  };
+    :global([data-theme="dark"]) .pkg-count-badge {
+      color: var(--brand);
+    }
 
-  window.exportAll = function() {
-   if (foods.length === 0) { showToast('⚠️ Không có dữ liệu để xuất'); return; }
-   const blob = new Blob([JSON.stringify(foods, null, 2)], { type: 'application/json' });
-   const url = URL.createObjectURL(blob);
-   const a = document.createElement('a');
-   a.href = url;
-   a.download = 'thuc-pham-dong-goi-' + todayLocalISO() + '.json';
-   a.click();
-   URL.revokeObjectURL(url);
-   showToast('📤 Đã xuất ' + foods.length + ' thực phẩm');
-  };
+    .pkg-subhead {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      padding-top: 12px;
+      border-top: 1px solid var(--line-light);
+    }
 
-  window.clearAllFoods = function() {
-   if (!foods.length) { showToast('⚠️ Không có dữ liệu local để xóa'); return; }
-   if (!confirm('Xóa toàn bộ dữ liệu thực phẩm đóng gói đã lưu trên trình duyệt này?')) return;
-   foods = [];
-   localStorage.removeItem(STORAGE_KEY);
-   resetForm();
-   renderList();
-   showToast('🧹 Đã xóa dữ liệu local');
-  };
+    .field-inline {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
 
-  window.importJSON = function(event) {
-   const file = event.target.files[0];
-   if (!file) return;
-   const reader = new FileReader();
-   reader.onload = function(e) {
-    try {
-     const data = JSON.parse(e.target.result);
-     if (!Array.isArray(data)) { showToast('⚠️ File không đúng định dạng'); return; }
-     const count = data.length;
-     // Merge: add new, skip dupes by name+brand
-     const existingKeys = new Set(foods.map(f => (f.name+'|||'+(f.brand||'')).toLowerCase()));
-     let added = 0;
-     data.forEach(f => {
-      const safeName = String(f?.name || '').trim();
-      const safeBrand = String(f?.brand || '').trim();
-      const key = (safeName+'|||'+safeBrand).toLowerCase();
-      if (!existingKeys.has(key) && safeName) {
-       const safeFood = {
-        id: genId(safeName, safeBrand),
-        name: safeName,
-        brand: safeBrand,
-        barcode: String(f?.barcode || '').trim(),
-        labelDate: String(f?.labelDate || '').trim(),
-        category: String(f?.category || 'Khác'),
-        sourceStatus: String(f?.sourceStatus || 'label-entered'),
-        serving: Number.isFinite(Number(f?.serving)) ? Number(f.serving) : null,
-        servingUnit: 'g/ml',
-        kcal: Number.isFinite(Number(f?.kcal)) ? Number(f.kcal) : null,
-        protein: Number.isFinite(Number(f?.protein)) ? Number(f.protein) : null,
-        carb: Number.isFinite(Number(f?.carb)) ? Number(f.carb) : null,
-        fat: Number.isFinite(Number(f?.fat)) ? Number(f.fat) : null,
-        fiber: Number.isFinite(Number(f?.fiber)) ? Number(f.fiber) : null,
-        sugar: Number.isFinite(Number(f?.sugar)) ? Number(f.sugar) : null,
-        satFat: Number.isFinite(Number(f?.satFat)) ? Number(f.satFat) : null,
-        chol: Number.isFinite(Number(f?.chol)) ? Number(f.chol) : null,
-        sodium: Number.isFinite(Number(f?.sodium)) ? Number(f.sodium) : null,
-        potassium: Number.isFinite(Number(f?.potassium)) ? Number(f.potassium) : null,
-        calcium: Number.isFinite(Number(f?.calcium)) ? Number(f.calcium) : null,
-        iron: Number.isFinite(Number(f?.iron)) ? Number(f.iron) : null,
-        vitC: Number.isFinite(Number(f?.vitC)) ? Number(f.vitC) : null,
-        note: String(f?.note || '').trim(),
-        created: Date.now(),
-        modified: Date.now(),
-       };
-       foods.push(safeFood);
-       existingKeys.add(key);
-       added++;
+    .field-inline input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .scan-btn {
+      padding: 8px 14px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .diary-quick-box {
+      background: var(--surface-info);
+      border: 1px solid var(--border-info);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .diary-quick-title {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      color: var(--text-info);
+      margin-bottom: 10px;
+    }
+
+    .diary-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .food-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    :global(.food-item) {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    :global(.food-item .info) {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    :global(.food-item .fname) {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    :global(.food-item .fbrand) {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    :global(.food-item .fstats) {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.food-item .tag) {
+      display: inline-block;
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    :global([data-theme="dark"] .food-item .tag) {
+      color: var(--brand);
+    }
+
+    :global(.trust-row) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    :global(.trust-pill) {
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--ink-secondary);
+    }
+
+    :global(.trust-pill.warn) {
+      background: var(--warm-bg);
+      border-color: var(--warm-border);
+      color: var(--warm-text);
+    }
+
+    :global(.trust-pill.ok) {
+      background: var(--surface-info);
+      border-color: var(--border-info);
+      color: var(--text-info);
+    }
+
+    :global(.food-item .faction) {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    :global(.food-item .faction button) {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    :global(.food-item .faction button:focus-visible) {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    :global(.food-item .faction .diary-btn) {
+      background: var(--brand-light);
+      border-color: var(--brand-light2);
+      color: var(--brand-dark);
+    }
+
+    :global([data-theme="dark"] .food-item .faction .diary-btn) {
+      color: var(--brand);
+    }
+
+    :global(.food-item .faction .edit-btn:hover) {
+      border-color: var(--brand);
+      background: var(--brand-subtle);
+    }
+
+    :global(.food-item .faction .del-btn) {
+      background: var(--surface-danger);
+      border-color: var(--border-danger);
+      color: var(--text-danger);
+    }
+
+    .pkg-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      z-index: 999;
+      display: none;
+      box-shadow: var(--shadow-lg);
+      max-width: min(92vw, 480px);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .pkg-layout {
+        grid-template-columns: 1fr;
       }
-     });
-     saveData();
-     renderList();
-     showToast('📥 Đã nhập ' + added + '/' + count + ' thực phẩm');
-    } catch(e) { showToast('⚠️ Lỗi đọc file: ' + e.message); }
-   };
-   reader.readAsText(file);
-   event.target.value = '';
-  };
+    }
 
-  function showToast(msg) {
-   const $t = document.getElementById('toast');
-   $t.textContent = msg;
-   $t.style.display = 'block';
-   setTimeout(() => { $t.style.display = 'none'; }, 2500);
-  }
+    @media (max-width: 640px) {
+      .diary-quick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 
-  function todayLocalISO() {
-   const d = new Date();
-   const y = d.getFullYear();
-   const m = String(d.getMonth() + 1).padStart(2, '0');
-   const day = String(d.getDate()).padStart(2, '0');
-   return y + '-' + m + '-' + day;
-  }
+  <script is:inline>
+  (() => {
+    const STORAGE_KEY = 'ddv_packaged_foods_v1';
+    let foods = [];
 
-  let pendingDiaryFoodId = null;
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        foods = raw ? JSON.parse(raw) : [];
+      } catch(e) { foods = []; }
+    }
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(foods));
+    }
 
-  window.addPackagedToDiary = function(id) {
-   const food = foods.find(f => f.id === id);
-   if (!food) return;
-   pendingDiaryFoodId = id;
-   const baseServing = Number(food.serving) > 0 ? Number(food.serving) : 100;
-   const box = document.getElementById('diaryQuickBox');
-   const title = document.getElementById('dqTitle');
-   const multEl = document.getElementById('dqMultiplier');
-   const gramsEl = document.getElementById('dqGrams');
-   if (title) title.textContent = '➕ Ghi vào nhật ký: ' + food.name + ' (1 khẩu phần = ' + baseServing + 'g)';
-   if (multEl) multEl.value = '1';
-   if (gramsEl) gramsEl.value = String(Math.round(baseServing));
-   if (box) {
-    box.hidden = false;
-    document.getElementById('dqMeal')?.focus();
-   }
-  };
+    function normalizeText(value) {
+      return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .trim();
+    }
 
-  document.getElementById('dqMultiplier')?.addEventListener('input', function() {
-   const food = foods.find(f => f.id === pendingDiaryFoodId);
-   const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
-   const mult = parseFloat(this.value);
-   if (Number.isFinite(mult) && mult > 0) {
-    document.getElementById('dqGrams').value = String(Math.round(baseServing * mult));
-   }
-  });
+    function parseNullableNumber(id) {
+      const raw = document.getElementById(id).value.trim();
+      if (raw === '') return null;
+      const num = Number(raw);
+      return Number.isFinite(num) ? num : null;
+    }
 
-  document.getElementById('dqGrams')?.addEventListener('input', function() {
-   const food = foods.find(f => f.id === pendingDiaryFoodId);
-   const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
-   const grams = parseFloat(this.value);
-   if (Number.isFinite(grams) && grams > 0) {
-    document.getElementById('dqMultiplier').value = String(Math.round((grams / baseServing) * 100) / 100);
-   }
-  });
+    function fmtValue(value, suffix) {
+      if (value === null || value === undefined || value === '') return '—';
+      return `${value}${suffix || ''}`;
+    }
 
-  document.getElementById('dqCancelBtn')?.addEventListener('click', function() {
-   pendingDiaryFoodId = null;
-   document.getElementById('diaryQuickBox').hidden = true;
-  });
+    loadData();
 
-  document.getElementById('dqSaveBtn')?.addEventListener('click', function() {
-   const food = foods.find(f => f.id === pendingDiaryFoodId);
-   if (!food) return;
-   const mealSlotEl = document.getElementById('dqMeal');
-   const gramsEl = document.getElementById('dqGrams');
-   const allowedMeals = ['sang', 'trua', 'chieu', 'toi', 'phu'];
-   const mealSlot = allowedMeals.includes(mealSlotEl?.value) ? mealSlotEl.value : 'phu';
-   const amount = Math.max(1, Math.round(parseFloat(gramsEl?.value) || (Number(food.serving) > 0 ? Number(food.serving) : 100)));
+    // Progressive barcode scan: dùng ảnh trên thiết bị, không gửi dữ liệu ra ngoài.
+    const scanBarcodeBtn = document.getElementById('scanBarcodeBtn');
+    const barcodeImageInput = document.getElementById('barcodeImageInput');
+    if (scanBarcodeBtn && barcodeImageInput) {
+      scanBarcodeBtn.addEventListener('click', () => {
+        if (!('BarcodeDetector' in window)) {
+          showToast('Trình duyệt chưa hỗ trợ quét tự động. Bạn có thể nhập barcode thủ công.');
+          return;
+        }
+        barcodeImageInput.click();
+      });
+      barcodeImageInput.addEventListener('change', async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+          const Detector = window.BarcodeDetector;
+          const detector = new Detector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128'] });
+          const bitmap = await createImageBitmap(file);
+          const codes = await detector.detect(bitmap);
+          bitmap.close();
+          const value = codes?.[0]?.rawValue;
+          if (!value) {
+            showToast('Không nhận diện được mã vạch. Thử ảnh rõ hơn hoặc nhập thủ công.');
+            return;
+          }
+          document.getElementById('fBarcode').value = value;
+          showToast('Đã nhận diện barcode: ' + value);
+        } catch {
+          showToast('Không thể quét ảnh này. Bạn có thể nhập barcode thủ công.');
+        }
+      });
+    }
 
-   const diaryKey = 'mt-diary-v2';
-   let diary = {};
-   try { diary = JSON.parse(localStorage.getItem(diaryKey) || '{}') || {}; } catch(e) { diary = {}; }
-   const dateKey = todayLocalISO();
-   if (!diary[dateKey]) diary[dateKey] = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
-   if (!Array.isArray(diary[dateKey][mealSlot])) diary[dateKey][mealSlot] = [];
-   diary[dateKey][mealSlot].push({ type: 'packaged', id: food.id, amount, name: food.name, brand: food.brand || '', nutrients: { energyKcal: food.kcal, proteinG: food.protein, carbG: food.carb, fatG: food.fat, fiberG: food.fiber, sugarG: food.sugar, sodiumMg: food.sodium }, serving: food.serving || 100, sourceStatus: food.sourceStatus || 'label-entered', labelDate: food.labelDate || '' });
-   localStorage.setItem(diaryKey, JSON.stringify(diary));
+    function renderList() {
+      const q = normalizeText(document.getElementById('listSearch').value || '');
+      const filtered = q ? foods.filter(f =>
+        normalizeText(f.name).includes(q) || normalizeText(f.brand || '').includes(q)
+      ) : [...foods];
 
-   const mealLabels = { sang: 'Bữa sáng', trua: 'Bữa trưa', chieu: 'Bữa chiều', toi: 'Bữa tối', phu: 'Bữa phụ' };
-   document.getElementById('diaryQuickBox').hidden = true;
-   pendingDiaryFoodId = null;
-   showToast('✅ Đã ghi ' + food.name + ' (' + amount + 'g) vào ' + mealLabels[mealSlot] + ' hôm nay');
-  });
+      filtered.sort((a,b) => b.created - a.created);
 
-  document.getElementById('exportAllBtn')?.addEventListener('click', window.exportAll);
-  document.getElementById('importTriggerBtn')?.addEventListener('click', () => document.getElementById('importInput')?.click());
-  document.getElementById('clearAllBtn')?.addEventListener('click', window.clearAllFoods);
-  document.getElementById('importInput')?.addEventListener('change', window.importJSON);
-  document.getElementById('saveBtn')?.addEventListener('click', window.saveFood);
-  document.getElementById('resetFormBtn')?.addEventListener('click', window.resetForm);
-  document.getElementById('listSearch')?.addEventListener('input', renderList);
+      const $container = document.getElementById('foodListContainer');
+      const $count = document.getElementById('foodCount');
+      $count.textContent = foods.length;
 
-  // Initial render
-  document.getElementById('fLabelDate').value = todayLocalISO();
-  renderList();
- })();
- </script>
+      if (filtered.length === 0) {
+        $container.replaceChildren(makeEmptyState(foods.length === 0 ? 'Chưa có thực phẩm nào. Nhập thông tin sản phẩm ở biểu mẫu bên phải để bắt đầu.' : 'Không tìm thấy kết quả phù hợp.'));
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      filtered.forEach((f) => {
+        fragment.appendChild(makeFoodItem(f));
+      });
+      $container.replaceChildren(fragment);
+    }
+
+    function makeEmptyState(message) {
+      const box = document.createElement('div');
+      box.className = 'tool-empty';
+      box.textContent = message;
+      return box;
+    }
+
+    function makeFoodItem(f) {
+      const kcal = fmtValue(f.kcal, ' kcal');
+      const protein = fmtValue(f.protein, 'g');
+      const carb = fmtValue(f.carb, 'g');
+      const fat = fmtValue(f.fat, 'g');
+      const category = f.category || 'Khác';
+      const serving = f.serving ? ` · Khẩu phần ${f.serving} ${f.servingUnit || 'g/ml'}` : '';
+
+      const item = document.createElement('div');
+      item.className = 'food-item';
+
+      const info = document.createElement('div');
+      info.className = 'info';
+
+      const name = document.createElement('div');
+      name.className = 'fname';
+      name.textContent = f.name;
+
+      const brand = document.createElement('div');
+      brand.className = 'fbrand';
+      brand.textContent = f.brand || 'Chưa nhập thương hiệu';
+
+      const stats = document.createElement('div');
+      stats.className = 'fstats';
+      stats.textContent = `${kcal} · Đạm ${protein} · Carb ${carb} · Béo ${fat}${serving}`;
+
+      const tagWrap = document.createElement('span');
+      tagWrap.className = 'tag';
+      tagWrap.textContent = category;
+      stats.appendChild(document.createTextNode(' '));
+      stats.appendChild(tagWrap);
+
+      info.appendChild(name);
+      info.appendChild(brand);
+      info.appendChild(stats);
+      info.appendChild(makeTrustRow(f));
+
+      const action = document.createElement('div');
+      action.className = 'faction';
+
+      const diaryBtn = document.createElement('button');
+      diaryBtn.className = 'diary-btn';
+      diaryBtn.type = 'button';
+      diaryBtn.title = 'Ghi nhanh 1 khẩu phần vào nhật ký';
+      diaryBtn.textContent = '+ Nhật ký';
+      diaryBtn.addEventListener('click', () => window.addPackagedToDiary(f.id));
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'edit-btn';
+      editBtn.type = 'button';
+      editBtn.title = 'Sửa sản phẩm';
+      editBtn.textContent = 'Sửa';
+      editBtn.addEventListener('click', () => window.editFood(f.id));
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'del-btn';
+      delBtn.type = 'button';
+      delBtn.title = 'Xóa sản phẩm';
+      delBtn.textContent = 'Xóa';
+      delBtn.addEventListener('click', () => window.deleteFood(f.id));
+
+      action.appendChild(diaryBtn);
+      action.appendChild(editBtn);
+      action.appendChild(delBtn);
+      item.appendChild(info);
+      item.appendChild(action);
+      return item;
+    }
+
+    function makeTrustRow(f) {
+      const row = document.createElement('div');
+      row.className = 'trust-row';
+
+      const barcode = document.createElement('span');
+      barcode.className = 'trust-pill';
+      barcode.textContent = f.barcode ? `Barcode ${f.barcode}` : 'Chưa có barcode';
+
+      const labelDate = document.createElement('span');
+      labelDate.className = f.labelDate ? 'trust-pill ok' : 'trust-pill warn';
+      labelDate.textContent = f.labelDate ? `Nhãn ${f.labelDate}` : 'Chưa có ngày nhãn';
+
+      const source = document.createElement('span');
+      source.className = f.sourceStatus === 'label-entered' || f.sourceStatus === 'brand-website' ? 'trust-pill ok' : 'trust-pill warn';
+      source.textContent = sourceStatusLabel(f.sourceStatus);
+
+      row.append(barcode, labelDate, source);
+      return row;
+    }
+
+    function sourceStatusLabel(status) {
+      const map = {
+        'label-entered': 'Nguồn: nhãn',
+        'needs-photo-review': 'Cần so ảnh nhãn',
+        'brand-website': 'Đã đối chiếu hãng',
+        'estimate': 'Ước tính',
+      };
+      return map[status] || 'Nguồn chưa rõ';
+    }
+
+    function genId(name, brand) {
+      const base = (name + '-' + (brand || '')).toLowerCase()
+        .replace(/[àáạảãâầấậẩẫăằắặẳẵ]/g, 'a')
+        .replace(/[èéẹẻẽêềếệểễ]/g, 'e')
+        .replace(/[ìíịỉĩ]/g, 'i')
+        .replace(/[òóọỏõôồốộổỗơờớợởỡ]/g, 'o')
+        .replace(/[ùúụủũưừứựửữ]/g, 'u')
+        .replace(/[ỳýỵỷỹ]/g, 'y')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '') || 'sp-' + Date.now();
+      let slug = base;
+      let i = 1;
+      while (foods.some(f => f.id === slug)) {
+        slug = base + '-' + (i++);
+      }
+      return 'bd-' + slug;
+    }
+
+    window.saveFood = function() {
+      const name = document.getElementById('fName').value.trim();
+      const brand = document.getElementById('fBrand').value.trim();
+      const barcode = document.getElementById('fBarcode').value.trim();
+      const labelDate = document.getElementById('fLabelDate').value;
+      const category = document.getElementById('fCategory').value;
+      const sourceStatus = document.getElementById('fSourceStatus').value;
+      const serving = parseNullableNumber('fServing');
+      const kcal = parseNullableNumber('fKcal');
+      const protein = parseNullableNumber('fProtein');
+      const carb = parseNullableNumber('fCarb');
+      const fat = parseNullableNumber('fFat');
+      const fiber = parseNullableNumber('fFiber');
+      const sugar = parseNullableNumber('fSugar');
+      const satFat = parseNullableNumber('fSatFat');
+      const chol = parseNullableNumber('fChol');
+      const sodium = parseNullableNumber('fSodium');
+      const potassium = parseNullableNumber('fKali');
+      const calcium = parseNullableNumber('fCalcium');
+      const iron = parseNullableNumber('fIron');
+      const vitC = parseNullableNumber('fVitC');
+      const note = document.getElementById('fNote').value.trim();
+      const editId = document.getElementById('editId').value;
+
+      if (!name) { showToast('Vui lòng nhập tên sản phẩm.'); return; }
+      if (kcal === null && protein === null && carb === null && fat === null) { showToast('Nhập ít nhất năng lượng hoặc đạm/carb/chất béo.'); return; }
+      if (barcode && !/^[0-9A-Za-z -]{6,32}$/.test(barcode)) { showToast('Mã vạch nên gồm 6–32 ký tự số/chữ.'); return; }
+
+      if (editId) {
+        const idx = foods.findIndex(f => f.id === editId);
+        if (idx >= 0) {
+          foods[idx] = { ...foods[idx], name, brand, barcode, labelDate, category, sourceStatus, serving, servingUnit: 'g/ml', kcal, protein, carb, fat, fiber, sugar, satFat, chol, sodium, potassium, calcium, iron, vitC, note, modified: Date.now() };
+          saveData();
+          showToast('Đã cập nhật: ' + name);
+        }
+      } else {
+        const id = genId(name, brand);
+        const food = { id, name, brand, barcode, labelDate, category, sourceStatus, serving, servingUnit: 'g/ml', kcal, protein, carb, fat, fiber, sugar, satFat, chol, sodium, potassium, calcium, iron, vitC, note, created: Date.now(), modified: Date.now() };
+        foods.push(food);
+        saveData();
+        showToast('Đã thêm: ' + name);
+      }
+
+      resetForm();
+      renderList();
+    };
+
+    window.editFood = function(id) {
+      const f = foods.find(f => f.id === id);
+      if (!f) return;
+      document.getElementById('editId').value = f.id;
+      document.getElementById('fName').value = f.name;
+      document.getElementById('fBrand').value = f.brand || '';
+      document.getElementById('fBarcode').value = f.barcode || '';
+      document.getElementById('fLabelDate').value = f.labelDate || '';
+      document.getElementById('fCategory').value = f.category || 'Khác';
+      document.getElementById('fSourceStatus').value = f.sourceStatus || 'label-entered';
+      document.getElementById('fServing').value = f.serving ?? 100;
+      document.getElementById('fKcal').value = f.kcal ?? '';
+      document.getElementById('fProtein').value = f.protein ?? '';
+      document.getElementById('fCarb').value = f.carb ?? '';
+      document.getElementById('fFat').value = f.fat ?? '';
+      document.getElementById('fFiber').value = f.fiber ?? '';
+      document.getElementById('fSugar').value = f.sugar ?? '';
+      document.getElementById('fSatFat').value = f.satFat ?? '';
+      document.getElementById('fChol').value = f.chol ?? '';
+      document.getElementById('fSodium').value = f.sodium ?? '';
+      document.getElementById('fKali').value = f.potassium ?? '';
+      document.getElementById('fCalcium').value = f.calcium ?? '';
+      document.getElementById('fIron').value = f.iron ?? '';
+      document.getElementById('fVitC').value = f.vitC ?? '';
+      document.getElementById('fNote').value = f.note || '';
+      const titleSpan = document.querySelector('#formTitle > span:last-child');
+      if (titleSpan) titleSpan.textContent = 'Chỉnh sửa sản phẩm';
+      document.getElementById('saveBtn').textContent = 'Cập nhật sản phẩm';
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.deleteFood = function(id) {
+      if (!confirm('Xóa thực phẩm này?')) return;
+      foods = foods.filter(f => f.id !== id);
+      saveData();
+      renderList();
+      showToast('Đã xóa sản phẩm.');
+    };
+
+    window.resetForm = function() {
+      document.getElementById('editId').value = '';
+      document.getElementById('fName').value = '';
+      document.getElementById('fBrand').value = '';
+      document.getElementById('fBarcode').value = '';
+      document.getElementById('fLabelDate').value = todayLocalISO();
+      document.getElementById('fCategory').value = 'Mì, bún, phở ăn liền';
+      document.getElementById('fSourceStatus').value = 'label-entered';
+      document.getElementById('fServing').value = '100';
+      document.getElementById('fKcal').value = '';
+      document.getElementById('fProtein').value = '';
+      document.getElementById('fCarb').value = '';
+      document.getElementById('fFat').value = '';
+      document.getElementById('fFiber').value = '';
+      document.getElementById('fSugar').value = '';
+      document.getElementById('fSatFat').value = '';
+      document.getElementById('fChol').value = '';
+      document.getElementById('fSodium').value = '';
+      document.getElementById('fKali').value = '';
+      document.getElementById('fCalcium').value = '';
+      document.getElementById('fIron').value = '';
+      document.getElementById('fVitC').value = '';
+      document.getElementById('fNote').value = '';
+      const titleSpan = document.querySelector('#formTitle > span:last-child');
+      if (titleSpan) titleSpan.textContent = 'Thêm mới';
+      document.getElementById('saveBtn').textContent = 'Lưu sản phẩm';
+      renderList();
+    };
+
+    window.exportAll = function() {
+      if (foods.length === 0) { showToast('Không có dữ liệu để xuất.'); return; }
+      const blob = new Blob([JSON.stringify(foods, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'thuc-pham-dong-goi-' + todayLocalISO() + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất ' + foods.length + ' thực phẩm.');
+    };
+
+    window.clearAllFoods = function() {
+      if (!foods.length) { showToast('Không có dữ liệu local để xóa.'); return; }
+      if (!confirm('Xóa toàn bộ dữ liệu thực phẩm đóng gói đã lưu trên trình duyệt này?')) return;
+      foods = [];
+      localStorage.removeItem(STORAGE_KEY);
+      resetForm();
+      renderList();
+      showToast('Đã xóa dữ liệu local.');
+    };
+
+    window.importJSON = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data)) { showToast('Tệp không đúng định dạng JSON.'); return; }
+          const count = data.length;
+          const existingKeys = new Set(foods.map(f => (f.name + '|||' + (f.brand || '')).toLowerCase()));
+          let added = 0;
+          data.forEach(f => {
+            const safeName = String(f?.name || '').trim();
+            const safeBrand = String(f?.brand || '').trim();
+            const key = (safeName + '|||' + safeBrand).toLowerCase();
+            if (!existingKeys.has(key) && safeName) {
+              const safeFood = {
+                id: genId(safeName, safeBrand),
+                name: safeName,
+                brand: safeBrand,
+                barcode: String(f?.barcode || '').trim(),
+                labelDate: String(f?.labelDate || '').trim(),
+                category: String(f?.category || 'Khác'),
+                sourceStatus: String(f?.sourceStatus || 'label-entered'),
+                serving: Number.isFinite(Number(f?.serving)) ? Number(f.serving) : null,
+                servingUnit: 'g/ml',
+                kcal: Number.isFinite(Number(f?.kcal)) ? Number(f.kcal) : null,
+                protein: Number.isFinite(Number(f?.protein)) ? Number(f.protein) : null,
+                carb: Number.isFinite(Number(f?.carb)) ? Number(f.carb) : null,
+                fat: Number.isFinite(Number(f?.fat)) ? Number(f.fat) : null,
+                fiber: Number.isFinite(Number(f?.fiber)) ? Number(f.fiber) : null,
+                sugar: Number.isFinite(Number(f?.sugar)) ? Number(f.sugar) : null,
+                satFat: Number.isFinite(Number(f?.satFat)) ? Number(f.satFat) : null,
+                chol: Number.isFinite(Number(f?.chol)) ? Number(f.chol) : null,
+                sodium: Number.isFinite(Number(f?.sodium)) ? Number(f.sodium) : null,
+                potassium: Number.isFinite(Number(f?.potassium)) ? Number(f.potassium) : null,
+                calcium: Number.isFinite(Number(f?.calcium)) ? Number(f.calcium) : null,
+                iron: Number.isFinite(Number(f?.iron)) ? Number(f.iron) : null,
+                vitC: Number.isFinite(Number(f?.vitC)) ? Number(f.vitC) : null,
+                note: String(f?.note || '').trim(),
+                created: Date.now(),
+                modified: Date.now(),
+              };
+              foods.push(safeFood);
+              existingKeys.add(key);
+              added++;
+            }
+          });
+          saveData();
+          renderList();
+          showToast('Đã nhập ' + added + '/' + count + ' thực phẩm.');
+        } catch(e) { showToast('Lỗi đọc tệp: ' + e.message); }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    };
+
+    function showToast(msg) {
+      const $t = document.getElementById('toast');
+      $t.textContent = msg;
+      $t.style.display = 'block';
+      setTimeout(() => { $t.style.display = 'none'; }, 2500);
+    }
+
+    function todayLocalISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    let pendingDiaryFoodId = null;
+
+    window.addPackagedToDiary = function(id) {
+      const food = foods.find(f => f.id === id);
+      if (!food) return;
+      pendingDiaryFoodId = id;
+      const baseServing = Number(food.serving) > 0 ? Number(food.serving) : 100;
+      const box = document.getElementById('diaryQuickBox');
+      const title = document.getElementById('dqTitle');
+      const multEl = document.getElementById('dqMultiplier');
+      const gramsEl = document.getElementById('dqGrams');
+      if (title) title.textContent = 'Ghi vào nhật ký: ' + food.name + ' (1 khẩu phần = ' + baseServing + ' g)';
+      if (multEl) multEl.value = '1';
+      if (gramsEl) gramsEl.value = String(Math.round(baseServing));
+      if (box) {
+        box.hidden = false;
+        document.getElementById('dqMeal')?.focus();
+      }
+    };
+
+    document.getElementById('dqMultiplier')?.addEventListener('input', function() {
+      const food = foods.find(f => f.id === pendingDiaryFoodId);
+      const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
+      const mult = parseFloat(this.value);
+      if (Number.isFinite(mult) && mult > 0) {
+        document.getElementById('dqGrams').value = String(Math.round(baseServing * mult));
+      }
+    });
+
+    document.getElementById('dqGrams')?.addEventListener('input', function() {
+      const food = foods.find(f => f.id === pendingDiaryFoodId);
+      const baseServing = food && Number(food.serving) > 0 ? Number(food.serving) : 100;
+      const grams = parseFloat(this.value);
+      if (Number.isFinite(grams) && grams > 0) {
+        document.getElementById('dqMultiplier').value = String(Math.round((grams / baseServing) * 100) / 100);
+      }
+    });
+
+    document.getElementById('dqCancelBtn')?.addEventListener('click', function() {
+      pendingDiaryFoodId = null;
+      document.getElementById('diaryQuickBox').hidden = true;
+    });
+
+    document.getElementById('dqSaveBtn')?.addEventListener('click', function() {
+      const food = foods.find(f => f.id === pendingDiaryFoodId);
+      if (!food) return;
+      const mealSlotEl = document.getElementById('dqMeal');
+      const gramsEl = document.getElementById('dqGrams');
+      const allowedMeals = ['sang', 'trua', 'chieu', 'toi', 'phu'];
+      const mealSlot = allowedMeals.includes(mealSlotEl?.value) ? mealSlotEl.value : 'phu';
+      const amount = Math.max(1, Math.round(parseFloat(gramsEl?.value) || (Number(food.serving) > 0 ? Number(food.serving) : 100)));
+
+      const diaryKey = 'mt-diary-v2';
+      let diary = {};
+      try { diary = JSON.parse(localStorage.getItem(diaryKey) || '{}') || {}; } catch(e) { diary = {}; }
+      const dateKey = todayLocalISO();
+      if (!diary[dateKey]) diary[dateKey] = { sang: [], trua: [], chieu: [], toi: [], phu: [] };
+      if (!Array.isArray(diary[dateKey][mealSlot])) diary[dateKey][mealSlot] = [];
+      diary[dateKey][mealSlot].push({ type: 'packaged', id: food.id, amount, name: food.name, brand: food.brand || '', nutrients: { energyKcal: food.kcal, proteinG: food.protein, carbG: food.carb, fatG: food.fat, fiberG: food.fiber, sugarG: food.sugar, sodiumMg: food.sodium }, serving: food.serving || 100, sourceStatus: food.sourceStatus || 'label-entered', labelDate: food.labelDate || '' });
+      localStorage.setItem(diaryKey, JSON.stringify(diary));
+
+      const mealLabels = { sang: 'Bữa sáng', trua: 'Bữa trưa', chieu: 'Bữa chiều', toi: 'Bữa tối', phu: 'Bữa phụ' };
+      document.getElementById('diaryQuickBox').hidden = true;
+      pendingDiaryFoodId = null;
+      showToast('Đã ghi ' + food.name + ' (' + amount + ' g) vào ' + mealLabels[mealSlot] + ' hôm nay.');
+    });
+
+    document.getElementById('exportAllBtn')?.addEventListener('click', window.exportAll);
+    document.getElementById('importTriggerBtn')?.addEventListener('click', () => document.getElementById('importInput')?.click());
+    document.getElementById('clearAllBtn')?.addEventListener('click', window.clearAllFoods);
+    document.getElementById('importInput')?.addEventListener('change', window.importJSON);
+    document.getElementById('saveBtn')?.addEventListener('click', window.saveFood);
+    document.getElementById('resetFormBtn')?.addEventListener('click', window.resetForm);
+    document.getElementById('listSearch')?.addEventListener('input', renderList);
+
+    document.getElementById('fLabelDate').value = todayLocalISO();
+    renderList();
+  })();
+  </script>
 </BaseLayout>

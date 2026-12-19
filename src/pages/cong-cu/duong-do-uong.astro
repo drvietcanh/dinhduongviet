@@ -2,6 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
 
 const title = "Đường trong đồ uống & Đường tự do WHO";
 const desc =
@@ -14,263 +16,256 @@ const breadcrumbs = [
 ---
 
 <BaseLayout title={`${title} - Dinh dưỡng Việt`} description={desc} canonical="/cong-cu/duong-do-uong" suppressBreadcrumbSchema={true}>
-  <PageHeader
-    variant="tool"
-    eyebrow="Đánh giá bữa ăn"
-    title="Đường trong đồ uống & Đường tự do"
-    description={desc}
-    breadcrumbs={breadcrumbs}
-    emitBreadcrumbSchema={true}
-  />
-  <main class="content-page sugar-page">
+  <div class="tool-page tool-page--narrow sugar-page">
+    <PageHeader
+      variant="tool"
+      eyebrow="Đánh giá bữa ăn"
+      title="Đường trong đồ uống & Đường tự do"
+      description={desc}
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
+
     <Callout variant="info" title="Mốc đọc nhanh WHO">
       WHO khuyến nghị giữ đường tự do dưới 10% tổng năng lượng mỗi ngày; giảm xuống dưới 5% (khoảng 25 g/ngày ở mức 2.000 kcal) có thể đem lại thêm lợi ích. Công cụ chỉ mang tính tham khảo, không thay thế tư vấn y khoa.
     </Callout>
 
-    <section id="duong-tu-do" class="lookup-panel" aria-labelledby="fs-calc-title" style="margin-top: 16px;">
-      <div class="panel-head">
-        <h2 id="fs-calc-title">1. Tính tỷ lệ đường tự do (% năng lượng/ngày)</h2>
-        <p>
-          Đường tự do gồm đường thêm vào thực phẩm/đồ uống và đường tự nhiên trong mật ong, si-rô, nước ép. Không cộng đường tự nhiên trong trái cây nguyên quả hoặc sữa chưa thêm đường.
-        </p>
+    <section id="duong-tu-do" class="tool-card tool-card--interactive tool-mt-md" aria-labelledby="fs-calc-title">
+      <div class="tool-section-label">
+        <span class="tool-step-num">1</span>
+        <span id="fs-calc-title">Tính tỷ lệ đường tự do (% năng lượng/ngày)</span>
       </div>
-      <form id="fs-form" class="fs-grid">
-        <div class="fs-field">
-          <label for="fs-energy">Năng lượng mục tiêu (kcal/ngày)</label>
-          <input id="fs-energy" type="number" min="800" max="6000" value="2000" step="50" inputmode="numeric" required />
+      <p class="tool-help">
+        Đường tự do gồm đường thêm vào thực phẩm/đồ uống và đường tự nhiên trong mật ong, si-rô, nước ép. Không cộng đường tự nhiên trong trái cây nguyên quả hoặc sữa chưa thêm đường.
+      </p>
+
+      <form id="fs-form" class="fs-grid tool-mt-md">
+        <div class="tool-field">
+          <label class="tool-label" for="fs-energy">Năng lượng mục tiêu</label>
+          <div class="tool-input-wrap">
+            <input id="fs-energy" type="number" min="800" max="6000" value="2000" step="50" inputmode="numeric" required />
+            <span class="tool-input-suffix">kcal/ngày</span>
+          </div>
         </div>
-        <div class="fs-field">
-          <label for="fs-sugar">Đường tự do đã dùng (g/ngày)</label>
-          <input id="fs-sugar" type="number" min="0" max="500" value="25" step="0.5" inputmode="decimal" required />
+        <div class="tool-field">
+          <label class="tool-label" for="fs-sugar">Đường tự do đã dùng</label>
+          <div class="tool-input-wrap">
+            <input id="fs-sugar" type="number" min="0" max="500" value="25" step="0.5" inputmode="decimal" required />
+            <span class="tool-input-suffix">g/ngày</span>
+          </div>
         </div>
-        <button type="submit" class="fs-btn">Tính tỷ lệ đường tự do</button>
+        <button type="submit" class="tool-btn-primary fs-btn">
+          <Icon name="calculator" size={18} />
+          <span>Tính tỷ lệ đường tự do</span>
+        </button>
       </form>
-      <div id="fs-result" class="fs-result" aria-live="polite">
-        <strong id="fs-status">-</strong>
-        <div id="fs-metrics" class="fs-metrics"></div>
-        <p id="fs-note" class="lookup-note"></p>
+
+      <div id="fs-result" class="tool-result-card fs-result tool-mt-md" aria-live="polite">
+        <div class="tool-result-hero">
+          <div class="tool-result-metric">
+            <span class="tool-result-kicker">Đánh giá theo mốc WHO</span>
+            <strong id="fs-status" class="fs-status-text">-</strong>
+          </div>
+          <span class="tool-status-badge tool-status-badge--info" id="fs-badge">Mốc &lt;10% / &lt;5%</span>
+        </div>
+        <div id="fs-metrics" class="fs-metrics tabular-nums"></div>
+        <div class="tool-result-meaning">
+          <p id="fs-note" class="lookup-note"></p>
+        </div>
       </div>
     </section>
 
-    <section class="lookup-panel" aria-labelledby="sugar-lookup-title">
-      <div class="panel-head">
-        <h2 id="sugar-lookup-title">2. Tra cứu lượng đường theo tên đồ uống</h2>
-        <p>
-          Danh sách dưới đây hiển thị số gram đường theo khẩu phần ghi kèm. Đây là dữ liệu tham khảo để đọc nhãn
-          và so sánh khẩu phần, không phải khuyến nghị điều trị hay mục tiêu cá nhân.
-        </p>
+    <section class="tool-card" aria-labelledby="sugar-lookup-title">
+      <div class="tool-section-label">
+        <span class="tool-step-num">2</span>
+        <span id="sugar-lookup-title">Tra cứu lượng đường theo tên đồ uống</span>
+      </div>
+      <p class="tool-help">
+        Danh sách dưới đây hiển thị số gram đường theo khẩu phần ghi kèm. Đây là dữ liệu tham khảo để đọc nhãn
+        và so sánh khẩu phần, không phải khuyến nghị điều trị hay mục tiêu cá nhân.
+      </p>
+
+      <div class="tool-field tool-mt-md">
+        <label class="tool-label" for="sugar-search">
+          <Icon name="search" size={18} />
+          <span>Tên đồ uống</span>
+        </label>
+        <input
+          id="sugar-search"
+          class="tool-input"
+          type="text"
+          inputmode="search"
+          autocomplete="off"
+          placeholder="Ví dụ: tra sua, coca, ca phe sua"
+        />
       </div>
 
-      <label class="search-label" for="sugar-search">Tên đồ uống</label>
-      <input
-        id="sugar-search"
-        type="text"
-        inputmode="search"
-        autocomplete="off"
-        placeholder="Ví dụ: tra sua, coca, ca phe sua"
-      />
-
-      <p class="lookup-note">
+      <p class="tool-footnote tool-mt-sm">
         Số liệu hiển thị theo khẩu phần mô tả trong từng dòng. Dữ liệu có thể thay đổi theo nhãn hàng,
         công thức pha, đá, topping hoặc kích cỡ thực tế.
       </p>
 
       <div id="drink-results" class="drink-results" aria-live="polite"></div>
     </section>
-  </main>
+
+    <section class="tool-card">
+      <h2>Bước tiếp theo</h2>
+      <div class="tool-next-links tool-mt-sm">
+        <a class="tool-next-link" href="/cong-cu/tinh-gl-bua-an">
+          <strong>Tính GL &amp; Carb bữa ăn</strong>
+          <span>Đánh giá tải đường huyết của tinh bột và đồ uống trong bữa</span>
+        </a>
+        <a class="tool-next-link" href="/cong-cu/nhat-ky">
+          <strong>Nhật ký dinh dưỡng</strong>
+          <span>Ghi lại tổng lượng đường và năng lượng trong ngày</span>
+        </a>
+      </div>
+    </section>
+  </div>
 
   <style>
-    .sugar-page {
-      max-width: 860px;
-      margin: 0 auto;
+    .fs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px 16px;
+      align-items: end;
     }
-    .page-header {
-      text-align: center;
-      margin-bottom: 24px;
+
+    .fs-result {
+      margin-bottom: 0;
     }
-    .page-desc {
-      max-width: 620px;
-      margin: 10px auto 0;
-      color: var(--ink-secondary);
-      font-size: 0.95rem;
-      line-height: 1.6;
+
+    .fs-status-text {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+      line-height: 1.3;
     }
-    .safety-shell,
-    .lookup-panel {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+
+    :global([data-theme="dark"]) .fs-status-text {
+      color: var(--brand);
     }
-    .safety-shell {
-      background: var(--brand-light);
+
+    .fs-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-size: 0.9375rem;
+      color: var(--ink);
     }
-    .safety-shell p,
-    .panel-head p,
-    .lookup-note,
-    .empty-state,
-    .drink-meta {
+
+    .lookup-note {
       margin: 0;
       color: var(--ink-secondary);
       line-height: 1.6;
-      font-size: 0.92rem;
+      font-size: 0.9375rem;
     }
-    .safety-shell p + p,
-    .panel-head p + p {
-      margin-top: 10px;
-    }
-    .panel-head {
-      margin-bottom: 14px;
-    }
-    .panel-head h2 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
-    }
-    .search-label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    #sugar-search {
-      width: 100%;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      background: var(--card);
-      color: inherit;
-      font: inherit;
-      box-sizing: border-box;
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-    #sugar-search:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
-    }
-    .lookup-note {
-      margin-top: 10px;
-      font-size: 0.85rem;
-    }
+
     .drink-results {
       display: grid;
       gap: 10px;
       margin-top: 16px;
     }
-    .drink-card,
-    .empty-state {
+
+    .drink-results :global(.drink-card) {
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 16px;
       background: var(--bg-soft);
-      transition: all var(--transition);
+      transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
     }
-    .drink-card:hover {
+
+    .drink-results :global(.drink-card:hover) {
       border-color: var(--brand);
       background: var(--card);
-      transform: translateY(-1px);
       box-shadow: var(--shadow-sm);
     }
-    .drink-top {
+
+    .drink-results :global(.drink-top) {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .drink-icon {
-      font-size: 1.35rem;
-      line-height: 1;
-      margin-top: 2px;
-    }
-    .drink-main {
-      flex: 1;
+
+    .drink-results :global(.drink-main) {
+      flex: 1 1 200px;
       min-width: 0;
     }
-    .drink-name {
+
+    .drink-results :global(.drink-cat) {
+      display: inline-block;
+      margin-bottom: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    :global([data-theme="dark"]) .drink-results :global(.drink-cat) {
+      color: var(--brand);
+    }
+
+    .drink-results :global(.drink-name) {
       margin: 0;
-      font-size: 0.98rem;
-    }
-    .drink-meta {
-      margin-top: 4px;
-    }
-    .drink-value {
-      font-weight: 700;
-      white-space: nowrap;
-      font-size: 0.98rem;
-      margin-left: 10px;
-      color: var(--brand);
-    }
-    .empty-state strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-    .fs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      align-items: end;
-      margin-bottom: 14px;
-    }
-    .fs-field label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .fs-field input {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 12px;
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--bg-elevated);
-      color: var(--ink);
       font-size: 1rem;
-      box-sizing: border-box;
+      color: var(--ink);
     }
-    .fs-btn {
-      min-height: 44px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--brand);
-      color: var(--on-brand, #ffffff);
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
+
+    .drink-results :global(.drink-meta) {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      line-height: 1.5;
     }
-    .fs-result {
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--bg-soft);
+
+    .drink-results :global(.drink-value) {
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 1rem;
+      color: var(--brand-dark);
+      font-variant-numeric: tabular-nums;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      border: 1px solid var(--card-border);
     }
-    .fs-result strong#fs-status {
-      display: block;
-      font-size: 1.05rem;
+
+    :global([data-theme="dark"]) .drink-results :global(.drink-value) {
       color: var(--brand);
-      margin-bottom: 6px;
     }
-    .fs-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+
+    .drink-results :global(.drink-value--high) {
+      background: var(--surface-danger);
+      border-color: var(--border-danger);
+      color: var(--text-danger);
     }
-    @media (max-width: 640px) {
-      .safety-shell,
-      .lookup-panel {
-        padding: 16px;
-      }
-      .drink-top {
-        flex-wrap: wrap;
-      }
-      .drink-value {
-        margin-left: 0;
-      }
+
+    .drink-results :global(.drink-value--warn) {
+      background: var(--warm-bg);
+      border-color: var(--warm-border);
+      color: var(--warm-text);
+    }
+
+    .drink-results :global(.empty-state) {
+      padding: 20px 16px;
+      text-align: left;
+    }
+
+    .drink-results :global(.empty-state strong) {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .drink-results :global(.empty-state p) {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
     }
   </style>
 
@@ -316,32 +311,32 @@ const breadcrumbs = [
 
     (function () {
       var drinks = [
-        { icon: "🧋", name: "Trà sữa trân châu size M", portion: "500 ml", sugar: 48 },
-        { icon: "🧋", name: "Trà sữa trân châu size L", portion: "700 ml", sugar: 65 },
-        { icon: "🥤", name: "Coca-Cola", portion: "1 lon 330 ml", sugar: 39 },
-        { icon: "🥤", name: "Pepsi", portion: "1 lon 330 ml", sugar: 41 },
-        { icon: "🥤", name: "Sprite", portion: "1 lon 330 ml", sugar: 38 },
-        { icon: "🥤", name: "7Up", portion: "1 lon 330 ml", sugar: 38 },
-        { icon: "🧃", name: "Nước cam ép đóng hộp", portion: "330 ml", sugar: 27 },
-        { icon: "🧃", name: "Nước ép táo đóng hộp", portion: "330 ml", sugar: 30 },
-        { icon: "🧃", name: "Nước ép xoài đóng hộp", portion: "330 ml", sugar: 32 },
-        { icon: "🧋", name: "Trà đào", portion: "500 ml", sugar: 46 },
-        { icon: "🧋", name: "Trà chanh có đường", portion: "500 ml", sugar: 35 },
-        { icon: "☕", name: "Cà phê sữa đá", portion: "300 ml", sugar: 28 },
-        { icon: "☕", name: "Cà phê đen có đường", portion: "1 tách", sugar: 8 },
-        { icon: "☕", name: "Caramel Frappuccino cỡ grande", portion: "473 ml", sugar: 54 },
-        { icon: "🥤", name: "Nước tăng lực Red Bull", portion: "1 lon 250 ml", sugar: 27 },
-        { icon: "🥤", name: "Nước tăng lực Monster", portion: "1 lon 473 ml", sugar: 54 },
-        { icon: "🥛", name: "Sữa đặc pha", portion: "200 ml", sugar: 24 },
-        { icon: "🥛", name: "Sữa Milo", portion: "1 hộp 200 ml", sugar: 22 },
-        { icon: "🥛", name: "Sữa chua uống Yakult", portion: "1 chai 100 ml", sugar: 13 },
-        { icon: "🧃", name: "Nước dừa tươi", portion: "1 trái khoảng 300 ml", sugar: 15 },
-        { icon: "🧃", name: "Nước mía", portion: "1 ly 250 ml", sugar: 30 },
-        { icon: "🧃", name: "Sinh tố bơ có đường hoặc sữa đặc", portion: "300 ml", sugar: 28 },
-        { icon: "🧃", name: "Sinh tố xoài có đường", portion: "300 ml", sugar: 32 },
-        { icon: "🍺", name: "Bia tùy loại", portion: "1 lon 330 ml", sugar: 0 },
-        { icon: "🍷", name: "Rượu vang đỏ", portion: "1 ly 150 ml", sugar: 1 },
-        { icon: "🍸", name: "Cocktail Mojito", portion: "1 ly 300 ml", sugar: 20 }
+        { group: "Trà sữa / Trà pha", name: "Trà sữa trân châu size M", portion: "500 ml", sugar: 48 },
+        { group: "Trà sữa / Trà pha", name: "Trà sữa trân châu size L", portion: "700 ml", sugar: 65 },
+        { group: "Nước ngọt có ga", name: "Coca-Cola", portion: "1 lon 330 ml", sugar: 39 },
+        { group: "Nước ngọt có ga", name: "Pepsi", portion: "1 lon 330 ml", sugar: 41 },
+        { group: "Nước ngọt có ga", name: "Sprite", portion: "1 lon 330 ml", sugar: 38 },
+        { group: "Nước ngọt có ga", name: "7Up", portion: "1 lon 330 ml", sugar: 38 },
+        { group: "Nước ép", name: "Nước cam ép đóng hộp", portion: "330 ml", sugar: 27 },
+        { group: "Nước ép", name: "Nước ép táo đóng hộp", portion: "330 ml", sugar: 30 },
+        { group: "Nước ép", name: "Nước ép xoài đóng hộp", portion: "330 ml", sugar: 32 },
+        { group: "Trà sữa / Trà pha", name: "Trà đào", portion: "500 ml", sugar: 46 },
+        { group: "Trà sữa / Trà pha", name: "Trà chanh có đường", portion: "500 ml", sugar: 35 },
+        { group: "Cà phê", name: "Cà phê sữa đá", portion: "300 ml", sugar: 28 },
+        { group: "Cà phê", name: "Cà phê đen có đường", portion: "1 tách", sugar: 8 },
+        { group: "Cà phê", name: "Caramel Frappuccino cỡ grande", portion: "473 ml", sugar: 54 },
+        { group: "Nước tăng lực", name: "Nước tăng lực Red Bull", portion: "1 lon 250 ml", sugar: 27 },
+        { group: "Nước tăng lực", name: "Nước tăng lực Monster", portion: "1 lon 473 ml", sugar: 54 },
+        { group: "Sữa pha / Sữa hộp", name: "Sữa đặc pha", portion: "200 ml", sugar: 24 },
+        { group: "Sữa pha / Sữa hộp", name: "Sữa Milo", portion: "1 hộp 200 ml", sugar: 22 },
+        { group: "Sữa pha / Sữa hộp", name: "Sữa chua uống Yakult", portion: "1 chai 100 ml", sugar: 13 },
+        { group: "Nước giải khát", name: "Nước dừa tươi", portion: "1 trái khoảng 300 ml", sugar: 15 },
+        { group: "Nước giải khát", name: "Nước mía", portion: "1 ly 250 ml", sugar: 30 },
+        { group: "Sinh tố", name: "Sinh tố bơ có đường hoặc sữa đặc", portion: "300 ml", sugar: 28 },
+        { group: "Sinh tố", name: "Sinh tố xoài có đường", portion: "300 ml", sugar: 32 },
+        { group: "Đồ uống có cồn", name: "Bia tùy loại", portion: "1 lon 330 ml", sugar: 0 },
+        { group: "Đồ uống có cồn", name: "Rượu vang đỏ", portion: "1 ly 150 ml", sugar: 1 },
+        { group: "Đồ uống có cồn", name: "Cocktail Mojito", portion: "1 ly 300 ml", sugar: 20 }
       ];
 
       type DrinkItem = (typeof drinks)[number];
@@ -361,12 +356,12 @@ const breadcrumbs = [
         var top = document.createElement("div");
         top.className = "drink-top";
 
-        var icon = document.createElement("div");
-        icon.className = "drink-icon";
-        icon.textContent = drink.icon;
-
         var main = document.createElement("div");
         main.className = "drink-main";
+
+        var cat = document.createElement("span");
+        cat.className = "drink-cat";
+        cat.textContent = drink.group;
 
         var name = document.createElement("h3");
         name.className = "drink-name";
@@ -377,12 +372,13 @@ const breadcrumbs = [
         meta.textContent = "Khẩu phần tham khảo: " + drink.portion;
 
         var value = document.createElement("div");
-        value.className = "drink-value";
+        var levelCls = drink.sugar >= 35 ? " drink-value--high" : drink.sugar >= 20 ? " drink-value--warn" : "";
+        value.className = "drink-value" + levelCls;
         value.textContent = drink.sugar + " g đường";
 
+        main.appendChild(cat);
         main.appendChild(name);
         main.appendChild(meta);
-        top.appendChild(icon);
         top.appendChild(main);
         top.appendChild(value);
         card.appendChild(top);
@@ -392,7 +388,7 @@ const breadcrumbs = [
 
       function createState(titleText: string, bodyText: string) {
         var empty = document.createElement("div");
-        empty.className = "empty-state";
+        empty.className = "tool-empty empty-state";
 
         var title = document.createElement("strong");
         title.textContent = titleText;
@@ -423,7 +419,7 @@ const breadcrumbs = [
         container.replaceChildren.apply(container, nodes);
       }
 
-      var input = document.getElementById("sugar-search");
+      var input = document.getElementById("sugar-search") as HTMLInputElement | null;
       var container = document.getElementById("drink-results");
 
       if (container) {
@@ -438,7 +434,7 @@ const breadcrumbs = [
       if (!input) return;
 
       input.addEventListener("input", function () {
-        var query = normalizeText(input.value);
+        var query = normalizeText(input?.value || "");
         if (!query) {
           if (container) {
             container.replaceChildren(

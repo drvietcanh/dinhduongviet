@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
 import Callout from "../../components/ui/Callout.astro";
 import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
 
 const breadcrumbs = [
   { label: "Trang chủ", href: "/" },
@@ -17,235 +18,253 @@ const breadcrumbs = [
   canonical="/cong-cu/bmi"
   suppressBreadcrumbSchema={true}
 >
-  <PageHeader
-    variant="tool"
-    eyebrow="Hồ sơ & mục tiêu"
-    title="Tính BMI & Tỷ lệ vòng eo/chiều cao"
-    description="Sàng lọc nhanh cho người lớn theo cân nặng, chiều cao và vòng eo. Kết quả chỉ mang tính tham khảo, không thay thế đánh giá lâm sàng."
-    breadcrumbs={breadcrumbs}
-    emitBreadcrumbSchema={true}
-  />
+  <div class="tool-page tool-page--narrow">
+    <PageHeader
+      variant="tool"
+      eyebrow="Hồ sơ & mục tiêu"
+      title="Tính BMI & Tỷ lệ vòng eo/chiều cao"
+      description="Sàng lọc nhanh cho người lớn theo cân nặng, chiều cao và vòng eo. Kết quả chỉ mang tính tham khảo, không thay thế đánh giá lâm sàng."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
 
-  <Callout variant="warning" title="Lưu ý phạm vi">
-    BMI và tỷ lệ vòng eo/chiều cao là chỉ số sàng lọc tham khảo. Không tự điều chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị chỉ dựa trên các chỉ số này.
-  </Callout>
+    <Callout variant="warning" title="Lưu ý phạm vi">
+      BMI và tỷ lệ vòng eo/chiều cao là chỉ số sàng lọc tham khảo. Không tự điều chỉnh thuốc, insulin, lợi tiểu hoặc chế độ điều trị chỉ dựa trên các chỉ số này.
+    </Callout>
 
-  <section class="section card" style="margin-top: 16px;">
-    <h2>1. Tính BMI tham khảo</h2>
-    <p class="muted">
-      Công thức: <strong>BMI = cân nặng (kg) / (chiều cao (m))²</strong>.
-    </p>
-
-    <div class="grid two form-grid">
-      <div>
-        <label for="weight">Cân nặng (kg)</label>
-        <input
-          type="text"
-          id="weight"
-          class="cc-input"
-          inputmode="decimal"
-          autocomplete="off"
-          placeholder="Ví dụ: 65 hoặc 65,5"
-          aria-describedby="form-message"
-        />
+    <section class="section tool-card tool-card--interactive tool-mt-md">
+      <div class="tool-section-label">
+        <span class="tool-step-num">1</span>
+        <span>Tính BMI tham khảo</span>
       </div>
-      <div>
-        <label for="height">Chiều cao (cm)</label>
-        <input
-          type="text"
-          id="height"
-          class="cc-input"
-          inputmode="decimal"
-          autocomplete="off"
-          placeholder="Ví dụ: 170 hoặc 170,5"
-          aria-describedby="form-message"
-        />
+      <p class="tool-help">
+        Công thức: <strong>BMI = cân nặng (kg) / (chiều cao (m))²</strong>.
+      </p>
+
+      <div class="tool-grid-2 tool-mt-md">
+        <div class="tool-field">
+          <label class="tool-label" for="weight">
+            <Icon name="scale" size={18} />
+            <span>Cân nặng</span>
+          </label>
+          <div class="tool-input-wrap">
+            <input
+              type="text"
+              id="weight"
+              class="cc-input bmi-bare-input"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Ví dụ: 65 hoặc 65,5"
+              aria-describedby="form-message"
+            />
+            <span class="tool-input-suffix">kg</span>
+          </div>
+        </div>
+        <div class="tool-field">
+          <label class="tool-label" for="height">
+            <Icon name="activity" size={18} />
+            <span>Chiều cao</span>
+          </label>
+          <div class="tool-input-wrap">
+            <input
+              type="text"
+              id="height"
+              class="cc-input bmi-bare-input"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="Ví dụ: 170 hoặc 170,5"
+              aria-describedby="form-message"
+            />
+            <span class="tool-input-suffix">cm</span>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <p class="muted input-note">
-      Hỗ trợ nhập số thập phân bằng dấu chấm hoặc dấu phẩy.
-    </p>
+      <p class="tool-footnote tool-mt-sm">
+        Hỗ trợ nhập số thập phân bằng dấu chấm hoặc dấu phẩy.
+      </p>
 
-    <div class="bmi-actions">
-      <button type="button" id="calc-btn" class="cc-btn">
-        Tính BMI tham khảo
-      </button>
-      <button type="button" id="save-bmi-profile" class="bmi-save-btn">
-        <Icon name="check-circle" size={18} />
-        <span>Lưu vào hồ sơ</span>
-      </button>
-    </div>
-
-    <p id="form-message" class="form-message" role="alert" hidden></p>
-    <p id="profile-save-status" class="bmi-save-status" role="status" aria-live="polite" hidden></p>
-  </section>
-
-  <section id="result-section" class="section card animate-result result-card" tabindex="-1" aria-live="polite" style="display:none;">
-    <h2>Kết quả BMI tham khảo</h2>
-    <div class="grid two">
-      <div class="stat">
-        <span class="muted">BMI tham khảo</span>
-        <strong id="bmi-value">—</strong>
-      </div>
-      <div class="stat">
-        <span class="muted">Cách hiểu</span>
-        <strong id="bmi-meaning">—</strong>
-      </div>
-    </div>
-
-    <p id="bmi-note" class="result-note"></p>
-  </section>
-
-  <section id="vong-eo" class="section card">
-    <h2>2. Chỉ số vòng eo / chiều cao (WHtR)</h2>
-    <p class="muted">
-      Công thức: <strong>vòng eo (cm) ÷ chiều cao (cm)</strong>. Đây là tham chiếu sàng lọc dựa trên chu vi cơ thể; công cụ chủ động không ước tính % mỡ cơ thể từ vòng eo hay cân điện trở vì sai số lớn ở người cao tuổi, thai kỳ, trẻ em hoặc người có phù.
-    </p>
-
-    <form id="whtr-form" class="grid two form-grid">
-      <div>
-        <label for="whtr-waist">Vòng eo (cm)</label>
-        <input id="whtr-waist" class="cc-input" type="number" min="30" max="250" step="0.1" value="80" inputmode="decimal" />
-      </div>
-      <div>
-        <label for="whtr-height">Chiều cao (cm)</label>
-        <input id="whtr-height" class="cc-input" type="number" min="100" max="250" step="0.1" value="165" inputmode="decimal" />
-      </div>
-      <div class="bmi-actions" style="grid-column: 1 / -1;">
-        <button type="submit" class="cc-btn">Tính tỷ lệ vòng eo/chiều cao</button>
-        <button type="button" id="save-waist-profile" class="bmi-save-btn">
+      <div class="tool-actions bmi-actions tool-mt-md">
+        <button type="button" id="calc-btn" class="cc-btn">
+          <Icon name="calculator" size={18} />
+          <span>Tính BMI tham khảo</span>
+        </button>
+        <button type="button" id="save-bmi-profile" class="tool-btn-secondary bmi-save-btn">
           <Icon name="check-circle" size={18} />
-          <span>Lưu vòng eo vào hồ sơ</span>
+          <span>Lưu vào hồ sơ</span>
         </button>
       </div>
-    </form>
 
-    <div id="whtr-result" class="result-note" aria-live="polite" style="margin-top: 14px;">
-      <strong id="whtr-value" style="font-size: 1.35rem; color: var(--brand);">-</strong>
-      <p id="whtr-formula" class="muted" style="margin: 6px 0 0;"></p>
-      <p id="whtr-note" style="margin: 6px 0 0;"></p>
-    </div>
-    <p id="waist-save-status" class="bmi-save-status" role="status" aria-live="polite" hidden></p>
-  </section>
+      <p id="form-message" class="tool-error form-message" role="alert" hidden></p>
+      <p id="profile-save-status" class="tool-status bmi-save-status" role="status" aria-live="polite" hidden></p>
+    </section>
 
-  <section class="section card">
-    <h2>Giới hạn của BMI &amp; ước tính mỡ cơ thể</h2>
-    <ul class="safe-list">
-      <li>BMI không phản ánh trực tiếp tỷ lệ mỡ, khối cơ, tình trạng phù hay phân bố mỡ nội tạng.</li>
-      <li>Kết quả có thể kém phù hợp với vận động viên, người cao tuổi, thai kỳ và trẻ em.</li>
-      <li>Các phương pháp ước tính % mỡ (cân điện trở, kẹp mỡ, công thức chu vi) chịu ảnh hưởng bởi lượng nước cơ thể và kỹ thuật đo; khi cần đánh giá chuyên sâu, nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.</li>
-    </ul>
-  </section>
+    <section
+      id="result-section"
+      class="section tool-result-card animate-result result-card tool-hidden"
+      tabindex="-1"
+      aria-live="polite"
+    >
+      <div class="tool-stack">
+        <div class="tool-result-hero">
+          <div class="tool-result-metric">
+            <span class="tool-result-kicker">BMI tham khảo (chuẩn châu Á)</span>
+            <strong id="bmi-value" class="tool-result-value">—</strong>
+          </div>
+          <div class="bmi-badge-col">
+            <span class="tool-result-kicker">Phân loại sàng lọc</span>
+            <strong id="bmi-meaning" class="status-badge">—</strong>
+          </div>
+        </div>
 
-  <section class="section card">
-    <h2>Bước tiếp theo</h2>
-    <div class="bmi-next-links">
-      <a class="bmi-next-link" href="/cong-cu/muc-tieu-dinh-duong">
-        <strong>Mục tiêu dinh dưỡng</strong>
-        <span>Đặt mục tiêu năng lượng và macro từ chiều cao, cân nặng vừa nhập</span>
-      </a>
-      <a class="bmi-next-link" href="/cong-cu/tinh-nhu-cau-dam">
-        <strong>Tính nhu cầu đạm</strong>
-        <span>Ước tính lượng đạm tham khảo theo cân nặng và bối cảnh</span>
-      </a>
-    </div>
-  </section>
+        <div id="bmi-note" class="tool-result-meaning result-note"></div>
+
+        <div class="tool-result-actions">
+          <div class="tool-clinical-disclaimer tool-clinical-disclaimer--neutral">
+            <Icon name="info" size={18} />
+            <span>
+              BMI chỉ là bước sàng lọc ban đầu. Nên đọc cùng vòng eo, mức khối cơ và hỏi bác sĩ khi có bệnh nền mạn tính.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vong-eo" class="section tool-card tool-card--interactive">
+      <div class="tool-section-label">
+        <span class="tool-step-num">2</span>
+        <span>Chỉ số vòng eo / chiều cao (WHtR)</span>
+      </div>
+      <p class="tool-help">
+        Công thức: <strong>vòng eo (cm) ÷ chiều cao (cm)</strong>. Đây là tham chiếu sàng lọc dựa trên chu vi cơ thể; công cụ chủ động không ước tính % mỡ cơ thể từ vòng eo hay cân điện trở vì sai số lớn ở người cao tuổi, thai kỳ, trẻ em hoặc người có phù.
+      </p>
+
+      <form id="whtr-form" class="tool-grid-2 tool-mt-md">
+        <div class="tool-field">
+          <label class="tool-label" for="whtr-waist">Vòng eo</label>
+          <div class="tool-input-wrap">
+            <input
+              id="whtr-waist"
+              class="cc-input bmi-bare-input"
+              type="number"
+              min="30"
+              max="250"
+              step="0.1"
+              value="80"
+              inputmode="decimal"
+            />
+            <span class="tool-input-suffix">cm</span>
+          </div>
+        </div>
+        <div class="tool-field">
+          <label class="tool-label" for="whtr-height">Chiều cao</label>
+          <div class="tool-input-wrap">
+            <input
+              id="whtr-height"
+              class="cc-input bmi-bare-input"
+              type="number"
+              min="100"
+              max="250"
+              step="0.1"
+              value="165"
+              inputmode="decimal"
+            />
+            <span class="tool-input-suffix">cm</span>
+          </div>
+        </div>
+        <div class="tool-actions bmi-actions tool-span-full">
+          <button type="submit" class="cc-btn">
+            <Icon name="calculator" size={18} />
+            <span>Tính tỷ lệ vòng eo/chiều cao</span>
+          </button>
+          <button type="button" id="save-waist-profile" class="tool-btn-secondary bmi-save-btn">
+            <Icon name="check-circle" size={18} />
+            <span>Lưu vòng eo vào hồ sơ</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="whtr-result" class="tool-result-meaning whtr-result-box tool-mt-md" aria-live="polite">
+        <strong id="whtr-value" class="whtr-value">-</strong>
+        <p id="whtr-formula" class="tool-help whtr-meta"></p>
+        <p id="whtr-note" class="whtr-meta"></p>
+      </div>
+      <p id="waist-save-status" class="tool-status bmi-save-status" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="section tool-card">
+      <h2>Giới hạn của BMI &amp; ước tính mỡ cơ thể</h2>
+      <ul class="safe-list">
+        <li>BMI không phản ánh trực tiếp tỷ lệ mỡ, khối cơ, tình trạng phù hay phân bố mỡ nội tạng.</li>
+        <li>Kết quả có thể kém phù hợp với vận động viên, người cao tuổi, thai kỳ và trẻ em.</li>
+        <li>Các phương pháp ước tính % mỡ (cân điện trở, kẹp mỡ, công thức chu vi) chịu ảnh hưởng bởi lượng nước cơ thể và kỹ thuật đo; khi cần đánh giá chuyên sâu, nên hỏi bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+      </ul>
+    </section>
+
+    <section class="section tool-card">
+      <h2>Bước tiếp theo</h2>
+      <div class="tool-next-links bmi-next-links tool-mt-sm">
+        <a class="tool-next-link bmi-next-link" href="/cong-cu/muc-tieu-dinh-duong">
+          <strong>Mục tiêu dinh dưỡng</strong>
+          <span>Đặt mục tiêu năng lượng và macro từ chiều cao, cân nặng vừa nhập</span>
+        </a>
+        <a class="tool-next-link bmi-next-link" href="/cong-cu/tinh-nhu-cau-dam">
+          <strong>Tính nhu cầu đạm</strong>
+          <span>Ước tính lượng đạm tham khảo theo cân nặng và bối cảnh</span>
+        </a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  label {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 4px;
+  .bmi-bare-input {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
-  .stat {
-    margin-bottom: 8px;
-  }
-
-  .form-grid {
-    margin-top: 10px;
-  }
-
-  .input-note {
-    margin-top: 10px;
-  }
-
-  .bmi-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
+  .bmi-bare-input:focus,
+  .bmi-bare-input:focus-visible {
+    box-shadow: none !important;
+    outline: none !important;
   }
 
   .bmi-actions .cc-btn {
-    flex: 1 1 200px;
-    min-height: 44px;
+    flex: 1 1 210px;
   }
 
   .bmi-save-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex: 1 1 180px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1.5px solid var(--brand);
-    border-radius: 8px;
-    background: var(--bg-soft);
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 0.94rem;
-    cursor: pointer;
+    flex: 1 1 190px;
   }
 
-  .bmi-save-status {
-    margin: 12px 0 0;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--brand);
-    background: var(--bg-soft);
-    color: var(--ink);
-    font-size: 0.88rem;
+  .bmi-badge-col {
+    display: grid;
+    gap: 6px;
+    justify-items: start;
   }
 
-  .result-card {
-    border: 2px solid var(--brand-light2);
-  }
-
-  .stat span {
+  .whtr-value {
     display: block;
-    margin-bottom: 4px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    font-variant-numeric: tabular-nums;
   }
 
-  .stat strong {
-    font-size: 1.8rem;
-    display: block;
+  :global([data-theme="dark"]) .whtr-value {
+    color: var(--brand);
   }
 
-  .form-message {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: var(--radius);
-    background: var(--bg-soft);
-    border: 1px solid var(--red, #dc2626);
-    color: var(--ink);
-  }
-
-  .result-note {
-    margin-top: 16px;
-    padding: 16px;
-    border-radius: var(--radius);
-    background: var(--bg-soft);
-    border: 1px solid var(--card-border);
-    line-height: 1.6;
+  .whtr-meta {
+    margin: 6px 0 0;
   }
 
   .safe-list {
     margin: 10px 0 0;
-    padding-left: 18px;
+    padding-left: 20px;
+    list-style: disc;
+    color: var(--ink-secondary);
   }
 
   .safe-list li + li {
@@ -253,48 +272,44 @@ const breadcrumbs = [
   }
 
   .status-badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
     font-weight: 700;
-    color: white !important;
-  }
-  .status-blue { background: #2563eb; }
-  .status-green { background: #047857; }
-  .status-orange { background: #b45309; }
-  .status-red { background: #b91c1c; }
-  .bmi-footnote {
-    font-size: 0.82rem;
-  }
-
-  .bmi-next-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  .bmi-next-link {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-height: 44px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    border: 1px solid var(--card-border);
     background: var(--bg-soft);
     color: var(--ink);
-    text-decoration: none;
   }
 
-  .bmi-next-link:hover {
-    border-color: var(--brand);
+  .status-blue {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--ink);
   }
 
-  .bmi-next-link span {
+  .status-green {
+    background: var(--surface-info);
+    border-color: var(--border-info);
+    color: var(--text-info);
+  }
+
+  .status-orange {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-text);
+  }
+
+  .status-red {
+    background: var(--surface-danger);
+    border-color: var(--border-danger);
+    color: var(--text-danger);
+  }
+
+  .bmi-footnote {
+    font-size: 0.875rem;
     color: var(--ink-secondary);
-    font-size: 0.84rem;
   }
 </style>
 
@@ -367,9 +382,10 @@ const breadcrumbs = [
       bmiMeaning.className = `status-badge ${result.alertClass}`;
     }
     if (bmiNote) {
-      bmiNote.innerHTML = `<strong>Lời khuyên y khoa:</strong> ${result.description}<br><br><span class="muted bmi-footnote">${result.asianStandardNote} ${result.whoGlobalNote}</span>`;
+      bmiNote.innerHTML = `<p><strong>Lời khuyên y khoa:</strong> ${result.description}</p><p class="bmi-footnote">${result.asianStandardNote} ${result.whoGlobalNote}</p>`;
     }
     if (resultSection) {
+      resultSection.classList.remove("tool-hidden");
       resultSection.style.display = "block";
       if (scrollToResult) {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

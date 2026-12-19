@@ -1,198 +1,364 @@
 ---
 // danh-sach-di-cho.astro — Tạo danh sách đi chợ từ món ăn
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
+import Icon from "../../components/ui/Icon.astro";
+import "../../styles/tools.css";
+
+const breadcrumbs = [
+  { label: "Trang chủ", href: "/" },
+  { label: "Công cụ", href: "/cong-cu" },
+  { label: "Danh sách đi chợ" },
+];
 ---
 
 <BaseLayout
   title="Danh sách đi chợ - Dinh dưỡng Việt"
   description="Tạo danh sách đi chợ tự động theo món ăn đã chọn, gom nhóm nguyên liệu và đánh dấu khi mua sắm."
   canonical="/cong-cu/danh-sach-di-cho"
+  suppressBreadcrumbSchema={true}
 >
-  <style is:global>
-    .app-container { max-width: 1100px; margin: 0 auto; padding: 0; }
-    .badge { display: inline-block; background: var(--brand-light); color: var(--brand); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
-    h1 { font-size: 2rem; margin: 0 0 8px; }
-    .lead { color: var(--ink-secondary); margin-bottom: 24px; font-size: 1.1rem; }
+  <div class="tool-page tool-page--wide">
+    <PageHeader
+      variant="tool"
+      eyebrow="Thực đơn & mua sắm"
+      title="Danh sách đi chợ"
+      description="Tạo danh sách nhắc việc đi chợ từ các món bạn chọn, với số lượng nguyên liệu ở mức tham khảo để bạn dễ chỉnh lại theo gia đình và kế hoạch nấu ăn thực tế."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    />
 
-    .layout { display: flex; gap: 24px; }
-    .recipe-panel { flex: 1; }
-    .list-panel { flex: 1; position: sticky; top: 20px; align-self: flex-start; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+    <Callout variant="info" title="Lưu ý sử dụng">
+      <p>Công cụ này chỉ giúp gom nguyên liệu để nhắc việc đi chợ. Không kết luận danh sách này đủ chất, cân đối, hay phù hợp cho bệnh nền.</p>
+      <p>Hãy kiểm tra dị ứng, hạn dùng, nhãn sản phẩm, điều kiện bảo quản và hỏi bác sĩ hoặc chuyên gia dinh dưỡng nếu bạn cần chế độ ăn điều trị.</p>
+    </Callout>
 
-    .search-box { margin-bottom: 12px; }
-    .search-box input {
-      width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--card-border); border-radius: var(--radius);
-      font-size: 0.95rem; box-sizing: border-box; transition: border-color var(--transition), box-shadow var(--transition);
-      background: var(--bg); color: var(--ink);
-    }
-    .search-box input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15); }
+    <div class="shop-app tool-mt-md" id="shop-app">
+      <div class="shop-layout">
+        <!-- Recipe selection panel -->
+        <div class="recipe-panel tool-card">
+          <div class="tool-actions bridge-actions">
+            <button type="button" class="tool-btn-secondary" id="load-week-plan">
+              <Icon name="calendar" size={18} />
+              <span>Nạp từ thực đơn tuần</span>
+            </button>
+            <a class="tool-btn-ghost" href="/cong-cu/lap-thuc-don-tuan">
+              <Icon name="clipboard" size={18} />
+              <span>Lập thực đơn</span>
+            </a>
+          </div>
+          <div id="shop-status" class="tool-status status-banner" role="status" aria-live="polite" hidden></div>
 
-    .category-chips {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
-    }
-    .cat-chip {
-      min-height: 44px; padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--card-border); background: var(--card); color: var(--ink-secondary);
-      font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-      transition: background var(--transition), color var(--transition), border-color var(--transition);
-    }
-    .cat-chip:hover { border-color: var(--brand); color: var(--brand); }
-    .cat-chip.is-active {
-      background: var(--brand); border-color: var(--brand); color: var(--on-brand, #ffffff); font-weight: 700;
-    }
-    :global([data-theme="dark"]) .cat-chip.is-active {
-      color: var(--on-brand, #052e1f);
-    }
+          <div class="tool-field tool-mt-md">
+            <label class="tool-label" for="recipe-search">
+              <Icon name="search" size={18} />
+              <span>Tìm món ăn</span>
+            </label>
+            <input type="text" id="recipe-search" class="tool-input" placeholder="Tìm món ăn..." aria-label="Tìm món ăn" />
+          </div>
 
-    .recipe-summary-bar {
-      font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 10px;
-    }
-
-    .recipe-item {
-      display: flex; align-items: center; gap: 12px; min-height: 44px;
-      padding: 10px 12px; border-bottom: 1px solid var(--line-light); cursor: pointer;
-      transition: background var(--transition);
-    }
-    .recipe-item:hover { background: var(--bg-soft); }
-    .recipe-item input[type="checkbox"] {
-      width: 22px; height: 22px; min-width: 22px; min-height: 22px;
-      accent-color: var(--brand); cursor: pointer; flex-shrink: 0;
-    }
-    .ri-name { font-weight: 600; flex: 1; }
-    .ri-calo { color: var(--ink-tertiary); font-size: 0.85rem; white-space: nowrap; }
-    .ri-checked { color: var(--brand); }
-    .count-badge {
-      display: inline-block; background: var(--brand); color: var(--on-brand, #ffffff);
-      border-radius: 12px; padding: 2px 10px; font-size: 0.8125rem; font-weight: 700;
-      margin-left: 6px;
-    }
-    :global([data-theme="dark"]) .count-badge {
-      color: var(--on-brand, #052e1f);
-    }
-
-    .recipe-load-more-wrap {
-      display: flex; justify-content: center; margin-top: 16px;
-    }
-    .recipe-load-more-btn {
-      min-height: 44px; padding: 10px 20px; border-radius: 999px;
-      border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand, #ffffff);
-      font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer;
-    }
-    :global([data-theme="dark"]) .recipe-load-more-btn {
-      color: var(--on-brand, #052e1f);
-    }
-
-    .recipe-group { margin-bottom: 16px; }
-    .group-label { font-weight: 700; color: var(--ink); padding: 8px 12px; background: var(--bg-soft); border-radius: var(--radius); margin-bottom: 6px; font-size: 0.9rem; border: 1px solid var(--card-border); }
-
-    /* Shopping list */
-    .list-panel h2 { margin: 0 0 16px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; color: var(--brand-dark); }
-    .empty-list { text-align: center; padding: 40px 20px; color: var(--ink-secondary); background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: var(--radius-lg); }
-    .empty-list .icon { font-size: 2.5rem; margin-bottom: 8px; }
-
-    .list-section { margin-bottom: 20px; }
-    .list-section-title {
-      font-weight: 700; font-size: 0.95rem; color: var(--brand-dark);
-      padding-bottom: 6px; border-bottom: 2px solid var(--card-border); margin-bottom: 8px;
-    }
-    .list-item {
-      display: flex; align-items: center; gap: 12px; min-height: 44px;
-      padding: 10px 8px; border-bottom: 1px solid var(--line-light); font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .list-item input[type="checkbox"] {
-      width: 22px; height: 22px; min-width: 22px; min-height: 22px;
-      accent-color: var(--brand); cursor: pointer; flex-shrink: 0;
-    }
-    .li-name { flex: 1; }
-    .li-amt { color: var(--ink-tertiary); font-size: 0.85rem; white-space: nowrap; }
-    .li-checked { text-decoration: line-through; color: var(--ink-tertiary); }
-
-    .empty-msg { display: none; text-align: center; padding: 20px; color: var(--ink-tertiary); }
-    .header-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .clear-btn {
-      min-height: 44px;
-      padding: 8px 14px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
-      cursor: pointer; font-size: 0.85rem; color: var(--ink-secondary); font-weight: 600; transition: all var(--transition);
-    }
-    .clear-btn:hover { background: var(--bg-soft); transform: translateY(-1px); }
-    .clear-btn:active { transform: translateY(0); }
-    .status-banner {
-      margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius);
-      background: var(--brand-light); border: 1px solid var(--brand); color: var(--brand-dark);
-      font-size: 0.88rem; font-weight: 600;
-    }
-    .status-banner.is-warn {
-      background: var(--bg-soft); border-color: var(--card-border); color: var(--ink-secondary);
-    }
-    .bridge-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-    .bridge-actions a,
-    .bridge-actions button {
-      display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 14px; border-radius:var(--radius);
-      border:1px solid var(--card-border); background:var(--card); color:var(--brand); font-weight:700;
-      text-decoration:none; cursor:pointer; font-size:0.86rem;
-    }
-    .bridge-actions button:hover,
-    .bridge-actions a:hover { background:var(--brand-light); border-color:var(--brand); }
-
-    @media (max-width: 768px) {
-      .layout { flex-direction: column; }
-      .list-panel { position: static; }
-    }
-  </style>
-
-  <section>
-    <span class="badge">🛒 Công cụ</span>
-    <h1>Danh sách đi chợ</h1>
-    <p class="lead">
-      Tạo danh sách nhắc việc đi chợ từ các món bạn chọn, với số lượng nguyên liệu ở mức tham khảo
-      để bạn dễ chỉnh lại theo gia đình và kế hoạch nấu ăn thực tế.
-    </p>
-    <div class="empty-list" style="text-align:left;padding:16px 18px;margin-bottom:24px">
-      <p style="margin:0 0 8px"><strong>Lưu ý:</strong> Công cụ này chỉ giúp gom nguyên liệu để nhắc việc đi chợ.</p>
-      <p style="margin:0 0 8px">Không kết luận danh sách này đủ chất, cân đối, hay phù hợp cho bệnh nền.</p>
-      <p style="margin:0">Hãy kiểm tra dị ứng, hạn dùng, nhãn sản phẩm, điều kiện bảo quản và hỏi bác sĩ hoặc chuyên gia dinh dưỡng nếu bạn cần chế độ ăn điều trị.</p>
-    </div>
-  </section>
-
-  <div class="app-container" id="shop-app">
-    <div class="layout">
-      <!-- Recipe selection panel -->
-      <div class="recipe-panel">
-        <div class="bridge-actions">
-          <button type="button" id="load-week-plan">Nạp từ thực đơn tuần</button>
-          <a href="/cong-cu/lap-thuc-don-tuan">Lập thực đơn</a>
-        </div>
-        <div id="shop-status" class="status-banner" role="status" aria-live="polite" hidden></div>
-        <div class="search-box">
-          <input type="text" id="recipe-search" placeholder="🔍 Tìm món ăn..." aria-label="Tìm món ăn">
-        </div>
-        <div id="category-chips" class="category-chips" role="group" aria-label="Lọc theo nhóm món"></div>
-        <div id="recipe-summary" class="recipe-summary-bar" aria-live="polite"></div>
-        <div id="recipe-list">
-          <div style="text-align:center;padding:40px;color:var(--ink-tertiary)">⏳ Đang tải...</div>
-        </div>
-      </div>
-
-      <!-- Shopping list panel -->
-      <div class="list-panel">
-        <div class="header-row">
-          <h2>🛍️ Danh sách mua</h2>
-          <div class="header-actions">
-            <button type="button" class="clear-btn" id="uncheck-btn" style="display:none">☑️ Bỏ chọn tất cả</button>
-            <button type="button" class="clear-btn" id="clear-btn" style="display:none">🗑️ Xoá hết</button>
+          <div id="category-chips" class="category-chips tool-mt-md" role="group" aria-label="Lọc theo nhóm món"></div>
+          <div id="recipe-summary" class="recipe-summary-bar" aria-live="polite"></div>
+          <div id="recipe-list">
+            <div class="tool-loading">Đang tải danh sách món ăn...</div>
           </div>
         </div>
-        <div id="list-content">
-          <div class="empty-list">
-            <div class="icon">🛒</div>
-            <p>Chưa chọn món nào</p>
-            <p style="font-size:0.85rem">Chọn món bên trái, danh sách nguyên liệu sẽ hiện ra ở đây</p>
+
+        <!-- Shopping list panel -->
+        <div class="list-panel tool-result-card">
+          <div class="tool-result-hero header-row">
+            <h2 class="list-panel-title">
+              <Icon name="shopping-bag" size={20} />
+              <span>Danh sách mua</span>
+            </h2>
+            <div class="header-actions">
+              <button type="button" class="tool-btn-ghost clear-btn tool-hidden" id="uncheck-btn">
+                <Icon name="check" size={16} />
+                <span>Bỏ chọn tất cả</span>
+              </button>
+              <button type="button" class="tool-btn-danger clear-btn tool-hidden" id="clear-btn">
+                <Icon name="trash" size={16} />
+                <span>Xóa hết</span>
+              </button>
+            </div>
+          </div>
+          <div id="list-content">
+            <div class="tool-empty empty-list">
+              <p class="empty-title">Chưa chọn món nào</p>
+              <p class="tool-help">Chọn món bên trái, danh sách nguyên liệu sẽ hiện ra ở đây.</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+
+  <style>
+    .shop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .recipe-panel,
+    .list-panel {
+      margin-bottom: 0;
+    }
+
+    .list-panel {
+      position: sticky;
+      top: 84px;
+    }
+
+    .list-panel-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--brand-dark);
+    }
+
+    :global([data-theme="dark"]) .list-panel-title {
+      color: var(--brand);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .clear-btn {
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+
+    .status-banner.is-warn {
+      background: var(--warm-bg);
+      border-color: var(--warm-border);
+      color: var(--warm-text);
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    :global(.cat-chip) {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    :global(.cat-chip:hover) {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    :global([data-theme="dark"] .cat-chip:hover) {
+      color: var(--brand);
+    }
+
+    :global(.cat-chip.is-active) {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--on-brand);
+      font-weight: 700;
+    }
+
+    .recipe-summary-bar {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    :global(.recipe-group) {
+      margin-bottom: 16px;
+    }
+
+    :global(.group-label) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 8px 12px;
+      background: var(--bg-soft);
+      border-radius: var(--radius);
+      margin-bottom: 6px;
+      font-size: 0.9375rem;
+      border: 1px solid var(--card-border);
+    }
+
+    :global(.count-badge) {
+      display: inline-block;
+      background: var(--brand);
+      color: var(--on-brand);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.recipe-item) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-light);
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    :global(.recipe-item:hover) {
+      background: var(--bg-soft);
+    }
+
+    :global(.recipe-item input[type="checkbox"]),
+    :global(.list-item input[type="checkbox"]) {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+      accent-color: var(--brand);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    :global(.ri-name) {
+      font-weight: 600;
+      flex: 1;
+      color: var(--ink);
+    }
+
+    :global(.ri-calo) {
+      color: var(--ink-tertiary);
+      font-size: 0.875rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.ri-checked .ri-name) {
+      color: var(--brand-dark);
+    }
+
+    :global([data-theme="dark"] .ri-checked .ri-name) {
+      color: var(--brand);
+    }
+
+    :global(.recipe-load-more-wrap) {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    :global(.recipe-load-more-btn) {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: var(--on-brand);
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-title,
+    :global(.empty-title) {
+      margin: 0 0 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    :global(.shop-list-summary) {
+      margin: 0 0 14px;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    :global(.shop-list-summary strong) {
+      color: var(--ink);
+    }
+
+    :global(.shop-hint-line) {
+      margin: 14px 0 0;
+      font-size: 0.875rem;
+      color: var(--ink-tertiary);
+      text-align: center;
+    }
+
+    :global(.list-section) {
+      margin-bottom: 18px;
+    }
+
+    :global(.list-section-title) {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--brand-dark);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--card-border);
+      margin-bottom: 8px;
+    }
+
+    :global([data-theme="dark"] .list-section-title) {
+      color: var(--brand);
+    }
+
+    :global(.list-item) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 0.9375rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    :global(.li-name) {
+      flex: 1;
+    }
+
+    :global(.li-amt) {
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    :global(.li-checked) {
+      text-decoration: line-through;
+      color: var(--ink-tertiary);
+    }
+
+    @media (max-width: 820px) {
+      .shop-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .list-panel {
+        position: static;
+      }
+    }
+  </style>
 
   <script>
     interface RecipeIngredient {
@@ -222,7 +388,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       recipeSlugs?: string[];
     }
 
-    // Data
     let recipes: ShoppingRecipe[] = [];
     let foods: ShoppingFood[] = [];
     let selectedCounts: Record<string, number> = {};
@@ -281,58 +446,54 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         : `${Math.round(totalG)} g`;
     }
 
-    function clearNode(node: Element) {
-      node.replaceChildren();
+    function clearNode(node: Element | null) {
+      node?.replaceChildren();
     }
 
-    function buildHintLine(text: string, center = false) {
+    function buildHintLine(text: string) {
       const line = document.createElement("p");
-      line.style.marginTop = "16px";
-      line.style.fontSize = "0.85rem";
-      line.style.color = "var(--ink-tertiary)";
-      if (center) line.style.textAlign = "center";
+      line.className = "shop-hint-line";
       line.textContent = text;
       return line;
     }
 
-    function renderRecipeEmpty(container: Element, query: string) {
+    function renderRecipeEmpty(container: Element | null, query: string) {
+      if (!container) return;
       clearNode(container);
       const box = document.createElement("div");
-      box.style.textAlign = "center";
-      box.style.padding = "40px";
-      box.style.color = "var(--ink-tertiary)";
+      box.className = "tool-empty";
       box.textContent = query
         ? `Không tìm thấy món "${query}"`
         : "Chưa có món phù hợp";
       container.appendChild(box);
     }
 
-    function renderListEmpty(content: Element) {
+    function renderListEmpty(content: Element | null) {
+      if (!content) return;
       clearNode(content);
       const wrapper = document.createElement("div");
-      wrapper.className = "empty-list";
-
-      const icon = document.createElement("div");
-      icon.className = "icon";
-      icon.textContent = "🛒";
+      wrapper.className = "tool-empty empty-list";
 
       const title = document.createElement("p");
+      title.className = "empty-title";
       title.textContent = "Chưa chọn món nào";
 
       const helper = document.createElement("p");
-      helper.style.fontSize = "0.85rem";
-      helper.textContent = "Chọn món bên trái để tạo danh sách nhắc việc đi chợ ở đây";
+      helper.className = "tool-help";
+      helper.textContent = "Chọn món bên trái để tạo danh sách nhắc việc đi chợ ở đây.";
 
-      wrapper.append(icon, title, helper);
+      wrapper.append(title, helper);
       content.appendChild(wrapper);
     }
 
-    // Load data
+    function getSearchValue() {
+      return (document.getElementById("recipe-search") as HTMLInputElement | null)?.value || "";
+    }
+
     Promise.all([
       fetch("/api-recipes.json").then(r => r.json()),
       fetch("/api-foods.json").then(r => r.json())
     ]).then(([r, f]) => {
-      // Only recipes with ingredients
       recipes = r.filter((rec: ShoppingRecipe) => rec.ingredients && rec.ingredients.length > 0);
       foods = f;
       renderCategoryChips();
@@ -353,7 +514,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     }).catch(() => {
       const container = document.getElementById("recipe-list");
       renderRecipeEmpty(container, "");
-      container.firstChild.textContent = "Chưa tải được dữ liệu món ăn. Hãy thử tải lại trang.";
+      if (container?.firstChild) {
+        container.firstChild.textContent = "Chưa tải được dữ liệu món ăn. Hãy thử tải lại trang.";
+      }
     });
 
     function getRecipeCategory(r: ShoppingRecipe) {
@@ -374,7 +537,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         activeCategory = "all";
         visibleLimit = PAGE_SIZE;
         renderCategoryChips();
-        renderRecipes(document.getElementById("recipe-search").value);
+        renderRecipes(getSearchValue());
       });
       chipWrap.appendChild(allBtn);
 
@@ -387,17 +550,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           activeCategory = cat;
           visibleLimit = PAGE_SIZE;
           renderCategoryChips();
-          renderRecipes(document.getElementById("recipe-search").value);
+          renderRecipes(getSearchValue());
         });
         chipWrap.appendChild(btn);
       });
     }
 
-    // Render recipe list
     function renderRecipes(filter = "") {
       const q = normalizeText(filter);
       const container = document.getElementById("recipe-list");
       const summaryEl = document.getElementById("recipe-summary");
+      if (!container) return;
 
       let filtered = recipes.filter((r) => {
         if (activeCategory !== "all" && getRecipeCategory(r) !== activeCategory) return false;
@@ -406,7 +569,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
           (r.aliases && r.aliases.some(a => normalizeText(a).includes(q)));
       });
 
-      // Prioritize selected dishes first so saved week plan / checked items stay on top
       filtered = filtered.slice().sort((a, b) => {
         const aSel = selectedCounts[a.id] > 0 ? 1 : 0;
         const bSel = selectedCounts[b.id] > 0 ? 1 : 0;
@@ -467,18 +629,18 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
           const calo = document.createElement("span");
           calo.className = "ri-calo";
-          const kcal = Number.isFinite(r?.nutrients?.energyKcal) ? r.nutrients.energyKcal : "—";
+          const kcal = Number.isFinite(r?.nutrients?.energyKcal) ? r.nutrients?.energyKcal : "—";
           calo.textContent = `${kcal} kcal`;
 
           checkbox.addEventListener("change", function() {
-            const id = this.dataset.id;
+            const id = this.dataset.id || "";
             if (this.checked) {
               selectedCounts[id] = selectedCounts[id] || 1;
             } else {
               delete selectedCounts[id];
             }
             updateList();
-            renderRecipes(document.getElementById("recipe-search").value);
+            renderRecipes(getSearchValue());
           });
 
           item.append(checkbox, name, calo);
@@ -499,22 +661,21 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         btn.textContent = `Xem thêm ${Math.min(PAGE_SIZE, remaining)} món (còn ${remaining})`;
         btn.addEventListener("click", () => {
           visibleLimit += PAGE_SIZE;
-          renderRecipes(document.getElementById("recipe-search").value);
+          renderRecipes(getSearchValue());
         });
         wrap.appendChild(btn);
         container.appendChild(wrap);
       }
     }
 
-    // Search
-    document.getElementById("recipe-search").addEventListener("input", function() {
+    document.getElementById("recipe-search")?.addEventListener("input", function(e) {
       visibleLimit = PAGE_SIZE;
-      renderRecipes(this.value);
+      renderRecipes((e.target as HTMLInputElement).value);
     });
 
-    document.getElementById("load-week-plan").addEventListener("click", function() {
+    document.getElementById("load-week-plan")?.addEventListener("click", function() {
       if (loadWeekPlanSelection(true)) {
-        renderRecipes(document.getElementById("recipe-search").value);
+        renderRecipes(getSearchValue());
         updateList();
       }
     });
@@ -575,10 +736,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       if (!uncheckBtn) return;
       const hasAnySelected = Object.keys(selectedCounts).length > 0;
       const hasChecked = Object.keys(shoppingChecks).some(k => Boolean(shoppingChecks[k]));
-      uncheckBtn.style.display = hasAnySelected && hasChecked ? "" : "none";
+      uncheckBtn.classList.toggle("tool-hidden", !(hasAnySelected && hasChecked));
     }
 
-    // Build shopping list
     function updateList() {
       const content = document.getElementById("list-content");
       const clearBtn = document.getElementById("clear-btn");
@@ -586,18 +746,17 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
       if (selectedIds.length === 0) {
         renderListEmpty(content);
-        clearBtn.style.display = "none";
+        clearBtn?.classList.add("tool-hidden");
         updateUncheckBtn();
         return;
       }
 
-      clearBtn.style.display = "";
+      clearBtn?.classList.remove("tool-hidden");
 
-      // Aggregate ingredients
       const foodMap: Record<string, ShoppingFood> = {};
       foods.forEach(f => foodMap[f.id] = f);
 
-      const agg: Record<string, { id: string; name: string; category: string; totalG: number; recipes: string[] }> = {}; // foodId -> { id, name, category, totalG, recipes: [] }
+      const agg: Record<string, { id: string; name: string; category: string; totalG: number; recipes: string[] }> = {};
       let totalServings = 0;
       selectedIds.forEach(rid => {
         const rec = recipes.find(r => r.id === rid);
@@ -610,7 +769,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             agg[ing.foodId] = {
               id: ing.foodId,
               name: ing.note || (food ? food.name : ing.foodId),
-              category: food ? food.category : "Khác",
+              category: food ? food.category || "Khác" : "Khác",
               totalG: 0,
               recipes: []
             };
@@ -623,7 +782,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         });
       });
 
-      // Group by category
       const catGroups: Record<string, any[]> = {};
       (Object.values(agg) as any[]).forEach(item => {
         const cat = item.category || "Khác";
@@ -634,13 +792,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       clearNode(content);
 
       const summary = document.createElement("p");
-      summary.style.margin = "0 0 12px";
-      summary.style.fontSize = "0.9rem";
-      summary.style.color = "var(--ink-secondary)";
+      summary.className = "shop-list-summary";
 
       const totalItems = Object.keys(agg).length;
       summary.append(
-        document.createTextNode("📋 "),
         Object.assign(document.createElement("strong"), { textContent: String(totalItems) }),
         document.createTextNode(" nguyên liệu tham khảo cho "),
         Object.assign(document.createElement("strong"), { textContent: String(selectedIds.length) }),
@@ -700,22 +855,21 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         shopList.appendChild(section);
       });
 
-      content.append(summary, shopList);
-      content.appendChild(buildHintLine("☑️ Tick vào ô để đánh dấu đã mua (tự động lưu)", true));
+      content?.append(summary, shopList);
+      content?.appendChild(buildHintLine("Đánh dấu vào ô để lưu tiến độ mua sắm (tự động lưu trên máy)."));
       updateUncheckBtn();
     }
 
-    document.getElementById("uncheck-btn").addEventListener("click", function() {
+    document.getElementById("uncheck-btn")?.addEventListener("click", function() {
       shoppingChecks = {};
       saveShoppingChecks();
       updateList();
       showStatus("Đã bỏ chọn tất cả nguyên liệu.");
     });
 
-    // Clear all
-    document.getElementById("clear-btn").addEventListener("click", function() {
+    document.getElementById("clear-btn")?.addEventListener("click", function() {
       selectedCounts = {};
-      renderRecipes(document.getElementById("recipe-search").value);
+      renderRecipes(getSearchValue());
       updateList();
     });
   </script>
