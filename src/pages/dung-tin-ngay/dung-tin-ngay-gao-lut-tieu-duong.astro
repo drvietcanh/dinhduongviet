@@ -1,79 +1,109 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["dung-tin-ngay-gao-lut-tieu-duong"];
+if (!article) throw new Error("Article not found: dung-tin-ngay-gao-lut-tieu-duong");
 ---
 
-<ArticleLayout article={article}>
-<h2>Hiểu lầm phổ biến</h2>
-<blockquote>
-<p>"Chỉ cần chuyển sang ăn gạo lứt là hết đái tháo đường" — hoặc: "Gạo lứt là siêu thực phẩm, ăn bao nhiêu cũng được."</p>
-</blockquote>
-<p>Nhiều người mới chẩn đoán đái tháo đường ngay lập tức thay toàn bộ gạo trắng bằng gạo lứt với hy vọng tự kiểm soát hoặc "đảo ngược" bệnh, trong khi vẫn cần kế hoạch điều trị đầy đủ và theo dõi đường huyết.</p>
-<h2>Sự thật khoa học</h2>
-<p><strong>Gạo lứt KHÔNG chữa được đái tháo đường.</strong> Nó chỉ là một lựa chọn tốt hơn gạo trắng, nhưng vẫn là tinh bột.</p>
-<h3>So sánh gạo lứt vs gạo trắng (100g)</h3>
-<table>
-<thead>
-<tr>
-<th>Chỉ số</th>
-<th>Gạo trắng</th>
-<th>Gạo lứt</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Năng lượng</td>
-<td>~130 kcal</td>
-<td>~110 kcal</td>
-</tr>
-<tr>
-<td>Carb</td>
-<td>~28g</td>
-<td>~23g</td>
-</tr>
-<tr>
-<td>Chất xơ</td>
-<td>~0.4g</td>
-<td>~1.8g</td>
-</tr>
-<tr>
-<td>GI</td>
-<td>~73 (cao)</td>
-<td>~50-55 (thấp)</td>
-</tr>
-<tr>
-<td>Chỉ số đường huyết</td>
-<td>Cao</td>
-<td>Trung bình</td>
-</tr>
-</tbody>
-</table>
-<p>Gạo lứt tốt hơn vì:</p>
-<ul>
-<li><strong>GI thấp hơn</strong> — đường huyết tăng chậm hơn sau ăn</li>
-<li><strong>Nhiều chất xơ hơn</strong> — giúp no lâu, giảm tổng lượng ăn</li>
-<li><strong>Giàu vitamin B, magiê, selen</strong> — tốt cho chuyển hóa đường</li>
-</ul>
-<p>Nhưng <strong>vẫn là tinh bột</strong>. Ăn quá nhiều gạo lứt cũng làm tăng đường huyết như gạo trắng — chỉ chậm hơn một chút.</p>
-<h2>Nguyên tắc cho người đái tháo đường</h2>
-<p>Không phải là "chọn gạo lứt thay gạo trắng" mà là:</p>
-<ol>
-<li><strong>Kiểm soát tổng lượng tinh bột</strong> — dù là gạo lứt hay gạo trắng</li>
-<li><strong>Chia đều các bữa</strong> — không dồn tinh bột vào một bữa</li>
-<li><strong>Thứ tự ăn</strong> — rau → đạm → tinh bột: giúp giảm đỉnh đường huyết</li>
-<li><strong>Kết hợp với chất xơ và đạm</strong> — trong cùng bữa ăn</li>
-</ol>
-<p>Một chén con gạo lứt (~100g cơm chín) mỗi bữa có thể phù hợp với nhiều người, nhưng cần cá nhân hóa theo mức đường huyết, thuốc đang dùng, vận động và tổng lượng carb trong ngày.</p>
-<h2>Kết luận</h2>
-<p>Gạo lứt <strong>tốt hơn</strong> gạo trắng, nhưng <strong>không phải thuốc chữa.</strong> Người đái tháo đường ăn gạo lứt nếu thích và dung nạp được — nhưng vẫn phải kiểm soát lượng, theo dõi đường huyết sau ăn, và kết hợp với chế độ dinh dưỡng tổng thể.</p>
-<h2>Đọc thêm</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/dai-thao-duong">Đái tháo đường — Chế độ ăn cho người đái tháo đường</a></li>
-<li><a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong/">Người đái tháo đường không cần bỏ hoàn toàn cơm</a></li>
-<li><a href="/kien-thuc-dinh-duong/tien-dai-thao-duong">Tiền đái tháo đường — Giai đoạn nên thay đổi sớm</a></li>
-</ul>
-<blockquote>
-<p><strong>Lưu ý:</strong> Nếu bạn mới chẩn đoán đái tháo đường, đừng chỉ chuyển sang gạo lứt rồi nghĩ là đủ. Cần kiểm soát tổng thể: chế độ ăn, vận động, thuốc (nếu cần) và theo dõi đường huyết.</p>
-</blockquote>
+<ArticleLayout article={article} lead="Gạo lứt giàu chất xơ hơn gạo trắng, nhưng vẫn là nguồn tinh bột chứa nhiều carbohydrate. Gạo lứt không phải thuốc điều trị đái tháo đường và ăn quá nhiều vẫn làm tăng đường huyết sau ăn.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Gạo lứt có chỉ số đường huyết (GI) thấp hơn và nhiều chất xơ hơn gạo trắng, nên có thể là lựa chọn tốt hơn nếu bạn ăn hợp và tiêu hóa tốt. Tuy nhiên, yếu tố quyết định vẫn là <strong>tổng lượng tinh bột mỗi bữa</strong>, thứ tự ăn rau – đạm – tinh bột và tuân thủ thuốc cùng theo dõi đường huyết.
+  </div>
+
+  <h2>Hiểu lầm phổ biến</h2>
+  <blockquote>
+    <p>"Chỉ cần chuyển sang ăn gạo lứt là hết đái tháo đường" — hoặc: "Gạo lứt là thực phẩm cho người tiểu đường nên ăn bao nhiêu cũng không tăng đường."</p>
+  </blockquote>
+  <p>Nhiều người mới chẩn đoán đái tháo đường lập tức thay toàn bộ cơm trắng bằng gạo lứt (thậm chí ăn 2–3 chén mỗi bữa hoặc uống thêm bột gạo lứt rang) với hy vọng tự "đảo ngược" bệnh và giảm thuốc, mà không kiểm soát tổng lượng carbohydrate trong ngày.</p>
+
+  <h2>Sự thật khoa học: So sánh gạo lứt và gạo trắng</h2>
+  <p><strong>Gạo lứt không chữa được đái tháo đường.</strong> Nó giữ lại lớp cám nên giàu chất xơ và vi chất hơn gạo trắng, giúp đường huyết tăng chậm hơn một chút, nhưng lượng tinh bột trên mỗi 100 gram cơm chín vẫn gần tương đương gạo trắng.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Chỉ số (100 gram cơm chín)</th>
+        <th>Gạo trắng</th>
+        <th>Gạo lứt</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Năng lượng</td>
+        <td>~130 kcal</td>
+        <td>~110–120 kcal</td>
+      </tr>
+      <tr>
+        <td>Carbohydrate (tinh bột)</td>
+        <td>~28 gram</td>
+        <td>~23–25 gram</td>
+      </tr>
+      <tr>
+        <td>Chất xơ</td>
+        <td>~0,4 gram</td>
+        <td>~1,8 gram</td>
+      </tr>
+      <tr>
+        <td>Chỉ số đường huyết (GI)</td>
+        <td>~70–73 (cao)</td>
+        <td>~50–55 (thấp–trung bình)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Nếu bạn ăn 2 chén cơm gạo lứt (~260–300 gram cơm chín), tổng lượng carbohydrate nạp vào đạt 60–75 gram — vẫn có thể đẩy đường huyết 2 giờ sau ăn vượt ngưỡng mục tiêu. Ngược lại, ăn 1 chén cơm trắng nhỏ kèm nhiều rau xanh và cá/thịt nạc đôi khi lại cho đường huyết sau ăn ổn định hơn.</p>
+
+  <h2>Thực phẩm nên ưu tiên và cần hạn chế cùng bữa cơm</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> rau lá xanh và rau củ không tinh bột (cải ngọt, rau muống, bông cải, đậu bắp, mướp đắng, dưa leo) chiếm 1/2 đĩa; đạm nạc (cá, ức gà, trứng, đậu hũ, thịt nạc) chiếm 1/4 đĩa; tinh bột nguyên hạt hoặc phối hợp gạo lứt – gạo trắng (tỉ lệ 1:1 hoặc 1:2 để dễ nhai và dễ tiêu) chiếm 1/4 đĩa.</li>
+    <li><strong>Cần hạn chế:</strong> ăn quá nhiều cơm gạo lứt mỗi bữa; dùng bột gạo lứt xay mịn hoặc bánh gạo lứt tẩm đường/mật ong (khi xay mịn hoặc làm phồng, GI tăng lên rất nhanh gần giống tinh bột tinh chế); uống nước ngọt, trà sữa hoặc ăn trái cây quá ngọt ngay sau bữa nhiều cơm.</li>
+    <li><strong>Lưu ý cho người có bệnh kèm theo:</strong> Người lớn tuổi răng yếu, người viêm loét dạ dày đang đau cấp, hoặc người <strong>bệnh thận mạn có phốt pho/kali máu cao</strong> cần cân nhắc vì lớp cám gạo lứt giàu chất xơ thô, phốt pho và kali hơn gạo trắng — nên trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày cho người đái tháo đường ăn gạo lứt</h2>
+  <p>Một chén con cơm gạo lứt (khoảng <strong>100–130 gram cơm chín</strong>, chứa khoảng 23–30 gram carbohydrate) mỗi bữa chính thường là mốc khởi đầu hợp lý với nhiều người lớn, nhưng cần cá nhân hóa theo cân nặng, mức vận động, thuốc hạ đường huyết đang dùng và kết quả đo đường huyết 2 giờ sau ăn.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt cân bằng GL</th>
+        <th>Thứ tự ăn khuyến nghị</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>1 tô nhỏ bún/phở thịt nạc nhiều giá rau, hoặc bánh mì nguyên cám + 1 trứng + dưa leo</td>
+        <td>Ăn rau và đạm trước, tinh bột sau.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén nhỏ cơm gạo lứt trộn gạo trắng (~110 gram) + cá hấp gừng + 1 đĩa rau cải luộc + canh bầu</td>
+        <td>Rau → cá → cơm gạo lứt (nhai kỹ).</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều (nếu cần)</td>
+        <td>1 hộp sữa chua không đường hoặc 1/2 quả ổi (khoảng 100 gram)</td>
+        <td>Không ăn bánh gạo lứt có đường.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén nhỏ cơm gạo lứt (~100 gram) + đậu hũ sốt cà nhạt + thịt nạc xào nấm + canh rau ngót</td>
+        <td>Đi bộ nhẹ 15–20 phút sau ăn 30 phút.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay?</strong> Tuyệt đối không tự ý bỏ thuốc đái tháo đường hay giảm liều insulin chỉ vì đã đổi sang gạo lứt. Hãy liên hệ bác sĩ nếu đường huyết đói hoặc sau ăn 2 giờ liên tục vượt mục tiêu cá nhân, HbA1c tăng, hoặc có dấu hiệu hạ đường huyết (run tay, vã mồ hôi, đói cồn cào, lú lẫn) hay tăng đường huyết nặng (khát nhiều, tiểu nhiều, buồn nôn, thở mệt, đường huyết tăng rất cao).
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Ước lượng tải lượng đường huyết bữa ăn bằng <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a> và <a href="/cong-cu/chi-so-gi">Tra chỉ số GI</a>.</li>
+    <li><a href="/kien-thuc-dinh-duong/dai-thao-duong">Đái tháo đường — Chế độ ăn kiểm soát đường huyết</a></li>
+    <li><a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong">Người đái tháo đường không cần bỏ hoàn toàn cơm</a></li>
+    <li><a href="/kien-thuc-dinh-duong/tien-dai-thao-duong">Tiền đái tháo đường — Giai đoạn nên thay đổi sớm</a></li>
+  </ul>
 </ArticleLayout>

@@ -1,93 +1,139 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["an-ngoai-goi-do-an"];
+if (!article) throw new Error("Article not found: an-ngoai-goi-do-an");
 ---
 
-<ArticleLayout article={article} lead="Ăn ngoài không đồng nghĩa với ăn xấu. Vấn đề thường nằm ở khẩu phần lớn, nước sốt, đồ chiên, nước ngọt và thiếu rau. Chỉ cần đổi vài lựa chọn là bữa ăn đã nhẹ hơn rất nhiều.">
-<h2>5 nguyên tắc khi gọi đồ ăn</h2>
-<ol>
-<li>Chọn món có <strong>đạm rõ ràng</strong>: gà, cá, trứng, đậu hũ, thịt nạc.</li>
-<li>Thêm rau hoặc gọi kèm canh/rau luộc.</li>
-<li>Nước sốt để riêng, dùng một phần.</li>
-<li>Không gọi combo nước ngọt nếu không thật sự cần.</li>
-<li>Nếu khẩu phần lớn, chia bớt trước khi ăn.</li>
-</ol>
-<h2>Gợi ý theo món</h2>
-<table>
-<thead>
-<tr>
-<th>Nhóm món</th>
-<th>Chọn tốt hơn</th>
-<th>Cần chú ý</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Cơm phần</td>
-<td>Cơm ít + thịt nạc/cá + rau</td>
-<td>Nước mắm, đồ kho mặn</td>
-</tr>
-<tr>
-<td>Bún/phở</td>
-<td>Thêm rau, thịt nạc, không uống hết nước</td>
-<td>Natri trong nước dùng</td>
-</tr>
-<tr>
-<td>Bánh mì</td>
-<td>Trứng/thịt nạc + dưa leo</td>
-<td>Pate, mayo, chà bông mặn</td>
-</tr>
-<tr>
-<td>Đồ Hàn/Nhật</td>
-<td>Cơm vừa + cá/gà + rau</td>
-<td>Sốt ngọt, đồ chiên</td>
-</tr>
-<tr>
-<td>Trà sữa</td>
-<td>0-30% đường, ít topping</td>
-<td>Năng lượng từ topping</td>
-</tr>
-<tr>
-<td>Đồ chiên</td>
-<td>Gọi phần nhỏ, thêm salad</td>
-<td>Dầu, muối, calo cao</td>
-</tr>
-</tbody>
-</table>
-<h2>Giảm muối khi ăn ngoài</h2>
-<ul>
-<li>Không uống hết nước phở/bún/hủ tiếu.</li>
-<li>Chấm nhẹ, không chan nước mắm vào toàn bộ món.</li>
-<li>Ưu tiên món hấp, luộc, áp chảo thay vì kho/rim mặn.</li>
-<li>Nếu hôm đó ăn ngoài mặn, các bữa còn lại ăn nhạt hơn và uống đủ nước nếu không bị hạn chế dịch.</li>
-</ul>
-<h2>Theo bệnh nền</h2>
-<table>
-<thead>
-<tr>
-<th>Tình trạng</th>
-<th>Khi gọi món nên ưu tiên</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Tăng huyết áp</td>
-<td>Ít nước dùng, ít sốt, tránh đồ chế biến</td>
-</tr>
-<tr>
-<td>Đái tháo đường</td>
-<td>Không nước ngọt, cơm/bún vừa, thêm đạm và rau</td>
-</tr>
-<tr>
-<td>Gout</td>
-<td>Tránh nội tạng, nước dùng đậm, hải sản nhiều purin</td>
-</tr>
-<tr>
-<td>Mỡ máu</td>
-<td>Giảm đồ chiên, da, mỡ, sốt kem</td>
-</tr>
-</tbody>
-</table>
-<p>Bạn có thể dùng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> để kiểm tra nhanh một bữa gọi ngoài có đang lệch quá nhiều năng lượng, natri hoặc chất béo không.</p>
+<ArticleLayout article={article} lead="Ăn ngoài không đồng nghĩa với ăn kém lành mạnh. Rủi ro thường nằm ở khẩu phần quá lớn, nước dùng và nước sốt mặn, đồ chiên ngập dầu, đồ uống có đường và thiếu rau. Chỉ cần đổi vài thao tác khi gọi món, bữa ăn ngoài vẫn cân đối và dễ kiểm soát.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Khi ăn quán hoặc đặt giao hàng, ưu tiên món có đạm nạc rõ ràng, gọi thêm một phần rau riêng, xin để nước sốt bên ngoài, không uống cạn nước dùng và tránh combo nước ngọt.
+  </div>
+
+  <h2>5 nguyên tắc cốt lõi khi ăn ngoài và gọi đồ ăn</h2>
+  <ol>
+    <li><strong>Chọn món có nguồn đạm rõ ràng:</strong> cá hấp, gà luộc bỏ da, thịt nạc, trứng, đậu hũ thay vì món tẩm bột chiên giòn hoặc thịt mỡ.</li>
+    <li><strong>Bổ sung rau chủ động:</strong> cơm phần, bún, bánh mì ngoài quán thường rất ít rau; hãy gọi thêm đĩa rau luộc, canh rau hoặc salad để đạt ít nhất 1/3–1/2 khẩu phần.</li>
+    <li><strong>Tách nước sốt và nước chấm:</strong> xin để sốt mayonnaise, nước mắm pha, nước thịt kho hoặc sốt teriyaki riêng để chấm nhẹ thay vì chan ngập.</li>
+    <li><strong>Không mặc định gọi combo nước ngọt:</strong> bỏ qua nước ngọt, trà sữa kèm combo giúp cắt ngay 150–400 kcal đường lỏng.</li>
+    <li><strong>Chủ động chia khẩu phần ngay từ đầu:</strong> nếu suất ăn quán quá lớn, bớt lại 1/3 phần cơm hoặc bún trước khi bắt đầu ăn.</li>
+  </ol>
+
+  <h2>Thực phẩm nên chọn và cần hạn chế theo từng nhóm món Việt</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nhóm món</th>
+        <th>Nên ưu tiên chọn</th>
+        <th>Cần hạn chế / lưu ý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cơm phần / cơm tấm</td>
+        <td>Cơm ít, cá kho nhạt/hấp, gà luộc/áp chảo, trứng, gọi thêm rau luộc và canh</td>
+        <td>Sườn bì chả chiên nhiều mỡ, chan nhiều nước thịt kho, mỡ hành đậm muối</td>
+      </tr>
+      <tr>
+        <td>Bún, phở, hủ tiếu</td>
+        <td>Bánh phở/bún vừa phải, thêm thịt nạc hoặc ức gà, thêm giá trụng và rau sống sạch</td>
+        <td>Uống hết nước dùng (thường chứa 1.200–2.000 mg natri/tô), quẩy chiên, thịt gầu mỡ</td>
+      </tr>
+      <tr>
+        <td>Bánh mì</td>
+        <td>Nhân trứng, thịt nạc hoặc gà xé + nhiều dưa leo, ngò, đồ chua ít đường</td>
+        <td>Nhiều pate, bơ mayonnaise, chà bông mặn, chả lụa nhiều phụ gia</td>
+      </tr>
+      <tr>
+        <td>Đồ Hàn / Nhật / Âu</td>
+        <td>Cơm vừa + cá nướng/gà nướng + salad trộn giấm nhẹ, súp rong biển</td>
+        <td>Gà rán tẩm sốt ngọt, phô mai kéo sợi, sốt kem béo, khoai tây chiên</td>
+      </tr>
+      <tr>
+        <td>Đồ uống đặt kèm</td>
+        <td>Nước lọc, trà đá không đường, cà phê đen/ít sữa, nước ép không đường lượng nhỏ</td>
+        <td>Trà sữa 100% đường nhiều topping, nước ngọt có gas, đá xay kem béo</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Định lượng muối, tinh bột và năng lượng khi ăn quán</h2>
+  <p>Tổ chức Y tế Thế giới (WHO) khuyến nghị người trưởng thành tiêu thụ dưới <strong>5 gram muối/ngày</strong> (tương đương dưới 2.000 mg natri). Trong khi đó, chỉ một tô bún/phở uống cạn nước dùng hoặc một suất cơm kho mặn kèm nước chấm đã có thể chiếm 60–90% hạn mức natri cả ngày.</p>
+  <ul>
+    <li><strong>Giảm natri thực tế:</strong> bỏ lại ít nhất 1/2–2/3 phần nước dùng phở/bún; chấm nhẹ thay vì chan nước mắm; ưu tiên món luộc, hấp, nướng ít ướp thay vì kho rim mặn.</li>
+    <li><strong>Định lượng tinh bột:</strong> giữ khoảng 1 chén cơm vừa (~130–150 gram cơm chín) hoặc phần bún/phở tiêu chuẩn ít bánh nếu bạn ít vận động hoặc cần kiểm soát đường huyết.</li>
+    <li><strong>Cân bằng trong ngày:</strong> nếu bữa trưa buộc phải ăn quán mặn hoặc nhiều dầu hơn bình thường, hãy giảm muối và tăng rau xanh, trái cây tươi ở bữa tối.</li>
+  </ul>
+
+  <h2>Gợi ý thực đơn 1 ngày cho người phải ăn ngoài hoàn toàn</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý gọi món ngoài quán</th>
+        <th>Cách tinh chỉnh nhanh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Phở gà thịt trắng ít bánh hoặc bánh mì trứng ốp la nhiều dưa leo</td>
+        <td>Xin ít dầu/bơ, để riêng tương ớt và không uống hết nước lèo.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>Cơm văn phòng: 1 chén cơm + cá thu sốt cà nhạt hoặc ức gà áp chảo + rau muống luộc + canh bầu</td>
+        <td>Gọi thêm 1 phần rau nếu suất tiêu chuẩn quá ít rau.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường hoặc 1 quả ổi/táo mua sẵn</td>
+        <td>Thay cho trà sữa hay bánh ngọt chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>Lẩu cá/nấm nhúng nhiều rau + ít bún, hoặc cơm canh chua cá lóc + rau luộc</td>
+        <td>Ăn rau và cá trước, ăn bún/cơm sau để dễ kiểm soát no.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Điều chỉnh theo bệnh nền và dấu hiệu cần đi khám</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bệnh nền</th>
+        <th>Lưu ý quan trọng khi gọi món</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tăng huyết áp / suy tim</td>
+        <td>Hạn chế nước dùng, nước chấm, dưa cà muối, chả lụa, đồ hộp; tránh uống nhiều nước súp mặn.</td>
+      </tr>
+      <tr>
+        <td>Đái tháo đường</td>
+        <td>Không gọi nước ngọt; giữ lượng cơm/bún vừa phải, ăn rau và đạm trước, tránh sốt ngọt đậm.</td>
+      </tr>
+      <tr>
+        <td>Gout</td>
+        <td>Hạn chế nội tạng, nước hầm xương cô đặc, hải sản số lượng lớn và bia rượu.</td>
+      </tr>
+      <tr>
+        <td>Rối loạn mỡ máu</td>
+        <td>Giảm đồ chiên ngập dầu, da gà/vịt, thịt mỡ, pate và sốt kem.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám?</strong> Nếu sau khi ăn ngoài bạn bị đau bụng dữ dội, nôn ói liên tục không giữ được nước, tiêu chảy nhiều lần hoặc có máu, sốt cao, nổi mề đay toàn thân, sưng môi/mắt hoặc khó thở (nghi dị ứng thực phẩm/phản vệ), cần đến cơ sở y tế hoặc gọi cấp cứu ngay. Người có bệnh nền mạn tính nên kiểm tra huyết áp, đường huyết định kỳ và hỏi bác sĩ khi các chỉ số dao động kéo dài.
+  </div>
+
+  <h2>Công cụ và bài viết liên quan</h2>
+  <ul>
+    <li>Kiểm tra nhanh năng lượng và cân đối bữa gọi ngoài bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và ước lượng lượng muối ẩn tại <a href="/cong-cu/nuoc-muoi-mon-an">Muối trong món ăn</a>.</li>
+    <li>Đọc thêm <a href="/kien-thuc-dinh-duong/tang-huyet-ap-an-ngoai-muoi-an">Tăng huyết áp khi ăn ngoài và cách giảm muối</a> và <a href="/kien-thuc-dinh-duong/ngo-doc-thuc-pham-gia-dinh">Xử trí ngộ độc thực phẩm gia đình</a>.</li>
+  </ul>
 </ArticleLayout>

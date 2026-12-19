@@ -2,63 +2,103 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const art = articleBySlug["hydrat-hoa-phuc-hoi-sau-tap"];
-if (!art) throw new Error("Article not found: hydrat-hoa-phuc-hoi-sau-tap");
+const article = articleBySlug["hydrat-hoa-phuc-hoi-sau-tap"];
+if (!article) throw new Error("Article not found: hydrat-hoa-phuc-hoi-sau-tap");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-    <p>Người tập luyện thường để ý rất kỹ đến bài tập, nhưng lại phục hồi khá cảm tính: uống nước khi khát, bỏ bữa sau tập hoặc phụ thuộc quá nhiều vào thực phẩm bổ sung. Với phần lớn người vận động, nền tảng vẫn là <strong>uống đủ nước, ăn lại carbohydrate và protein hợp lý</strong>.</p>
-    <p>Nếu tập kéo dài, ra mồ hôi nhiều hoặc luyện tập trong môi trường nóng ẩm, phần điện giải cũng quan trọng hơn so với một buổi vận động nhẹ ngắn.</p>
-  </section>
+<ArticleLayout article={article} lead="Nhiều người đầu tư kỹ cho giáo án tập luyện nhưng lại phục hồi rất cảm tính: chỉ uống nước khi quá khát, nhịn ăn sau tập vì sợ tăng cân hoặc dựa vào thực phẩm bổ sung đắt tiền. Nền tảng phục hồi bền vững vẫn là đủ nước, điện giải phù hợp, carbohydrate tái tạo năng lượng và protein sửa chữa cơ.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Buổi tập càng kéo dài, trời càng nóng ẩm và ra nhiều mồ hôi thì nhu cầu nước và natri (điện giải) càng tăng. Sau tập nên ăn bữa hoặc bữa phụ kết hợp carbohydrate và 20–30 gram đạm chất lượng, thay vì chỉ uống nước lọc rồi bỏ bữa.
+  </div>
 
-  <section class="section card" style="background:var(--brand-light);border:1px solid var(--brand-light2);">
-    <p style="margin:0;"><strong>Ý chính:</strong> buổi tập càng dài, càng nóng, càng mất mồ hôi nhiều thì càng cần chú ý nước và điện giải; sau tập nên có nguồn carbohydrate và protein thay vì chỉ uống nước lọc rồi bỏ bữa.</p>
-  </section>
+  <h2>Cơ chế phục hồi sau vận động: 3 chữ R cốt lõi</h2>
+  <p>Theo đồng thuận của Hiệp hội Y học Thể thao Hoa Kỳ (ACSM) và Viện Dinh dưỡng Hoa Kỳ, phục hồi sau tập xoay quanh ba trụ cột: <strong>Rehydrate</strong> (bù nước và điện giải đã mất qua mồ hôi), <strong>Refuel</strong> (nạp lại carbohydrate để tái tổng hợp glycogen trong cơ và gan) và <strong>Repair</strong> (cung cấp protein để phục hồi và thích nghi sợi cơ), đi kèm giấc ngủ đủ 7–9 giờ.</p>
+  <p>Khi mất hơn 2% trọng lượng cơ thể qua mồ hôi mà không bù kịp, hiệu suất tập luyện, khả năng điều nhiệt và tập trung đều giảm rõ; ngược lại, uống quá nhiều nước lọc đơn thuần không kèm điện giải trong các buổi tập sức bền kéo dài nhiều giờ cũng tiềm ẩn nguy cơ hạ natri máu.</p>
 
-  <section class="section grid two">
-    <div class="card">
-      <h2>Sau tập nên làm gì?</h2>
-      <ul>
-        <li>Uống nước sớm, chia nhiều ngụm thay vì chờ khát dữ</li>
-        <li>Nếu ra mồ hôi nhiều, cân nhắc đồ uống có điện giải hoặc thực phẩm mặn vừa phải</li>
-        <li>Ăn bữa có carbohydrate + protein trong thời gian phù hợp sau tập</li>
-        <li>Ngủ đủ và để cơ có thời gian hồi phục</li>
-        <li>Giữ kế hoạch phục hồi đơn giản, bền vững trước khi mua thêm supplement</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h2>Hay gặp nhưng chưa hợp lý</h2>
-      <ul>
-        <li>Chỉ uống nước lọc dù buổi tập dài và ra mồ hôi nhiều</li>
-        <li>Bỏ bữa sau tập vì sợ tăng cân</li>
-        <li>Dùng rượu bia sau vận động như một cách "thưởng"</li>
-        <li>Uống supplement đắt tiền nhưng khẩu phần chính lại thiếu đạm</li>
-        <li>Ép cân nhanh, mất nước trước thi đấu</li>
-      </ul>
-    </div>
-  </section>
+  <h2>Thực phẩm và đồ uống nên ưu tiên sau tập</h2>
+  <ul>
+    <li><strong>Nước và điện giải:</strong> nước lọc cho buổi tập nhẹ dưới 60 phút; thêm nước điện giải pha đúng chuẩn, nước dừa tươi kèm chút muối hoặc bữa ăn có natri vừa phải khi tập trên 60 phút, trời nắng nóng hay ra nhiều mồ hôi.</li>
+    <li><strong>Nguồn đạm chất lượng cao:</strong> trứng, sữa tươi, sữa chua không đường, ức gà, cá, thịt nạc, đậu hũ, sữa đậu nành tăng cường giúp cung cấp đủ acid amin thiết yếu (đặc biệt là leucine) cho tái tạo cơ.</li>
+    <li><strong>Carbohydrate hồi phục năng lượng:</strong> cơm, bánh mì, khoai lang, yến mạch, bún phở, chuối, táo — đặc biệt quan trọng nếu bạn tập cường độ cao hoặc tập 2 buổi/ngày.</li>
+    <li><strong>Rau quả giàu kali và chất chống oxy hóa:</strong> cam, dưa hấu, chuối, rau xanh giúp bổ sung kali, magiê và dịch tự nhiên.</li>
+  </ul>
 
-  <section class="section card">
-    <h2>Một khung phục hồi cơ bản, dễ áp dụng</h2>
-    <table class="table">
-      <thead><tr><th>Tình huống</th><th>Nước</th><th>Ăn sau tập</th></tr></thead>
-      <tbody>
-        <tr><td>Buổi nhẹ, dưới 60 phút</td><td>Nước thường thường là đủ</td><td>Bữa chính cân đối hoặc bữa phụ có đạm</td></tr>
-        <tr><td>Buổi dài, nóng, ra mồ hôi nhiều</td><td>Nước + cân nhắc điện giải</td><td>Carbohydrate + protein sớm hơn</td></tr>
-        <tr><td>Tập sức bền hoặc 2 buổi/ngày</td><td>Theo dõi sát nước tiểu, khát, mồ hôi</td><td>Cần phục hồi đều hơn để buổi sau không hụt sức</td></tr>
-      </tbody>
-    </table>
-  </section>
+  <h2>Những thói quen và thực phẩm cần hạn chế sau tập</h2>
+  <ul>
+    <li><strong>Bỏ bữa sau tập vì sợ béo:</strong> khiến cơ thể chậm hồi phục glycogen, dễ mệt kéo dài, mất cơ và ăn bù mất kiểm soát vào bữa sau.</li>
+    <li><strong>Uống rượu bia ngay sau vận động:</strong> làm tăng lợi tiểu gây mất nước nặng hơn, cản trở tổng hợp đạm cơ và làm kém chất lượng giấc ngủ.</li>
+    <li><strong>Uống quá nhiều nước ngọt có gas, trà sữa hoặc đồ chiên ngập dầu ngay sau tập:</strong> nạp nhiều đường lỏng và chất béo bão hòa, làm chậm làm rỗng dạ dày trong khi lại thiếu đạm và vi chất.</li>
+    <li><strong>Phụ thuộc thực phẩm bổ sung khi bữa chính thiếu chất:</strong> bột đạm whey hay BCAA chỉ mang tính tiện lợi khi không kịp ăn, không thay thế được tổng lượng đạm và năng lượng của cả ngày.</li>
+  </ul>
 
-  <section class="section card">
-    <h2>Ví dụ đồ ăn sau tập không cần cầu kỳ</h2>
-    <ul>
-      <li>Sữa hoặc sữa chua + chuối</li>
-      <li>Bánh mì + trứng + trái cây</li>
-      <li>Cơm + thịt/cá/đậu phụ + rau</li>
-      <li>Yến mạch + sữa + hạt nếu phù hợp tiêu hóa</li>
-    </ul>
-    <p class="muted">ACSM nhấn mạnh rằng phục hồi không chỉ là một loại đồ uống, mà là kết hợp giữa nước, dinh dưỡng, giấc ngủ và khoảng nghỉ đủ cho cơ thể thích nghi với buổi tập.</p>
-  </section>
+  <h2>Định lượng bù nước, đạm và tinh bột theo cường độ tập</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Loại buổi tập</th>
+        <th>Nước &amp; điện giải tham khảo</th>
+        <th>Dinh dưỡng sau tập (trong 1–2 giờ)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Nhẹ – trung bình (&lt;60 phút, phòng mát)</td>
+        <td>Uống nước lọc chia nhiều ngụm theo cảm giác khát (~300–500 ml sau tập)</td>
+        <td>Chờ đến bữa chính cân đối kế tiếp là đủ</td>
+      </tr>
+      <tr>
+        <td>Cường độ khá hoặc trời nóng (&ge;60 phút, mồ hôi nhiều)</td>
+        <td>Bù khoảng 1,25–1,5 lít dịch cho mỗi 1 kg cân nặng hao hụt sau tập (chia dần trong vài giờ) + điện giải</td>
+        <td>~20–30 gram đạm + 40–60 gram carbohydrate</td>
+      </tr>
+      <tr>
+        <td>Sức bền dài (chạy bộ dài, đạp xe &gt;90 phút, 2 buổi/ngày)</td>
+        <td>Theo dõi màu nước tiểu (vàng nhạt là đạt) + bổ sung natri đều qua đồ uống hoặc thức ăn</td>
+        <td>Nạp sớm trong 30–60 phút: 1,0–1,2 g carb/kg + 20–30 gram đạm</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Gợi ý thực đơn 1 ngày kiểu Việt cho người tập buổi chiều</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ</th>
+        <th>Gợi ý bữa ăn</th>
+        <th>Mục tiêu phục hồi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Bánh mì ốp la 2 trứng + dưa leo + 1 ly sữa tươi hoặc sữa đậu nành không đường</td>
+        <td>Khởi đầu đủ nước, đạm và năng lượng nền.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1–1,5 chén cơm + 120 gram cá hoặc ức gà + rau luộc + canh rau</td>
+        <td>Nạp glycogen trước buổi tập chiều.</td>
+      </tr>
+      <tr>
+        <td>Trước tập 60–90 phút</td>
+        <td>1 quả chuối vừa hoặc 1 củ khoai lang nhỏ + 250–300 ml nước lọc</td>
+        <td>Nhẹ bụng, đủ đường tiêu hóa nhanh cho buổi tập.</td>
+      </tr>
+      <tr>
+        <td>Sau tập / Bữa tối</td>
+        <td>Nước lọc/điện giải + 1–1,5 chén cơm + 120–150 gram thịt nạc/cá/đậu hũ + rau xanh + canh mặn vừa</td>
+        <td>Đủ 25–30 gram đạm, tinh bột và dịch bù mồ hôi.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần dừng tập và đi khám cấp cứu?</strong> Ngừng vận động ngay và tìm hỗ trợ y tế nếu sau hoặc trong khi tập xuất hiện choáng váng nặng, lú lẫn, đau đầu dữ dội, buồn nôn nôn nhiều, chuột rút toàn thân, da nóng khô hoặc vã mồ hôi lạnh (nghi say nắng/sốc nhiệt hoặc hạ natri máu), đau ngực, khó thở bất thường hay nước tiểu sẫm màu như nước trà/nước cola (cảnh báo tiêu cơ vân). Người có bệnh tim, bệnh thận mạn hoặc tăng huyết áp cần hỏi bác sĩ về mức nước và điện giải an toàn.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Ước lượng nhu cầu dịch hằng ngày bằng <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước uống</a> và năng lượng tiêu hao tại <a href="/cong-cu/tinh-calo-tieu-thu">Tính calo tiêu thụ</a>.</li>
+    <li>Xem thêm <a href="/kien-thuc-dinh-duong/bu-nuoc-tap-luyen-troi-nong">Bù nước khi tập luyện trời nóng</a> và <a href="/kien-thuc-dinh-duong/bua-an-truoc-sau-tap-nguoi-moi">Bữa ăn trước và sau tập cho người mới bắt đầu</a>.</li>
+  </ul>
 </ArticleLayout>

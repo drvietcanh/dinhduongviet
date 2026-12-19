@@ -1,40 +1,83 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["beo-phi-tre-em-hoc-duong"];
-if (!art) throw new Error("Article not found: beo-phi-tre-em-hoc-duong");
+
+const article = articleBySlug["beo-phi-tre-em-hoc-duong"];
+if (!article) throw new Error("Article not found: beo-phi-tre-em-hoc-duong");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-  <p>Trẻ tăng cân nhanh không chỉ là chuyện “ăn nhiều”. Ở Việt Nam, đồ uống ngọt, trà sữa, đồ chiên trước cổng trường, ngủ muộn và ít vận động làm trẻ dễ thừa cân nhưng vẫn thiếu vi chất. Mục tiêu không phải ép trẻ nhịn ăn, mà là chỉnh môi trường ăn uống của cả nhà.</p>
-</section>
+<ArticleLayout article={article} lead="Trẻ học đường tăng cân nhanh tại Việt Nam thường liên quan đến đồ uống ngọt, thức ăn chiên trước cổng trường, ngủ muộn và ngồi màn hình kéo dài. Mục tiêu an toàn không phải ép trẻ nhịn ăn mà là điều chỉnh môi trường ăn uống và vận động của cả gia đình để trẻ tăng chiều cao khỏe mạnh.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Tuyệt đối không cho trẻ dùng trà/thuốc giảm cân hay nhịn ăn kéo dài. Hãy bắt đầu từ 4 thay đổi dễ làm nhất: cắt đồ uống có đường, giữ bữa sáng đủ đạm, sắp 1/2 đĩa ăn là rau củ, và duy trì tối thiểu 60 phút vận động cùng giấc ngủ đủ mỗi ngày.
+  </div>
 
-<section class="section card">
-  <h2>Nguyên tắc an toàn cho cha mẹ</h2>
+  <h2>Hiểu đúng về thừa cân, béo phì ở trẻ học đường</h2>
+  <p>Trẻ em đang trong giai đoạn tăng trưởng chiều cao, nên <strong>không dùng ngưỡng BMI người lớn</strong> để đánh giá mà cần đối chiếu <strong>biểu đồ BMI theo tuổi và giới tính (WHO/CDC)</strong>. Ở nhiều trẻ học đường, mục tiêu thực tế ban đầu là làm chậm tốc độ tăng cân hoặc giữ ổn định cân nặng trong khi trẻ tiếp tục cao lên, nhờ đó tỉ lệ mỡ giảm tự nhiên mà vẫn đủ dưỡng chất cho học tập và phát triển xương.</p>
+  <p>Đáng lưu ý, nhiều trẻ thừa cân vẫn bị <strong>thiếu vi chất</strong> (thiếu vitamin D, sắt, canxi) vì khẩu phần giàu năng lượng rỗng từ bánh kẹo và đồ chiên nhưng thiếu rau xanh, cá và đạm lành mạnh.</p>
+
+  <h2>Thực phẩm nên ưu tiên cho trẻ học đường</h2>
   <ul>
-    <li>Không tự cho trẻ dùng thuốc giảm cân, trà giảm cân hoặc nhịn ăn kéo dài.</li>
-    <li>Theo dõi tăng trưởng bằng biểu đồ BMI theo tuổi/giới, không dùng BMI người lớn để kết luận.</li>
-    <li>Ưu tiên giảm nước ngọt, đồ uống có đường và khẩu phần ăn vặt trước khi cắt bữa chính.</li>
-    <li>Nếu trẻ ngáy to, đau khớp, gan nhiễm mỡ, đường huyết hoặc mỡ máu bất thường, cần khám nhi khoa.</li>
+    <li><strong>Đạm chất lượng cho tăng trưởng chiều cao:</strong> cá, trứng, thịt nạc, ức gà, tôm, đậu hũ, sữa và sữa chua <strong>không đường hoặc ít đường</strong>.</li>
+    <li><strong>Rau xanh và trái cây nguyên miếng:</strong> cải ngọt, bông cải, bí đỏ, dưa leo, cà chua, ổi, táo, cam, chuối giúp trẻ no lâu và đủ vitamin, khoáng chất.</li>
+    <li><strong>Tinh bột vừa đủ:</strong> cơm, khoai lang, ngô luộc, bánh mì nguyên cám, phở/bún ít béo giúp trẻ đủ năng lượng học trên lớp mà không dư thừa.</li>
+    <li><strong>Đồ uống chính:</strong> nước lọc và sữa tươi không đường/ít đường phù hợp độ tuổi.</li>
   </ul>
-</section>
 
-<section class="section card">
-  <h2>Bữa ăn học đường nên sửa gì trước?</h2>
+  <h2>Thực phẩm và thói quen cần hạn chế trước tiên</h2>
+  <ul>
+    <li><strong>Đồ uống có đường:</strong> trà sữa, nước ngọt có gas, nước trái cây đóng hộp, sữa trái cây nhiều đường — đây là nguồn năng lượng lỏng gây tăng cân nhanh nhất ở tuổi học đường.</li>
+    <li><strong>Đồ ăn vặt chiên rán trước cổng trường:</strong> cá viên chiên, xúc xích rán, gà rán, khoai tây chiên, bánh tráng nhiều sốt béo mặn.</li>
+    <li><strong>Ăn vặt trong khi xem tivi, điện thoại hoặc máy tính bảng:</strong> khiến trẻ mất tín hiệu no và ăn vượt nhu cầu.</li>
+    <li><strong>Thói quen dùng thức ăn ngọt làm phần thưởng</strong> khi trẻ đạt điểm cao hoặc ngoan ngoãn.</li>
+  </ul>
+
+  <h2>Định lượng khẩu phần và gợi ý thực đơn 1 ngày kiểu Việt cho trẻ 6–12 tuổi</h2>
+  <p>Nhu cầu năng lượng thay đổi theo tuổi, giới tính và mức vận động; cha mẹ có thể áp dụng cấu trúc đĩa ăn: <strong>1/2 đĩa rau củ, 1/4 đạm nạc, 1/4 tinh bột</strong>, kèm tối đa <strong>1–2 khẩu phần sữa không đường/ít đường (200 ml/lần)</strong> mỗi ngày tùy khẩu phần canxi và tư vấn nhi khoa.</p>
   <table>
-    <thead><tr><th>Tình huống</th><th>Cách đổi thực tế</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt dễ áp dụng</th>
+        <th>Cách đổi so với thói quen dễ tăng cân</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><td>Sáng chỉ uống sữa ngọt</td><td>Thêm trứng, bánh mì nhỏ hoặc xôi ít; chọn sữa không đường/ít đường nếu phù hợp.</td></tr>
-      <tr><td>Tan học mua trà sữa</td><td>Giới hạn tần suất, chọn size nhỏ, giảm đường; thay bằng nước lọc, sữa chua không đường, trái cây nguyên miếng.</td></tr>
-      <tr><td>Ăn tối nhiều cơm, ít rau</td><td>Giữ 1/2 đĩa là rau/canh rau, 1/4 đạm, 1/4 cơm/khoai/bún.</td></tr>
-      <tr><td>Ăn vặt khi xem màn hình</td><td>Đặt giờ ăn vặt cố định, không để bánh kẹo trong tầm tay.</td></tr>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>1 ổ bánh mì nhỏ kẹp 1 trứng + dưa leo + 1 hộp sữa tươi không đường (180 ml), hoặc phở gà thịt trắng ít mỡ</td>
+        <td>Thay vì chỉ uống sữa ngọt hoặc ăn bánh ngọt/xôi nhiều mỡ.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa (trường/nhà)</td>
+        <td>1 chén cơm vừa + cá/thịt nạc rim nhạt + rau luộc + canh rau + 1 phần trái cây tươi</td>
+        <td>Dặn trẻ ăn hết phần rau và đạm trước khi xin thêm cơm.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ tan học</td>
+        <td>1 hộp sữa chua không đường + 1/2 quả táo/ổi, hoặc 1 quả trứng luộc + nước lọc</td>
+        <td>Thay trà sữa, cá viên chiên và bánh quy cổng trường.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối gia đình</td>
+        <td>1 chén cơm vừa + đậu hũ nhồi thịt hấp hoặc tôm xào rau củ + canh bí đao</td>
+        <td>Cả nhà ăn cùng một thực đơn lành mạnh, ăn trước giờ ngủ ít nhất 2–3 giờ.</td>
+      </tr>
     </tbody>
   </table>
-</section>
 
-<section class="section card">
-  <h2>Điều nên nói với trẻ</h2>
-  <p>Tránh chê thân hình hoặc gọi trẻ là “béo”. Nên nói về sức khỏe, sức bền, giấc ngủ và cảm giác khỏe khi vận động. Cả nhà cùng thay đổi sẽ hiệu quả hơn bắt một mình trẻ kiêng.</p>
-</section>
+  <h2>Cách trò chuyện với trẻ và vai trò của giấc ngủ, vận động</h2>
+  <ul>
+    <li><strong>Tránh chê bai ngoại hình hoặc dán nhãn "béo/mập":</strong> chỉ trích thân hình dễ làm trẻ tự ti, ăn giấu hoặc dẫn tới rối loạn ăn uống ở tuổi dậy thì. Hãy nhấn mạnh cảm giác khỏe khoắn, chạy bền hơn, học tập trung hơn và ngủ ngon hơn.</li>
+    <li><strong>Vận động và giấc ngủ:</strong> WHO khuyến nghị trẻ 5–17 tuổi vận động thể lực mức trung bình đến mạnh tối thiểu <strong>60 phút/ngày</strong> (chạy nhảy, bơi, đạp xe, cầu lông, đá bóng) và ngủ đủ <strong>9–11 giờ/đêm</strong> (tiểu học) hoặc 8–10 giờ (THCS), giới hạn thời gian màn hình giải trí.</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đưa trẻ đi khám nhi khoa/dinh dưỡng?</strong> Hãy đưa trẻ đi khám nếu cân nặng tăng vọt kéo dài vượt kênh tăng trưởng, trẻ có <strong>dấu hiệu gai đen vùng gáy/nách</strong> (cảnh báo kháng insulin), ngáy to hoặc ngưng thở khi ngủ, đau khớp gối/hông khi chạy nhảy, dậy thì sớm, mệt mỏi khát nước tiểu nhiều, hoặc có tiền sử gia đình đái tháo đường, tăng huyết áp, gan nhiễm mỡ. Tuyệt đối không tự mua thực phẩm chức năng hay thuốc giảm cân cho trẻ.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Kiểm tra nhu cầu theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a> và rà nhanh khẩu phần bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a>.</li>
+    <li>Xem thêm <a href="/kien-thuc-dinh-duong/bua-an-hoc-duong-va-tang-truong-tre">Bữa ăn học đường và tăng trưởng của trẻ</a> và <a href="/kien-thuc-dinh-duong/bua-sang-hoc-sinh-viet-nam">Bữa sáng cho học sinh Việt Nam</a>.</li>
+  </ul>
 </ArticleLayout>

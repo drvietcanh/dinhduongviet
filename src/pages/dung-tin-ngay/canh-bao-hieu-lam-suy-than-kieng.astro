@@ -1,20 +1,77 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["canh-bao-hieu-lam-suy-than-kieng"];
+if (!article) throw new Error("Article not found: canh-bao-hieu-lam-suy-than-kieng");
 ---
 
-<ArticleLayout article={article as any}>
-<h2>Hiểu lầm phổ biến</h2>
-<p>Kiêng khi chưa có chỉ định có thể làm tăng nguy cơ thiếu chất và khiến bữa ăn mất cân đối.</p>
-<h2>Sự thật</h2>
-<p>Người bệnh thận cần điều chỉnh kali, đạm, phốt pho theo xét nghiệm, giai đoạn bệnh và thuốc đang dùng. Không nên tự kiêng cực đoan nếu chưa được bác sĩ hoặc chuyên gia dinh dưỡng hướng dẫn.</p>
-<h2>Áp dụng thực tế</h2>
-<p>Không có danh sách cấm kali, đạm hoặc phốt pho áp dụng cho mọi người bệnh thận. Điều chỉnh cần xét giai đoạn bệnh, xét nghiệm, thuốc, tình trạng dinh dưỡng và việc lọc máu; việc tự bỏ nhiều nhóm thực phẩm có thể làm khẩu phần nghèo nàn. Trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng thận trước khi thay đổi lớn.</p>
-<h2>Đọc tiếp</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/suy-than">Dinh dưỡng trong bệnh thận mạn: điều chỉnh theo giai đoạn và xét nghiệm</a></li>
-<li><a href="/kien-thuc-dinh-duong/suy-than">Bệnh thận mạn: ăn thế nào trước khi cần lọc máu?</a></li>
-</ul>
-<p>Nguồn: <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/">KDIGO — 2024 CKD Guideline</a>.</p>
+<ArticleLayout article={article} lead="Nghe chẩn đoán bệnh thận mạn, nhiều gia đình lập tức cắt sạch thịt cá, bỏ hết rau xanh và trái cây vì sợ đạm, kali hay phốt pho. Tự kiêng khem cực đoan khi chưa có chỉ định có thể gây suy dinh dưỡng, mất cơ và làm bệnh diễn tiến nặng hơn.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Không có một danh sách "cấm tuyệt đối" chung cho mọi người bệnh thận. Mức đạm, kali, phốt pho và nước phải được cá thể hóa theo giai đoạn bệnh (eGFR), kết quả xét nghiệm máu, thuốc đang dùng và việc đã lọc máu hay chưa.
+  </div>
+
+  <h2>Hiểu lầm phổ biến: "Đã bị suy thận là phải kiêng sạch đạm, rau và trái cây"</h2>
+  <p>Nhiều người bệnh sau khi thấy chỉ số creatinin hơi tăng liền ăn cơm trắng với rau luộc thật kỹ suốt nhiều tháng, bỏ hoàn toàn thịt, cá, trứng, sữa và hầu hết trái cây. Một số khác sao chép thực đơn của người chạy thận nhân tạo hoặc bệnh nhân giai đoạn cuối để áp dụng cho giai đoạn sớm, dẫn đến sụt cân, teo cơ, thiếu máu và kiệt sức.</p>
+
+  <h2>Sự thật y khoa theo khuyến nghị KDIGO</h2>
+  <p>Hướng dẫn thực hành lâm sàng của KDIGO 2024 nhấn mạnh dinh dưỡng bệnh thận mạn cần <strong>cá thể hóa theo xét nghiệm và giai đoạn bệnh</strong>:</p>
+  <ul>
+    <li><strong>Không phải ai cũng cần kiêng kali:</strong> Chỉ cần hạn chế thực phẩm giàu kali khi kali máu tăng hoặc có nguy cơ tăng kali (ví dụ eGFR giảm sâu, đang dùng một số thuốc như ức chế men chuyển, ức chế thụ thể, lợi tiểu giữ kali). Nhiều bệnh nhân giai đoạn sớm có kali máu bình thường vẫn có lợi từ rau quả phù hợp.</li>
+    <li><strong>Đạm cần điều chỉnh, không phải cắt bỏ hoàn toàn:</strong> Ở bệnh thận mạn giai đoạn 3–5 chưa lọc máu, bác sĩ hoặc chuyên gia dinh dưỡng có thể cân nhắc giảm đạm có kiểm soát (khoảng <strong>0,6–0,8 g/kg cân nặng lý tưởng/ngày</strong> theo KDIGO ở người lớn ổn định chuyển hóa, không suy dinh dưỡng). Ngược lại, người <strong>đang lọc máu chu kỳ</strong> thường cần lượng đạm cao hơn (khoảng <strong>1,0–1,2 g/kg/ngày</strong>) để bù lượng đạm mất qua lọc máu.</li>
+    <li><strong>Phốt pho từ phụ gia nguy hiểm hơn phốt pho tự nhiên:</strong> Phốt pho vô cơ trong thực phẩm chế biến sẵn, nước ngọt có gas, xúc xích, chả lụa công nghiệp hấp thu tới 90–100%, cao hơn nhiều so với phốt pho tự nhiên trong đậu hạt.</li>
+  </ul>
+
+  <h2>Thực phẩm nên ưu tiên và cần hạn chế theo nguyên tắc an toàn</h2>
+  <ul>
+    <li><strong>Nên ưu tiên (và điều chỉnh theo xét nghiệm):</strong> cơm, miến, bún với lượng năng lượng đủ để không bị sụt cân; nguồn đạm chất lượng (trứng, cá, thịt nạc, đậu hũ) đúng định lượng bác sĩ hướng dẫn; rau củ và trái cây phù hợp mức kali máu (ví dụ dưa leo, bầu, bí đao, bắp cải, táo, lê thường ít kali hơn chuối, bơ, cam, khoai tây).</li>
+    <li><strong>Nên hạn chế ở hầu hết người bệnh thận:</strong> muối và nước chấm mặn (KDIGO khuyến nghị natri dưới <strong>2.000 mg/ngày</strong>, tương đương dưới 5 gram muối/ngày), thực phẩm siêu chế biến có phụ gia phốt pho, nước ngọt đóng chai, đồ muối chua mặn, nội tạng, thuốc nam không rõ nguồn gốc và thuốc giảm đau nhóm NSAID tự mua.</li>
+    <li><strong>Lưu ý quan trọng về khế:</strong> Người bệnh thận mạn cần tránh ăn khế vì nguy cơ ngộ độc thần kinh do độc chất trong khế không được thận thải trừ hiệu quả.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày tham khảo (chưa lọc máu, cần cá thể hóa)</h2>
+  <p>Bảng dưới đây chỉ là khung minh họa nguyên tắc <strong>ăn đủ năng lượng, giảm muối, kiểm soát đạm vừa phải</strong>; lượng cơm, thịt, rau và nước thực tế cần chỉnh theo cân nặng, đường huyết và xét nghiệm kali/phốt pho của từng người:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý món ăn kiểu Việt ít muối</th>
+        <th>Điểm cần lưu ý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>1 tô miến gà xé ít nước dùng, nêm nhạt, thêm ít hành ngò</td>
+        <td>Không chan thêm nước mắm hay dùng gia vị gói sẵn.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1–1,5 chén cơm trắng + 50–70 gram cá hấp gừng nhạt + bắp cải luộc + canh bầu nấu nhạt</td>
+        <td>Luộc bỏ nước đầu nếu bác sĩ yêu cầu giảm kali từ rau.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1/2 quả táo hoặc lê, hoặc 1 bánh ít dầu ít muối</td>
+        <td>Tránh trái cây sấy khô và nước ép đậm đặc nếu kali cao.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1–1,5 chén cơm + 1 quả trứng hấp hoặc 60 gram thịt nạc rim nhạt + bí đao luộc</td>
+        <td>Dùng gia vị tự nhiên (gừng, tỏi, tiêu, chanh) thay muối.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay / cấp cứu?</strong> Không tự ngưng thuốc huyết áp, đái tháo đường hay thuốc bảo vệ thận. Đi khám sớm hoặc cấp cứu ngay nếu có phù tăng nhanh, tăng cân đột ngột vài kg trong vài ngày, tiểu ít hoặc vô niệu, khó thở khi nằm, mệt lả, yếu cơ, tê môi/tay chân, hồi hộp loạn nhịp tim (cảnh báo tăng kali máu), buồn nôn nôn nhiều hoặc lơ mơ.
+  </div>
+
+  <h2>Đọc tiếp và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/suy-than">Dinh dưỡng trong bệnh thận mạn: điều chỉnh theo giai đoạn và xét nghiệm</a></li>
+    <li><a href="/kien-thuc-dinh-duong/ckd-kali-phot-pho-muoi-thuc-hanh">Thực hành kiểm soát kali, phốt pho và muối ở người bệnh thận mạn</a></li>
+    <li>Ước lượng sơ bộ bằng <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> (luôn đối chiếu lại với bác sĩ thận học) và xem <a href="/theo-benh/benh-than">Lộ trình bệnh thận</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank" rel="noopener">KDIGO — 2024 CKD Guideline</a>.</p>
 </ArticleLayout>

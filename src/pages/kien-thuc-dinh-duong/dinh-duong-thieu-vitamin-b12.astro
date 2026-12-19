@@ -2,75 +2,100 @@
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
-const art = articleBySlug["dinh-duong-thieu-vitamin-b12"];
-if (!art) throw new Error("Article not found: dinh-duong-thieu-vitamin-b12");
+const article = articleBySlug["dinh-duong-thieu-vitamin-b12"];
+if (!article) throw new Error("Article not found: dinh-duong-thieu-vitamin-b12");
 ---
 
-<ArticleLayout article={art}>
-<div class="article-content">
-    <div class="summary-box">
-      <h2>Đọc nhanh</h2>
-      <ul>
-        <li>Vitamin B12 tự nhiên có trong cá, thịt, trứng, sữa và một số thực phẩm động vật; thực phẩm thực vật chỉ có B12 khi được tăng cường.</li>
-        <li>Người ăn thuần chay cần chủ động dùng thực phẩm tăng cường đáng tin cậy hoặc viên B12; không có một liều dùng phù hợp cho tất cả.</li>
-        <li>Dùng metformin lâu dài có thể làm giảm B12. Cân nhắc kiểm tra định kỳ, đặc biệt khi dùng nhiều năm/liều cao hoặc có thiếu máu, tê bì, bệnh thận hay yếu tố nguy cơ khác.</li>
-        <li>Tê bì, mất thăng bằng, mệt kéo dài hoặc thiếu máu cần được đánh giá y tế; không tự chẩn đoán hay trì hoãn khám để thử uống vitamin.</li>
-      </ul>
-    </div>
-
-    <p class="medical-note"><strong>Phạm vi:</strong> Bài viết giúp nhận biết nguồn B12 và các tình huống cần trao đổi với nhân viên y tế. Liều điều trị thiếu B12 phụ thuộc nguyên nhân, xét nghiệm, triệu chứng và khả năng hấp thu; không dùng bảng liều chung thay cho chẩn đoán.</p>
-
-    <h2>Vitamin B12 có trong những thực phẩm nào?</h2>
-    <p>B12 tham gia tạo tế bào máu và duy trì hoạt động của hệ thần kinh. Các nguồn tự nhiên gồm cá, thịt, gia cầm, trứng, sữa và chế phẩm sữa; nghêu, sò và gan là những nguồn giàu B12. Rau, đậu, nấm, tảo hay thực phẩm lên men không phải nguồn B12 đáng tin cậy trừ khi sản phẩm được bổ sung và ghi rõ trên nhãn.</p>
-    <p>Nhu cầu tham khảo ở người lớn là <strong>2,4 microgam/ngày</strong>; khi mang thai là 2,6 microgam và cho con bú là 2,8 microgam. Đây là lượng ăn vào khuyến nghị, không phải liều điều trị cho người đã thiếu B12.</p>
-
-    <h2>Ai có nguy cơ thiếu B12?</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Tình huống</th><th>Điểm cần lưu ý</th></tr></thead>
-        <tbody>
-          <tr><td>Ăn thuần chay hoặc rất ít thực phẩm động vật</td><td>Cần có nguồn B12 tăng cường ổn định hoặc trao đổi về viên bổ sung. Men dinh dưỡng chỉ có B12 nếu nhãn xác nhận đã tăng cường.</td></tr>
-          <tr><td>Dùng metformin kéo dài</td><td>Metformin có thể làm giảm hấp thu/nồng độ B12. Hướng dẫn ADA khuyến nghị cân nhắc đánh giá định kỳ, nhất là khi có thiếu máu hoặc bệnh lý thần kinh; không có lịch xét nghiệm hằng năm bắt buộc cho mọi người ngay từ khi bắt đầu thuốc.</td></tr>
-          <tr><td>Dùng thuốc giảm acid dạ dày kéo dài</td><td>Thuốc ức chế acid có thể ảnh hưởng hấp thu B12 gắn với thức ăn. Không tự ngưng thuốc; trao đổi nếu dùng kéo dài hoặc có dấu hiệu nghi ngờ.</td></tr>
-          <tr><td>Tuổi cao, viêm teo dạ dày, thiếu máu ác tính hoặc bệnh ruột non</td><td>Khả năng hấp thu có thể giảm. Người từng phẫu thuật dạ dày/ruột hoặc mắc bệnh gây kém hấp thu nên được đánh giá theo hồ sơ riêng.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2>Dấu hiệu có thể gặp và cách kiểm tra</h2>
-    <p>Thiếu B12 có thể gây mệt, yếu, da nhợt, lưỡi đau, hồi hộp, tê hoặc châm chích bàn tay/bàn chân, đi không vững, giảm trí nhớ. Các dấu hiệu này không đặc hiệu; thiếu máu có thể chưa xuất hiện dù thần kinh đã bị ảnh hưởng. Bác sĩ có thể chỉ định công thức máu, B12 và xét nghiệm bổ sung tùy trường hợp.</p>
-    <div class="warning-box"><strong>Nên đi khám sớm</strong> nếu có tê bì tiến triển, yếu cơ, mất thăng bằng, lú lẫn, mệt kéo dài hoặc thiếu máu chưa rõ nguyên nhân. Điều trị muộn có thể khiến tổn thương thần kinh hồi phục không hoàn toàn.</div>
-
-    <h2>Ăn chay và dùng thuốc: xử trí thế nào?</h2>
-    <ul>
-      <li><strong>Ăn thuần chay:</strong> chọn thực phẩm tăng cường B12 có hàm lượng và khẩu phần ghi rõ; nếu không duy trì được nguồn này, hỏi bác sĩ/dược sĩ về viên B12 phù hợp. Không lấy liều của người khác làm chuẩn.</li>
-      <li><strong>Đang dùng metformin:</strong> không tự ngưng thuốc. Hỏi bác sĩ xem thời gian dùng, liều, chế độ ăn, triệu chứng và xét nghiệm có cần kiểm tra B12 hay không.</li>
-      <li><strong>Đã xác định thiếu B12:</strong> cần làm rõ nguyên nhân và mức độ. Bác sĩ có thể chọn B12 uống liều điều trị hoặc tiêm; không tự dùng liều bổ sung thấp để thay thế phác đồ điều trị.</li>
-      <li><strong>Không có triệu chứng và khẩu phần đủ:</strong> B12 liều cao không được chứng minh giúp tăng năng lượng hay cải thiện sức bền ở người không thiếu.</li>
-    </ul>
-
-    <h2>Nguồn tham khảo</h2>
-    <ul class="source-list">
-      <li><a href="https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/" rel="noopener noreferrer">NIH Office of Dietary Supplements — Vitamin B12 (Consumer)</a>: nhu cầu theo tuổi, thực phẩm nguồn B12, nhóm nguy cơ và tương tác thuốc.</li>
-      <li><a href="https://diabetesjournals.org/care/article/49/Supplement_1/S50/163924/3-Prevention-or-Delay-of-Diabetes-and-Associated" rel="noopener noreferrer">ADA Standards of Care in Diabetes—2026, mục 3</a>: cân nhắc đánh giá B12 định kỳ ở người điều trị metformin lâu dài, nhất là khi thiếu máu hoặc bệnh lý thần kinh.</li>
-      <li><a href="https://diabetesjournals.org/care/article/49/Supplement_1/S261/163919/12-Retinopathy-Neuropathy-and-Foot-Care-Standards" rel="noopener noreferrer">ADA Standards of Care in Diabetes—2026, mục 12</a>: cần cân nhắc thiếu B12 khi đánh giá bệnh lý thần kinh ở người dùng metformin.</li>
-    </ul>
+<ArticleLayout article={article} lead="Vitamin B12 thiết yếu cho tạo hồng cầu và bảo vệ bao myelin của dây thần kinh. Người ăn thuần chay, người cao tuổi và người dùng metformin hoặc thuốc giảm acid dạ dày kéo dài là các nhóm cần đặc biệt lưu ý tầm soát và bổ sung đúng cách.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Vitamin B12 tự nhiên chủ yếu có trong thực phẩm động vật (cá, nghêu sò, thịt, trứng, sữa); thực phẩm thực vật chỉ có B12 đáng tin cậy khi được tăng cường. Người ăn thuần chay cần nguồn B12 tăng cường đều đặn hoặc viên bổ sung; người dùng metformin kéo dài nên hỏi bác sĩ về việc kiểm tra B12 định kỳ.
   </div>
-</ArticleLayout>
 
-<style>
-  .article-content { color: var(--text-color); line-height: 1.8; }
-  .article-content h2 { margin-top: 2.2rem; color: var(--primary); }
-  .summary-box, .medical-note, .warning-box { margin: 1.25rem 0; padding: 1rem 1.2rem; border-radius: 12px; }
-  .summary-box { background: var(--bg-soft); border: 1px solid var(--border-color); }
-  .summary-box h2 { margin-top: 0; }
-  .summary-box ul { margin-bottom: 0; padding-left: 1.2rem; }
-  .medical-note { border-left: 4px solid var(--primary); background: var(--bg-soft); }
-  .warning-box { background: rgba(239, 68, 68, .08); border: 1px solid rgba(239, 68, 68, .25); }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border-color); border-radius: 12px; }
-  table { width: 100%; min-width: 620px; border-collapse: collapse; background: var(--bg-card); }
-  th, td { text-align: left; vertical-align: top; padding: .8rem; border-bottom: 1px solid var(--border-color); }
-  th { background: var(--bg-soft); color: var(--primary); }
-  tr:last-child td { border-bottom: 0; }
-  .source-list a { color: var(--primary); font-weight: 650; }
-</style>
+  <p><strong>Phạm vi y khoa:</strong> Bài viết giúp nhận biết thực phẩm giàu B12, nhóm nguy cơ và các dấu hiệu cần đi khám. Liều điều trị thiếu B12 phụ thuộc nguyên nhân, xét nghiệm, triệu chứng và khả năng hấp thu ở đường tiêu hóa; không dùng liều của người khác thay cho chẩn đoán cá nhân.</p>
+
+  <h2>Vitamin B12 có trong những thực phẩm nào và nhu cầu bao nhiêu?</h2>
+  <p>B12 tham gia tổng hợp DNA, tạo tế bào máu và duy trì hoạt động bình thường của hệ thần kinh trung ương lẫn ngoại biên. Nhu cầu khuyến nghị (RDA theo NIH) cho người trưởng thành khỏe mạnh là <strong>2,4 microgam/ngày</strong>; phụ nữ mang thai là <strong>2,6 microgam/ngày</strong> và cho con bú là <strong>2,8 microgam/ngày</strong>. Đây là mức ăn vào hằng ngày để phòng thiếu, không phải liều điều trị khi đã thiếu hụt.</p>
+
+  <h2>Thực phẩm nên ưu tiên và những điểm cần hạn chế</h2>
+  <ul>
+    <li><strong>Thực phẩm nên ưu tiên:</strong> cá biển và cá nước ngọt (cá hồi, cá thu, cá mòi, cá ngừ), động vật có vỏ nấu chín kỹ (nghêu, sò, hàu), thịt nạc gia súc và gia cầm, trứng, sữa và sữa chua. Với người ăn thuần chay, cần ưu tiên <strong>sữa đậu nành/ngũ cốc ăn sáng/men dinh dưỡng có ghi rõ tăng cường vitamin B12</strong> trên nhãn dinh dưỡng.</li>
+    <li><strong>Cần hạn chế và tránh hiểu lầm:</strong> không trông cậy vào tảo xoắn (spirulina), rong biển khô, chao hay thực phẩm lên men tự làm làm nguồn B12 chính vì chúng chủ yếu chứa dạng tương tự B12 không có hoạt tính sinh học ở người; hạn chế rượu bia vì làm tổn thương niêm mạc dạ dày và giảm hấp thu vi chất; không tự ý ngưng thuốc metformin hay thuốc dạ dày đang kê đơn.</li>
+  </ul>
+
+  <h2>Ai có nguy cơ cao bị thiếu vitamin B12?</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nhóm nguy cơ</th>
+        <th>Cơ chế và điểm cần lưu ý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Người ăn thuần chay hoặc rất ít thực phẩm động vật</td>
+        <td>Không có nguồn B12 tự nhiên đáng tin cậy trong khẩu phần; cần thực phẩm tăng cường ổn định hoặc viên bổ sung B12 theo tư vấn.</td>
+      </tr>
+      <tr>
+        <td>Người dùng metformin kéo dài (đái tháo đường)</td>
+        <td>Metformin có thể làm giảm hấp thu B12 ở hồi tràng. Hướng dẫn ADA 2026 khuyến nghị cân nhắc đánh giá B12 định kỳ, đặc biệt khi dùng lâu năm, liều cao, hoặc có thiếu máu hay triệu chứng bệnh lý thần kinh ngoại biên.</td>
+      </tr>
+      <tr>
+        <td>Người dùng thuốc giảm acid dạ dày (PPI, chẹn H2) dài ngày</td>
+        <td>Giảm acid dịch vị làm khó tách B12 gắn với đạm thực phẩm. Không tự ngưng thuốc; trao đổi với bác sĩ khi cần dùng kéo dài.</td>
+      </tr>
+      <tr>
+        <td>Người cao tuổi, viêm teo dạ dày, thiếu máu ác tính hoặc từng phẫu thuật dạ dày/ruột</td>
+        <td>Giảm tiết yếu tố nội tại (intrinsic factor) hoặc kém hấp thu ở ruột non; thường cần bác sĩ đánh giá xét nghiệm và chọn đường bổ sung (uống liều điều trị hoặc tiêm).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày đủ vitamin B12 kiểu Việt</h2>
+  <p>Ở người hấp thu bình thường, chỉ cần <strong>1–2 khẩu phần đạm động vật hợp lý mỗi ngày</strong> (ví dụ 80–100 gram cá nấu chín cung cấp khoảng 2–4 microgam B12, 1 ly sữa 240 ml cung cấp ~1,1 microgam, 1 quả trứng lớn ~0,5 microgam) đã dễ dàng đạt nhu cầu 2,4 microgam/ngày.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý cho người ăn mặn</th>
+        <th>Gợi ý cho người ăn thuần chay</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Bánh mì ốp la 2 trứng + 1 ly sữa tươi không đường (200 ml)</td>
+        <td>Yến mạch nấu cùng 240 ml sữa đậu nành tăng cường B12 (kiểm tra nhãn)</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm + 100 gram cá thu/cá basa kho nhạt + rau cải luộc + canh nghêu nấu bầu</td>
+        <td>1 chén cơm + đậu hũ sốt nấm rắc men dinh dưỡng có tăng cường B12 + rau luộc</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1 quả ổi</td>
+        <td>1 ly sữa hạt tăng cường B12 &amp; canxi + 1 quả táo</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + 80 gram thịt nạc rim nhạt hoặc gà hấp + canh rau ngót</td>
+        <td>1 chén cơm vừa + đậu lăng/đậu gà hầm rau củ + viên B12 đúng liều tư vấn</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Dấu hiệu nhận biết và cảnh báo đỏ cần đi khám sớm</h2>
+  <p>Thiếu B12 có thể gây mệt mỏi, da niêm nhợt, viêm lưỡi rát lưỡi, hồi hộp, tê bì hoặc châm chích đầu ngón tay và bàn chân, giảm cảm giác rung, đi đứng loạng choạng hoặc suy giảm trí nhớ. Đáng chú ý, tổn thương thần kinh có thể xuất hiện trước cả khi công thức máu biểu hiện thiếu máu rõ.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay?</strong> Hãy đi khám bác sĩ sớm nếu có tê bì tiến triển ở tay chân, yếu cơ, mất thăng bằng khi đi lại, lú lẫn, giảm trí nhớ nhanh, mệt lả kéo dài, đau rát lưỡi hoặc thiếu máu chưa rõ nguyên nhân. Điều trị muộn có thể khiến tổn thương thần kinh hồi phục không hoàn toàn; không tự uống B12 liều thấp thay thế phác đồ điều trị đã chẩn đoán, và cũng không tự dùng B12 liều cao để "tăng năng lượng" khi không thiếu.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/an-chay-truong">Dinh dưỡng cho người ăn chay trường: đủ đạm, B12, sắt và canxi</a></li>
+    <li><a href="/kien-thuc-dinh-duong/thieu-mau">Thiếu máu và dinh dưỡng: phân biệt theo nguyên nhân</a></li>
+    <li>Rà soát tương tác giữa thuốc metformin/dạ dày và vi chất tại <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/" target="_blank" rel="noopener noreferrer">NIH Office of Dietary Supplements — Vitamin B12</a>; <a href="https://diabetesjournals.org/care/article/49/Supplement_1/S50/163924/3-Prevention-or-Delay-of-Diabetes-and-Associated" target="_blank" rel="noopener noreferrer">ADA Standards of Care in Diabetes — 2026</a>.</p>
+</ArticleLayout>

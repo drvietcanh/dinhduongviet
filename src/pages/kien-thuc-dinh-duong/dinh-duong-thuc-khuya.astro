@@ -1,84 +1,122 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["dinh-duong-thuc-khuya"];
+if (!article) throw new Error("Article not found: dinh-duong-thuc-khuya");
 ---
 
-<ArticleLayout article={article} lead="Thức khuya dễ làm tăng thèm ngọt, đói giả và ăn quá năng lượng. Cách xử lý thực tế là chuẩn bị bữa tối và bữa phụ có chủ đích, thay vì để đến nửa đêm mới tìm đồ ăn.">
-<h2>Vì sao thức khuya dễ tăng cân?</h2>
-<ul>
-<li>Ngủ ít làm tăng cảm giác đói và thèm đồ ngọt.</li>
-<li>Ăn muộn dễ chọn mì gói, snack, trà sữa, đồ chiên.</li>
-<li>Caffeine sau chiều muộn làm giấc ngủ kém hơn, hôm sau lại cần nhiều caffeine hơn.</li>
-<li>Bữa tối thiếu đạm và rau khiến đói lại lúc 22-24h.</li>
-</ul>
-<h2>Ăn tối thế nào để ít đói đêm?</h2>
-<table>
-<thead>
-<tr>
-<th>Thành phần</th>
-<th>Gợi ý</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Đạm</td>
-<td>Ức gà, cá, trứng, đậu hũ, thịt nạc</td>
-</tr>
-<tr>
-<td>Rau</td>
-<td>Rau luộc, canh rau, salad, dưa leo</td>
-</tr>
-<tr>
-<td>Tinh bột</td>
-<td>Cơm vừa đủ, khoai, bún/phở lượng vừa</td>
-</tr>
-<tr>
-<td>Chất béo tốt</td>
-<td>Ít dầu olive/lạc, hạt, cá béo</td>
-</tr>
-</tbody>
-</table>
-<p>Không nên bỏ bữa tối để "giữ dáng" nếu bạn thường thức khuya. Bỏ bữa dễ dẫn đến ăn bù nhiều hơn.</p>
-<h2>Bữa phụ khuya nên chọn gì?</h2>
-<table>
-<thead>
-<tr>
-<th>Nên chọn</th>
-<th>Hạn chế</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sữa không đường, sữa chua không đường</td>
-<td>Mì gói</td>
-</tr>
-<tr>
-<td>Trứng luộc, đậu hũ, hạt lượng nhỏ</td>
-<td>Snack, khoai chiên</td>
-</tr>
-<tr>
-<td>Chuối nhỏ, táo, ổi</td>
-<td>Bánh ngọt</td>
-</tr>
-<tr>
-<td>Cháo loãng ít muối nếu đói thật</td>
-<td>Trà sữa, nước ngọt</td>
-</tr>
-</tbody>
-</table>
-<p>Nếu phải ăn sau 22h, giữ bữa phụ khoảng <strong>100-250 kcal</strong>, ít dầu mỡ, không quá mặn.</p>
-<h2>Caffeine</h2>
-<ul>
-<li>Tránh cà phê, trà đặc, nước tăng lực sau <strong>14-16h</strong> nếu dễ mất ngủ.</li>
-<li>Nếu cần tỉnh táo khi trực đêm, dùng lượng nhỏ và uống nước kèm theo.</li>
-<li>Không dùng nước tăng lực thay bữa ăn.</li>
-</ul>
-<h2>Quy tắc 3 bước</h2>
-<ol>
-<li>Ăn tối đủ đạm và rau.</li>
-<li>Chuẩn bị sẵn một bữa phụ lành mạnh.</li>
-<li>Theo dõi giờ ngủ và giờ ăn bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> hoặc ghi chú cá nhân đơn giản.</li>
-</ol>
-</ArticleLayout>
+<ArticleLayout article={article} lead="Thức khuya dễ làm tăng thèm ngọt, đói giả và ăn quá năng lượng. Cách xử lý thực tế là chuẩn bị bữa tối và bữa phụ có chủ đích, thay vì để đến nửa đêm mới tìm đồ ăn nhanh.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Khi buộc phải làm việc khuya hoặc trực đêm, đừng bỏ bữa tối. Hãy ăn tối đủ đạm và rau, chuẩn bị sẵn một bữa phụ nhẹ khoảng 100–250 kcal ít dầu mỡ, và giới hạn caffeine sớm để hạn chế rối loạn giấc ngủ hôm sau.
+  </div>
 
+  <h2>Vì sao thức khuya dễ tăng cân và rối loạn tiêu hóa?</h2>
+  <p>Thiếu ngủ và lệch nhịp sinh học làm thay đổi các hormone điều hòa cảm giác đói no: cảm giác thèm đồ ngọt và tinh bột nhanh tăng lên, trong khi khả năng tự kiểm soát khẩu phần giảm xuống rõ rệt vào ban đêm. Về mặt chuyển hóa, cơ thể cũng xử lý đường huyết kém hiệu quả hơn vào đêm muộn so với ban ngày.</p>
+  <ul>
+    <li>Bữa tối thiếu đạm và rau khiến bụng cồn cào trở lại vào khung 22–24 giờ.</li>
+    <li>Khi đã quá đói lúc nửa đêm, lựa chọn dễ với tay nhất thường là mì gói, bánh ngọt, snack, đồ chiên hoặc trà sữa — giàu năng lượng, nhiều muối và chất béo bão hòa.</li>
+    <li>Dùng cà phê, trà đặc hoặc nước tăng lực quá muộn tạo thành vòng xoắn: khó ngủ → hôm sau mệt → lại cần thêm caffeine và đồ ngọt.</li>
+  </ul>
+
+  <h2>Thực phẩm nên ưu tiên cho bữa tối và bữa phụ khuya</h2>
+  <p>Nếu biết trước sẽ thức sau 23 giờ, hãy thiết kế bữa tối cân bằng ngay từ đầu để giảm cơn đói đêm:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Nhóm thực phẩm</th>
+        <th>Lựa chọn nên ưu tiên</th>
+        <th>Lợi ích khi thức khuya</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Đạm dễ tiêu</td>
+        <td>Ức gà, cá hấp, trứng luộc, đậu hũ, thịt nạc, sữa chua không đường</td>
+        <td>Giúp no bền, hạn chế ăn vặt nửa đêm</td>
+      </tr>
+      <tr>
+        <td>Rau củ</td>
+        <td>Rau luộc, canh rau ít dầu, dưa leo, cà chua bi, bí đỏ</td>
+        <td>Tăng thể tích bữa ăn, ổn định đường huyết</td>
+      </tr>
+      <tr>
+        <td>Tinh bột vừa đủ</td>
+        <td>Cơm vừa khẩu phần, khoai lang, yến mạch, cháo loãng</td>
+        <td>Tránh tụt năng lượng nhưng không gây nặng bụng</td>
+      </tr>
+      <tr>
+        <td>Chất béo lành mạnh</td>
+        <td>Ít dầu thực vật, 1 nắm nhỏ hạt không muối, cá béo</td>
+        <td>Bổ sung năng lượng ổn định ở lượng nhỏ</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Thực phẩm cần hạn chế vào ban đêm</h2>
+  <ul>
+    <li><strong>Mì gói, đồ chiên rán, xúc xích, gà rán:</strong> nhiều natri và dầu mỡ làm chậm làm rỗng dạ dày, dễ gây đầy bụng, trào ngược và phù nhẹ sáng hôm sau.</li>
+    <li><strong>Trà sữa, nước ngọt, bánh kem, sô-cô-la ngọt:</strong> làm đường huyết tăng nhanh rồi tụt nhanh, càng dễ buồn ngủ hoặc đói lại sau 1–2 giờ.</li>
+    <li><strong>Đồ cay nóng và rượu bia:</strong> kích ứng niêm mạc dạ dày, làm gián đoạn giấc ngủ sâu dù ban đầu có cảm giác buồn ngủ.</li>
+    <li><strong>Caffeine sau 14–16 giờ:</strong> cà phê đặc, trà đậm, nước tăng lực làm kéo dài thời gian vào giấc; nếu trực đêm bắt buộc phải tỉnh táo, chỉ dùng lượng nhỏ ở đầu ca và uống kèm nước lọc, không dùng nước tăng lực thay bữa ăn.</li>
+  </ul>
+
+  <h2>Định lượng và khẩu phần bữa phụ khuya hợp lý</h2>
+  <p>Khi thật sự đói sau 22 giờ (không phải chỉ mệt hoặc buồn miệng), giữ bữa phụ ở mức <strong>100–250 kcal</strong>, chứa khoảng <strong>8–15 gram đạm</strong>, ít muối và ít dầu mỡ. Ví dụ định lượng cụ thể:</p>
+  <ul>
+    <li>1 hộp sữa chua không đường (100 gram) + 1/2 quả chuối nhỏ hoặc 1 quả ổi nhỏ (~140 kcal).</li>
+    <li>1 quả trứng luộc + 1 ly sữa tươi không đường 180 ml (~180 kcal).</li>
+    <li>1 chén nhỏ cháo trắng nấu cùng thịt nạc băm nhuyễn hoặc trứng, nêm nhạt (~200 kcal).</li>
+    <li>1 nắm nhỏ hạt hạnh nhân/óc chó không muối (15–20 gram) + 1 ly nước ấm (~120 kcal).</li>
+  </ul>
+
+  <h2>Gợi ý thực đơn 1 ngày khi có lịch làm việc khuya</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ</th>
+        <th>Gợi ý bữa ăn kiểu Việt</th>
+        <th>Lưu ý thực hành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng (8:00)</td>
+        <td>Phở gà ít mỡ nhiều hành rau hoặc bánh mì trứng + sữa không đường</td>
+        <td>Không bỏ bữa sáng dù ngủ dậy muộn.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa (12:30)</td>
+        <td>1–1,5 chén cơm + cá kho nhạt + rau cải luộc + canh bí đao</td>
+        <td>Uống đủ nước lọc xuyên suốt buổi chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối (18:30–19:30)</td>
+        <td>1 chén cơm vừa + ức gà áp chảo hoặc đậu hũ nhồi thịt hấp + canh rau ngót</td>
+        <td>Ăn đủ đạm và rau; không nhịn bữa tối.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ khuya (22:30–23:30, nếu đói thật)</td>
+        <td>1 hộp sữa chua không đường + vài lát táo, hoặc 1 chén cháo loãng thịt nạc</td>
+        <td>Ngừng ăn ít nhất 60–90 phút trước khi nằm ngủ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Mẹo xử lý cơn đói đêm và lưu ý an toàn</h2>
+  <ul>
+    <li>Uống trước 1 ly nước ấm 150–200 ml và chờ 10 phút: nhiều cơn "đói" nửa đêm thực chất là khát nước hoặc mệt mỏi.</li>
+    <li>Chuẩn bị sẵn phần ăn phụ từ đầu tối để tránh mở ứng dụng giao đồ ăn lúc 23 giờ.</li>
+    <li>Người mắc đái tháo đường đang dùng insulin hoặc sulfonylurea không nên tự nhịn ăn kéo dài hay tự đổi giờ thuốc khi làm ca đêm; cần trao đổi lịch ăn và lịch tiêm/uống thuốc với bác sĩ điều trị.</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám?</strong> Nếu thức khuya kéo dài đi kèm mất ngủ mạn tính, ngáy to hoặc buồn ngủ quá mức ban ngày, ợ nóng đau thượng vị về đêm, đánh trống ngực, tụt đường huyết (run tay, vã mồ hôi, choáng váng) hoặc tăng cân nhanh bất thường, hãy đi khám để được kiểm tra giấc ngủ, dạ dày và chuyển hóa.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Theo dõi tổng năng lượng và cân đối bữa trong ngày với <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước uống</a>.</li>
+    <li>Tham khảo thêm <a href="/kien-thuc-dinh-duong/an-ca-kip-truc">Dinh dưỡng cho người làm ca kíp trực đêm</a> và <a href="/kien-thuc-dinh-duong/ngu-ngon-an-uong-va-lich-sinh-hoat">Ngủ ngon: ăn uống và lịch sinh hoạt</a>.</li>
+  </ul>
+</ArticleLayout>

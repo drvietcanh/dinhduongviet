@@ -1,70 +1,115 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["dung-tin-ngay-duong-phen"];
+if (!article) throw new Error("Article not found: dung-tin-ngay-duong-phen");
 ---
 
-<ArticleLayout article={article}>
-<h2>Hiểu lầm phổ biến</h2>
-<blockquote>
-<p>"Đường phèn là đường tự nhiên, không độc hại như đường trắng."</p>
-<p>"Dùng đường phèn thay đường trắng thì an toàn hơn, không sợ đái tháo đường."</p>
-</blockquote>
-<p>Đây là quan niệm đã tồn tại từ lâu trong văn hóa ẩm thực Việt Nam — đặc biệt trong nấu chè, hầm thuốc bắc, pha chế đồ uống.</p>
-<h2>Sự thật khoa học</h2>
-<p><strong>Đường phèn và đường trắng đều chủ yếu là sucrose, nên không nên xem đường phèn là lựa chọn "an toàn" cho đường huyết.</strong></p>
-<table>
-<thead>
-<tr>
-<th>Loại</th>
-<th>Thành phần</th>
-<th>Chỉ số GI</th>
-<th>Calo/100g</th>
-<th>Quy trình</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Đường trắng</td>
-<td>99.9% sucrose</td>
-<td>~65</td>
-<td>~387</td>
-<td>Tinh luyện từ mía</td>
-</tr>
-<tr>
-<td>Đường phèn</td>
-<td>99.8% sucrose</td>
-<td>~65</td>
-<td>~385</td>
-<td>Kết tinh từ nước đường</td>
-</tr>
-<tr>
-<td>Đường nâu</td>
-<td>~95% sucrose + mật</td>
-<td>~64</td>
-<td>~380</td>
-<td>Ít tinh luyện hơn</td>
-</tr>
-</tbody>
-</table>
-<h3>Cùng GI, cùng calo, cùng tác động</h3>
-<ul>
-<li><strong>Cả hai đều có thể làm tăng đường huyết</strong> — GI thường không khác biệt đáng kể</li>
-<li><strong>Cả hai đều cung cấp năng lượng gần như chỉ từ đường</strong> — không có vitamin, khoáng chất đáng kể</li>
-<li><strong>Cả hai đều góp phần gây sâu răng nếu dùng thường xuyên</strong> — vi khuẩn trong miệng sử dụng đường để tạo acid</li>
-</ul>
-<h3>Đường phèn có thực sự "mát"?</h3>
-<p>Quan niệm "đường phèn mát, đường trắng nóng" chưa có cơ sở dinh dưỡng hiện đại rõ ràng. Cảm giác "mát" có thể đến từ món ăn hoặc đồ uống đi kèm như lá dứa, gừng, đậu, nước mát, chứ không làm đường phèn trở thành đường dành riêng cho sức khỏe chuyển hóa.</p>
-<h2>Kết luận</h2>
-<p>Nếu bạn đang thay đường trắng bằng đường phèn với hy vọng "tốt cho sức khỏe hơn" — thì không. Cùng calo, cùng tác động đường huyết. Cách duy nhất có lợi là <strong>giảm tổng lượng đường</strong> tiêu thụ, bất kể loại nào.</p>
-<p>Không cần đổi tên loại đường; hãy giảm lượng đường thêm vào.</p>
-<h2>Đọc thêm</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong/">Người đái tháo đường không cần bỏ hoàn toàn cơm</a></li>
-<li><a href="/cong-cu/duong-do-uong">Đường trong đồ uống — Tra lượng đường</a></li>
-<li><a href="/kien-thuc-dinh-duong/doc-nhan-thuc-pham">Đọc nhãn dinh dưỡng thực phẩm</a></li>
-</ul>
-<blockquote>
-<p><strong>Lưu ý:</strong> Đường phèn không an toàn hơn đường trắng cho người đái tháo đường. Lượng đường thêm vào nên càng ít càng tốt và cần tính trong tổng carbohydrate/ngày theo hướng dẫn cá nhân.</p>
-</blockquote>
+<ArticleLayout article={article} lead="Đường phèn thường được xem là 'mát' và an toàn hơn đường trắng khi nấu chè, chưng yến hay pha nước uống. Về mặt dinh dưỡng, đường phèn và đường trắng đều chủ yếu là sucrose — tác động lên đường huyết, cân nặng và men răng gần như giống hệt nhau.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Thay đường trắng bằng đường phèn không giúp giảm nguy cơ đái tháo đường, gan nhiễm mỡ hay sâu răng. Giải pháp thật sự có lợi là <strong>giảm tổng lượng đường tự do</strong> trong ngày xuống dưới 25–50 gram theo khuyến nghị của WHO.
+  </div>
+
+  <h2>Hiểu lầm phổ biến</h2>
+  <blockquote>
+    <p>"Đường phèn là đường tự nhiên, tính mát, dùng thay đường trắng sẽ an toàn hơn và không lo đái tháo đường."</p>
+  </blockquote>
+  <p>Quan niệm này rất phổ biến trong bếp Việt, nhất là khi nấu chè đậu xanh, nước sâm, chưng lê, chưng yến hay pha nước chanh hằng ngày. Do cảm giác vị ngọt thanh hơn một chút, nhiều người có xu hướng cho lượng đường phèn tương đương — thậm chí nhiều hơn — mà vẫn yên tâm là "lành".</p>
+
+  <h2>Sự thật khoa học: So sánh đường phèn, đường trắng và đường nâu</h2>
+  <p>Đường phèn thực chất được kết tinh chậm từ dung dịch đường mía. Thành phần hóa học của nó gần như hoàn toàn là <strong>sucrose</strong> — giống hệt đường cát trắng.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Loại đường (100 gram)</th>
+        <th>Thành phần chính</th>
+        <th>Chỉ số GI</th>
+        <th>Năng lượng</th>
+        <th>Đặc điểm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Đường cát trắng</td>
+        <td>~99,9% sucrose</td>
+        <td>~65</td>
+        <td>~387 kcal</td>
+        <td>Tinh luyện từ mía</td>
+      </tr>
+      <tr>
+        <td>Đường phèn</td>
+        <td>~99,8% sucrose</td>
+        <td>~65</td>
+        <td>~385 kcal</td>
+        <td>Kết tinh từ nước đường mía</td>
+      </tr>
+      <tr>
+        <td>Đường nâu / đường thốt nốt</td>
+        <td>~90–95% sucrose + ít mật</td>
+        <td>~60–64</td>
+        <td>~375–380 kcal</td>
+        <td>Giữ chút hương vị mật, vi chất không đáng kể ở lượng ăn thường ngày</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>Cùng làm tăng đường huyết:</strong> Sucrose khi vào ruột đều tách thành glucose và fructose, làm tăng đường huyết và cung cấp năng lượng rỗng gần như không có vitamin hay chất xơ.</li>
+    <li><strong>Cùng góp phần gây sâu răng và gan nhiễm mỡ:</strong> Tiêu thụ nhiều đường tự do lặp lại trong ngày làm vi khuẩn khoang miệng tạo acid ăn mòn men răng và thúc đẩy tích tụ mỡ gan, triglyceride máu.</li>
+    <li><strong>Cảm giác "mát" không đến từ bản thân đường phèn:</strong> Cảm giác dịu cổ hay giải nhiệt thường đến từ nước ấm, lê, lá dứa, đậu xanh hoặc gừng đi kèm, không phải đặc tính y học làm đường phèn trở thành loại đường an toàn cho người đái tháo đường.</li>
+  </ul>
+
+  <h2>Nên ưu tiên gì và cần hạn chế gì khi muốn giảm ngọt?</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> nước lọc, trà thảo mộc không đường (trà hoa cúc, trà xanh, nước vối nhạt), vị ngọt tự nhiên từ trái cây nguyên miếng (ổi, táo, bưởi, thanh long) dùng ở khẩu phần phù hợp, và gia vị tạo hương tự nhiên (quế, lá dứa, vani, gừng) giúp món ăn thơm ngon mà không cần nhiều đường.</li>
+    <li><strong>Cần hạn chế:</strong> dùng đường phèn, đường nâu hay mật ong vô tư vì nghĩ "không phải đường trắng"; nấu chè, nước sâm, nước trái cây đóng hộp nhiều đường; nêm quá nhiều đường vào các món kho, nước chấm và nước sốt hằng ngày.</li>
+  </ul>
+
+  <h2>Định lượng đường tự do và gợi ý thực đơn 1 ngày ít đường kiểu Việt</h2>
+  <p>Tổ chức Y tế Thế giới (WHO) khuyến nghị lượng <strong>đường tự do</strong> (gồm đường trắng, đường phèn, mật ong, siro và đường trong nước ép) nên dưới <strong>10% tổng năng lượng ngày</strong> (khoảng dưới 50 gram/ngày ở người lớn ăn 2.000 kcal), và lý tưởng là <strong>dưới 5% (khoảng dưới 25 gram — tương đương tối đa 5–6 muỗng cà phê đường/ngày)</strong> để mang lại lợi ích sức khỏe bổ sung. Với người đái tháo đường, lượng đường thêm càng ít càng tốt và cần tính trong tổng carbohydrate cá nhân.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt kiểm soát đường thêm</th>
+        <th>Mẹo cắt đường thực tế</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Phở/bún thịt nạc nhiều rau hoặc bánh mì trứng + 1 ly cà phê đen/sữa không đường</td>
+        <td>Bỏ đường và sữa đặc trong cà phê giúp giảm ngay 10–20 gram đường.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm + cá hấp/luộc (thay vì cá kho nhiều đường) + rau cải luộc + canh chua nêm ít đường</td>
+        <td>Giảm một nửa lượng đường khi pha nước chấm hoặc nấu canh chua.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1/2 quả thanh long hoặc 1 quả ổi</td>
+        <td>Thay chè đường phèn hoặc trà sữa chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + đậu hũ nhồi thịt hấp + bông cải luộc + trà lá dứa không đường</td>
+        <td>Lá dứa tạo mùi thơm dịu mà không cần thêm đường phèn.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám?</strong> Nếu bạn đang bị đái tháo đường, tiền đái tháo đường, gan nhiễm mỡ, tăng triglyceride máu hoặc thấy khát nhiều, tiểu nhiều, mệt mỏi, sụt cân hay sâu răng tiến triển dù đã "đổi sang đường phèn", hãy đi khám bác sĩ để kiểm tra đường huyết đói, HbA1c, mỡ máu và được hướng dẫn chế độ ăn phù hợp thay vì tự thay đổi loại đường.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Kiểm tra lượng đường ẩn trong thức uống hàng ngày bằng <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a>.</li>
+    <li><a href="/dung-tin-ngay/dung-tin-ngay-mat-ong-tieu-duong">Đừng tin ngay: Mật ong an toàn cho người đái tháo đường?</a></li>
+    <li><a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong">Người đái tháo đường không cần bỏ hoàn toàn cơm</a></li>
+    <li><a href="/kien-thuc-dinh-duong/doc-nhan-thuc-pham">Cách đọc nhãn dinh dưỡng thực phẩm</a></li>
+  </ul>
 </ArticleLayout>

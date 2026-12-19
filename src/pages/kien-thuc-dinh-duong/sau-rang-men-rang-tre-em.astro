@@ -1,27 +1,80 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["sau-rang-men-rang-tre-em"];
-if (!art) throw new Error("Article not found: sau-rang-men-rang-tre-em");
+
+const article = articleBySlug["sau-rang-men-rang-tre-em"];
+if (!article) throw new Error("Article not found: sau-rang-men-rang-tre-em");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-  <p>Sâu răng ở trẻ không chỉ do “ăn kẹo” mà còn do tần suất ăn/uống đồ ngọt trong ngày. Một ít nước ngọt, sữa có đường, bánh quy, kẹo dẻo lặp lại nhiều lần làm răng tiếp xúc đường liên tục và tăng nguy cơ sâu răng.</p>
-</section>
+<ArticleLayout article={article} lead="Sâu răng ở trẻ nhỏ không chỉ đến từ việc 'ăn nhiều kẹo', mà phần lớn do tần suất tiếp xúc với đường và đồ uống có đường rải rác suốt cả ngày, kèm thói quen bú bình đêm hoặc đánh răng chưa đúng cách.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Mỗi lần trẻ ăn hoặc uống đồ ngọt, vi khuẩn khoang miệng tạo acid tấn công men răng trong khoảng 20–30 phút. Giảm số lần ăn vặt ngọt trong ngày, ưu tiên nước lọc giữa bữa, không cho ngậm bình sữa khi ngủ và chải răng với kem chứa fluoride đúng liều theo tuổi là 4 biện pháp hiệu quả nhất.
+  </div>
 
-<section class="section card">
-  <h2>Sửa thói quen ăn uống bảo vệ răng</h2>
+  <h2>Vì sao ăn uống ảnh hưởng trực tiếp tới men răng của trẻ?</h2>
+  <p>Vi khuẩn trong mảng bám răng chuyển hóa đường tự do (từ kẹo, bánh quy, sữa có đường, nước ép đóng hộp, trà sữa) thành acid làm mất khoáng bề mặt men răng. Nước bọt cần thời gian để trung hòa acid và tái khoáng men răng. Vì vậy, <strong>nhâm nhi đồ ngọt nhiều lần trong ngày gây hại men răng nhiều hơn</strong> so với ăn cùng một lượng nhỏ vào ngay sau bữa chính rồi súc miệng nước lọc.</p>
+  <p>Tương tự, đồ uống có tính acid (nước ngọt có gas, trà chanh đóng chai, nước tăng lực) vừa chứa đường vừa trực tiếp làm xói mòn men răng sữa vốn mỏng hơn răng vĩnh viễn.</p>
+
+  <h2>Thực phẩm nên ưu tiên để bảo vệ răng và nướu của trẻ</h2>
   <ul>
-    <li>Giữ đồ ngọt vào bữa chính hoặc bữa phụ cố định, tránh nhâm nhi cả ngày.</li>
-    <li>Ưu tiên nước lọc giữa các bữa; hạn chế nước trái cây đóng hộp, nước ngọt, trà sữa.</li>
-    <li>Không cho trẻ ngậm bình sữa khi ngủ, kể cả sữa công thức hoặc sữa có đường.</li>
-    <li>Thêm thực phẩm cần nhai như trái cây nguyên miếng, rau củ mềm, đạm; tránh chỉ ăn cháo/bột quá lâu nếu không có chỉ định.</li>
+    <li><strong>Thực phẩm giàu canxi và phốt pho hỗ trợ men răng:</strong> sữa tươi không đường, sữa chua không đường, phô mai ít muối, đậu hũ, cá nhỏ nấu mềm, rau lá xanh đậm.</li>
+    <li><strong>Rau củ và trái cây nguyên miếng cần nhai:</strong> ổi bỏ hạt, táo cắt miếng, lê, cà rốt hấp mềm, dưa leo giúp kích thích tiết nước bọt tự nhiên làm sạch răng và phát triển cơ hàm (tránh cho trẻ ăn cháo/đồ xay nhuyễn quá lâu so với độ tuổi nếu không có chỉ định y khoa).</li>
+    <li><strong>Đạm lành mạnh trong bữa chính:</strong> trứng, thịt, cá, đậu giúp trẻ no lâu, giảm đòi ăn vặt giữa bữa.</li>
+    <li><strong>Đồ uống nền giữa các bữa:</strong> chỉ nước lọc.</li>
   </ul>
-</section>
 
-<section class="section card">
-  <h2>Canxi có giúp răng chắc hơn không?</h2>
-  <p>Canxi, vitamin D và protein cần cho xương/răng, nhưng không thể bù cho việc đánh răng kém hoặc uống đồ ngọt liên tục. Nếu trẻ sâu răng nhiều, cần khám nha khoa, dùng fluoride theo hướng dẫn và chỉnh thói quen ăn uống.</p>
-</section>
+  <h2>Thực phẩm và thói quen ăn uống cần hạn chế</h2>
+  <ul>
+    <li><strong>Đồ ngọt dính răng:</strong> kẹo dẻo, kẹo mút, kẹo caramel, trái cây sấy dẻo, bánh quy ngọt bám lâu trên rãnh răng hàm.</li>
+    <li><strong>Đồ uống nhiều đường và acid:</strong> nước ngọt có gas, trà sữa, nước trái cây đóng hộp, sữa có đường uống lai rai nhiều lần trong ngày.</li>
+    <li><strong>Ngậm bình sữa hoặc bú đêm kéo dài sau khi mọc răng:</strong> sữa đọng quanh răng cửa hàm trên suốt đêm là nguyên nhân điển hình gây sâu răng sớm lan rộng ở trẻ nhỏ.</li>
+    <li><strong>Bánh snack tinh bột tinh chế ăn vặt liên tục:</strong> tinh bột mịn bám vào kẽ răng cũng nhanh chóng bị men nước bọt phân giải thành đường.</li>
+  </ul>
+
+  <h2>Khẩu phần đường an toàn và gợi ý thực đơn 1 ngày thân thiện men răng</h2>
+  <p>WHO khuyến nghị lượng <strong>đường tự do</strong> ở cả người lớn và trẻ em nên dưới <strong>10% tổng năng lượng</strong> (lý tưởng dưới 5%), riêng trẻ dưới 2 tuổi nên <strong>tránh hoàn toàn đường thêm vào thực phẩm và đồ uống</strong>. Nước ép trái cây nguyên chất cũng không nên lạm dụng cho trẻ nhỏ (Học viện Nhi khoa Hoa Kỳ khuyến cáo không dùng cho trẻ dưới 1 tuổi; trẻ 1–3 tuổi tối đa ~120 ml/ngày nếu có dùng, và luôn ưu tiên trái cây nguyên miếng hơn nước ép).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ</th>
+        <th>Gợi ý bữa ăn kiểu Việt bảo vệ men răng</th>
+        <th>Thói quen chăm sóc kèm theo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Cháo/phở thịt nạc hoặc bánh mì trứng + 1 ly sữa tươi không đường (180 ml)</td>
+        <td>Súc miệng nước lọc sau ăn; chải răng sáng.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>Cơm mềm vừa + cá hấp hoặc thịt băm + rau cải nấu mềm + canh bí</td>
+        <td>Khuyến khích trẻ nhai đều hai bên hàm.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều (cố định giờ)</td>
+        <td>1 hộp sữa chua không đường + vài miếng táo hoặc phô mai nhỏ</td>
+        <td>Uống nước lọc sau bữa phụ, không ăn lai rai suốt chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>Cơm + đậu hũ/trứng/cá + rau xanh luộc</td>
+        <td>Chải răng 2 phút với kem có fluoride trước khi ngủ; sau đó chỉ uống nước lọc.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Canxi có đủ thay thế việc đánh răng không?</h2>
+  <p>Canxi, vitamin D và protein cần thiết cho quá trình hình thành xương và răng, nhưng <strong>uống nhiều canxi không thể bù đắp cho việc đánh răng kém hoặc ăn ngọt rải rác cả ngày</strong>. Chải răng 2 lần/ngày bằng kem đánh răng chứa fluoride (lượng bằng hạt gạo cho trẻ dưới 3 tuổi, bằng hạt đậu Hà Lan cho trẻ 3–6 tuổi, có người lớn giám sát/chải giúp đến khoảng 7–8 tuổi) và khám nha khoa định kỳ mỗi 6 tháng vẫn là biện pháp cốt lõi.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đưa trẻ đi khám nha khoa sớm?</strong> Hãy đưa trẻ đi khám răng ngay khi thấy đốm trắng đục hoặc nâu đen trên men răng, trẻ than ê buốt khi ăn nóng/lạnh/ngọt, đau răng về đêm, sưng nướu, có nốt mủ ở lợi, hơi thở hôi kéo dài, sốt kèm sưng má/mặt (cấp cứu nha khoa) hoặc trẻ biếng ăn do đau khi nhai.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Kiểm tra lượng đường ẩn trong sữa hộp, nước ngọt bằng <a href="/cong-cu/duong-do-uong">Đường trong đồ uống</a> và xem <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">Nhu cầu dinh dưỡng trẻ em</a>.</li>
+    <li>Đọc thêm <a href="/dung-tin-ngay/dung-tin-ngay-duong-phen">Đừng tin ngay: Đường phèn có an toàn hơn đường trắng?</a> và <a href="/kien-thuc-dinh-duong/nuoc-ep-khong-nhu-trai-cay">Vì sao nước ép không thay thế được trái cây nguyên miếng</a>.</li>
+  </ul>
 </ArticleLayout>

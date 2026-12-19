@@ -1,15 +1,91 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["dinh-duong-dan-van-phong"];
-if (!art) throw new Error("Article not found");
+
+const article = articleBySlug["dinh-duong-dan-van-phong"];
+if (!article) throw new Error("Article not found: dinh-duong-dan-van-phong");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card"><h2>Tóm tắt — Dinh dưỡng cho dân văn phòng</h2><p>Dân văn phòng thường gặp các vấn đề: ăn sáng vội, trưa ăn cơm hộp/ngoài hàng, chiều ăn vặt, tối về ăn bù. Ngồi nhiều, ít vận động → dễ tăng vòng eo, mỡ nội tạng, trào ngược dạ dày. Một số điều chỉnh nhỏ trong thói quen có thể cải thiện đáng kể.</p></section>
-  <section class="section card"><h2>Nguyên lý cho dân văn phòng</h2><ul><li><strong>Phân bổ bữa ăn hợp lý:</strong> Sáng: 20% năng lượng, trưa: 35%, chiều: 15% (ăn vặt lành mạnh), tối: 30%.</li><li><strong>Ngồi lâu làm chậm tiêu hóa:</strong> Sau ăn, không ngồi ngay — đứng dậy đi lại 5-10 phút.</li><li><strong>Nhịn ăn sáng:</strong> Khiến đường huyết dao động, ăn trưa nhiều hơn, dễ tích mỡ bụng.</li></ul></section>
-  <section class="section card"><h2>Ăn gì trong ngày làm việc</h2><ul><li><strong>Sáng:</strong> Yến mạch + sữa + trái cây, bánh mì nguyên cám + trứng, cháo/ phở (không nhiều mỡ).</li><li><strong>Trưa (mang theo):</strong> Cơm gạo lứt + ức gà + rau luộc. Tự nấu mang theo tiết kiệm và lành mạnh.</li><li><strong>Ăn vặt chiều:</strong> Trái cây (1 quả), sữa chua không đường, hạt (1 nắm), bánh gạo lứt.</li><li><strong>Uống:</strong> Nước lọc là chính. Trà xanh, cà phê đen (1-2 tách/ngày, không đường).</li></ul></section>
-  <section class="section card"><h2>Thực phẩm cần tránh</h2><ul><li><strong>Nước ngọt, trà sữa:</strong> 1 ly trà sữa = 300-500 calo, 40-60g đường — tương đương 1 bữa ăn.</li><li><strong>Bánh kẹo, snack:</strong> Nhiều đường, muối, chất béo chuyển hóa — không có giá trị dinh dưỡng.</li><li><strong>Cơm hộp nhiều dầu mỡ:</strong> Chọn phần rau nhiều, thịt ít mỡ, không chan nước thịt kho.</li><li><strong>Ăn tối quá khuya:</strong> Tránh ăn sau 20h. Nếu đói, uống sữa ấm hoặc ăn nhẹ trái cây.</li></ul></section>
-  <section class="section card"><h2>Câu hỏi thường gặp</h2><ul><li><strong>Ngồi nhiều có giảm cân được không?</strong> Khó hơn nhưng vẫn được — kiểm soát khẩu phần và tận dụng giờ nghỉ đi bộ.</li><li><strong>Ăn trưa ngoài hàng làm sao để lành?</strong> Chọn quán có rau, gọi riêng phần rau, tránh quán dùng nhiều dầu.</li><li><strong>Có cần máy đứng bàn?</strong> Đứng 2-4 tiếng/ngày giúp đốt thêm ~100-200 calo, nhưng không thay thế tập thể dục.</li></ul></section>
-  <section class="section card"><h2>Tóm lại</h2><p>Dân văn phòng vẫn có thể ăn uống lành mạnh mà không tốn quá nhiều thời gian. Chuẩn bị bữa trưa từ tối hôm trước, kiểm soát ăn vặt, uống đủ nước, và đứng dậy vận động mỗi giờ. Những thay đổi nhỏ có thể tạo khác biệt theo thời gian.</p></section>
+<ArticleLayout article={article} lead="Ngồi lâu trước màn hình, ăn sáng vội, cơm hộp nhiều dầu mỡ và trà sữa chiều là bốn yếu tố khiến dân văn phòng dễ tăng mỡ bụng, mệt buổi chiều và trào ngược dạ dày. Điều chỉnh nhịp bữa và khẩu phần thực tế giúp cải thiện rõ mà không cần chế độ kiêng khắc nghiệt.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Phân bổ đều năng lượng trong ngày, giữ đủ đạm và rau ở bữa trưa, thay đồ uống nhiều đường bằng nước lọc hoặc trà không đường, và đứng dậy đi lại 5–10 phút sau ăn là nền tảng thực tế nhất cho người làm việc văn phòng.
+  </div>
+
+  <h2>Vì sao dân văn phòng dễ tăng vòng eo và mệt mỏi?</h2>
+  <p>Người làm việc bàn giấy thường tiêu hao năng lượng vận động thấp hơn nhiều so với ước tính, trong khi môi trường công sở lại giàu năng lượng ẩn từ cà phê sữa, trà sữa, bánh ngọt và cơm hộp nhiều dầu mỡ. Bỏ bữa sáng hoặc ăn sáng chỉ gồm tinh bột nhanh dễ làm đường huyết dao động, kéo theo cơn buồn ngủ đầu giờ chiều và cảm giác thèm ngọt vào khoảng 15–16 giờ.</p>
+  <p>Ngồi liên tục 6–8 giờ mỗi ngày cũng làm giảm nhạy cảm insulin sau ăn và dễ làm nặng triệu chứng trào ngược dạ dày nếu bạn ăn trưa quá no rồi nằm gục ngay tại bàn.</p>
+
+  <h2>Thực phẩm nên ưu tiên khi đi làm</h2>
+  <ul>
+    <li><strong>Đạm nạc giúp no lâu:</strong> trứng luộc, ức gà áp chảo, cá kho nhạt, thịt thăn nạc, đậu hũ, sữa chua không đường. Đủ đạm ở bữa sáng và bữa trưa giúp hạn chế cơn thèm ăn vặt buổi chiều.</li>
+    <li><strong>Rau xanh và chất xơ hòa tan:</strong> rau cải luộc, bông cải, dưa leo, cà chua bi, canh rau tập tàng, đậu các loại giúp làm chậm hấp thu đường và hỗ trợ tiêu hóa khi ngồi nhiều.</li>
+    <li><strong>Tinh bột hấp thu chậm:</strong> cơm gạo lứt pha gạo trắng, khoai lang, yến mạch, bún hoặc bánh mì nguyên cám với lượng vừa phải.</li>
+    <li><strong>Đồ uống nền:</strong> nước lọc, trà xanh nhạt, cà phê đen không đường hoặc ít sữa không đường (ưu tiên trước 14–15 giờ để không ảnh hưởng giấc ngủ).</li>
+  </ul>
+
+  <h2>Thực phẩm cần hạn chế tại công sở</h2>
+  <ul>
+    <li><strong>Trà sữa, nước ngọt, cà phê đóng chai nhiều đường:</strong> một ly trà sữa đầy topping có thể chứa 350–500 kcal và 35–55 gram đường tự do, tương đương năng lượng một bữa ăn nhẹ nhưng hầu như không giúp no lâu.</li>
+    <li><strong>Cơm hộp chiên ngập dầu và nước kho mặn:</strong> thịt ba rọi kho mặn, sườn rim nhiều đường, dưa muối mặn làm tăng nhanh lượng natri và chất béo bão hòa.</li>
+    <li><strong>Bánh quy, snack, bánh tráng trộn ăn lai rai tại bàn:</strong> dễ cộng thêm 200–400 kcal mà không nhận ra vì ăn trong lúc làm việc.</li>
+    <li><strong>Ăn tối bù quá muộn sau 20 giờ:</strong> dễ gây đầy bụng, trào ngược và làm kém chất lượng giấc ngủ.</li>
+  </ul>
+
+  <h2>Khẩu phần và định lượng thực tế cho ngày làm việc</h2>
+  <p>Thay vì cân đo phức tạp, bạn có thể áp dụng quy tắc đĩa ăn và định lượng ước lượng theo bàn tay:</p>
+  <ul>
+    <li><strong>Phân bổ năng lượng tham khảo:</strong> bữa sáng khoảng 20–25%, bữa trưa 35%, bữa phụ chiều 10–15% và bữa tối 25–30% tổng nhu cầu ngày.</li>
+    <li><strong>Mỗi bữa chính:</strong> 1/2 khẩu phần là rau củ (khoảng 150–200 gram rau chín hoặc sống), 1/4 là thực phẩm giàu đạm (khoảng 100–120 gram thịt/cá nạc hoặc 150 gram đậu hũ), 1/4 là tinh bột (khoảng 1–1,5 chén cơm nhỏ tùy thể trạng và mức vận động).</li>
+    <li><strong>Nước uống:</strong> khoảng 1,5–2 lít/ngày ở người trưởng thành khỏe mạnh, chia đều thành nhiều ngụm trong giờ làm; điều chỉnh nếu có bệnh tim hoặc bệnh thận theo chỉ định bác sĩ.</li>
+  </ul>
+
+  <h2>Gợi ý thực đơn 1 ngày kiểu Việt cho dân văn phòng</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý dễ chuẩn bị hoặc mua gần công ty</th>
+        <th>Mẹo áp dụng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng (7:00)</td>
+        <td>1 ổ bánh mì nhỏ kẹp 1–2 trứng ốp la ít dầu + dưa leo, hoặc 1 tô phở/bún thịt nạc nhiều rau</td>
+        <td>Không uống hết nước dùng; tránh thêm nhiều quẩy chiên.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa (12:00)</td>
+        <td>1 chén cơm (gạo trắng hoặc trộn gạo lứt) + cá hấp hoặc ức gà áp chảo + 1 phần rau luộc + canh rau</td>
+        <td>Đi bộ nhẹ 5–10 phút quanh hành lang sau ăn.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều (15:30)</td>
+        <td>1 hộp sữa chua không đường + 1 quả ổi hoặc táo, hoặc 1 nắm nhỏ hạt không tẩm muối (~20 gram)</td>
+        <td>Chuẩn bị sẵn để không đặt trà sữa theo nhóm.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối (18:30–19:30)</td>
+        <td>1 chén cơm vừa + đậu hũ sốt cà chua nhẹ hoặc thịt nạc xào nấm + rau xanh luộc + canh bầu</td>
+        <td>Ăn trước giờ ngủ ít nhất 2–3 giờ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Sai lầm thường gặp và mẹo duy trì lâu dài</h2>
+  <ul>
+    <li><strong>Cắt sạch tinh bột buổi trưa để chống buồn ngủ:</strong> dễ gây hạ năng lượng cuối chiều và ăn bù gấp đôi buổi tối. Giải pháp hợp lý là giảm bớt 1/3 lượng cơm và tăng thêm rau cùng đạm nạc.</li>
+    <li><strong>Ngồi làm việc suốt 3–4 tiếng không đứng dậy:</strong> hãy đặt nhắc nhở đứng lên lấy nước, vươn vai hoặc đi bộ 2–3 phút sau mỗi 45–60 phút.</li>
+    <li><strong>Quá phụ thuộc vào cà phê để vượt qua thiếu ngủ:</strong> caffeine chỉ che cảm giác mệt tạm thời; giấc ngủ 7–8 giờ mới là yếu tố giúp kiểm soát cảm giác đói ổn định.</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám?</strong> Nếu bạn thấy tăng vòng eo nhanh kèm mệt mỏi kéo dài, khát nhiều, đau tức thượng vị hoặc ợ nóng thường xuyên, tăng huyết áp, hoặc khám sức khỏe định kỳ phát hiện đường huyết, mỡ máu, men gan tăng cao, hãy đi khám bác sĩ để được đánh giá toàn diện và tư vấn chế độ ăn phù hợp với bệnh nền.
+  </div>
+
+  <h2>Công cụ và bài viết hữu ích</h2>
+  <ul>
+    <li>Ước lượng năng lượng và khẩu phần bữa trưa bằng <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và kiểm tra chỉ số cơ thể tại <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a>.</li>
+    <li>Xem thêm <a href="/kien-thuc-dinh-duong/an-ngoai-goi-do-an">Cách ăn ngoài và gọi đồ ăn lành mạnh hơn</a> và <a href="/kien-thuc-dinh-duong/lam-viec-tai-nha-an-uong-khoa-hoc">Làm việc tại nhà ăn uống khoa học</a>.</li>
+  </ul>
 </ArticleLayout>
