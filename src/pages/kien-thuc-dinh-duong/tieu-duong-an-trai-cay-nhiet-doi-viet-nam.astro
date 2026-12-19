@@ -1,0 +1,245 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tieu-duong-an-trai-cay-nhiet-doi-viet-nam"] ?? {
+  slug: "tieu-duong-an-trai-cay-nhiet-doi-viet-nam",
+  title: "Đái tháo đường ăn trái cây nhiệt đới Việt Nam: Quy đổi 15 g carb, GI/GL và thời điểm an toàn",
+  description: "Hướng dẫn người đái tháo đường ăn sầu riêng, mít, nhãn, vải, xoài, thanh long, ổi, bưởi theo suất 15 g carb thực tế, tải lượng đường huyết GL và thời điểm ăn phù hợp.",
+  emoji: "🥭",
+  category: "disease",
+  categoryName: "Nội tiết, chuyển hóa",
+  displayCategory: "bai-viet",
+  specialty: "noi-tiet",
+  audience: ["diabetes"],
+  tags: ["before-shopping", "new-diagnosis"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "American Diabetes Association (ADA)", title: "Fruit & Carbohydrate Counting for Diabetes", url: "https://diabetes.org/food-nutrition/understanding-carbs" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Bảng thành phần thực phẩm Việt Nam và khuyến nghị dinh dưỡng cho người đái tháo đường", url: "https://viendinhduong.vn/" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị đái tháo đường típ 2", url: "https://moh.gov.vn/" },
+    { name: "World Health Organization (WHO)", title: "Healthy diet & Diabetes Fact Sheet", url: "https://www.who.int/news-room/fact-sheets/detail/diabetes" }
+  ],
+  keywords: ["đái tháo đường", "trái cây nhiệt đới", "sầu riêng", "mít", "vải nhãn", "quy đổi 15 g carb", "chỉ số GI GL"],
+  tldr: [
+    "Người đái tháo đường vẫn có thể ăn trái cây nhiệt đới Việt Nam nguyên quả nếu giới hạn mỗi lần khoảng 1 suất 15 g carb (tương đương 1 múi sầu riêng nhỏ, 3–4 múi mít, 8–10 quả vải hoặc 3–4 múi bưởi).",
+    "Tải lượng đường huyết (GL) và lượng ăn thực tế quan trọng hơn cảm giác ngọt miệng; ăn nguyên quả giàu chất xơ giúp đường huyết tăng chậm hơn nước ép hay trái cây sấy.",
+    "Nên ăn trái cây vào bữa phụ cách bữa chính 2–3 giờ hoặc ngay sau bữa ăn đủ rau và đạm; theo dõi đường huyết sau ăn 2 giờ và không tự ý thay đổi thuốc điều trị."
+  ],
+  eat: [
+    { item: "Ổi nguyên vỏ rửa sạch và bưởi nguyên múi", why: "Giàu chất xơ, ít carb trên 100 g, dễ kiểm soát đường huyết sau ăn", link: "/thuc-pham/oi" },
+    { item: "Thanh long trắng hoặc đỏ ăn theo suất", why: "Hàm lượng nước và chất xơ khá, chỉ số GL ở mức thấp khi ăn khoảng 1/3–1/2 quả", link: "/thuc-pham/thanh-long" },
+    { item: "Sữa chua không đường hoặc vài hạt không muối ăn kèm", why: "Thêm đạm và chất béo tốt giúp làm chậm tốc độ hấp thu đường từ trái cây", link: "/thuc-pham/sua-chua" }
+  ],
+  limit: [
+    { item: "Ăn dồn nhiều sầu riêng, mít chín, nhãn, vải trong một lần", why: "Đậm đặc carbohydrate và dễ đẩy tổng GL bữa ăn tăng vọt", swap: "Dùng đúng 1 suất 15 g carb, không ăn liền 2–3 loại quả ngọt" },
+    { item: "Nước ép trái cây, sinh tố thêm sữa đặc, trái cây dầm muối đường", why: "Loại bỏ phần lớn chất xơ hoặc cộng thêm đường tự do làm tăng đường huyết nhanh", swap: "Trái cây tươi nguyên miếng ăn chậm" },
+    { item: "Mít sấy, nhãn khô, vải khô, xoài sấy dẻo", why: "Mất nước khiến lượng đường cô đặc gấp 4–6 lần so với quả tươi", swap: "Trái cây tươi theo mùa đúng định lượng" }
+  ],
+  portion: [
+    { item: "Sầu riêng", amount: "Khoảng 50–55 g cơm (15 g carb)", visual: "1 múi nhỏ vừa" },
+    { item: "Mít chín hoặc xoài chín", amount: "Khoảng 95–120 g thịt quả (15 g carb)", visual: "3–4 múi mít vừa hoặc nửa quả xoài cát nhỏ" },
+    { item: "Nhãn hoặc vải thiều", amount: "Khoảng 120–140 g thịt quả (15 g carb)", visual: "8–12 quả cỡ vừa" },
+    { item: "Ổi, thanh long hoặc bưởi", amount: "Khoảng 120–190 g phần ăn được (15 g carb)", visual: "1 quả ổi vừa, nửa quả thanh long nhỏ hoặc 3–4 múi bưởi" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "1 bát phở bò ít bánh, nhiều rau giá + 1 ly nước lọc", note: "Tránh tráng miệng ngay bằng trái cây ngọt nếu bữa sáng nhiều tinh bột" },
+    { meal: "Phụ sáng (10h)", dishes: "3–4 múi bưởi tươi (hoặc 1 quả ổi nhỏ ăn cả vỏ)", note: "Khoảng 1 suất 15 g carb; hỏi bác sĩ nếu đang dùng thuốc tương tác bưởi chùm" },
+    { meal: "Trưa", dishes: "1 bát con cơm gạo lứt + cá lóc kho nhạt + rau muống luộc", note: "Ăn rau và cá trước, cơm sau để ổn định đường huyết" },
+    { meal: "Phụ chiều (15h30)", dishes: "1/3 quả thanh long + 1 hộp sữa chua không đường (hoặc 1 múi sầu riêng nhỏ riêng biệt)", note: "Không ăn quá 2 suất trái cây/ngày nếu đường huyết còn dao động" },
+    { meal: "Tối", dishes: "1 bát con cơm + đậu phụ sốt cà chua + canh bí xanh", note: "Hạn chế ăn trái cây ngọt sát giờ đi ngủ" }
+  ],
+  redFlags: [
+    "Đường huyết lúc đói hoặc sau ăn thường xuyên trên 13,9 mmol/L (250 mg/dL) kèm khát nhiều, tiểu nhiều, mệt lả.",
+    "Hạ đường huyết dưới 3,9 mmol/L (70 mg/dL) với biểu hiện run tay, vã mồ hôi lạnh, đói cồn cào, chóng mặt hoặc lú lẫn.",
+    "Buồn nôn, nôn ói liên tục, đau bụng, thở nhanh sâu hoặc hơi thở có mùi trái cây chín (nghi nhiễm toan ceton — cần cấp cứu 115 ngay).",
+    "Không tự ý tăng hay giảm liều insulin hoặc thuốc hạ đường huyết chỉ để ăn thêm trái cây ngọt."
+  ],
+  relatedFoods: ["sau-rieng", "mit", "nhan", "vai", "xoai", "thanh-long", "oi", "buoi"],
+  relatedTools: ["tinh-gl-bua-an", "chi-so-gi", "so-sanh-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bác Hùng (58 tuổi, TP.HCM) mắc đái tháo đường típ 2 được 4 năm. Mỗi khi vào mùa hè, đi ngang sạp trái cây đầy sầu riêng, mít Thái, vải thiều và nhãn lồng, bác lại phân vân. Nghe bạn bè bảo "người tiểu đường đụng vào quả ngọt là đường huyết vọt lên ngay", bác sợ quá nên bỏ hẳn trái cây cả tháng. Nhưng cũng có hôm thèm quá, bác ăn liền 3 múi sầu riêng thay bữa trưa rồi đo đường huyết sau ăn thấy tăng vọt lên hơn 14 mmol/L. Thực tế, chìa khóa không nằm ở việc cấm ăn trái cây nhiệt đới, mà nằm ở cách quy đổi khẩu phần 15 g carbohydrate và chọn thời điểm ăn hợp lý.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Theo hướng dẫn của Hiệp hội Đái tháo đường Hoa Kỳ (ADA) và Viện Dinh dưỡng Quốc gia, người đái tháo đường không cần loại bỏ hoàn toàn trái cây nhiệt đới Việt Nam. Bạn vẫn có thể thưởng thức hầu hết các loại quả tươi nguyên miếng — kể cả xoài, mít, vải, nhãn hay sầu riêng — nếu tính đúng <strong>1 suất 15 g carbohydrate mỗi lần</strong>, ưu tiên nhóm giàu chất xơ như ổi, bưởi, thanh long, tránh nước ép/trái cây sấy và kiểm tra đường huyết sau ăn 2 giờ để cá nhân hóa theo cơ địa.
+    </p>
+  </div>
+
+  <!-- 3. Vì sao lại thế? GI, GL và hiểu lầm phổ biến ở Việt Nam -->
+  <section class="section card">
+    <h2>Vì sao cảm giác ngọt miệng không phản ánh đủ tác động lên đường huyết?</h2>
+    <p>Nhiều người bệnh tại Việt Nam chỉ dựa vào vị chua hay ngọt để phân loại trái cây. Trên thực tế, tốc độ và mức độ tăng đường huyết sau ăn phụ thuộc đồng thời vào hai chỉ số: <strong>chỉ số đường huyết (GI)</strong> — đo tốc độ tăng đường huyết của 50 g carb chuẩn, và <strong>tải lượng đường huyết (GL)</strong> — tính theo lượng carb thực sự có trong khẩu phần bạn ăn vào.</p>
+    <p>Chẳng hạn, dưa hấu có GI khá cao (khoảng 72), nhưng vì chứa hơn 90% là nước nên một miếng vừa có lượng carb thấp và GL chỉ ở mức thấp. Ngược lại, <a href="/thuc-pham/sau-rieng">sầu riêng</a> có GI ở mức trung bình nhờ chứa chất béo tự nhiên, nhưng mật độ carbohydrate (khoảng 28,3 g/100 g) và năng lượng (khoảng 138 kcal/100 g theo dữ liệu bảng thành phần thực phẩm trên <strong>Dinh dưỡng Việt</strong>) lại rất cao; chỉ cần ăn 2–3 múi lớn là tổng lượng carb và calo đã ngang một bữa cơm đầy.</p>
+    <p>Tương tự, <a href="/thuc-pham/oi">ổi</a> và <a href="/thuc-pham/buoi">bưởi</a> có mật độ chất xơ hòa tan và nước cao giúp làm chậm rỗng dạ dày, khiến đường hấp thu từ từ hơn. Khi bạn ép lấy nước hoặc xay sinh tố bỏ bã, hàng rào chất xơ bị phá vỡ làm đường tự do hấp thu rất nhanh — chi tiết xem thêm tại bài <a href="/kien-thuc-dinh-duong/nuoc-ep-khong-nhu-trai-cay">vì sao nước ép không giống ăn trái cây nguyên quả</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên gì & Cần hạn chế gì -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Trái cây và cách ăn nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Nhóm giàu xơ, mật độ carb thấp–vừa:</strong> <a href="/thuc-pham/oi">Ổi</a> (rửa sạch ăn cả vỏ nếu dạ dày ổn), <a href="/thuc-pham/buoi">bưởi</a> nguyên múi, <a href="/thuc-pham/thanh-long">thanh long</a>, mận, táo, lê.</li>
+        <li><strong>Nhóm quả ngọt nhiệt đới ăn có kiểm soát:</strong> <a href="/thuc-pham/xoai">Xoài</a> vừa chín tới, <a href="/thuc-pham/mit">mít</a> tươi, <a href="/thuc-pham/vai">vải</a>, <a href="/thuc-pham/nhan">nhãn</a>, <a href="/thuc-pham/sau-rieng">sầu riêng</a> — chỉ dùng khi đường huyết nền đang ổn định và giữ đúng 1 suất 15 g carb.</li>
+        <li><strong>Ghép cùng đạm hoặc chất béo lành mạnh:</strong> Ăn kèm nửa hộp <a href="/thuc-pham/sua-chua">sữa chua</a> không đường hoặc 8–10 hạt không muối giúp đường huyết sau ăn ít dao động hơn.</li>
+        <li><strong>Kiểm tra bằng công cụ:</strong> Bạn có thể tra cứu nhanh tại <a href="/cong-cu/chi-so-gi">bảng chỉ số GI thực phẩm Việt</a> và ước tính tải lượng bằng <a href="/cong-cu/tinh-gl-bua-an">công cụ tính GL bữa ăn</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thói quen ăn trái cây cần hạn chế mạnh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Trái cây sấy khô, mứt và trái cây đóng hộp:</strong> Mít sấy, vải khô, nhãn khô, nho khô mất nước nên lượng đường cô đặc gấp 4–6 lần quả tươi, rất dễ ăn quá mức.</li>
+        <li><strong>Nước ép, sinh tố thêm đường hoặc sữa đặc:</strong> 1 ly sinh tố xoài hay sầu riêng ngoài quán thường chứa 2–3 suất trái cây cộng thêm đường cát và sữa đặc.</li>
+        <li><strong>Chấm muối tôm đường hoặc ăn dầm sữa chua có đường:</strong> Vô tình nạp thêm đường đơn và natri không cần thiết.</li>
+        <li><strong>Ăn trái cây thay hoàn toàn bữa chính:</strong> Dễ thiếu đạm, nhanh đói trở lại và làm đường huyết dao động mạnh; tham khảo cách chia tinh bột bữa chính ở bài <a href="/kien-thuc-dinh-duong/tieu-duong-an-com-duoc-khong">người đái tháo đường ăn cơm bao nhiêu là vừa</a>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng quy đổi 15 g carb thực tế cho 8 trái cây nhiệt đới Việt Nam -->
+  <section class="section card">
+    <h2>Bảng quy đổi 1 suất 15 g carb cho 8 loại trái cây nhiệt đới phổ biến</h2>
+    <p>Trong thực hành dinh dưỡng lâm sàng của ADA và Viện Dinh dưỡng Quốc gia, <strong>1 suất trái cây chuẩn cung cấp khoảng 15 g carbohydrate</strong> (tương đương gần một phần ba bát con cơm trắng). Bảng dưới đây tổng hợp ước lượng phần ăn được (đã bỏ vỏ, hạt) theo bảng thành phần thực phẩm Việt Nam để bạn dễ áp dụng khi đi chợ:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Trái cây</th>
+          <th>Carb / 100 g phần ăn được</th>
+          <th>1 suất (~15 g carb) thực tế</th>
+          <th>Lưu ý GI / GL &amp; lâm sàng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/thuc-pham/sau-rieng">Sầu riêng</a></td>
+          <td>~28,3 g (138 kcal)</td>
+          <td>50–55 g cơm (khoảng 1 múi nhỏ vừa)</td>
+          <td>GI trung bình nhưng rất giàu calo, chất béo và kali; người thừa cân hoặc kèm bệnh thận mạn cần hết sức tiết chế.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/xoai">Xoài chín</a></td>
+          <td>~15,9 g (69 kcal)</td>
+          <td>90–95 g (nửa quả xoài cát nhỏ / nửa bát cắt khối)</td>
+          <td>GI trung bình (~51); ưu tiên xoài vừa chín tới thay vì chín nẫu.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/oi">Ổi tươi</a></td>
+          <td>~12,9 g (6 g chất xơ)</td>
+          <td>120–150 g (1 quả ổi cỡ vừa nhỏ)</td>
+          <td>GI thấp (~12–24), giàu chất xơ và vitamin C; ăn cả vỏ rửa sạch, hạn chế chấm muối đường.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/mit">Mít chín tươi</a></td>
+          <td>~12,4 g (54 kcal)</td>
+          <td>110–120 g (khoảng 3–4 múi mít vừa)</td>
+          <td>GI trung bình–cao (~50–65 tùy giống chín mềm); tránh mít sấy giòn.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/nhan">Nhãn tươi</a></td>
+          <td>~12,0 g (52 kcal)</td>
+          <td>120–125 g thịt quả (khoảng 10–12 quả vừa)</td>
+          <td>Dễ ăn quên đếm số lượng; nên bóc sẵn đúng phần ra đĩa nhỏ trước khi ăn.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/vai">Vải thiều tươi</a></td>
+          <td>~10,8 g (49 kcal)</td>
+          <td>135–140 g thịt quả (khoảng 8–10 quả vừa)</td>
+          <td>GI trung bình (~50–57); không ăn lúc bụng quá đói với số lượng lớn.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/thanh-long">Thanh long</a></td>
+          <td>~10,5 g (47 kcal)</td>
+          <td>140 g (khoảng 1/3–1/2 quả cỡ vừa)</td>
+          <td>GI thấp–trung bình (~48–52), nhiều nước và hạt nhỏ hỗ trợ tiêu hóa.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/buoi">Bưởi tươi</a></td>
+          <td>~8,0 g (33 kcal)</td>
+          <td>180–190 g (khoảng 3–4 múi bưởi vừa)</td>
+          <td>GI thấp (~25), GL rất thấp; lưu ý hỏi bác sĩ nếu đang dùng statin hoặc thuốc huyết áp có tương tác với bưởi chùm.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><em>Ghi chú định lượng:</em> Người đái tháo đường thường phù hợp với khoảng <strong>1–2 suất trái cây/ngày</strong> (tổng 15–30 g carb từ trái cây), chia làm hai thời điểm khác nhau và tính chung vào tổng lượng tinh bột hằng ngày. Bạn có thể so sánh nhanh hai loại quả tại <a href="/cong-cu/so-sanh-thuc-pham">công cụ so sánh thực phẩm</a>.</p>
+  </section>
+
+  <!-- 7. Thời điểm ăn & Thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Thời điểm ăn trái cây an toàn và gợi ý thực đơn 1 ngày</h2>
+    <p>Thời điểm ăn ảnh hưởng đáng kể đến đỉnh đường huyết. Tránh ăn trái cây ngọt ngay sau một bữa ăn đã có nhiều cơm, xôi, bún hoặc bánh mì vì tổng tải lượng carb cộng dồn sẽ rất lớn. Thay vào đó, hãy chọn một trong hai cách: (1) ăn vào <strong>bữa phụ giữa sáng (9h30–10h) hoặc giữa chiều (15h–16h)</strong> cách bữa chính 2–3 giờ, hoặc (2) nếu ăn tráng miệng ngay sau bữa chính, hãy chủ động bớt khoảng 1/3 bát cơm của bữa đó.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú kiểm soát đường huyết</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7h)</td>
+          <td>1 tô phở bò ít bánh (khoảng nửa lượng bánh thường), nhiều rau giá + nước lọc</td>
+          <td>Không thêm tương ớt ngọt hoặc ăn kèm quẩy chiên</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng (10h)</td>
+          <td>1 quả ổi vừa rửa sạch (hoặc 3–4 múi bưởi tươi)</td>
+          <td>Đúng 1 suất ~15 g carb, không chấm muối đường</td>
+        </tr>
+        <tr>
+          <td>Trưa (12h)</td>
+          <td>1 bát con cơm gạo lứt + cá lóc kho nhạt (90 g) + đĩa rau muống luộc lớn</td>
+          <td>Ăn rau và cá trước, ăn cơm sau để giảm đỉnh đường huyết</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều (15h30)</td>
+          <td>1/3 quả thanh long + 1 hộp sữa chua không đường (hoặc 1 múi nhỏ sầu riêng riêng biệt)</td>
+          <td>Nếu ăn sầu riêng hoặc mít, tránh thêm bữa phụ tinh bột khác</td>
+        </tr>
+        <tr>
+          <td>Tối (18h30)</td>
+          <td>1 bát con cơm trắng + đậu phụ sốt cà chua + canh bí xanh nấu thịt băm</td>
+          <td>Đi bộ nhẹ nhàng 15–20 phút sau ăn tối; tránh ăn quả ngọt sát giờ ngủ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo thực tế theo dõi đáp ứng cá nhân và khi nào cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Áp dụng nguyên tắc "đo để biết":</strong> Cùng một múi mít hay 8 quả vải, đáp ứng đường huyết ở hai người đái tháo đường có thể khác nhau. Hãy thử đo đường huyết mao mạch sau ăn 2 giờ; nếu mức tăng vượt mục tiêu bác sĩ giao (thường dưới 10 mmol/L hoặc 180 mg/dL theo ADA, tùy cá nhân hóa), hãy giảm nửa khẩu phần lần sau hoặc chuyển sang nhóm ít carb hơn.</li>
+      <li><strong>Bóc sẵn khẩu phần ra đĩa nhỏ:</strong> Với nhãn, vải, chôm chôm hoặc mít, đặt cả chùm trước mặt rất dễ ăn quá 2–3 suất. Hãy đếm sẵn đúng 1 suất rồi cất phần còn lại vào tủ lạnh.</li>
+      <li><strong>Chú ý bệnh lý đi kèm:</strong> Người đái tháo đường có kèm bệnh thận mạn giai đoạn 3–5 hoặc tăng kali máu cần hỏi bác sĩ trước khi ăn sầu riêng, mít, chuối hay nước dừa vì các quả này chứa hàm lượng kali khá cao.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li>Đường huyết đo nhiều lần trên <strong>13,9 mmol/L (250 mg/dL)</strong> kèm khát nước dữ dội, tiểu nhiều, mệt lả hoặc sụt cân nhanh.</li>
+        <li>Xuất hiện <strong>buồn nôn, nôn ói liên tục, đau bụng, thở nhanh sâu, lơ mơ</strong> (nguy cơ nhiễm toan ceton hoặc tăng áp lực thẩm thấu máu — cần cấp cứu 115 ngay).</li>
+        <li>Hạ đường huyết dưới <strong>3,9 mmol/L (70 mg/dL)</strong> gây run tay, vã mồ hôi lạnh, hồi hộp, choáng váng không cải thiện sau xử trí ban đầu hoặc có rối loạn ý thức.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Nội dung trên <strong>Dinh dưỡng Việt</strong> mang tính tham khảo giáo dục sức khỏe cộng đồng theo hướng dẫn Bộ Y tế Việt Nam, Viện Dinh dưỡng Quốc gia, ADA và WHO; không thay thế khám bệnh, chẩn đoán hoặc thực đơn cá nhân hóa của bác sĩ nội tiết và chuyên gia dinh dưỡng. Người bệnh tuyệt đối không tự ý ngưng thuốc hạ đường huyết hay chỉnh liều insulin khi chưa có chỉ định của bác sĩ điều trị.
+    </div>
+  </section>
+</div>
+</ArticleLayout>

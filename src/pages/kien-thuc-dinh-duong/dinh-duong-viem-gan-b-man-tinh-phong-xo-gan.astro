@@ -1,0 +1,210 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-viem-gan-b-man-tinh-phong-xo-gan"] ?? {
+  slug: "dinh-duong-viem-gan-b-man-tinh-phong-xo-gan",
+  title: "Dinh dưỡng người bệnh viêm gan B mạn tính: Ăn uống đúng để phòng tiến triển xơ gan",
+  description: "Hướng dẫn dinh dưỡng cho người viêm gan B mạn tính tại Việt Nam: kiêng rượu bia, tránh aflatoxin từ lạc ngô mốc, cảnh báo thuốc nam và TPCN không rõ nguồn gốc, ăn đủ đạm và theo dõi men gan.",
+  emoji: "🫀",
+  category: "disease",
+  categoryName: "Tiêu hóa, gan mật",
+  displayCategory: "bai-viet",
+  specialty: "tieu-hoa",
+  audience: ["liver"],
+  tags: ["new-diagnosis", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị bệnh viêm gan vi rút B", url: "https://moh.gov.vn/" },
+    { name: "Cục An toàn thực phẩm (Bộ Y tế)", title: "Khuyến cáo phòng chống ngộ độc độc tố vi nấm Aflatoxin trong thực phẩm", url: "https://vfa.gov.vn/" },
+    { name: "World Health Organization (WHO)", title: "Hepatitis B — Fact Sheet & Clinical Guidelines", url: "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b" },
+    { name: "ESPEN", title: "ESPEN Practical Guideline: Clinical Nutrition in Liver Disease", url: "https://www.espen.org/guidelines-home/espen-guidelines" }
+  ],
+  keywords: ["viêm gan B mạn tính", "phòng xơ gan", "aflatoxin", "rượu bia và gan", "men gan", "dinh dưỡng bệnh gan"],
+  tldr: [
+    "Người mắc viêm gan B mạn tính tại Việt Nam cần ngưng hoàn toàn rượu bia và loại bỏ ngay lạc, ngô, ngũ cốc có dấu hiệu ẩm mốc để tránh độc tố aflatoxin cộng hưởng gây xơ gan và ung thư gan.",
+    "Cảnh báo không tự ý uống thuốc nam, lá cây hay thực phẩm chức năng gắn mác giải độc gan không rõ nguồn gốc vì có thể gây tổn thương gan cấp và không thay thế thuốc kháng virus theo chỉ định bác sĩ.",
+    "Duy trì bữa ăn đủ đạm nạc, giàu rau xanh, kiểm soát cân nặng và tái khám định kỳ men gan, tải lượng virus, siêu âm gan mỗi 3–6 tháng."
+  ],
+  eat: [
+    { item: "Đạm nạc dễ tiêu (cá lóc, cá hồi, ức gà, trứng gà, đậu phụ)", why: "Cung cấp acid amin hỗ trợ tái tạo tế bào gan và phòng mất cơ", link: "/thuc-pham/ca-loc" },
+    { item: "Rau xanh đa dạng và ngũ cốc còn nguyên vẹn, bảo quản khô sạch", why: "Bổ sung chất xơ, vitamin, chất chống oxy hóa và giảm nguy cơ gan nhiễm mỡ đi kèm", link: "/thuc-pham/sup-lo" },
+    { item: "Cơm gạo lứt hoặc cơm trắng vừa đủ kèm dầu thực vật lượng hợp lý", why: "Giữ năng lượng ổn định mà không gây thừa cân hay tích mỡ gan", link: "/thuc-pham/com-gao-lut" }
+  ],
+  limit: [
+    { item: "Rượu, bia và đồ uống có cồn ở mọi mức độ", why: "Cộng hưởng trực tiếp với virus viêm gan B làm tăng nhanh xơ hóa gan", swap: "Nước lọc, trà loãng không đường hoặc nước đậu rang sạch" },
+    { item: "Lạc, ngô, gạo, ớt khô, gia vị có dấu hiệu ẩm mốc hoặc mùi hôi dầu", why: "Chứa độc tố nấm mốc aflatoxin bền nhiệt, làm tăng mạnh nguy cơ ung thư gan", swap: "Hạt và ngũ cốc mới, đóng gói kín, kiểm tra kỹ từng hạt trước khi nấu" },
+    { item: "Thuốc nam sắc uống, cao lá, TPCN gắn mác giải độc gan chưa được bác sĩ kê", why: "Nguy cơ tổn thương gan do thảo dược (HILI) và tương tác thuốc kháng virus", swap: "Tuân thủ phác đồ và lịch tái khám chuyên khoa Gan mật" }
+  ],
+  portion: [
+    { item: "Đạm chất lượng cao (viêm gan B ổn định, chưa biến chứng)", amount: "Khoảng 1,0–1,2 g/kg cân nặng/ngày", visual: "1 miếng cá/thịt nạc bằng lòng bàn tay hoặc 1 bìa đậu phụ mỗi bữa chính" },
+    { item: "Rau xanh và trái cây tươi", amount: "400–500 g/ngày", visual: "Nửa đĩa ăn là rau xanh + 1–2 phần trái cây ít ngọt" },
+    { item: "Muối ăn và gia vị mặn", amount: "Dưới 5 g muối/ngày (giảm thấp hơn nếu đã có xơ gan cổ trướng)", visual: "Dưới 1 thìa cà phê muối gạt ngang cho cả ngày" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "1 bát bún mọc thịt nạc nấu nhạt nhiều hành rau (hoặc khoai lang luộc + 1 trứng gà luộc)", note: "Tránh đồ chiên ngập dầu và cà phê nhiều sữa đặc" },
+    { meal: "Trưa", dishes: "1 bát cơm gạo lứt + cá lóc hấp gừng (90 g) + súp lơ xanh luộc + canh rau ngót thịt băm", note: "Ưu tiên hấp, luộc, kho nhạt để giảm gánh nặng chuyển hóa" },
+    { meal: "Phụ chiều", dishes: "1 hộp sữa chua ít đường + nửa quả ổi hoặc 1 quả táo nhỏ", note: "Tránh bánh ngọt, trà sữa nhiều đường fructose" },
+    { meal: "Tối", dishes: "1 bát cơm trắng + đậu phụ sốt cà chua + ức gà áp chảo ít dầu (70 g) + canh bí xanh", note: "Ăn tối nhẹ trước khi ngủ 2–3 giờ; không dùng bia rượu" }
+  ],
+  redFlags: [
+    "Vàng da, vàng củng mạc mắt xuất hiện mới hoặc đậm lên nhanh, nước tiểu sẫm màu như nước trà đặc.",
+    "Đau tức nhiều vùng hạ sườn phải, chán ăn đột ngột, buồn nôn, nôn ói kéo dài hoặc sốt.",
+    "Bụng to căng nhanh (cổ trướng), phù hai chân, dễ bầm tím hoặc chảy máu chân răng bất thường.",
+    "Nôn ra máu, đi ngoài phân đen như bã cà phê, hoặc lơ mơ, nói lẫn, đảo ngược giấc ngủ (dấu hiệu bệnh não gan — gọi cấp cứu 115 ngay)."
+  ],
+  relatedFoods: ["ca-loc", "ca-hoi", "dau-phu", "uc-ga", "trung-ga", "sup-lo", "bia", "lac-rang"],
+  relatedRecipes: ["dau-phu-sot-ca-chua", "canh-rau-ngot-thit-bam"],
+  relatedTools: ["tinh-nhu-cau-dam", "bmi", "tuong-tac-thuoc-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Anh Minh (46 tuổi, Hải Phòng) tình cờ phát hiện nhiễm virus viêm gan B mạn tính (HBsAg dương tính) khi khám sức khỏe công ty. Vì thấy người vẫn khỏe, không đau bụng hay vàng da, anh chủ quan tiếp tục uống vài lon bia mỗi dịp tiếp khách. Nghe đồng nghiệp mách, anh còn đặt mua thêm gói lá cây phơi khô trên mạng về sắc uống hằng ngày với hy vọng làm mát gan. Sáu tháng sau tái khám, men gan ALT tăng gấp 5 lần bình thường và bác sĩ phát hiện gan đã bắt đầu có dấu hiệu xơ hóa tiến triển.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Dinh dưỡng không thay thế thuốc kháng virus trong điều trị viêm gan B mạn tính, nhưng đóng vai trò nền tảng để làm chậm tiến triển xơ gan. Tại Việt Nam, bốn nguyên tắc quan trọng là: <strong>ngưng hoàn toàn rượu bia</strong>, <strong>tránh độc tố nấm mốc aflatoxin từ lạc/ngô/ngũ cốc ẩm mốc</strong>, <strong>cảnh giác không tự uống thuốc nam hay thực phẩm chức năng gắn mác giải độc gan</strong>, và <strong>ăn đủ đạm nạc, kiểm soát cân nặng kết hợp tái khám gan mật định kỳ</strong>.
+    </p>
+  </div>
+
+  <!-- 3. Vì sao 4 yếu tố tại Việt Nam dễ đẩy viêm gan B thành xơ gan? -->
+  <section class="section card">
+    <h2>Vì sao thói quen ăn uống tại Việt Nam ảnh hưởng mạnh tới tiến triển viêm gan B?</h2>
+    <p>Việt Nam nằm trong nhóm quốc gia có tỷ lệ nhiễm virus viêm gan B (HBV) cao trong cộng đồng. Theo hướng dẫn của Bộ Y tế Việt Nam và Tổ chức Y tế Thế giới (WHO), phần lớn người nhiễm HBV mạn tính có thể sống khỏe mạnh lâu dài nếu được theo dõi đúng lịch và điều trị kháng virus kịp thời khi đạt ngưỡng chỉ định. Tuy nhiên, gan phải đồng thời xử lý mọi thứ đi qua đường tiêu hóa; khi gan đang mang virus mà tiếp tục chịu thêm các "đòn đánh kép" từ ăn uống, tiến trình viêm mạn dẫn tới xơ gan và ung thư biểu mô tế bào gan sẽ tăng tốc rõ rệt.</p>
+    <p><strong>Đòn đánh thứ nhất là cồn:</strong> Dù là <a href="/thuc-pham/bia">bia</a> hay <a href="/thuc-pham/ruou">rượu trắng</a>, quá trình chuyển hóa ethanol trong gan tạo ra acetaldehyde và stress oxy hóa, phá hủy tế bào gan trực tiếp và cộng hưởng với HBV làm tăng nguy cơ xơ gan gấp nhiều lần. Với người viêm gan B mạn tính, không có ngưỡng uống rượu bia nào được xem là an toàn.</p>
+    <p><strong>Đòn đánh thứ hai là độc tố nấm mốc aflatoxin:</strong> Trong khí hậu nóng ẩm của Việt Nam, nấm <em>Aspergillus flavus</em> rất dễ phát triển trên lạc (đậu phộng), ngô khô, gạo để lâu, ớt khô hoặc tương mốc. Theo cảnh báo của Cục An toàn thực phẩm (Bộ Y tế) và WHO, aflatoxin có tác động hiệp đồng rất mạnh với virus viêm gan B trong việc gây tổn thương ADN tế bào gan. Điều đáng lưu ý là <strong>aflatoxin bền nhiệt trên 250°C</strong>: rửa sạch, phơi nắng lại hay rang chín <a href="/thuc-pham/lac-rang">lạc rang</a> đều không thể phá hủy độc tố này. Nếu thấy hạt đổi màu, nhăn nheo, mốc xanh hoặc có vị đắng, mùi hôi dầu, cần bỏ cả mẻ ngay.</p>
+    <p><strong>Đòn đánh thứ ba là thuốc nam và TPCN không rõ nguồn gốc:</strong> Không có bằng chứng khoa học cho thấy trà thảo mộc hay thực phẩm chức năng gắn mác giải độc gan, lọc gan có thể loại bỏ virus viêm gan B. Ngược lại, các bệnh viện tuyến trung ương tại Việt Nam thường xuyên tiếp nhận ca suy gan cấp, tăng men gan dữ dội do tổn thương gan từ thảo dược (HILI) hoặc sản phẩm trôi nổi pha trộn hoạt chất ẩn. Hãy kiểm tra thêm tương tác bất lợi qua <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">công cụ tương tác thuốc và thực phẩm</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên gì & Cần tránh gì -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên bảo vệ tế bào gan</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đạm nạc chất lượng cao:</strong> <a href="/thuc-pham/ca-loc">Cá lóc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/uc-ga">ức gà</a> bỏ da, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a> — cung cấp đủ acid amin giúp gan tổng hợp albumin và tái tạo mô.</li>
+        <li><strong>Rau xanh và quả tươi sạch:</strong> <a href="/thuc-pham/sup-lo">Súp lơ xanh</a>, rau cải, rau ngót, cà rốt, ổi, cam, bưởi — giàu chất xơ, vitamin và hợp chất chống oxy hóa.</li>
+        <li><strong>Tinh bột nguyên cám vừa phải:</strong> <a href="/thuc-pham/com-gao-lut">Cơm gạo lứt</a>, khoai lang, cơm trắng khẩu phần vừa — phòng thừa cân và gan nhiễm mỡ đi kèm.</li>
+        <li><strong>Món ăn chế biến nhẹ nhàng:</strong> Hấp, luộc, nấu canh nhạt như <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> hay <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thực phẩm và thói quen cần tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Rượu bia tuyệt đối:</strong> Tránh cả rượu thuốc ngâm rễ cây, rượu ngâm động vật hay bia ít độ.</li>
+        <li><strong>Thực phẩm có nguy cơ mốc:</strong> Lạc cũ, bơ đậu phộng tự xay không rõ hạn, ngô khô ẩm, ớt bột/tiêu bột để lâu trong bếp ẩm, thực phẩm lên men hỏng.</li>
+        <li><strong>Đồ ngọt nhiều đường fructose và đồ chiên ngập dầu:</strong> Nước ngọt có gas, trà sữa, bánh ngọt, nội tạng động vật, thịt quá mỡ — dễ gây gan nhiễm mỡ chuyển hóa chồng lấp lên viêm gan B.</li>
+        <li><strong>Hải sản tái sống (hàu sống, gỏi cá sống):</strong> Người bệnh gan mạn, đặc biệt khi đã có xơ gan, có nguy cơ nhiễm khuẩn <em>Vibrio vulnificus</em> nặng từ nhuyễn thể sống.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Định lượng đạm, năng lượng và theo dõi lâm sàng -->
+  <section class="section card">
+    <h2>Định lượng đạm, cân nặng và bảng kiểm tra an toàn thực phẩm cho người viêm gan B</h2>
+    <p>Một hiểu lầm khá phổ biến là người bị bệnh gan phải "kiêng đạm, kiêng dầu mỡ hoàn toàn". Theo hướng dẫn dinh dưỡng lâm sàng bệnh gan của ESPEN, trừ một số rất ít tình huống cấp tính đặc biệt có chỉ định riêng của bác sĩ, người viêm gan B mạn tính cần ăn <strong>đủ đạm (khoảng 1,0–1,2 g/kg cân nặng/ngày)</strong> để phòng suy dinh dưỡng và mất cơ. Bạn có thể ước tính nhanh bằng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và theo dõi vòng eo tại <a href="/cong-cu/bmi">công cụ BMI và vòng eo</a>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Mục tiêu thực hành hằng ngày</th>
+          <th>Điểm cần kiểm soát ở bếp Việt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nguồn đạm</td>
+          <td>1,0–1,2 g/kg/ngày (~55–70 g đạm cho người 55–60 kg)</td>
+          <td>Chia đều 3 bữa: cá hấp, ức gà, trứng, đậu phụ; tránh kiêng đạm cực đoan gây gầy sút.</td>
+        </tr>
+        <tr>
+          <td>Ngũ cốc, hạt, gia vị khô</td>
+          <td>Mua lượng vừa dùng trong 2–4 tuần, cất hũ kín khô ráo</td>
+          <td>Loại bỏ ngay lạc, ngô, gạo, đậu đỗ, ớt khô có đốm mốc hoặc mùi lạ; không rửa lại để nấu tiếp.</td>
+        </tr>
+        <tr>
+          <td>Muối ăn</td>
+          <td>Dưới 5 g/ngày (giảm chặt hơn nếu đã tiến triển xơ gan cổ trướng)</td>
+          <td>Hạn chế nước mắm chấm ngập, dưa cà muối, mì gói, đồ hộp.</td>
+        </tr>
+        <tr>
+          <td>Cân nặng &amp; mỡ máu</td>
+          <td>Giữ BMI hợp lý, hạn chế đường tự do dưới 25 g/ngày</td>
+          <td>Tránh gan nhiễm mỡ chồng lấp (MASLD) làm tăng nhanh xơ hóa gan.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Nếu bệnh đã có dấu hiệu xơ gan hoặc cổ trướng, chế độ ăn cần điều chỉnh chuyên sâu hơn — xem thêm tại <a href="/kien-thuc-dinh-duong/dinh-duong-xo-gan">dinh dưỡng cho người xơ gan</a> và <a href="/kien-thuc-dinh-duong/xo-gan-co-truong-muoi-dich-dam">kiểm soát muối, dịch và đạm khi xơ gan cổ trướng</a>.</p>
+  </section>
+
+  <!-- 7. Thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cho người viêm gan B mạn tính giai đoạn ổn định</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú thực hành</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>1 tô bún mọc thịt nạc nấu nhạt, nhiều rau sống rửa sạch (hoặc 1 củ khoai lang + 1 trứng gà luộc)</td>
+          <td>Không ăn quẩy chiên nhiều dầu, không uống cà phê quá ngọt</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>1 bát cơm gạo lứt + cá lóc hấp gừng (90 g) + súp lơ xanh luộc + canh rau ngót thịt băm</td>
+          <td>Nêm nhạt; cá nấu chín kỹ hoàn toàn</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hộp sữa chua ít đường + 1 quả táo nhỏ hoặc nửa quả ổi</td>
+          <td>Uống đủ 1,5–2 lít nước lọc rải rác cả ngày</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>1 bát cơm trắng + đậu phụ sốt cà chua + ức gà áp chảo (70 g) + canh bí xanh</td>
+          <td>Ăn tối gọn nhẹ trước khi ngủ 2–3 giờ; không dùng bia rượu</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Theo dõi men gan & Cảnh báo cấp cứu -->
+  <section class="section card">
+    <h2>Lịch theo dõi gan định kỳ và dấu hiệu nguy hiểm cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Tái khám đúng hẹn mỗi 3–6 tháng</strong> theo hướng dẫn của Bộ Y tế Việt Nam để kiểm tra men gan (AST, ALT), tải lượng virus (HBV DNA khi cần), đánh giá độ xơ hóa gan (FibroScan), siêu âm bụng và chỉ dấu AFP tầm soát sớm ung thư gan.</li>
+      <li><strong>Nếu đang uống thuốc kháng virus (như tenofovir, entecavir):</strong> Uống đúng giờ hằng ngày, tuyệt đối không tự ý ngưng thuốc khi thấy men gan về bình thường vì nguy cơ bùng phát viêm gan cấp rất nặng.</li>
+      <li><strong>Tiêm phòng bổ sung và bảo vệ người thân:</strong> Hỏi bác sĩ về vắc-xin viêm gan A (nếu chưa có miễn dịch) và tầm soát, tiêm phòng viêm gan B cho người sống cùng nhà.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li>Vàng da, vàng mắt tăng nhanh; nước tiểu sẫm màu như nước trà đặc; mệt lả, chán ăn đột ngột hoặc nôn ói kéo dài.</li>
+        <li>Đau tức dữ dội hạ sườn phải, bụng chướng căng nhanh (cổ trướng), phù chân hoặc chảy máu chân răng, bầm tím bất thường.</li>
+        <li><strong>Nôn ra máu, đi ngoài phân đen, hoặc lơ mơ, kích thích, nói lẫn, đảo lộn giấc ngủ</strong> (dấu hiệu xuất huyết tiêu hóa hoặc bệnh não gan — cần gọi cấp cứu 115 ngay lập tức).</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Thông tin trên <strong>Dinh dưỡng Việt</strong> phục vụ mục đích tham khảo giáo dục sức khỏe theo hướng dẫn Bộ Y tế Việt Nam, Cục An toàn thực phẩm, WHO và ESPEN; không thay thế khám chuyên khoa Gan mật, chẩn đoán hay chỉ định thuốc kháng virus. Không tự ý ngưng thuốc điều trị hoặc dùng thảo dược không rõ nguồn gốc khi chưa trao đổi với bác sĩ.
+    </div>
+  </section>
+</div>
+</ArticleLayout>

@@ -1,0 +1,222 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nguoi-cao-tuoi-an-chay-truong-va-ngay-ram-viet-nam"] ?? {
+  slug: "nguoi-cao-tuoi-an-chay-truong-va-ngay-ram-viet-nam",
+  title: "Người cao tuổi ăn chay trường và ăn chay ngày rằm tại Việt Nam: Phòng mất cơ, đủ B12 và tránh đồ chay giả mặn",
+  description: "Hướng dẫn dinh dưỡng cho người cao tuổi ăn chay trường và ăn chay ngày rằm tại Việt Nam: phòng mất cơ (sarcopenia), phối hợp đạm thực vật đủ, bổ sung vitamin B12, sắt, canxi, kẽm và cảnh báo đồ chay giả mặn nhiều natri.",
+  emoji: "🥬",
+  category: "special",
+  categoryName: "Lão khoa",
+  displayCategory: "bai-viet",
+  specialty: "lao-khoa",
+  audience: ["elderly", "vegan", "caregiver"],
+  tags: ["before-shopping", "caregiver"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "ESPEN", title: "ESPEN Guideline on Clinical Nutrition and Hydration in Geriatrics", url: "https://www.espen.org/guidelines-home/espen-guidelines" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Chế độ dinh dưỡng hợp lý cho người cao tuổi và người ăn chay", url: "https://viendinhduong.vn/" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chăm sóc sức khỏe và dinh dưỡng người cao tuổi", url: "https://moh.gov.vn/" },
+    { name: "NHS", title: "The vegan diet & Eating well as you get older", url: "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/" }
+  ],
+  keywords: ["người cao tuổi ăn chay", "ăn chay trường", "ăn chay ngày rằm", "mất cơ sarcopenia", "vitamin B12", "đồ chay giả mặn"],
+  tldr: [
+    "Người cao tuổi ăn chay trường hoặc ăn chay nhiều ngày trong tháng rất dễ thiếu đạm và mất cơ (sarcopenia) nếu bữa ăn chỉ quanh quẩn cơm trắng, rau luộc và tương chao; người lớn tuổi khỏe mạnh cần khoảng 1,0–1,2 g đạm/kg/ngày chia đều cả 3 bữa.",
+    "Nên phối hợp đậu phụ, sữa đậu nành, các loại đậu đỗ nấu mềm, nấm, mè đen, hạt xay mịn (hoặc thêm trứng, sữa nếu ăn chay có trứng sữa) và tầm soát bổ sung vitamin B12, sắt, canxi, kẽm cùng bác sĩ.",
+    "Cảnh giác đồ chay giả mặn công nghiệp (chả lụa chay, sườn non chay chiên, mắm chay, chao) vì thường chứa rất nhiều natri, dầu chiên lại và tinh bột tinh chế, làm tăng huyết áp và rối loạn mỡ máu."
+  ],
+  eat: [
+    { item: "Đậu phụ, tàu hũ ky tươi/luộc, sữa đậu nành không hoặc ít đường", why: "Nguồn đạm thực vật giàu acid amin thiết yếu, mềm dễ nhai cho người lớn tuổi", link: "/thuc-pham/dau-phu" },
+    { item: "Đậu xanh, đậu đen, đậu đỏ nấu nhừ, nấm hương/nấm rơm và mè đen, hạt bí xay mịn", why: "Tăng mật độ đạm, kẽm, sắt, canxi và chất béo tốt mà không cần nhai cứng", link: "/thuc-pham/dau-xanh" },
+    { item: "Trứng gà, sữa chua, sữa tươi (nếu theo chế độ ăn chay có trứng sữa)", why: "Giúp đạt đủ đạm chất lượng cao, canxi và vitamin B12 thuận lợi hơn nhiều", link: "/thuc-pham/sua-chua" }
+  ],
+  limit: [
+    { item: "Đồ chay giả mặn công nghiệp (chả chay, sườn non chay chiên, cá thu chay, xúc xích chay)", why: "Thường giàu natri, bột ngọt, phụ gia và dầu chiên ngập dầu nhưng ít vi chất tự nhiên", swap: "Đậu phụ kho nấm nhạt, đậu hũ sốt cà chua, các loại đậu đỗ tự nấu tại nhà" },
+    { item: "Chao, tương hột, nước tương chấm đậm và dưa cà muối chay", why: "Chứa lượng muối ẩn cao dễ đẩy huyết áp tăng vọt và gây phù", swap: "Nêm nhạt bằng nấm hương, rong biển lượng nhỏ, gừng, tiêu, hành boa-rô" },
+    { item: "Bữa chay toàn tinh bột tinh chế (xôi, bánh mì trắng, bún chấm xì dầu, chè ngọt)", why: "Thiếu đạm dẫn đến suy giảm khối cơ, dễ té ngã và tăng đường huyết", swap: "Luôn ghép ít nhất 1–2 nguồn đạm thực vật rõ ràng vào mỗi bữa ăn" }
+  ],
+  portion: [
+    { item: "Tổng lượng đạm mỗi ngày (người cao tuổi không suy thận nặng)", amount: "Khoảng 1,0–1,2 g/kg cân nặng/ngày (~55–65 g đạm cho người 55 kg)", visual: "Chia đều khoảng 18–22 g đạm/bữa chính + bữa phụ có sữa đậu nành hoặc hạt" },
+    { item: "Đậu phụ và chế phẩm đậu nành", amount: "1,5–2 bìa đậu phụ vừa (~150–200 g) + 1 ly sữa đậu nành 250 ml/ngày", visual: "Cung cấp khoảng 22–28 g đạm thực vật dễ tiêu" },
+    { item: "Muối và nước tương/chao", amount: "Tổng muối cả ngày dưới 5 g (dưới 2.000 mg natri)", visual: "Hạn chế dùng chao và nước tương chấm tự do trên mâm cơm" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "1 bát cháo đậu xanh nấm rơm nấu mềm (hoặc bánh mì nguyên cám + 1 ly sữa đậu nành tăng cường canxi/B12 ít đường)", note: "Tránh chỉ ăn bánh mì không chấm nước tương" },
+    { meal: "Trưa", dishes: "1 bát cơm gạo lứt nấu mềm + đậu hũ kho nấm nhạt (120 g đậu phụ) + canh chay rau củ + 1 miếng ổi mềm/cam", note: "Vitamin C trong cam/ổi giúp tăng hấp thu sắt từ đậu và rau" },
+    { meal: "Phụ chiều", dishes: "1 cốc sữa đậu nành ấm (hoặc sữa chua nếu ăn chay có sữa) + 1 thìa canh bột mè đen/hạt bí xay mịn", note: "Tăng thêm 7–9 g đạm và canxi mà không khó nhai" },
+    { meal: "Tối", dishes: "1 bát cơm mềm + đậu phụ sốt cà chua (100 g) + đậu đen/đậu đỏ hầm mềm + canh chua chay nấu nhạt", note: "Uống trà hoặc cà phê cách bữa ăn ít nhất 1–2 giờ để không cản hấp thu sắt" }
+  ],
+  redFlags: [
+    "Sụt cân không chủ ý trên 5% trọng lượng cơ thể trong 3–6 tháng hoặc bắp chân, bắp tay teo nhỏ rõ.",
+    "Yếu cơ tiến triển: khó tự đứng dậy từ ghế không vịn tay, đi chậm hẳn, loạng choạng hoặc té ngã lặp lại.",
+    "Tê bì đầu ngón tay chân, đi không vững, lú lẫn, giảm trí nhớ nhanh hoặc lưỡi đau rát đỏ bóng (dấu hiệu nghi thiếu vitamin B12 nặng).",
+    "Hoa mắt chóng mặt, da niêm mạc nhợt nhạt, hồi hộp khó thở khi gắng sức (nghi thiếu máu) hoặc huyết áp tăng vọt, phù chân."
+  ],
+  relatedFoods: ["dau-phu", "sua-dau-nanh", "dau-xanh", "dau-den", "nam-huong", "me-den", "hat-bi", "chao-trang"],
+  relatedRecipes: ["dau-hu-kho-nam", "canh-chay-rau-cu", "dau-phu-sot-ca-chua", "canh-chua-chay"],
+  relatedTools: ["tinh-nhu-cau-dam", "sang-loc-suy-dinh-duong", "nuoc-muoi-mon-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bà Bảy (71 tuổi, Huế) phát nguyện ăn chay trường hơn 5 năm, còn chồng bà ăn chay kỳ 4 đến 10 ngày mỗi tháng vào mồng 1 và ngày rằm. Vì răng đã yếu và ngại nấu cầu kỳ, bữa chay quen thuộc của bà thường chỉ gồm chén cơm trắng, đĩa rau luộc chấm <a href="/thuc-pham/chao-trang">chao</a> hoặc <a href="/thuc-pham/nuoc-tuong">nước tương</a>, hôm nào "đổi món" thì mua thêm vài lát chả lụa chay hay sườn non chay chiên giòn ngoài chợ. Gần đây bà thấy hai chân yếu hẳn, đứng dậy khỏi ghế phải chống tay, đầu ngón tay hay tê râm ran và huyết áp lại tăng cao dù bà nghĩ mình đang ăn uống rất thanh đạm.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Người cao tuổi tại Việt Nam hoàn toàn có thể ăn chay trường hoặc ăn chay ngày rằm khỏe mạnh nếu chủ động giải quyết ba nguy cơ lớn: <strong>thiếu đạm gây mất cơ (sarcopenia)</strong>, <strong>thiếu hụt vi chất thầm lặng (vitamin B12, sắt, canxi, kẽm, vitamin D)</strong> và <strong>quá tải muối – dầu chiên từ đồ chay giả mặn công nghiệp</strong>. Ưu tiên nguồn đạm thực vật tự nấu mềm (đậu phụ, đậu đỗ, nấm, sữa đậu nành, mè – hạt xay) chia đều các bữa và xét nghiệm kiểm tra B12, công thức máu định kỳ cùng bác sĩ.
+    </p>
+  </div>
+
+  <!-- 3. Vì sao người cao tuổi ăn chay dễ mất cơ và thiếu vi chất hơn người trẻ? -->
+  <section class="section card">
+    <h2>Vì sao ăn chay kiểu "cơm – rau – chao" lại khiến người cao tuổi nhanh mất cơ?</h2>
+    <p>Từ sau tuổi 60, cơ thể bước vào tình trạng <strong>kháng đồng hóa cơ</strong>: khả năng tận dụng đạm để duy trì khối cơ bắp giảm đi, trong khi khối cơ tự nhiên mất dần theo từng năm (hội chứng mất cơ — xem thêm tại bài <a href="/kien-thuc-dinh-duong/sarcopenia-mat-co-nguoi-gia">sarcopenia và mất cơ ở người cao tuổi</a>). Theo hướng dẫn dinh dưỡng lão khoa của ESPEN và khuyến nghị Viện Dinh dưỡng Quốc gia, người cao tuổi khỏe mạnh cần khoảng <strong>1,0–1,2 g đạm/kg cân nặng/ngày</strong> — cao hơn người trẻ trưởng thành (0,8 g/kg/ngày) — trừ khi có bệnh thận mạn giai đoạn 3–5 chưa lọc máu cần bác sĩ điều chỉnh riêng.</p>
+    <p>Với người <strong>ăn chay kỳ ngày rằm, mồng 1</strong> (2–4 ngày/tháng), nếu các ngày còn lại trong tháng vẫn ăn đủ cá, trứng, thịt nạc, sữa và rau quả thì nguy cơ thiếu hụt dài hạn khá thấp; chỉ cần tránh ăn quá mặn hoặc quá nhiều tinh bột chiên rán trong các ngày chay. Ngược lại, với người <strong>ăn chay trường thuần chay</strong> (hoặc ăn chay trên 10 ngày/tháng), đạm thực vật có tỷ lệ tiêu hóa và mật độ acid amin leucine thấp hơn đạm động vật khoảng 10–20%, nên nếu bữa ăn chỉ có cơm, rau và tương chao sẽ nhanh chóng dẫn tới teo cơ, dễ té ngã và suy giảm miễn dịch.</p>
+    <p>Bên cạnh đạm, <strong>vitamin B12</strong> gần như không có dạng sinh học ổn định trong rau củ, đậu hay rong biển tự nhiên; thiếu B12 ở người cao tuổi gây thiếu máu, tê bì tay chân và suy giảm trí nhớ — xem chi tiết tại <a href="/kien-thuc-dinh-duong/dinh-duong-thieu-vitamin-b12">dinh dưỡng khi thiếu vitamin B12</a> và nền tảng <a href="/kien-thuc-dinh-duong/an-chay-truong">ăn chay trường đủ chất</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên & Cần cảnh giác -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nguồn đạm và vi chất chay Việt Nam nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Họ đậu nành mềm dễ nhai:</strong> <a href="/thuc-pham/dau-phu">Đậu phụ</a> (đậu hũ trắng/non, khoảng 10,9 g đạm/100 g), tàu hũ ky tươi/luộc, <a href="/thuc-pham/sua-dau-nanh">sữa đậu nành</a> không hoặc ít đường (ưu tiên loại có tăng cường canxi và B12).</li>
+        <li><strong>Các loại đậu hạt nấu nhừ:</strong> <a href="/thuc-pham/dau-xanh">Đậu xanh</a>, <a href="/thuc-pham/dau-den">đậu đen</a>, <a href="/thuc-pham/dau-do">đậu đỏ</a>, đậu gà — hầm mềm nấu cháo, súp hoặc độn cùng <a href="/thuc-pham/com-gao-lut">cơm gạo lứt</a> mềm để bổ sung chéo đủ acid amin thiết yếu.</li>
+        <li><strong>Nấm và hạt xay mịn cho người răng yếu:</strong> <a href="/thuc-pham/nam-huong">Nấm hương</a>, <a href="/thuc-pham/nam-rom">nấm rơm</a>, bột <a href="/thuc-pham/me-den">mè đen</a> (rất giàu canxi và sắt), <a href="/thuc-pham/hat-bi">hạt bí</a> và <a href="/thuc-pham/hat-dieu">hạt điều</a> xay mịn rắc vào cháo hoặc sữa.</li>
+        <li><strong>Nếu ăn chay có trứng và sữa:</strong> Thêm <a href="/thuc-pham/trung-ga">trứng gà</a> và <a href="/thuc-pham/sua-chua">sữa chua</a> giúp đạt đủ đạm, canxi và B12 dễ dàng hơn rất nhiều.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Nhóm đồ chay cần cảnh giác và hạn chế</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đồ chay giả mặn công nghiệp ngoài chợ:</strong> Chả lụa chay, sườn non chay chiên, cá thu chay, thịt bò lát chay đóng gói thường nhiều tinh bột biến tính, hương liệu, bột ngọt, natri cao và dầu chiên đi chiên lại.</li>
+        <li><strong>Gia vị chay siêu mặn:</strong> <a href="/thuc-pham/chao-trang">Chao</a>, tương hột, mắm ruốc chay, <a href="/thuc-pham/nuoc-tuong">nước tương</a> chấm ngập, củ cải muối mặn — nguồn muối ẩn đẩy huyết áp tăng vọt ở người lớn tuổi.</li>
+        <li><strong>Món chay nhiều đường và tinh bột trắng:</strong> Xôi vò, chè ngọt, bánh mì trắng chấm sữa đặc hoặc bún xào nhiều dầu dễ gây tăng đường huyết và mỡ máu triglyceride.</li>
+        <li><strong>Uống trà đặc ngay trong hoặc sát bữa ăn:</strong> Tanin trong trà đặc cản trở mạnh sự hấp thu sắt thực vật (sắt non-heme); nên uống trà cách bữa ăn ít nhất 1–2 giờ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng quy đổi đạm thực vật & kiểm soát 4 vi chất -->
+  <section class="section card">
+    <h2>Bảng quy đổi đạm thực vật Việt Nam và 4 vi chất người cao tuổi ăn chay cần theo dõi</h2>
+    <p>Để kích thích tổng hợp cơ bắp hiệu quả ở tuổi trên 60, người cao tuổi nặng khoảng 55 kg cần hướng tới khoảng <strong>55–65 g đạm/ngày</strong> (tương đương ~18–22 g đạm ở mỗi bữa chính hoặc chia thành 3 bữa chính + 1 bữa phụ giàu đạm). Bạn có thể tự ước tính bằng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>, kiểm tra nguy cơ suy dinh dưỡng tại <a href="/cong-cu/sang-loc-suy-dinh-duong">công cụ sàng lọc suy dinh dưỡng</a> và rà muối ẩn qua <a href="/cong-cu/nuoc-muoi-mon-an">công cụ muối trong món ăn</a>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Thực phẩm chay quen thuộc</th>
+          <th>Khẩu phần gia đình</th>
+          <th>Lượng đạm ước tính</th>
+          <th>Điểm cộng vi chất &amp; cách ăn cho người lớn tuổi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="/thuc-pham/dau-phu">Đậu phụ trắng / non</a></td>
+          <td>1 bìa vừa (~100–120 g)</td>
+          <td>~11–13 g đạm</td>
+          <td>Mềm dễ nhai; loại ép bằng muối canxi bổ sung thêm canxi tốt cho xương.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/sua-dau-nanh">Sữa đậu nành không/ít đường</a></td>
+          <td>1 ly (~250 ml)</td>
+          <td>~7–8 g đạm</td>
+          <td>Dễ uống vào bữa phụ; ưu tiên hộp có ghi bổ sung canxi và vitamin B12/D.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/dau-xanh">Đậu xanh</a> / <a href="/thuc-pham/dau-den">đậu đen</a> / đậu đỏ</td>
+          <td>50 g hạt khô (≈ 1 bát con nấu chín)</td>
+          <td>~10–12 g đạm</td>
+          <td>Giàu sắt, kẽm, folate và chất xơ; ngâm 6–8 giờ trước khi hầm nhừ để giảm đầy hơi.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/me-den">Mè đen</a> hoặc <a href="/thuc-pham/hat-bi">hạt bí</a> xay mịn</td>
+          <td>2 thìa canh (~20 g)</td>
+          <td>~4–6 g đạm</td>
+          <td>Mè đen giàu canxi và sắt; hạt bí giàu kẽm; xay mịn trộn cháo hoặc sữa để tránh hóc.</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/nam-huong">Nấm hương</a> / <a href="/thuc-pham/nam-rom">nấm rơm</a></td>
+          <td>100 g nấm tươi (hoặc 15 g nấm khô)</td>
+          <td>~3,5–5 g đạm</td>
+          <td>Tạo vị ngọt tự nhiên (umami) giúp nấu canh và món kho nhạt vẫn đậm đà không cần nhiều muối.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tip-box">
+      <strong>Checklist 4 vi chất quan trọng cho người ăn chay trường trên 60 tuổi:</strong> (1) <strong>Vitamin B12:</strong> dùng thực phẩm tăng cường B12 hằng ngày hoặc hỏi bác sĩ/dược sĩ về viên bổ sung B12 và định lượng B12 máu định kỳ; (2) <strong>Sắt &amp; Kẽm:</strong> luôn ăn kèm rau quả giàu vitamin C (cam, ổi chín mềm, cà chua) trong bữa có đậu/mè để tăng hấp thu sắt; (3) <strong>Canxi &amp; Vitamin D:</strong> ưu tiên đậu phụ giàu canxi, mè đen, cải xanh, sữa đậu nành bổ sung canxi và vận động/tắm nắng sáng hợp lý; (4) <strong>Omega-3:</strong> thêm hạt óc chó xay, hạt lanh xay hoặc dầu đậu nành/dầu hạt cải lượng vừa phải.
+    </div>
+  </section>
+
+  <!-- 7. Thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn chay 1 ngày mềm, ít muối và đủ đạm cho người cao tuổi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú dinh dưỡng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7h)</td>
+          <td>1 bát cháo đậu xanh nấm rơm nấu mềm + 1 ly sữa đậu nành ấm không/ít đường (250 ml)</td>
+          <td>Đạt khoảng 16–18 g đạm thực vật ngay từ bữa sáng</td>
+        </tr>
+        <tr>
+          <td>Trưa (12h)</td>
+          <td>1 bát cơm nấu mềm + <a href="/mon-an/dau-hu-kho-nam">đậu hũ kho nấm</a> nhạt (120 g đậu phụ) + <a href="/mon-an/canh-chay-rau-cu">canh chay rau củ</a> + 1 quả cam ngọt</td>
+          <td>Nêm nấm hương thay bột ngọt/nhiều muối; vitamin C hỗ trợ hấp thu sắt</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều (15h30)</td>
+          <td>1 cốc sữa hạt/sữa đậu nành ấm (hoặc 1 hộp sữa chua nếu ăn chay có sữa) + 1–2 thìa canh bột mè đen hạt bí xay</td>
+          <td>Tăng đạm, canxi và kẽm an toàn cho người răng yếu</td>
+        </tr>
+        <tr>
+          <td>Tối (18h)</td>
+          <td>1 bát cơm mềm + <a href="/mon-an/dau-phu-sot-ca-chua">đậu phụ sốt cà chua</a> (100 g) + nửa bát đậu đen/đậu đỏ hầm mềm + <a href="/mon-an/canh-chua-chay">canh chua chay</a> nấu nhạt</td>
+          <td>Tránh chao mặn và sườn chay chiên; đi bộ nhẹ 15–20 phút giúp giữ cơ</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo duy trì sức cơ cho người lớn tuổi ăn chay và khi nào cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Kết hợp dinh dưỡng với vận động kháng lực nhẹ:</strong> Ăn đủ đạm chỉ phát huy tác dụng giữ cơ tối đa khi đi kèm tập luyện phù hợp (như đứng lên ngồi xuống ghế chậm, kéo dây thun nhẹ, đi bộ đều 20–30 phút/ngày tùy sức khỏe tim mạch và khớp).</li>
+      <li><strong>Khám định kỳ mỗi 6–12 tháng:</strong> Người cao tuổi ăn chay trường nên kiểm tra công thức máu, vitamin B12, ferritin (dự trữ sắt), albumin, đường huyết, mỡ máu và chức năng thận (eGFR) để bác sĩ điều chỉnh khẩu phần và vi chất bổ sung kịp thời.</li>
+      <li><strong>Chú ý người có bệnh thận mạn hoặc đang dùng thuốc:</strong> Nếu người cao tuổi ăn chay có kèm suy thận giai đoạn 3–5, cần trao đổi với bác sĩ thận học trước khi ăn nhiều các loại đậu hạt vì đậu chứa hàm lượng kali và phốt pho khá cao; người dùng thuốc chống đông warfarin cần giữ lượng rau lá xanh đậm ổn định giữa các ngày.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào người cao tuổi ăn chay cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li><strong>Sụt cân không chủ ý trên 5%</strong> trong 3–6 tháng, chán ăn kéo dài hoặc yếu cơ nhanh khiến khó tự đứng dậy, té ngã nhiều lần.</li>
+        <li><strong>Tê bì bàn tay, bàn chân, đi không vững, lú lẫn, giảm trí nhớ tiến triển</strong> hoặc viêm đau lưỡi (cần xét nghiệm sớm thiếu vitamin B12).</li>
+        <li><strong>Hoa mắt chóng mặt, da xanh xao, khó thở khi gắng sức</strong> (nghi thiếu máu) hoặc đau tức ngực, huyết áp tăng vọt từ 180/120 mmHg, nói khó/yếu liệt nửa người — gọi cấp cứu 115 ngay.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Nội dung trên <strong>Dinh dưỡng Việt</strong> tham khảo hướng dẫn ESPEN, Viện Dinh dưỡng Quốc gia, Bộ Y tế Việt Nam và NHS, phục vụ mục đích tham khảo giáo dục sức khỏe cộng đồng và không thay thế khám chuyên khoa Lão khoa hoặc chỉ định cá nhân hóa của bác sĩ. Người cao tuổi có đa bệnh lý (đái tháo đường, bệnh thận mạn, suy tim, loãng xương) hoặc đang uống nhiều thuốc mạn tính không tự ý ngưng thuốc hay tự mua viên bổ sung liều cao khi chưa trao đổi với bác sĩ điều trị.
+    </div>
+  </section>
+</div>
+</ArticleLayout>

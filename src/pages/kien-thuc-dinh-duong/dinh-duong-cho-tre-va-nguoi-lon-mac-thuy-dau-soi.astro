@@ -1,0 +1,214 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-cho-tre-va-nguoi-lon-mac-thuy-dau-soi"] ?? {
+  slug: "dinh-duong-cho-tre-va-nguoi-lon-mac-thuy-dau-soi",
+  title: "Dinh dưỡng khi mắc Thủy Đậu hoặc Sởi: Bác bỏ kiêng sai thịt gà – hải sản – nước, vai trò vitamin A và đạm kẽm",
+  description: "Hướng dẫn dinh dưỡng cho trẻ em và người lớn mắc Thủy Đậu hoặc Sởi: bác bỏ sai lầm kiêng thịt gà, hải sản, nước uống; vai trò vitamin A theo chỉ định bác sĩ với bệnh Sởi và đủ đạm, kẽm giúp lành da niêm mạc.",
+  emoji: "🩹",
+  category: "disease",
+  categoryName: "Truyền nhiễm",
+  displayCategory: "bai-viet",
+  specialty: "truyen-nhiem",
+  audience: ["children", "caregiver"],
+  tags: ["caregiver", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị bệnh Sởi và bệnh Thủy đậu", url: "https://moh.gov.vn/" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Dinh dưỡng trong phòng chống thiếu vitamin A và chăm sóc người bệnh truyền nhiễm", url: "https://viendinhduong.vn/" },
+    { name: "World Health Organization (WHO)", title: "Measles Fact Sheet & Vitamin A Supplementation Recommendations", url: "https://www.who.int/news-room/fact-sheets/detail/measles" },
+    { name: "CDC", title: "Chickenpox (Varicella) & Measles — Clinical Care and Recovery", url: "https://www.cdc.gov/chickenpox/" }
+  ],
+  keywords: ["thủy đậu ăn gì", "bệnh sởi ăn gì", "vitamin A bệnh sởi", "kiêng thịt gà hải sản thủy đậu", "đạm kẽm lành da"],
+  tldr: [
+    "Bác bỏ quan niệm dân gian sai lầm về việc kiêng thịt gà, trứng, thịt bò, hải sản hay kiêng nước khi mắc Thủy Đậu hoặc Sởi (trừ khi người bệnh có tiền sử dị ứng thực sự với món đó); kiêng khem quá mức làm thiếu đạm, kẽm khiến vết thương lâu lành và dễ biến chứng.",
+    "Với bệnh Sởi, Bộ Y tế Việt Nam và WHO khuyến cáo bổ sung Vitamin A liều cao theo chỉ định trực tiếp của bác sĩ để giảm biến chứng giác mạc và viêm phổi; tuyệt đối không tự ý mua viên vitamin A liều cao uống ở nhà.",
+    "Ưu tiên thức ăn mềm, nấu chín kỹ, đủ đạm, kẽm, beta-caroten tự nhiên và uống đủ nước; theo dõi sát dấu hiệu viêm phổi, viêm não, bội nhiễm da hoặc biến chứng mắt để đi khám ngay."
+  ],
+  eat: [
+    { item: "Đạm dễ tiêu giàu kẽm (ức gà, thịt bò nạc, cá lóc, trứng gà, tôm nấu chín nếu không dị ứng)", why: "Cung cấp nguyên liệu tái tạo biểu mô da niêm mạc và hỗ trợ tế bào miễn dịch", link: "/thuc-pham/uc-ga" },
+    { item: "Thực phẩm giàu beta-caroten và vitamin C tự nhiên (bí đỏ, cà rốt, đu đủ, rau ngót)", why: "Hỗ trợ sức khỏe niêm mạc, thị giác và tăng tổng hợp collagen lành tổn thương da", link: "/thuc-pham/ca-rot" },
+    { item: "Nước lọc, oresol khi sốt/tiêu chảy, sữa chua và cháo súp ấm mềm", why: "Bù lượng dịch mất do sốt, giảm khô niêm mạc và dễ dung nạp khi mệt", link: "/thuc-pham/nuoc-suoi" }
+  ],
+  limit: [
+    { item: "Kiêng cực đoan chỉ ăn cơm trắng với muối hoặc cháo trắng suông nhiều ngày", why: "Gây thiếu đạm, kẽm, vitamin nghiêm trọng làm chậm liền da và kéo dài hồi phục", swap: "Cháo hoặc cơm mềm nấu đủ 4 nhóm chất, ưu tiên hấp luộc ít dầu" },
+    { item: "Đồ ăn chua rát, cay nóng, quá mặn hoặc giòn cứng (khi có nốt loét trong miệng)", why: "Kích thích đau rát nốt phỏng niêm mạc miệng họng", swap: "Món mềm nguội vừa, sữa mát, cháo bí đỏ thịt băm nhạt" },
+    { item: "Tự ý uống vitamin A liều cao, thuốc nam hoặc đắp lá cây lên nốt thủy đậu", why: "Nguy cơ ngộ độc vitamin A hoặc bội nhiễm vi khuẩn nặng vùng da tổn thương", swap: "Dùng vitamin A và thuốc kháng virus/hạ sốt đúng đơn của bác sĩ" }
+  ],
+  portion: [
+    { item: "Đạm hồi phục (người lớn không bệnh thận)", amount: "Khoảng 1,0–1,2 g/kg cân nặng/ngày", visual: "Mỗi bữa chính có 80–100 g thịt/cá/ức gà hoặc 2 quả trứng/1 bìa đậu phụ" },
+    { item: "Rau củ giàu carotenoid và vitamin C", amount: "300–400 g/ngày (người lớn); 150–250 g/ngày (trẻ em tùy tuổi)", visual: "Mỗi bữa có canh rau ngót/bí đỏ/cà rốt nấu mềm + trái cây chín" },
+    { item: "Lượng dịch bù khi đang sốt", amount: "Tăng thêm 10–15% nhu cầu nền cho mỗi độ C thân nhiệt tăng", visual: "Uống từng ngụm nhỏ đều đặn cả ngày, theo dõi màu nước tiểu vàng nhạt" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "Cháo gà nấu cà rốt băm mềm (thêm hành lá, nấu nhạt)", note: "Nếu có nốt loét trong miệng thì để cháo nguội bớt trước khi ăn" },
+    { meal: "Phụ sáng", dishes: "1 ly sữa tươi ấm/nguội + 1 miếng đu đủ chín mềm", note: "Giàu beta-caroten và vitamin C tự nhiên, không chua rát" },
+    { meal: "Trưa", dishes: "Cơm mềm + cá lóc kho nhạt (hoặc thịt bò nạc xào mềm) + canh rau ngót thịt băm", note: "Đủ đạm, sắt, kẽm giúp nhanh tái tạo da niêm mạc" },
+    { meal: "Phụ chiều", dishes: "1 hộp sữa chua ít đường + 1/2 quả chuối chín", note: "Hỗ trợ hệ tiêu hóa, nhất là ở trẻ mắc Sởi dễ kèm tiêu chảy" },
+    { meal: "Tối", dishes: "Cơm mềm + trứng gà hấp thịt băm + canh bí đỏ thịt nạc nấu nhạt", note: "Bù đủ nước lọc suốt buổi tối; tránh đồ chiên cay nóng" }
+  ],
+  redFlags: [
+    "Khó thở, thở nhanh, rút lõm ngực, ho tăng dần hoặc đau ngực (nguy cơ viêm phổi — biến chứng hàng đầu của Sởi và Thủy Đậu ở người lớn).",
+    "Sốt cao không hạ hoặc sốt quay trở lại sau khi đã hạ, kèm nốt phỏng sưng đỏ lan rộng, đau nhiều, có mủ đục (dấu hiệu bội nhiễm vi khuẩn da).",
+    "Đau đầu dữ dội, nôn vọt, cổ cứng, lơ mơ, kích thích, đi loạng choạng hoặc co giật (nghi viêm não/viêm màng não — gọi cấp cứu 115 ngay).",
+    "Ở bệnh Sởi: mắt đỏ đau nhiều, sợ ánh sáng, mờ mắt hoặc tiêu chảy mất nước nặng. Phụ nữ mang thai, trẻ sơ sinh hoặc người suy giảm miễn dịch mắc Thủy Đậu/Sởi cần khám chuyên khoa ngay."
+  ],
+  relatedFoods: ["uc-ga", "trung-ga", "ca-loc", "tom-su", "thit-bo-nac", "ca-rot", "bi-do", "du-du", "rau-ngot"],
+  relatedRecipes: ["chao-ga", "canh-bi-do-thit-bam", "canh-rau-ngot-thit-bam"],
+  relatedTools: ["nuoc-uong", "nhu-cau-dinh-duong-tre-em", "tinh-nhu-cau-dam"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bé Na (6 tuổi, Nghệ An) mắc thủy đậu lây từ lớp học, hai tuần sau anh trai 24 tuổi sống cùng nhà cũng sốt cao và mọc dày nốt phỏng nước. Theo kinh nghiệm truyền miệng trong xóm, gia đình đóng kín cửa kiêng gió, kiêng tắm nước và chỉ cho hai anh em ăn cơm trắng với muối vừng, không cho đụng vào thịt gà, trứng, thịt bò hay tôm cá vì lo "ăn vào sẽ ngứa dữ dội, mưng mủ và để lại sẹo lồi". Đến ngày thứ năm, cả hai đều mệt rũ, sụt cân nhanh, các nốt phỏng loét sâu rất lâu đóng vảy.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Khi mắc Thủy Đậu hoặc Sởi, việc kiêng sạch thịt gà, trứng, hải sản hay kiêng uống nước là <strong>hiểu lầm không có cơ sở khoa học</strong> (chỉ tránh món mà người bệnh thực sự bị dị ứng). Cơ thể đang chống virus và tái tạo da–niêm mạc rất cần <strong>đủ năng lượng, đạm chất lượng cao, kẽm, vitamin C và nước</strong>. Riêng với bệnh <strong>Sởi</strong>, bổ sung <strong>Vitamin A liều cao theo phác đồ và chỉ định trực tiếp của bác sĩ</strong> (khuyến cáo của Bộ Y tế Việt Nam và WHO) có vai trò sống còn trong việc giảm biến chứng mắt và viêm phổi.
+    </p>
+  </div>
+
+  <!-- 3. Bác bỏ 3 hiểu lầm kiêng khem phổ biến tại Việt Nam -->
+  <section class="section card">
+    <h2>Bác bỏ 3 hiểu lầm phổ biến ở Việt Nam khi chăm sóc người mắc Thủy Đậu và Sởi</h2>
+    <p>Cả Thủy Đậu (do virus Varicella-Zoster) và Sởi (do virus Measles) đều gây phản ứng viêm toàn thân, sốt cao, tổn thương diện rộng trên da và niêm mạc (đường hô hấp, miệng, mắt, đường tiêu hóa). Khi cơ thể rơi vào trạng thái tăng chuyển hóa nhưng lại bị cắt bỏ các nhóm thực phẩm giàu dưỡng chất, hệ miễn dịch sẽ suy yếu nhanh chóng:</p>
+    <ol style="line-height:1.8;padding-left:20px;">
+      <li><strong>Sai lầm kiêng thịt gà, trứng, thịt bò và hải sản vì sợ "ngứa, mưng mủ, sẹo lồi":</strong> Chưa có bằng chứng y khoa nào cho thấy <a href="/thuc-pham/uc-ga">ức gà</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/ca-loc">cá lóc</a> hay <a href="/thuc-pham/tom-su">tôm sú</a> nấu chín làm nốt thủy đậu mưng mủ ở người không dị ứng thực phẩm. Nguyên nhân thực sự gây mưng mủ là <strong>bội nhiễm vi khuẩn ngoài da</strong> (do gãi vỡ nốt phỏng và kiêng tắm), còn sẹo lõm/sẹo xấu liên quan đến tổn thương sâu lớp trung bì và <strong>thiếu đạm – kẽm – vitamin C</strong> làm chậm liền mô. Chỉ cần tránh các món mà bản thân người bệnh đã từng nổi mề đay hoặc dị ứng trước đó.</li>
+      <li><strong>Sai lầm kiêng nước uống và kiêng tắm hoàn toàn:</strong> Sốt cao làm tăng mất nước qua mồ hôi và hơi thở. Kiêng nước dễ gây mất nước, cô đặc đờm dãi (làm nặng thêm ho và viêm phổi ở bệnh Sởi). Về vệ sinh ngoài da, Bộ Y tế và CDC khuyến nghị vẫn nên tắm rửa nhẹ nhàng hằng ngày bằng nước ấm sạch trong phòng kín gió, thấm khô bằng khăn mềm thay vì chà xát để giảm nguy cơ nhiễm trùng da.</li>
+      <li><strong>Sai lầm tự tắm hoặc uống nước lá, nước hạt mùi thay điều trị chuẩn:</strong> Rửa hoặc uống nước sắc thảo dược không rõ nguồn gốc không thay thế khám bác sĩ hay thuốc kháng virus (khi có chỉ định với ca thủy đậu nặng/người lớn); thậm chí đắp lá lên nốt phỏng còn làm tăng nguy cơ nhiễm trùng huyết từ da.</li>
+    </ol>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên & Cần hạn chế -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên để lành da và phục hồi miễn dịch</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đạm nạc giàu kẽm và sắt:</strong> <a href="/thuc-pham/uc-ga">Ức gà</a>, thịt heo nạc, <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>, <a href="/thuc-pham/ca-loc">cá lóc</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, đậu phụ — kẽm là vi chất then chốt thúc đẩy lành vết thương và hồi phục niêm mạc ruột ở trẻ bị Sởi.</li>
+        <li><strong>Rau quả giàu beta-caroten (tiền vitamin A) và vitamin C:</strong> <a href="/thuc-pham/ca-rot">Cà rốt</a>, <a href="/thuc-pham/bi-do">bí đỏ</a>, <a href="/thuc-pham/du-du">đu đủ</a> chín, <a href="/thuc-pham/rau-ngot">rau ngót</a>, súp lơ — an toàn từ thực phẩm tự nhiên, giúp bảo vệ biểu mô và thị giác.</li>
+        <li><strong>Món mềm, lỏng ấm dễ tiêu:</strong> <a href="/mon-an/chao-ga">Cháo gà</a>, <a href="/mon-an/canh-bi-do-thit-bam">canh bí đỏ thịt băm</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a>, <a href="/thuc-pham/sua-chua">sữa chua</a> — dễ ăn ngay cả khi chán ăn vì sốt.</li>
+        <li><strong>Đủ nước và điện giải:</strong> <a href="/thuc-pham/nuoc-suoi">Nước lọc</a>, nước canh nhạt, oresol pha đúng chuẩn khi sốt cao hoặc tiêu chảy (thường gặp trong bệnh Sởi).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thực phẩm và thói quen nên hạn chế</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Món mà người bệnh có tiền sử dị ứng:</strong> Nếu trẻ hoặc người lớn từng dị ứng tôm, cua, trứng hay sữa bò, tiếp tục kiêng đúng món đó để không làm nặng tình trạng ngứa da.</li>
+        <li><strong>Đồ ăn chua, cay, quá mặn, quá nóng hoặc cứng giòn:</strong> Đặc biệt cần tránh khi nốt thủy đậu mọc trong khoang miệng hoặc họng gây đau rát khi nuốt.</li>
+        <li><strong>Đồ chiên ngập dầu, thức ăn nhanh, rượu bia và nước ngọt nhiều đường:</strong> Khó tiêu hóa khi đang sốt và không cung cấp vi chất cần cho hồi phục.</li>
+        <li><strong>Tự ý mua vitamin A liều cao uống tại nhà:</strong> Quá liều vitamin A tích lũy trong gan có thể gây ngộ độc (đau đầu, nôn, tăng áp lực nội sọ, tổn thương gan).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Vai trò đặc thù của Vitamin A trong Sởi & So sánh Thủy Đậu vs Sởi -->
+  <section class="section card">
+    <h2>Vai trò đặc biệt của Vitamin A trong bệnh Sởi và định hướng dinh dưỡng theo từng bệnh</h2>
+    <p>Mặc dù cả hai đều là bệnh truyền nhiễm gây phát ban, nhưng nhu cầu theo dõi dinh dưỡng giữa <strong>Thủy Đậu</strong> và <strong>Sởi</strong> có điểm khác biệt quan trọng cần nắm rõ theo hướng dẫn của Bộ Y tế Việt Nam, Viện Dinh dưỡng Quốc gia và WHO:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí dinh dưỡng</th>
+          <th>Bệnh Thủy Đậu (trẻ em &amp; người lớn)</th>
+          <th>Bệnh Sởi (trẻ em &amp; người lớn)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vai trò của Vitamin A</strong></td>
+          <td>Bổ sung từ thực phẩm giàu beta-caroten hằng ngày (cà rốt, bí đỏ, đu đủ, trứng); không có chỉ định uống vitamin A liều cao thường quy.</td>
+          <td><strong>Bổ sung Vitamin A liều cao theo phác đồ lứa tuổi và chỉ định trực tiếp của bác sĩ</strong> (thường 2 liều cách nhau 24 giờ khi chẩn đoán sởi) giúp giảm rõ biến chứng loét giác mạc, viêm phổi và tử vong; không tự ý tự mua uống.</td>
+        </tr>
+        <tr>
+          <td><strong>Xử lý tổn thương miệng &amp; tiêu hóa</strong></td>
+          <td>Nếu có nốt phỏng trong miệng/họng: chuyển sang đồ nguội, mềm, mịn, không chua cay; không dùng aspirin giảm sốt cho trẻ (nguy cơ hội chứng Reye).</td>
+          <td>Sởi dễ kèm viêm miệng và tiêu chảy kéo dài: ưu tiên cháo súp mềm giàu năng lượng, kẽm, sữa chua; tiếp tục bú mẹ nhiều cữ với trẻ nhỏ và bù oresol đúng chuẩn.</td>
+        </tr>
+        <tr>
+          <td><strong>Đạm và năng lượng hồi phục</strong></td>
+          <td>Người lớn mắc thủy đậu thường nặng hơn trẻ em; duy trì đủ 1,0–1,2 g đạm/kg/ngày (nếu không có bệnh thận) để nhanh đóng vảy, hạn chế sẹo.</td>
+          <td>Sau khi hết sốt, cần thêm 1 bữa phụ giàu đạm – kẽm mỗi ngày trong 2–4 tuần để bù sụt cân và phòng suy dinh dưỡng hậu sởi ở trẻ nhỏ.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Bạn có thể ước lượng nhu cầu dịch và đạm cá nhân qua <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>, <a href="/cong-cu/tinh-nhu-cau-dam">công cụ nhu cầu đạm</a> hoặc <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">công cụ nhu cầu trẻ em</a>, và đọc thêm chăm sóc khi sốt tại <a href="/kien-thuc-dinh-duong/om-sot-cam-cum">ăn uống khi ốm sốt</a> hay <a href="/kien-thuc-dinh-duong/dinh-duong-sot-xuat-huyet">dinh dưỡng khi sốt xuất huyết</a>.</p>
+  </section>
+
+  <!-- 7. Gợi ý thực đơn 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày đủ đạm, kẽm và vitamin tự nhiên khi đang hồi phục</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú thực hành</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Cháo gà nấu cà rốt băm mềm (thêm ít hành lá, nêm nhạt)</td>
+          <td>Để nguội vừa nếu có vết loét trong miệng</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng</td>
+          <td>1 ly sữa tươi ấm/nguội + 1 miếng đu đủ chín mềm</td>
+          <td>Giàu tiền vitamin A, vitamin C và canxi, không gây xót miệng</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm mềm + cá lóc kho nhạt (hoặc thịt bò nạc xào mềm) + canh rau ngót thịt băm</td>
+          <td>Đủ đạm và kẽm giúp biểu mô da nhanh tái tạo</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hộp sữa chua ít đường + nửa quả chuối chín</td>
+          <td>Hỗ trợ tiêu hóa và bổ sung năng lượng nhẹ</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Cơm mềm + trứng gà hấp thịt băm + canh bí đỏ thịt nạc nấu nhạt</td>
+          <td>Bù đủ nước lọc suốt ngày; tránh đồ chiên nhiều dầu và gia vị cay</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Lưu ý nhóm nguy cơ cao & Dấu hiệu cấp cứu -->
+  <section class="section card">
+    <h2>Nhóm đối tượng cần khám sớm và dấu hiệu biến chứng nguy hiểm</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Khám sớm ngay khi nghi ngờ ở nhóm nguy cơ cao:</strong> Người lớn mắc thủy đậu, phụ nữ mang thai, trẻ dưới 12 tháng tuổi, người đang dùng corticoid kéo dài hoặc suy giảm miễn dịch cần đến cơ sở y tế ngay trong 24 giờ đầu phát ban để bác sĩ cân nhắc thuốc kháng virus hoặc theo dõi nội trú.</li>
+      <li><strong>Cắt ngắn móng tay và giữ da sạch:</strong> Hạn chế gãi làm vỡ mụn nước thủy đậu — đây là cách thiết thực để tránh bội nhiễm vi khuẩn và sẹo lõm.</li>
+      <li><strong>Phòng bệnh chủ động:</strong> Tiêm vắc-xin Sởi và Thủy đậu đầy đủ theo lịch tiêm chủng của Bộ Y tế là biện pháp bảo vệ bền vững cho cả trẻ em và người lớn chưa có miễn dịch.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li><strong>Biến chứng hô hấp:</strong> Ho nhiều tăng dần, thở nhanh, thở mệt, rút lõm ngực, đau ngực hoặc tím tái (nghi viêm phổi — cần cấp cứu 115 ngay).</li>
+        <li><strong>Biến chứng thần kinh:</strong> Đau đầu dữ dội, nôn vọt, cổ cứng, li bì khó đánh thức, nói lẫn, đi loạng choạng hoặc co giật (nghi viêm não — gọi cấp cứu 115 ngay).</li>
+        <li><strong>Bội nhiễm da và toàn thân:</strong> Sốt cao không hạ hoặc sốt quay lại sau vài ngày đã giảm; nốt phỏng sưng đỏ lan rộng, đau nóng, chảy mủ vàng đục.</li>
+        <li><strong>Biến chứng mắt hoặc mất nước nặng (nhất là ở bệnh Sởi):</strong> Mắt đỏ đau nhiều, sợ ánh sáng, nhìn mờ; tiêu chảy nhiều lần không uống được nước, tiểu rất ít.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Bài viết trên <strong>Dinh dưỡng Việt</strong> tổng hợp theo hướng dẫn Bộ Y tế Việt Nam, Viện Dinh dưỡng Quốc gia, WHO và CDC, mang tính tham khảo cộng đồng và không thay thế khám, chẩn đoán hoặc đơn thuốc của bác sĩ. Mọi chỉ định bổ sung vitamin A liều cao (với bệnh Sởi), thuốc kháng virus hay hạ sốt cần tuân thủ đúng liều lượng bác sĩ kê theo độ tuổi và cân nặng.
+    </div>
+  </section>
+</div>
+</ArticleLayout>

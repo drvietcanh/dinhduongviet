@@ -1,0 +1,219 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-sau-sinh-o-cu-kieu-viet-nam"] ?? {
+  slug: "dinh-duong-sau-sinh-o-cu-kieu-viet-nam",
+  title: "Dinh dưỡng phụ nữ sau sinh ở cữ kiểu Việt Nam: Giữ thói quen tốt, bỏ quan niệm sai",
+  description: "Phân tích thói quen ở cữ sau sinh tại Việt Nam: giữ ăn chín uống ấm, bỏ sai lầm ăn mặn kho tiêu kéo dài, ép ăn móng giò gây tắc tia sữa/tăng mỡ và kiêng rau xanh, trái cây.",
+  emoji: "🤱",
+  category: "special",
+  categoryName: "Sản khoa",
+  displayCategory: "bai-viet",
+  specialty: "san-khoa",
+  audience: ["pregnancy", "caregiver"],
+  tags: ["caregiver", "before-shopping"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn quốc gia về dinh dưỡng cho phụ nữ có thai và bà mẹ cho con bú", url: "https://moh.gov.vn/" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Khuyến nghị dinh dưỡng cho bà mẹ sau sinh và nuôi con bằng sữa mẹ", url: "https://viendinhduong.vn/" },
+    { name: "World Health Organization (WHO)", title: "WHO recommendations on maternal and newborn care for a positive postnatal experience", url: "https://www.who.int/" },
+    { name: "NHS", title: "Breastfeeding and diet — Healthy eating after giving birth", url: "https://www.nhs.uk/conditions/baby/breastfeeding-and-bottle-feeding/breastfeeding-and-lifestyle/diet/" }
+  ],
+  keywords: ["dinh dưỡng sau sinh", "ở cữ kiểu Việt Nam", "móng giò tắc tia sữa", "thịt kho tiêu sau sinh", "kiêng rau xanh sau sinh", "lợi sữa"],
+  tldr: [
+    "Khi ở cữ sau sinh, nên giữ thói quen ăn chín, uống nước ấm, đảm bảo vệ sinh và nghỉ ngơi, nhưng cần bỏ quan niệm ăn thịt kho mặn kéo dài, ép ăn móng giò liên tục hoặc kiêng rau xanh, trái cây, cá.",
+    "Ăn quá nhiều móng giò nhiều mỡ bão hòa không giúp tăng lượng sữa mà dễ gây tăng cân, mệt mỏi và tăng nguy cơ tắc tia sữa; sữa mẹ về đều nhờ cho bé bú đúng khớp, uống đủ nước và ăn đa dạng đủ đạm.",
+    "Mẹ cho con bú 6 tháng đầu cần tăng thêm khoảng 500 kcal/ngày, đủ đạm nạc, rau xanh, trái cây giàu vitamin C, canxi, sắt và khoảng 2,5–3 lít nước ấm mỗi ngày."
+  ],
+  eat: [
+    { item: "Đạm nạc đa dạng (thịt heo nạc, cá lóc, cá hồi, trứng gà, đậu phụ)", why: "Cung cấp đạm, sắt, kẽm và DHA giúp lành vết thương sau sinh và làm giàu chất lượng sữa mẹ", link: "/thuc-pham/ca-hoi" },
+    { item: "Rau xanh nấu chín ấm (rau ngót, mồng tơi, rau đay, súp lơ)", why: "Giàu chất xơ, folate và vitamin giúp phòng táo bón sau sinh và nhanh hồi phục", link: "/thuc-pham/rau-ngot" },
+    { item: "Trái cây chín sạch, sữa chua và đủ 2,5–3 lít nước ấm/ngày", why: "Bổ sung vitamin C tăng hấp thu sắt, canxi và duy trì đủ thể tích sữa mẹ", link: "/thuc-pham/du-du" }
+  ],
+  limit: [
+    { item: "Thịt kho mặn, kho tiêu khô, cá kho quá mặn lặp lại nhiều tuần", why: "Thừa natri dễ gây giữ nước, tăng huyết áp sau sinh và thiếu đa dạng vi chất", swap: "Thịt nạc, cá hấp/rim nhạt thay đổi món mỗi ngày" },
+    { item: "Ép ăn móng giò hầm dày đặc hằng ngày", why: "Nhiều chất béo bão hòa, ít đạm nạc hơn cá/thịt nạc, dễ gây ngán, tăng mỡ và tăng nguy cơ tắc tia sữa", swap: "Canh rau ngót thịt băm, canh mồng tơi, cá hồi, ức gà hoặc sữa đậu nành ấm" },
+    { item: "Rượu thuốc, rượu gừng nghệ uống trực tiếp hoặc nước lá không rõ nguồn gốc", why: "Cồn và hoạt chất lạ có thể đi qua sữa mẹ ảnh hưởng giấc ngủ và hệ thần kinh của trẻ", swap: "Nước lọc ấm, canh rau nhạt hoặc sữa ít đường" }
+  ],
+  portion: [
+    { item: "Năng lượng tăng thêm khi cho con bú 6 tháng đầu", amount: "Thêm khoảng 500 kcal/ngày so với trước mang thai", visual: "Tương đương thêm 1–2 bữa phụ đủ chất (sữa, trứng, khoai, trái cây)" },
+    { item: "Tổng lượng đạm mỗi ngày", amount: "Khoảng 75–85 g đạm/ngày (tăng thêm ~19 g/ngày)", visual: "Mỗi bữa chính có 1 miếng thịt nạc/cá bằng lòng bàn tay + 1 bữa phụ có trứng/sữa/đậu" },
+    { item: "Nước uống hằng ngày", amount: "Khoảng 2,5–3,0 lít/ngày (tính cả nước lọc, sữa, canh)", visual: "Uống 1 cốc nước ấm trước hoặc ngay khi cho bé bú" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "1 tô phở gà nấu nhạt bỏ da (hoặc cháo cá lóc nấu gừng hành ấm)", note: "Uống thêm 1 ly nước ấm" },
+    { meal: "Phụ sáng", dishes: "1 hộp sữa chua để nhiệt độ phòng + 1 miếng đu đủ chín", note: "Hỗ trợ tiêu hóa và phòng táo bón sau sinh" },
+    { meal: "Trưa", dishes: "1,5 bát cơm + cá hồi áp chảo nhạt (90 g) + canh rau ngót thịt băm + 1 miếng cam chín", note: "Vitamin C trong cam giúp tăng hấp thu sắt" },
+    { meal: "Phụ chiều", dishes: "1 ly sữa tươi ấm không/ít đường + 1 củ khoai lang nhỏ (hoặc 1 quả trứng luộc)", note: "Tạo năng lượng đều giữa các cữ bú" },
+    { meal: "Tối", dishes: "1,5 bát cơm + thịt heo nạc rim nghệ nhạt (90 g) + đậu phụ hấp + canh mồng tơi nấu tôm", note: "Ăn ấm, đủ xơ, không quá mặn và không quá béo" }
+  ],
+  redFlags: [
+    "Sốt từ 38°C trở lên, rét run, hoặc bầu vú sưng đỏ, nóng, đau cứng từng mảng (nguy cơ tắc tia sữa nặng, viêm tuyến vú hoặc áp xe vú).",
+    "Sản dịch có mùi hôi khó chịu, đau bụng dưới tăng dần, hoặc chảy máu âm đạo đỏ tươi ồ ạt thấm ướt băng vệ sinh liên tục (nguy cơ băng huyết sau sinh muộn — gọi cấp cứu 115 ngay).",
+    "Đau đầu dữ dội, nhìn mờ, đau thượng vị, phù tăng nhanh hoặc huyết áp từ 140/90 mmHg trở lên (nguy cơ tiền sản giật/sản giật sau sinh — cần đi cấp cứu ngay).",
+    "Khó thở, đau tức ngực, sưng đau nóng một bên bắp chân (nghi huyết khối tĩnh mạch sâu/thuyên tắc phổi) hoặc tâm trạng buồn bã, kiệt sức, mất ngủ kéo dài trên 2 tuần."
+  ],
+  relatedFoods: ["gio-heo", "thit-heo-nac", "ca-hoi", "ca-loc", "rau-ngot", "mong-toi", "du-du", "sua-chua"],
+  relatedRecipes: ["gio-heo-ham", "thit-kho-tieu", "canh-rau-ngot-thit-bam", "canh-mong-toi-cua"],
+  relatedTools: ["dinh-duong-thai-ky", "tinh-nhu-cau-dam", "nuoc-uong"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Chị Thảo (29 tuổi, Đà Nẵng) mới sinh con đầu lòng được 10 ngày. Thương con dâu vất vả, mẹ chồng ngày nào cũng nấu mâm cơm ở cữ gồm cơm trắng, thịt nạc kho tiêu mặn rim khô và luân phiên tô móng giò hầm đu đủ béo ngậy, đồng thời nhắc chị không nên ăn rau xanh, cá hay trái cây vì sợ "lạnh bụng, đau răng và con bú bị tiêu chảy". Chỉ sau hai tuần, chị Thảo táo bón nặng khiến vết khâu tầng sinh môn đau rát, ngực căng cứng tắc tia sữa, người mệt mỏi và tăng thêm cân dù đang cho con bú.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Tập quán ở cữ Việt Nam có nhiều nét nhân văn đáng giữ như ăn chín, uống ấm và ưu tiên nghỉ ngơi phục hồi. Tuy nhiên, theo Bộ Y tế Việt Nam, Viện Dinh dưỡng Quốc gia và WHO, mẹ sau sinh cần <strong>bỏ các quan niệm kiêng khem cực đoan</strong> như ăn mặn kho tiêu kéo dài, ép ăn móng giò liên tục hay kiêng rau xanh, cá và trái cây. Một thực đơn <strong>đa dạng 4 nhóm chất, đủ đạm nạc, giàu chất xơ, ít béo bão hòa và đủ 2,5–3 lít nước ấm/ngày</strong> mới giúp mẹ nhanh hồi phục và sữa về ổn định.
+    </p>
+  </div>
+
+  <!-- 3. Giữ thói quen tốt — Bác bỏ 4 quan niệm ở cữ sai lầm -->
+  <section class="section card">
+    <h2>Giữ điều hay và bỏ 4 quan niệm ở cữ chưa đúng khoa học</h2>
+    <p>Phụ nữ sau sinh vừa trải qua cuộc vượt cạn tiêu hao nhiều máu và năng lượng, lại bước ngay vào giai đoạn tiết sữa nuôi con. Những thói quen truyền thống như <strong>ăn đồ nấu chín kỹ, dùng thức ăn còn ấm nóng, giữ vệ sinh thực phẩm sạch sẽ và được gia đình đỡ đần việc nhà</strong> hoàn toàn hợp lý và nên duy trì. Ngược lại, bốn thói quen dưới đây lại thường gây tác dụng ngược:</p>
+    <ol style="line-height:1.8;padding-left:20px;">
+      <li><strong>Ăn <a href="/mon-an/thit-kho-tieu">thịt kho tiêu</a> mặn khô kéo dài cả tháng:</strong> Lượng muối và nước mắm cao làm giữ nước, tăng nguy cơ tăng huyết áp sau sinh; thực đơn đơn điệu chỉ quanh quẩn thịt heo và cơm trắng còn khiến mẹ thiếu hụt nặng sắt, kẽm, DHA, folate và vitamin C.</li>
+      <li><strong>Ép ăn <a href="/mon-an/gio-heo-ham">giò heo hầm</a> hằng ngày để "gọi sữa":</strong> <a href="/thuc-pham/gio-heo">Giò heo (móng giò)</a> chứa tỷ lệ chất béo bão hòa và năng lượng rất cao nhưng mật độ đạm nạc và vi chất không vượt trội so với cá hay thịt nạc. Ăn liên tục dễ gây ngán, thừa cân sau sinh, tăng mỡ máu và làm tăng nguy cơ tắc ống dẫn sữa. Thực tế, cơ chế tiết sữa chủ yếu do <strong>phản xạ bú mút và làm trống bầu vú đều đặn</strong> kết hợp đủ nước và đủ năng lượng cân đối — xem thêm tại <a href="/kien-thuc-dinh-duong/sau-sinh-thieu-sua-an-uong">ăn uống khi sau sinh ít sữa</a>.</li>
+      <li><strong>Kiêng rau xanh, trái cây tươi và cá nấu chín:</strong> Hiểu lầm rằng mẹ ăn rau xanh, trái cây hay cá làm bé đi ngoài thực chất chưa có bằng chứng khoa học; tiêu chảy ở trẻ sơ sinh chủ yếu do nhiễm khuẩn từ tay, bình sữa hay dụng cụ chưa sạch. Kiêng rau củ khiến mẹ táo bón nặng, tăng áp lực lên vết khâu tầng sinh môn hoặc vết mổ, thiếu vitamin C làm chậm liền sẹo và thiếu omega-3 cần cho não bộ bé.</li>
+      <li><strong>Uống rượu thuốc, rượu gừng nghệ hoặc nước lá không rõ nguồn gốc:</strong> Cồn đi trực tiếp vào sữa mẹ có thể ảnh hưởng giấc ngủ, phản xạ bú và sự phát triển thần kinh của trẻ sơ sinh; lá cây không rõ nguồn gốc còn tiềm ẩn nguy cơ tổn thương gan thận.</li>
+    </ol>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên & Cần hạn chế -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm mẹ sau sinh nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đạm nạc và giàu DHA:</strong> <a href="/thuc-pham/thit-heo-nac">Thịt heo nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/ca-loc">cá lóc</a>, thịt gà bỏ da, trứng gà, <a href="/thuc-pham/dau-phu">đậu phụ</a> — nấu chín kỹ, đổi món luân phiên.</li>
+        <li><strong>Rau xanh mềm dễ tiêu:</strong> <a href="/thuc-pham/rau-ngot">Rau ngót</a>, <a href="/thuc-pham/mong-toi">mồng tơi</a>, rau đay, bí đỏ, súp lơ — đặc biệt tốt cho nhu động ruột sau sinh.</li>
+        <li><strong>Trái cây chín sạch và sữa:</strong> <a href="/thuc-pham/du-du">Đu đủ</a> chín, chuối chín, cam, bưởi, <a href="/thuc-pham/sua-chua">sữa chua</a> và sữa tươi tiệt trùng để nhiệt độ phòng.</li>
+        <li><strong>Nước ấm đủ lượng:</strong> Nước lọc ấm, canh rau nhạt, sữa ấm — đặt sẵn một bình nước ngay cạnh ghế cho bé bú.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thực phẩm và thói quen nên hạn chế</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đồ quá mặn, quá nhiều dầu mỡ:</strong> Móng giò ăn dày ngày, da gà vịt, đồ chiên ngập dầu, dưa cà muối, thực phẩm chế biến sẵn.</li>
+        <li><strong>Rượu bia và thức uống chứa nhiều caffeine:</strong> Tránh rượu bia; giới hạn cà phê và trà đặc dưới 200 mg caffeine/ngày (khoảng 1 ly cà phê pha loãng nhỏ) để bé không quấy khó ngủ.</li>
+        <li><strong>Cá biển lớn giàu thủy ngân:</strong> Hạn chế cá mập, cá kiếm, cá thu vua kích thước lớn; ưu tiên cá hồi, cá lóc, cá chép, cá rô đồng, cá trích nhỏ.</li>
+        <li><strong>Thực phẩm sống hoặc chưa tiệt trùng:</strong> Gỏi cá, trứng lòng đào, tiết canh, sữa tươi chưa tiệt trùng dễ gây ngộ độc tiêu hóa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng đối chiếu ở cữ & định lượng -->
+  <section class="section card">
+    <h2>Bảng đổi thói quen ở cữ kiểu cũ sang lựa chọn khoa học và định lượng chuẩn</h2>
+    <p>Theo khuyến nghị của Viện Dinh dưỡng Quốc gia và Bộ Y tế Việt Nam, bà mẹ nuôi con bằng sữa mẹ trong 6 tháng đầu cần tăng thêm khoảng <strong>500 kcal/ngày</strong>, tăng thêm khoảng <strong>19 g đạm/ngày</strong> (tổng khoảng 75–85 g đạm/ngày), canxi khoảng <strong>1.300 mg/ngày</strong> và uống khoảng <strong>2,5–3 lít nước/ngày</strong>. Bạn có thể tham khảo thêm tại bài <a href="/kien-thuc-dinh-duong/dinh-duong-cho-con-bu">dinh dưỡng cho mẹ đang cho con bú</a>, dùng <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> hoặc <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Thói quen ở cữ cũ</th>
+          <th>Nguy cơ thường gặp</th>
+          <th>Lựa chọn thay thế dễ nấu tại Việt Nam</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thịt kho tiêu mặn ăn liên tục nhiều tuần</td>
+          <td>Dư natri, giữ nước, tăng huyết áp, thiếu vi chất</td>
+          <td>Thịt nạc rim nghệ nhạt, cá lóc kho nhạt, gà luộc bỏ da, trứng hấp đổi món hằng ngày.</td>
+        </tr>
+        <tr>
+          <td>Móng giò hầm đu đủ ăn ngày 2 bữa</td>
+          <td>Quá nhiều mỡ bão hòa, ngán ăn, tăng cân, dễ tắc tia sữa</td>
+          <td>Nếu thích, chỉ ăn 1 lần/tuần lượng vừa (vớt sạch mỡ nổi); thay bằng <a href="/mon-an/canh-rau-ngot-thit-bam">canh rau ngót thịt băm</a> hoặc <a href="/mon-an/canh-mong-toi-cua">canh mồng tơi</a>.</td>
+        </tr>
+        <tr>
+          <td>Kiêng hoàn toàn rau xanh và trái cây</td>
+          <td>Táo bón nặng, trĩ sau sinh, chậm lành vết thương</td>
+          <td>Ăn 300–400 g rau nấu chín mềm + 200–300 g trái cây chín gọt vỏ (đu đủ, chuối, cam, bưởi) mỗi ngày.</td>
+        </tr>
+        <tr>
+          <td>Kiêng cá, tôm vì sợ "tanh, lạnh bụng"</td>
+          <td>Thiếu DHA, kẽm và đạm dễ tiêu cho mẹ và sữa mẹ</td>
+          <td>Ăn 2–3 bữa cá nấu chín kỹ với gừng, nghệ, sả mỗi tuần (trừ khi mẹ bị dị ứng hải sản trước đó).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Thực đơn gợi ý 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày ấm bụng, đủ chất cho mẹ sau sinh</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú chăm sóc sau sinh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7h)</td>
+          <td>1 tô phở gà nấu nhạt bỏ da, thêm hành lá (hoặc cháo cá lóc gừng hành ấm)</td>
+          <td>Uống 1 ly nước lọc ấm trước khi cho bé bú</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng (9h30)</td>
+          <td>1 hộp sữa chua để hết lạnh + 1 miếng đu đủ chín</td>
+          <td>Giàu lợi khuẩn, vitamin C và chất xơ ngừa táo bón</td>
+        </tr>
+        <tr>
+          <td>Trưa (12h)</td>
+          <td>1,5 bát cơm + cá hồi áp chảo nhạt (90 g) + canh rau ngót thịt băm + 1 quả cam ngọt</td>
+          <td>Kết hợp nguồn đạm giàu DHA và rau xanh nấu chín mềm</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều (15h30)</td>
+          <td>1 ly sữa tươi ấm không/ít đường + 1 quả trứng gà luộc (hoặc 1 củ khoai lang)</td>
+          <td>Bổ sung canxi và năng lượng nhẹ giữa các cữ bú</td>
+        </tr>
+        <tr>
+          <td>Tối (18h30)</td>
+          <td>1,5 bát cơm + thịt heo nạc rim nghệ nhạt (90 g) + đậu phụ hấp + canh mồng tơi nấu tôm</td>
+          <td>Vẫn dùng tiếp viên sắt, acid folic hoặc canxi theo đơn bác sĩ sản khoa</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế & Cảnh báo đỏ sau sinh -->
+  <section class="section card">
+    <h2>Mẹo thực tế cho gia đình chăm sản phụ và dấu hiệu cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Mẹ sinh mổ:</strong> Trong 24–48 giờ đầu sau mổ, ăn theo hướng dẫn của bệnh viện (từ lỏng sang mềm như cháo loãng, súp, sữa khi đã trung tiện) rồi sớm quay lại bữa ăn cân bằng giàu đạm và vitamin C để vết mổ nhanh liền. Không cần kiêng rau muống hay thịt bò một cách cực đoan nếu không có cơ địa dị ứng hay chỉ định riêng; sẹo lồi chủ yếu liên quan đến cơ địa và chăm sóc vết mổ đúng cách.</li>
+      <li><strong>Theo dõi vi chất sau sinh:</strong> Theo khuyến nghị Bộ Y tế Việt Nam, mẹ sau sinh thường tiếp tục bổ sung sắt – acid folic ít nhất 1 tháng sau sinh (hoặc lâu hơn nếu thiếu máu) và canxi/vitamin D theo tư vấn bác sĩ sản khoa; xem thêm công cụ tại <a href="/cong-cu/dinh-duong-thai-ky">công cụ dinh dưỡng thai kỳ và sau sinh</a>.</li>
+      <li><strong>Ưu tiên tinh thần và giấc ngủ:</strong> Căng thẳng và thiếu ngủ làm ức chế phản xạ tiết sữa (oxytocin) rõ hơn nhiều so với việc thiếu một món ăn nào đó; người nhà nên chia sẻ việc chăm bé và tôn trọng khẩu vị lành mạnh của mẹ.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào mẹ sau sinh cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li><strong>Chảy máu âm đạo đỏ tươi ồ ạt</strong> (thấm đẫm hơn 1 băng vệ sinh lớn mỗi giờ), ra cục máu lớn kèm hoa mắt, choáng váng — gọi cấp cứu 115 ngay.</li>
+        <li><strong>Đau đầu dữ dội, nhìn mờ, đau vùng thượng vị, phù tăng nhanh hoặc huyết áp tăng cao</strong> (nguy cơ tiền sản giật sau sinh).</li>
+        <li><strong>Sốt từ 38°C trở lên</strong>, sản dịch có mùi hôi, vết mổ/vết khâu sưng đỏ chảy mủ, hoặc vú sưng nóng đỏ đau cứng nghi viêm tuyến vú.</li>
+        <li><strong>Khó thở, đau ngực, sưng đau nóng một bên chân</strong> (cần cấp cứu loại trừ huyết khối), hoặc tâm trạng buồn bã, khóc nhiều, mất ngủ kéo dài nghi trầm cảm sau sinh.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Nội dung trên <strong>Dinh dưỡng Việt</strong> tham khảo hướng dẫn Bộ Y tế Việt Nam, Viện Dinh dưỡng Quốc gia, WHO và NHS, mang tính tham khảo cộng đồng và không thay thế khám sản khoa hoặc tư vấn dinh dưỡng cá nhân hóa. Mẹ có tiền sử đái tháo đường thai kỳ, tăng huyết áp sau sinh, thiếu máu nặng hoặc bé có dị ứng đạm sữa bò cần trao đổi trực tiếp với bác sĩ điều trị để điều chỉnh thực đơn phù hợp.
+    </div>
+  </section>
+</div>
+</ArticleLayout>
