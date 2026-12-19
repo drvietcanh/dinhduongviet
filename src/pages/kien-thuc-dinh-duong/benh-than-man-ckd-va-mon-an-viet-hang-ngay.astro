@@ -1,0 +1,230 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["benh-than-man-ckd-va-mon-an-viet-hang-ngay"] ?? {
+  slug: "benh-than-man-ckd-va-mon-an-viet-hang-ngay",
+  title: "Bệnh thận mạn (CKD) và món ăn Việt hằng ngày: Xử lý nước mắm, canh chua, rau xanh và nước hầm xương",
+  description: "Cách điều chỉnh nước mắm, mắm tôm, canh chua, rau muống, rau ngót và nước hầm xương trong mâm cơm Việt để kiểm soát natri, kali và phốt pho theo từng giai đoạn bệnh thận mạn.",
+  emoji: "🍲",
+  category: "disease",
+  categoryName: "Thận, tiết niệu",
+  displayCategory: "bai-viet",
+  specialty: "than-tiet-nieu",
+  audience: ["kidney"],
+  tags: ["before-shopping", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "KDIGO", title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", url: "https://kdigo.org/guidelines/ckd-evaluation-and-management/" },
+    { name: "NKF / KDOQI", title: "Clinical Practice Guideline for Nutrition in CKD: 2020 Update", url: "https://www.kidney.org/professionals/guidelines" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị một số bệnh về thận - tiết niệu", url: "https://moh.gov.vn/" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Chế độ dinh dưỡng cho người bệnh thận mạn và giảm tiêu thụ muối", url: "https://viendinhduong.vn/" }
+  ],
+  keywords: ["bệnh thận mạn", "CKD", "món ăn Việt", "nước mắm", "canh chua", "rau muống", "nước hầm xương", "kali phốt pho natri"],
+  tldr: [
+    "Kiểm soát natri (dưới 2.000 mg/ngày, tương đương dưới 5 g muối) là ưu tiên xuyên suốt mọi giai đoạn CKD; chỉ 1 muỗng canh nước mắm đã chiếm hơn nửa hạn mức natri cả ngày.",
+    "Rau muống, rau ngót và nước canh chua chứa nhiều kali hòa tan; khi giai đoạn 3–5 có kali máu tăng, cần chọn rau ít kali (bắp cải, bí xanh, su su), luộc bỏ nước đầu và hạn chế húp nước canh.",
+    "Nước hầm xương đun lâu và thực phẩm chế biến chứa phụ gia phốt pho dễ làm tăng phốt pho máu; luôn cá nhân hóa thực đơn theo eGFR và xét nghiệm kali, phốt pho định kỳ."
+  ],
+  eat: [
+    { item: "Bắp cải, bí xanh, su su, dưa leo chế biến nhạt", why: "Nhóm rau củ Việt ít kali, dễ xử lý cho người CKD giai đoạn 3–5", link: "/thuc-pham/bap-cai" },
+    { item: "Cá lóc, lòng trắng trứng gà, ức gà nạc đúng định lượng", why: "Đạm giá trị sinh học cao, ít tạo chất thải nitơ dư thừa hơn thịt chế biến", link: "/thuc-pham/ca-loc" },
+    { item: "Cơm trắng, miến dong, bún tươi và gia vị thơm tự nhiên (chanh, tỏi, gừng, sả)", why: "Cung cấp năng lượng ít phốt pho, ít kali và giúp món nhạt vẫn dậy vị", link: "/thuc-pham/com-trang" }
+  ],
+  limit: [
+    { item: "Nước mắm nguyên chất, mắm tôm, hạt nêm, dưa cà muối", why: "Nguồn natri cực cao làm giữ nước, tăng huyết áp và thúc đẩy suy thận nhanh hơn", swap: "Nêm gia vị thảo mộc (hành, tỏi, gừng, tiêu, chanh); bỏ chén chấm mặc định" },
+    { item: "Nước rau muống luộc, nước canh chua đặc, nước lẩu và nước hầm xương", why: "Tập trung nhiều muối, kali hòa tan, phốt pho và lượng dịch khó kiểm soát", swap: "Ăn phần cái nấu nhạt, chần luộc rau bỏ nước đầu nếu kali máu cao" },
+    { item: "Xúc xích, giò chả công nghiệp, mì gói, nước ngọt có màu sẫm", why: "Chứa phụ gia phốt pho vô cơ hấp thu gần như hoàn toàn ở ruột và rất nhiều natri", swap: "Thịt cá tươi tự nấu nhạt tại nhà" }
+  ],
+  portion: [
+    { item: "Tổng natri (muối) mọi giai đoạn CKD", amount: "Dưới 2.000 mg natri/ngày (dưới 5 g muối)", visual: "Dưới 1 thìa cà phê muối gạt ngang tính cả nước mắm và hạt nêm" },
+    { item: "Đạm theo giai đoạn (chưa lọc máu vs đang lọc máu)", amount: "GĐ 3–4 ổn định: khoảng 0,6–0,8 g/kg/ngày; lọc máu: 1,0–1,2 g/kg/ngày", visual: "Cần bác sĩ thận học cá nhân hóa theo cân nặng và xét nghiệm" },
+    { item: "Nước canh và dịch uống (khi có phù hoặc GĐ 4–5)", amount: "Tính gộp nước lọc, canh, súp, sữa theo lượng nước tiểu 24 giờ", visual: "Ưu tiên ăn cái, giảm chan nước canh đầy bát" }
+  ],
+  menu: [
+    { meal: "Sáng", dishes: "Miến dong xào thịt nạc băm (30 g) + bắp cải thái sợi nêm hành tiêu nhạt", note: "Tránh húp nước dùng phở/hủ tiếu hầm xương nhiều muối" },
+    { meal: "Trưa", dishes: "1 bát cơm trắng + cá lóc hấp gừng sả (50 g) + bí xanh luộc bỏ nước đầu", note: "Không chấm ngập nước mắm; vắt chút chanh tỏi nếu thích" },
+    { meal: "Phụ chiều", dishes: "1 quả táo nhỏ gọt vỏ (hoặc 1 miếng lê nhỏ)", note: "Trái cây ít kali phù hợp khi cần tiết chế kali" },
+    { meal: "Tối", dishes: "1 bát cơm trắng + 2 lòng trắng trứng chiên hành ít dầu + canh su su nấu nhạt ít nước (20 g thịt nạc)", note: "Theo dõi muối hằng ngày bằng công cụ trên Dinh dưỡng Việt" }
+  ],
+  redFlags: [
+    "Phù mặt, phù hai chân tăng nhanh hoặc cân nặng tăng đột ngột trên 1–2 kg trong vài ngày.",
+    "Khó thở, đặc biệt khi nằm đầu thấp hoặc phải kê cao gối mới thở được (nguy cơ quá tải dịch, phù phổi cấp — gọi cấp cứu 115 ngay).",
+    "Yếu cơ đột ngột, tê bì môi/tay chân, hồi hộp, tim đập rất chậm hoặc loạn nhịp (dấu hiệu nghi tăng kali máu nặng — cần cấp cứu 115 ngay).",
+    "Tiểu ít hẳn, vô niệu, buồn nôn nôn ói liên tục hoặc lơ mơ, mệt lả."
+  ],
+  relatedFoods: ["nuoc-mam", "mam-tom", "hat-nem", "rau-muong", "rau-ngot", "bap-cai", "bi-xanh", "ca-loc"],
+  relatedRecipes: ["canh-chua-ca", "canh-rau-ngot-thit-bam", "rau-muong-luoc"],
+  relatedTools: ["nuoc-muoi-mon-an", "tinh-nhu-cau-dam", "loc-thuc-pham"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Chú Hải (61 tuổi, Cần Thơ) mắc bệnh thận mạn (CKD) giai đoạn 3b do tăng huyết áp lâu năm. Dù bác sĩ đã dặn ăn nhạt và kiểm soát kali, nhưng trên mâm cơm gia đình hằng ngày vẫn quen có chén nước mắm ớt để chấm, tô canh chua cá lóc chan ngập cơm, đĩa rau muống luộc dầm sấu và nồi nước hầm xương cuối tuần. Tới kỳ xét nghiệm, huyết áp chú tăng lên 155/95 mmHg, hai mắt cá chân phù nhẹ và kali máu nhích lên 5,4 mmol/L. Với người bệnh thận tại Việt Nam, thách thức lớn nằm ở chính cách nấu và nêm những món ăn quá đỗi quen thuộc này.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Người bệnh thận mạn vẫn có thể ăn mâm cơm Việt ngon miệng nếu điều chỉnh đúng 4 "điểm nóng" trong bếp Việt: <strong>cắt giảm mạnh nước mắm, mắm tôm, hạt nêm</strong> (giữ natri dưới 2.000 mg/ngày ở mọi giai đoạn theo KDIGO 2024); <strong>xử lý rau giàu kali như rau muống, rau ngót bằng cách thái nhỏ, luộc bỏ nước đầu</strong> khi kali máu cao; <strong>ăn cái và giảm nước canh chua</strong>; và <strong>tránh nước hầm xương đun lâu cùng đồ chế biến chứa phụ gia phốt pho</strong>.
+    </p>
+  </div>
+
+  <!-- 3. Vì sao món Việt quen thuộc dễ gây quá tải natri – kali – phốt pho? -->
+  <section class="section card">
+    <h2>Vì sao mâm cơm Việt truyền thống dễ làm tăng natri, kali và phốt pho ở người CKD?</h2>
+    <p>Khi độ lọc cầu thận (eGFR) suy giảm, thận kém dần khả năng thải natri (gây giữ nước, tăng huyết áp và protein niệu), thải kali (có thể gây rối loạn nhịp tim nguy hiểm) và thải phốt pho (gây ngứa da, vôi hóa mạch máu và giòn xương). Trong khi đó, ẩm thực Việt Nam có ba đặc trưng rất dễ làm vượt ngưỡng an toàn nếu không điều chỉnh:</p>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Thói quen "nêm trong nồi, chấm ngoài mâm":</strong> Theo dữ liệu bảng thành phần trên <strong>Dinh dưỡng Việt</strong>, 100 ml <a href="/thuc-pham/nuoc-mam">nước mắm</a> chứa khoảng 7.800 mg natri, <a href="/thuc-pham/hat-nem">hạt nêm</a> lên tới 12.000 mg natri/100 g, còn <a href="/thuc-pham/mam-tom">mắm tôm</a> và mắm ruốc cũng rất đậm đặc muối. Chỉ một muỗng canh nước mắm (~15 ml) đã nạp khoảng 1.150 mg natri — hơn một nửa giới hạn 2.000 mg natri/ngày của KDIGO và Viện Dinh dưỡng Quốc gia.</li>
+      <li><strong>Thói quen chan nhiều nước canh và uống nước luộc rau:</strong> Kali tan rất mạnh vào nước khi nấu. Một đĩa <a href="/thuc-pham/rau-muong">rau muống</a> (khoảng 331 mg kali/100 g) hay <a href="/thuc-pham/rau-ngot">rau ngót</a> (khoảng 457 mg kali/100 g) khi luộc hoặc nấu canh sẽ giải phóng lượng lớn kali ra nước. Húp hết bát nước rau muống dầm sấu hoặc chan ngập nước <a href="/mon-an/canh-chua-ca">canh chua cá</a> vừa nạp thêm kali hòa tan, vừa nạp thêm muối nêm và dịch.</li>
+      <li><strong>Quan niệm sai về nước hầm xương:</strong> Nhiều gia đình tin nước hầm xương ống bổ canxi, nhưng thực tế lượng canxi tan vào nước hầm rất ít, trong khi phốt pho, kali, purin và mỡ bão hòa lại tăng lên. Tương tự, các món chế biến sẵn như <a href="/thuc-pham/xuc-xich">xúc xích</a>, giò chả công nghiệp hay gói gia vị lẩu chứa phụ gia phốt pho vô cơ được ruột hấp thu tới 90–100%.</li>
+    </ul>
+    <p>Bạn có thể xem bức tranh tổng thể về nhu cầu dinh dưỡng từng giai đoạn tại bài <a href="/kien-thuc-dinh-duong/dinh-duong-benh-than-man-5-giai-doan">dinh dưỡng bệnh thận mạn theo đủ 5 giai đoạn</a> và <a href="/kien-thuc-dinh-duong/ckd-kali-phot-pho-muoi-thuc-hanh">thực hành kiểm soát kali, phốt pho và muối</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên & Cần hạn chế -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Cách nấu và nguyên liệu nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Rau củ ít kali (khi GĐ 3–5 có kali cao):</strong> <a href="/thuc-pham/bap-cai">Bắp cải</a>, <a href="/thuc-pham/bi-xanh">bí xanh</a>, <a href="/thuc-pham/su-su">su su</a>, dưa leo — thái nhỏ, chần hoặc luộc nhiều nước rồi gạn bỏ nước luộc đầu.</li>
+        <li><strong>Gia vị tạo hương không chứa muối:</strong> Gừng, sả, nghệ, tỏi phi ít dầu, hành tím, tiêu, chanh tươi, thì là, lá chanh giúp món hấp/kho nhạt vẫn thơm ngon.</li>
+        <li><strong>Đạm tươi đúng lượng:</strong> <a href="/thuc-pham/ca-loc">Cá lóc</a>, lòng trắng <a href="/thuc-pham/trung-ga">trứng gà</a>, ức gà nạc, thịt heo nạc — tươi tự nấu tại nhà để kiểm soát hoàn toàn gia vị.</li>
+        <li><strong>Tinh bột ít phốt pho và ít kali:</strong> <a href="/thuc-pham/com-trang">Cơm trắng</a>, miến dong, bún tươi giúp đủ năng lượng mà không làm sụt cân.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Món Việt và gia vị cần hạn chế mạnh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Gia vị mặn truyền thống:</strong> Nước mắm nguyên chất, mắm tôm, mắm ruốc, tương bần, bột canh, hạt nêm, chao, dưa cải muối, cà pháo muối.</li>
+        <li><strong>Món nước ninh lâu ở hàng quán:</strong> Phở, bún bò, hủ tiếu, lẩu xương — chỉ 1 tô nước dùng thường chứa 1.000–1.500 mg natri kèm nhiều kali và phốt pho.</li>
+        <li><strong>Muối thay thế chứa kali (KCl):</strong> Một số loại "muối ăn kiêng ít natri" trên thị trường thay natri bằng kali clorua — có thể gây tăng kali máu nguy hiểm ở người CKD giai đoạn 3–5.</li>
+        <li><strong>Khế chua (đặc biệt lưu ý):</strong> Người bệnh thận mạn không nên ăn khế vì khế chứa độc tố thần kinh caramboxin và nhiều oxalat, có thể gây nấc cụt, lú lẫn hoặc ngộ độc nặng khi thận suy giảm thải trừ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng xử lý 6 món Việt theo giai đoạn CKD -->
+  <section class="section card">
+    <h2>Bảng xử lý 6 món và gia vị Việt quen thuộc theo từng giai đoạn CKD</h2>
+    <p>Không phải người bệnh thận nào cũng kiêng giống nhau. Việc tiết chế kali hay phốt pho cần căn cứ vào giai đoạn CKD và kết quả xét nghiệm máu thực tế của bạn:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Món / Gia vị Việt</th>
+          <th>CKD GĐ 1–2 (kali, phốt pho bình thường)</th>
+          <th>CKD GĐ 3–5 chưa lọc máu</th>
+          <th>CKD GĐ 5 đang lọc máu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nước mắm, mắm tôm, hạt nêm</strong></td>
+          <td>Giảm một nửa lượng quen nêm; bỏ chén chấm mặc định; giữ muối &lt; 5 g/ngày.</td>
+          <td>Tránh mắm tôm, dưa muối; nếu chấm chỉ pha loãng 1 thìa cà phê nước mắm + 4 thìa nước lọc + chanh tỏi.</td>
+          <td>Kiểm soát chặt natri để giảm khát nước và tránh tăng cân quá mức giữa 2 buổi chạy thận.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/mon-an/canh-chua-ca">Canh chua cá</a></strong></td>
+          <td>Nấu bằng me/chanh tươi, nêm nhạt, không dùng gói gia vị lẩu bán sẵn.</td>
+          <td>Bớt cà chua và rau thơm nhiều kali; chỉ ăn cá và ít rau, hạn chế chan ngập nước canh.</td>
+          <td>Tính lượng nước canh vào tổng hạn mức dịch uống hằng ngày bác sĩ giao.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="/mon-an/rau-muong-luoc">Rau muống</a>, <a href="/mon-an/canh-rau-ngot-thit-bam">rau ngót</a></strong></td>
+          <td>Ăn bình thường, đa dạng rau xanh để hỗ trợ kiểm soát huyết áp.</td>
+          <td>Nếu kali máu cao: chuyển sang bắp cải, bí xanh, su su; nếu ăn rau muống cần luộc nhiều nước, bỏ nước luộc, không uống nước rau.</td>
+          <td>Áp dụng luộc 2 nước hoặc ngâm thái nhỏ trước khi nấu; kiểm tra kali máu định kỳ.</td>
+        </tr>
+        <tr>
+          <td><strong>Nước hầm xương, nước lẩu</strong></td>
+          <td>Hạn chế, vớt sạch váng mỡ, không ninh quá lâu cùng nhiều muối.</td>
+          <td>Tránh húp nước hầm xương; đổi sang canh bí xanh, canh bầu nấu nhanh với ít thịt nạc.</td>
+          <td>Tránh vì dễ đẩy đồng thời phốt pho, kali và lượng dịch vượt ngưỡng.</td>
+        </tr>
+        <tr>
+          <td><strong>Cơm trắng, bún, miến</strong></td>
+          <td>Ăn cân đối; nếu kèm đái tháo đường thì ưu tiên lượng tinh bột kiểm soát.</td>
+          <td>Cơm trắng và miến dong là nguồn năng lượng ít phốt pho/kali giúp không bị suy dinh dưỡng khi giảm đạm.</td>
+          <td>Đủ tinh bột kèm tăng đạm nạc (1,0–1,2 g/kg/ngày) để bù lượng đạm mất qua dịch lọc.</td>
+        </tr>
+        <tr>
+          <td><strong>Đồ chế biến (chả lụa, xúc xích, mì gói)</strong></td>
+          <td>Hạn chế tối đa để bảo vệ mạch máu và huyết áp.</td>
+          <td>Tránh để không nạp phụ gia phốt pho vô cơ và muối ẩn.</td>
+          <td>Tránh; ưu tiên cá tươi, trứng, ức gà tự chế biến nhạt.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Bạn có thể ước lượng lượng muối ẩn bằng <a href="/cong-cu/nuoc-muoi-mon-an">công cụ đo muối trong món ăn</a>, tính đạm tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ nhu cầu đạm</a> hoặc chọn thực phẩm phù hợp ở <a href="/cong-cu/loc-thuc-pham">công cụ lọc thực phẩm</a>.</p>
+  </section>
+
+  <!-- 7. Gợi ý thực đơn 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn cơm Việt 1 ngày (tham khảo cho CKD giai đoạn 3–4 ổn định)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú chế biến</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Miến dong xào thịt nạc băm (30 g thịt) + bắp cải thái sợi + hành tiêu</td>
+          <td>Nêm rất nhạt, không dùng gói gia vị ăn liền</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>1 bát cơm trắng + cá lóc hấp gừng sả (50 g) + bí xanh luộc bỏ nước</td>
+          <td>Thêm 1 thìa cà phê dầu thực vật; vắt chút chanh thay nước mắm</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 quả táo nhỏ gọt vỏ (hoặc nửa quả lê nhỏ)</td>
+          <td>Tránh khế chua, nước dừa và trái cây sấy khô</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>1 bát cơm trắng + 2 lòng trắng trứng chiên hành ít dầu + canh su su nấu nhạt (20 g thịt băm)</td>
+          <td>Chỉ chan lượng nước canh ít nếu đang có hạn chế dịch</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo nhà bếp & Dấu hiệu cấp cứu -->
+  <section class="section card">
+    <h2>Mẹo đi chợ, nấu ăn cho gia đình có người bệnh thận và khi nào cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Nấu nhạt chung cho cả nhà, ai ăn mặn tự thêm sau:</strong> Cách đơn giản là nấu canh và món mặn rất nhạt, múc riêng phần của người bệnh thận ra trước rồi mới nêm thêm cho các thành viên khác (thực tế cả nhà ăn nhạt hơn cũng rất có lợi cho tim mạch).</li>
+      <li><strong>Đọc nhãn phụ gia phốt pho:</strong> Tránh sản phẩm đóng gói có thành phần ghi chữ "phos-" (như sodium phosphate, phosphoric acid, polyphosphate E450–E452).</li>
+      <li><strong>Kỹ thuật giảm kali trong rau củ:</strong> Rửa sạch, gọt vỏ, thái miếng mỏng, ngâm nước sạch 1–2 giờ hoặc chần/luộc trong lượng nước gấp 5 lần rau rồi đổ bỏ nước luộc đầu trước khi xào hoặc nấu canh.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Khi nào cần đi khám ngay hoặc gọi cấp cứu 115?</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li><strong>Khó thở, thở gấp, không nằm phẳng được</strong> hoặc phù mặt, phù chân tăng nhanh trong vài ngày.</li>
+        <li><strong>Yếu cơ đột ngột, tê quanh miệng hoặc tay chân, đánh trống ngực, mạch rất chậm hoặc loạn nhịp</strong> (nghi tăng kali máu nặng — cần gọi cấp cứu 115 ngay).</li>
+        <li>Tiểu ít hẳn hoặc không có nước tiểu, buồn nôn nôn ói kéo dài, lơ mơ hoặc co giật.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Bài viết trên <strong>Dinh dưỡng Việt</strong> tham khảo hướng dẫn KDIGO 2024, NKF/KDOQI, Bộ Y tế Việt Nam và Viện Dinh dưỡng Quốc gia, nhằm hỗ trợ kiến thức dinh dưỡng cộng đồng và không thay thế khám chuyên khoa Thận học. Định lượng đạm, kali, phốt pho và lượng dịch uống phải được bác sĩ cá nhân hóa dựa trên eGFR, xét nghiệm máu và tình trạng lọc máu thực tế; không tự ý ngưng thuốc huyết áp, thuốc bảo vệ thận hoặc uống thảo dược không rõ nguồn gốc.
+    </div>
+  </section>
+</div>
+</ArticleLayout>

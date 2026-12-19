@@ -1,0 +1,216 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["dinh-duong-cho-tre-mac-tay-chan-mieng"] ?? {
+  slug: "dinh-duong-cho-tre-mac-tay-chan-mieng",
+  title: "Dinh dưỡng cho trẻ mắc Tay Chân Miệng: Chọn món nguội – mềm – mịn, bù nước và dấu hiệu cấp cứu 115",
+  description: "Hướng dẫn chăm sóc dinh dưỡng cho trẻ mắc Tay Chân Miệng bị loét miệng đau họng: nguyên tắc món nguội–mềm–mịn, bù nước điện giải, tránh đồ chua cay nóng và dấu hiệu thần kinh, hô hấp cần cấp cứu 115.",
+  emoji: "🧒",
+  category: "disease",
+  categoryName: "Nhi khoa",
+  displayCategory: "bai-viet",
+  specialty: "nhi-khoa",
+  audience: ["children", "caregiver"],
+  tags: ["caregiver", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 6,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán, điều trị bệnh Tay – Chân – Miệng", url: "https://moh.gov.vn/" },
+    { name: "World Health Organization (WHO)", title: "A Guide to Clinical Management and Public Health Response for Hand, Foot and Mouth Disease (HFMD)", url: "https://www.who.int/" },
+    { name: "CDC", title: "Hand, Foot, and Mouth Disease (HFMD) — Care & Prevention", url: "https://www.cdc.gov/hand-foot-mouth/" },
+    { name: "AAP / HealthyChildren.org", title: "Hand, Foot & Mouth Disease: Parent FAQs", url: "https://www.healthychildren.org/" }
+  ],
+  keywords: ["tay chân miệng", "trẻ loét miệng", "món nguội mềm mịn", "bù nước điện giải", "giật mình chới với", "cấp cứu 115"],
+  tldr: [
+    "Khi trẻ mắc Tay Chân Miệng bị loét miệng đau họng, ưu tiên số một là bù đủ nước và điện giải từng ngụm nhỏ để phòng mất nước và hạ đường huyết, không ép trẻ ăn bát lớn.",
+    "Chọn thức ăn theo nguyên tắc nguội – mềm – mịn – ít vị kích ứng (sữa mát, sữa chua mịn, cháo xay nhuyễn để nguội, đậu phụ non, bí đỏ, chuối nghiền) và chia thành 6–8 cữ nhỏ trong ngày.",
+    "Tránh đồ nóng, chua (cam, chanh, cà chua), cay, mặn, giòn cứng; theo dõi sát các dấu hiệu nặng như giật mình chới với, sốt trên 39°C khó hạ, thở mệt, run chi để đưa trẻ đi cấp cứu 115 ngay."
+  ],
+  eat: [
+    { item: "Sữa mẹ, sữa công thức hoặc sữa tươi để mát nhẹ và sữa chua mịn", why: "Vừa bù dịch và năng lượng, vừa làm dịu cảm giác rát loét trong khoang miệng", link: "/thuc-pham/sua-chua" },
+    { item: "Cháo xay mịn để nguội nấu với thịt nạc, cá lọc xương, trứng hoặc bí đỏ", why: "Đủ đạm và năng lượng dễ nuốt, không cọ xát làm vỡ thêm vết loét", link: "/thuc-pham/bi-do" },
+    { item: "Đậu phụ non dầm mịn, chuối chín nghiền, đu đủ chín mềm và nước oresol/nước lọc nguội", why: "Kết cấu trơn mềm, ít acid, hỗ trợ hồi phục niêm mạc và bù dịch hiệu quả", link: "/thuc-pham/dau-phu" }
+  ],
+  limit: [
+    { item: "Nước cam, chanh, bưởi, dứa, cà chua và đồ uống có gas", why: "Tính acid và bọt gas chạm vào vết loét gây xót rát dữ dội, làm trẻ sợ uống nước", swap: "Nước lọc nguội, oresol pha đúng chuẩn, sữa mát hoặc chuối/đu đủ nghiền" },
+    { item: "Cháo súp còn nóng bỏng, món mặn hoặc cay tiêu ớt", why: "Nhiệt độ cao và gia vị kích ứng mạnh niêm mạc đang viêm loét", swap: "Đợi món nguội về nhiệt độ phòng hoặc mát nhẹ, nêm rất nhạt" },
+    { item: "Bánh quy cứng, đồ chiên giòn, cơm khô hoặc nguyên hạt cứng", why: "Mảnh sắc dễ cào rách ổ loét và tăng nguy cơ hóc sặc ở trẻ nhỏ", swap: "Thức ăn xay mịn, hấp mềm nhuyễn dễ nuốt" }
+  ],
+  portion: [
+    { item: "Số bữa ăn trong giai đoạn đau miệng", amount: "Chia 6–8 cữ nhỏ/ngày (mỗi cữ 50–100 ml cháo/sữa tùy tuổi)", visual: "Mỗi lần chỉ vài muỗng nhựa mềm, không ép trẻ ăn cố một lúc" },
+    { item: "Bù dịch hằng ngày", amount: "Uống rải rác 5–10 phút một ngụm nhỏ; theo dõi bỉm ướt đều", visual: "Trẻ tiểu được ít nhất mỗi 4–6 giờ, nước tiểu vàng nhạt" },
+    { item: "Dụng cụ cho ăn", amount: "Dùng muỗng silicon/nhựa mềm hoặc cốc nhỏ", visual: "Tránh núm ti cứng cọ vào vết loét đầu lưỡi; rửa sạch dụng cụ riêng biệt" }
+  ],
+  menu: [
+    { meal: "Sáng (7h)", dishes: "Cháo thịt heo nạc bí đỏ xay mịn để nguội (1/2–2/3 bát con)", note: "Nấu nhạt, thêm 1 thìa cà phê dầu ăn trẻ em tăng năng lượng" },
+    { meal: "Phụ sáng (9h30)", dishes: "120–150 ml sữa tươi/sữa công thức để mát nhẹ (hoặc bú mẹ theo nhu cầu)", note: "Uống từng ngụm nhỏ nếu bé đau họng" },
+    { meal: "Trưa (11h30)", dishes: "Cháo cá lóc gỡ sạch xương nấu rau mồng tơi xay mịn để nguội + đậu phụ non dầm mềm", note: "Kiểm tra thật kỹ không còn xương nhỏ" },
+    { meal: "Phụ chiều (14h30)", dishes: "1/2–1 hũ sữa chua mịn ít đường (hoặc 1/2 quả chuối chín nghiền nhuyễn)", note: "Mát dịu, không có vị chua gắt" },
+    { meal: "Tối (17h30)", dishes: "Súp trứng gà cà rốt nghiền mịn để nguội (hoặc cháo gà xay mịn)", note: "Bù thêm từng ngụm nước lọc nguội hoặc oresol nếu trẻ còn sốt" },
+    { meal: "Cữ đêm (20h)", dishes: "120–150 ml sữa mát hoặc bú mẹ", note: "Súc miệng/lau sạch khoang miệng nhẹ bằng nước muối sinh lý theo hướng dẫn bác sĩ" }
+  ],
+  redFlags: [
+    "Sốt cao từ 39°C trở lên khó hạ bằng thuốc hạ sốt đúng liều hoặc sốt kéo dài trên 2 ngày.",
+    "Giật mình chới với (cần theo dõi lúc trẻ bắt đầu thiu thiu ngủ), rung giật tay chân, đi đứng loạng choạng, mắt nhìn ngược/lác, quấy khóc vô cớ kéo dài hoặc li bì khó đánh thức — gọi cấp cứu 115 ngay.",
+    "Thở nhanh, thở mệt, rút lõm ngực, thở khò khè, tím tái môi/đầu chi, vã mồ hôi lạnh, da nổi vân tím hoặc mạch nhanh — gọi cấp cứu 115 ngay.",
+    "Nôn ói nhiều lần, từ chối uống mọi chất lỏng, tiểu ít (tã khô trên 6 giờ), môi khô nứt hoặc khóc không có nước mắt."
+  ],
+  relatedFoods: ["sua-chua", "sua-tuoi", "dau-phu", "bi-do", "chuoi", "du-du", "thit-heo-nac", "nuoc-suoi"],
+  relatedRecipes: ["chao-ga", "chao-ca-loc", "canh-bi-do-thit-bam"],
+  relatedTools: ["nhu-cau-dinh-duong-tre-em", "nuoc-uong"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bé Bo (26 tháng tuổi, Bình Dương) bị sốt nhẹ, nổi vài nốt phỏng nước nhỏ ở lòng bàn tay, bàn chân và có nhiều vết loét trắng trên lưỡi, vòm họng. Bác sĩ chẩn đoán bé mắc Tay Chân Miệng độ 1 và hướng dẫn theo dõi chăm sóc tại nhà. Lo con đói và thiếu vitamin C, mẹ nấu cháo thịt nóng hổi và vắt thêm ly nước cam cho bé uống. Vừa chạm muỗng cháo nóng và nước cam vào miệng, bé Bo khóc thét, nhả ra và suốt cả buổi chiều nhất quyết ngậm chặt miệng, không chịu ăn uống gì.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <div class="highlight-box">
+    <p style="margin:0;">
+      <strong>Tóm tắt cốt lõi:</strong> Với trẻ mắc Tay Chân Miệng bị loét miệng đau họng, <strong>bù nước và điện giải từng ngụm nhỏ</strong> quan trọng hơn việc ép trẻ ăn đủ bát cháo. Hãy tuân thủ nguyên tắc <strong>nguội – mềm – mịn – không chua cay mặn</strong> (sữa mát, sữa chua mịn, cháo xay nhuyễn để nguội, đậu phụ non, chuối nghiền) chia 6–8 cữ nhỏ mỗi ngày, đồng thời theo dõi sát các dấu hiệu cảnh báo thần kinh và hô hấp (nhất là <strong>giật mình chới với</strong>) để đưa trẻ đi cấp cứu 115 kịp thời.
+    </p>
+  </div>
+
+  <!-- 3. Vì sao trẻ Tay Chân Miệng bỏ ăn và dễ mất nước? -->
+  <section class="section card">
+    <h2>Vì sao vết loét Tay Chân Miệng khiến trẻ bỏ ăn nhanh và nguy cơ lớn là gì?</h2>
+    <p>Bệnh Tay Chân Miệng (do nhóm virus đường ruột như Coxsackievirus A16 hoặc Enterovirus 71 – EV71 gây ra) tạo nên các bóng nước trong niêm mạc má, lưỡi, nướu và thành sau họng. Các bóng nước này rất nhanh vỡ ra thành những vết loét nông, để lộ đầu tận cùng thần kinh cực kỳ nhạy cảm. Khi thức ăn <strong>nóng, chua (nhiều acid), mặn, cay hoặc thô cứng</strong> tiếp xúc trực tiếp với ổ loét, trẻ sẽ đau rát dữ dội và hình thành phản xạ sợ ăn, sợ nuốt ngay cả nước bọt.</p>
+    <p>Nguy hiểm trực tiếp từ việc bỏ ăn bỏ uống trong 2–3 ngày đầu là <strong>mất nước, rối loạn điện giải và hạ đường huyết</strong> — khiến trẻ lừ đừ, dễ nhầm lẫn hoặc làm nặng thêm diễn tiến bệnh. Theo hướng dẫn chẩn đoán và điều trị bệnh Tay – Chân – Miệng của Bộ Y tế Việt Nam và Tổ chức Y tế Thế giới (WHO), phần lớn ca độ 1 tự hồi phục sau 7–10 ngày nếu chăm sóc dinh dưỡng và bù dịch hợp lý, nhưng một tỷ lệ nhỏ (đặc biệt do EV71) có thể chuyển nặng sang biến chứng thần kinh, tim mạch và hô hấp rất nhanh trong 2–5 ngày đầu.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên & Cần tránh -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nhóm món nguội – mềm – mịn nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Sữa và chế phẩm sữa mát dịu:</strong> Sữa mẹ (cho bú nhiều cữ nhỏ nếu bé còn bú), <a href="/thuc-pham/sua-tuoi">sữa tươi</a>/sữa công thức để mát nhẹ, <a href="/thuc-pham/sua-chua">sữa chua</a> ít đường mịn, bánh flan mềm — cung cấp đồng thời nước, năng lượng và đạm.</li>
+        <li><strong>Cháo, súp xay mịn để nguội:</strong> <a href="/mon-an/chao-ga">Cháo gà</a>, <a href="/mon-an/chao-ca-loc">cháo cá lóc</a> gỡ thật sạch xương hoặc cháo <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a> nấu cùng <a href="/thuc-pham/bi-do">bí đỏ</a>, cà rốt, thêm 1 thìa dầu ăn trẻ em và để nguội về nhiệt độ phòng trước khi đút.</li>
+        <li><strong>Đạm mềm và trái cây ít acid:</strong> <a href="/thuc-pham/dau-phu">Đậu phụ</a> non dầm mịn, <a href="/thuc-pham/trung-ga">trứng gà</a> hấp mềm, <a href="/thuc-pham/chuoi">chuối</a> chín nghiền, <a href="/thuc-pham/du-du">đu đủ</a> chín mềm hoặc bơ xay mịn.</li>
+        <li><strong>Dung dịch bù nước:</strong> <a href="/thuc-pham/nuoc-suoi">Nước lọc</a> nguội, dung dịch oresol pha đúng hướng dẫn trên gói; xem thêm nguyên tắc bù dịch tại <a href="/kien-thuc-dinh-duong/tieu-chay-cap-tre-em-bu-nuoc">cách bù nước an toàn cho trẻ</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thực phẩm và cách chăm sóc cần tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Trái cây và nước uống có vị chua:</strong> <a href="/thuc-pham/cam">Cam</a>, <a href="/thuc-pham/chanh">chanh</a>, bưởi, dứa, dâu tây, cà chua, nước ngọt có gas — làm xót ổ loét ngay lập tức.</li>
+        <li><strong>Đồ ăn còn nóng, cay hoặc nêm mặn:</strong> Cháo nóng bốc khói, canh nêm nhiều nước mắm/hạt nêm, món có tiêu ớt.</li>
+        <li><strong>Đồ cứng, giòn, có góc cạnh:</strong> Bánh quy giòn, snack, khoai chiên, cơm khô, nguyên hạt cứng dễ làm rách vết loét và gây hóc sặc.</li>
+        <li><strong>Mẹo dân gian chưa kiểm chứng:</strong> Không tự ý bôi thuốc nam, phèn chua, nước lá, hay chọc vỡ mụn nước; <strong>không dùng mật ong cho trẻ dưới 12 tháng tuổi</strong> vì nguy cơ ngộ độc <em>Clostridium botulinum</em>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng xử lý dinh dưỡng theo mức độ đau miệng & bù nước -->
+  <section class="section card">
+    <h2>Cách chọn món theo mức độ loét miệng và hướng dẫn bù nước đúng chuẩn</h2>
+    <p>Phụ huynh có thể ước tính nhu cầu dịch và năng lượng nền theo độ tuổi qua <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">công cụ nhu cầu dinh dưỡng trẻ em</a> và <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>, sau đó linh hoạt điều chỉnh kết cấu món theo từng ngày:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Tình trạng miệng của trẻ</th>
+          <th>Món ưu tiên nên chọn</th>
+          <th>Kỹ thuật cho ăn giảm đau rát</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Loét miệng nhiều, chảy dãi, từ chối nhai (ngày 1–3)</td>
+          <td>Sữa mẹ, sữa mát, oresol pha đúng chuẩn, sữa chua mịn, nước cháo xay mịn để nguội, đậu phụ non dầm</td>
+          <td>Đút bằng muỗng nhựa mềm hoặc ly nhỏ; mỗi lần 1–2 muỗng, cách nhau 10–15 phút. Nếu bác sĩ kê thuốc giảm đau/hạ sốt (như paracetamol đúng liều theo cân nặng), cho bé ăn sau khi uống thuốc khoảng 30–45 phút khi đã đỡ đau.</td>
+        </tr>
+        <tr>
+          <td>Bớt đau miệng, bắt đầu chịu ăn trở lại (ngày 4–6)</td>
+          <td>Cháo đặc xay vừa (thịt băm, cá lọc xương, <a href="/mon-an/canh-bi-do-thit-bam">bí đỏ thịt băm</a>), súp trứng, chuối chín, đu đủ chín</td>
+          <td>Giữ thức ăn ấm nhẹ hoặc nguội, chia 5–6 bữa/ngày; tăng dần độ đặc và thêm dầu thực vật để bù cân nặng đã sụt.</td>
+        </tr>
+        <tr>
+          <td>Giai đoạn hồi phục (sau ngày 7)</td>
+          <td>Trở lại cơm nát/bữa ăn đa dạng theo lứa tuổi, bổ sung thêm 1 bữa phụ giàu đạm – kẽm mỗi ngày trong 1–2 tuần</td>
+          <td>Không cần kiêng thịt, cá, trứng hay sữa; duy trì rửa tay bằng xà phòng và vệ sinh đồ chơi phòng lây tái nhiễm.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Thực đơn gợi ý 1 ngày cho trẻ 2–4 tuổi -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày cho trẻ 2–4 tuổi mắc Tay Chân Miệng đang đau miệng</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Cữ ăn</th>
+          <th>Món ăn gợi ý</th>
+          <th>Lưu ý thực hành</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7h)</td>
+          <td>Cháo thịt heo nạc bí đỏ xay mịn để nguội (1/2–2/3 bát con) + 1 thìa cà phê dầu ăn</td>
+          <td>Kiểm tra nhiệt độ trên mu bàn tay trước khi đút</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng (9h30)</td>
+          <td>120–150 ml sữa tươi/sữa công thức để mát nhẹ</td>
+          <td>Không pha thêm đường hoặc nước cam vào sữa</td>
+        </tr>
+        <tr>
+          <td>Trưa (11h30)</td>
+          <td>Cháo cá lóc gỡ thật sạch xương nấu mồng tơi xay mịn để nguội + vài miếng đậu phụ non dầm</td>
+          <td>Nêm rất nhạt, không bỏ tiêu hay hành sống cay</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều (14h30)</td>
+          <td>1/2–1 hũ sữa chua mịn ít đường hoặc nửa quả chuối chín nghiền nhuyễn</td>
+          <td>Món mát dịu giúp làm dịu niêm mạc họng</td>
+        </tr>
+        <tr>
+          <td>Tối (17h30)</td>
+          <td>Súp trứng gà cà rốt nghiền mịn để nguội (hoặc cháo gà xay mịn)</td>
+          <td>Nếu trẻ sốt, uống rải rác thêm oresol pha đúng tỷ lệ</td>
+        </tr>
+        <tr>
+          <td>Cữ tối (20h)</td>
+          <td>120–150 ml sữa mát (hoặc bú mẹ theo nhu cầu)</td>
+          <td>Cho trẻ uống vài ngụm nước lọc sạch sau ăn để tráng nhẹ khoang miệng</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Tham khảo thêm kinh nghiệm chăm sóc trẻ khi sốt tại bài <a href="/kien-thuc-dinh-duong/om-sot-cam-cum">ăn uống khi bị ốm sốt</a>.</p>
+  </section>
+
+  <!-- 8. Vệ sinh phòng lây & Dấu hiệu cấp cứu 115 -->
+  <section class="section card">
+    <h2>Chăm sóc an toàn tại nhà và dấu hiệu chuyển nặng cần cấp cứu 115 ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Cách ly và vệ sinh chén muỗng riêng:</strong> Virus Tay Chân Miệng lây mạnh qua dịch tiết mũi họng, dịch bóng nước và phân. Rửa tay bằng xà phòng trước khi nấu ăn, sau khi thay tã; rửa riêng và tráng nước sôi muỗng bát, bình sữa của trẻ.</li>
+      <li><strong>Pha oresol đúng hướng dẫn trên bao bì:</strong> Không chia nửa gói ước chừng và không pha đặc hơn quy định vì có thể gây rối loạn điện giải nguy hiểm.</li>
+      <li><strong>Tái khám đúng hẹn của bác sĩ nhi khoa:</strong> Trong 5 ngày đầu kể từ khi khởi phát, trẻ chăm sóc tại nhà cần được bác sĩ đánh giá lại mỗi 1–2 ngày hoặc sớm hơn ngay khi có bất kỳ dấu hiệu bất thường nào.</li>
+    </ul>
+
+    <div class="warn-box">
+      <strong>Cảnh báo đỏ Tay Chân Miệng (theo Bộ Y tế) — Đưa trẻ đi cấp cứu ngay hoặc gọi 115 nếu có BẤT KỲ dấu hiệu nào sau đây:</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+        <li><strong>Dấu hiệu thần kinh:</strong> <strong>Giật mình chới với</strong> (đặc biệt khi trẻ bắt đầu thiu thiu ngủ — đếm thấy từ 2 lần/30 phút hoặc xuất hiện bất thường), quấy khóc vô cớ kéo dài, ngủ gà li bì khó đánh thức, run tay chân, đi loạng choạng, yếu chi, mắt nhìn ngược hoặc co giật.</li>
+        <li><strong>Dấu hiệu sốt và toàn trạng:</strong> Sốt cao từ <strong>39°C trở lên</strong> khó hạ dù đã dùng thuốc hạ sốt đúng liều, hoặc sốt kéo dài trên 48 giờ; nôn ói liên tục.</li>
+        <li><strong>Dấu hiệu hô hấp và tuần hoàn:</strong> Thở nhanh, thở mệt, rút lõm lồng ngực, thở rít, tím tái môi/đầu ngón tay, vã mồ hôi lạnh, tay chân lạnh, da nổi vân tím, mạch đập rất nhanh.</li>
+        <li><strong>Dấu hiệu mất nước nặng:</strong> Trẻ từ chối uống hoàn toàn, tã khô trên 6 giờ (tiểu rất ít), môi lưỡi khô, mắt trũng, khóc không ra nước mắt.</li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Lưu ý cá nhân hóa y khoa:</strong> Nội dung trên <strong>Dinh dưỡng Việt</strong> tham khảo hướng dẫn Bộ Y tế Việt Nam, WHO, CDC và AAP, mang tính hỗ trợ chăm sóc dinh dưỡng cộng đồng và không thay thế khám, phân độ lâm sàng và chỉ định điều trị của bác sĩ nhi khoa. Không tự ý dùng thuốc kháng sinh, thuốc bôi miệng chứa corticoid hay thuốc giảm đau aspirin cho trẻ em khi chưa có chỉ định bác sĩ.
+    </div>
+  </section>
+</div>
+</ArticleLayout>
