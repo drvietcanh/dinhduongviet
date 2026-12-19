@@ -2,11 +2,37 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { articles, SPECIALTIES, type ArticleMeta } from "../../data/articles";
 import ArticleCard from "../../components/ArticleCard.astro";
+import Icon from "../../components/ui/Icon.astro";
+import type { IconName } from "../../components/ui/icon-names";
 
 const title = "Kiến thức dinh dưỡng | Dinh dưỡng Việt";
 const desc = "Bài viết dinh dưỡng cho người Việt — tra cứu theo chuyên khoa như tim mạch, chuyển hóa, tiêu hóa, thận, hô hấp và nhiều nhóm khác.";
 
-// Group articles by specialty
+const specialtyIcons: Record<string, IconName> = {
+  "dinh-duong-tong-quat": "leaf",
+  "noi-tiet": "droplet",
+  "tieu-hoa": "stomach",
+  "tim-mach": "heart",
+  "than-tiet-nieu": "kidney",
+  "co-xuong-khop": "bone",
+  "huyet-hoc": "activity",
+  "than-kinh": "activity",
+  "ho-hap": "lungs",
+  "da-lieu": "shield",
+  "phu-nu-nhi": "user",
+  "nhi-khoa": "baby",
+  "lao-khoa": "elderly",
+  "san-khoa": "pregnant",
+  "di-ung": "alert-triangle",
+  "tai-mui-hong": "stethoscope",
+  "ngoai-khoa": "stethoscope",
+  "truyen-nhiem": "shield",
+  "dinh-duong-the-thao": "flame",
+  "ung-thu": "ribbon",
+};
+
+const specialtyIcon = (key: string): IconName => specialtyIcons[key] ?? "book";
+
 const specOrder = [
   "dinh-duong-tong-quat",
   "noi-tiet",
@@ -27,51 +53,56 @@ const specOrder = [
   "ngoai-khoa",
   "truyen-nhiem",
   "dinh-duong-the-thao",
-  "ung-thu"
+  "ung-thu",
 ];
 const MAX_PER_SPECIALTY = 2;
 const knownOrder = [...new Set([...specOrder, ...Object.keys(SPECIALTIES)])];
-const grouped = knownOrder.map(key => {
-  const allItems = articles.filter(a => a.specialty === key);
-  const repItems = [...allItems]
-    .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
-    .slice(0, MAX_PER_SPECIALTY);
-  return {
-    key,
-    meta: SPECIALTIES[key],
-    totalCount: allItems.length,
-    items: repItems,
-  };
-}).filter(g => g.meta && g.totalCount > 0);
+const grouped = knownOrder
+  .map((key) => {
+    const allItems = articles.filter((a) => a.specialty === key);
+    const repItems = [...allItems]
+      .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+      .slice(0, MAX_PER_SPECIALTY);
+    return {
+      key,
+      meta: SPECIALTIES[key],
+      icon: specialtyIcon(key),
+      totalCount: allItems.length,
+      items: repItems,
+    };
+  })
+  .filter((g) => g.meta && g.totalCount > 0);
 
-const unknownItems = articles.filter(a => !a.specialty || a.specialty === "unknown").slice(0, MAX_PER_SPECIALTY);
+const unknownItems = articles.filter((a) => !a.specialty || a.specialty === "unknown").slice(0, MAX_PER_SPECIALTY);
 
-// Featured (from any specialty, non-specialty specific, capped at 6 for lean SSR)
-const featured = articles.filter(a => a.featured && a.series !== "dung-tin-ngay").slice(0, 6);
-const articleSearchText = (article: ArticleMeta) => [
-  article.title,
-  article.description,
-  article.specialty,
-  article.series,
-  ...(article.tags ?? []),
-  ...(article.audience ?? []),
-].filter(Boolean).join(" ");
+const featured = articles.filter((a) => a.featured && a.series !== "dung-tin-ngay").slice(0, 6);
+const articleSearchText = (article: ArticleMeta) =>
+  [
+    article.title,
+    article.description,
+    article.specialty,
+    article.series,
+    ...(article.tags ?? []),
+    ...(article.audience ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-// Audiences
-const audiences = [
-  { id: "diabetes", label: "🩸 Người đái tháo đường" },
-  { id: "hypertension", label: "🫗 Người tăng huyết áp" },
-  { id: "gout", label: "🦶 Người gout" },
-  { id: "kidney", label: "🫘 Người bệnh thận" },
-  { id: "fatty-liver", label: "🫁 Người gan nhiễm mỡ" },
-  { id: "stomach", label: "😣 Người bệnh dạ dày, tá tràng" },
-  { id: "elderly", label: "👴 Người cao tuổi" },
-  { id: "pregnancy", label: "🤰 Phụ nữ mang thai" },
-  { id: "children", label: "🧒 Trẻ em" },
-  { id: "weight-loss", label: "🏋️ Người cần giảm cân" },
-  { id: "vegan", label: "🥬 Ăn chay" },
-  { id: "caregiver", label: "👨👩👧👦 Người chăm sóc" },
+const audiences: Array<{ id: string; icon: IconName; label: string }> = [
+  { id: "diabetes", icon: "droplet", label: "Người đái tháo đường" },
+  { id: "hypertension", icon: "heart", label: "Người tăng huyết áp" },
+  { id: "gout", icon: "activity", label: "Người gout" },
+  { id: "kidney", icon: "kidney", label: "Người bệnh thận" },
+  { id: "fatty-liver", icon: "liver", label: "Người gan nhiễm mỡ" },
+  { id: "stomach", icon: "stomach", label: "Người bệnh dạ dày, tá tràng" },
+  { id: "elderly", icon: "elderly", label: "Người cao tuổi" },
+  { id: "pregnancy", icon: "pregnant", label: "Phụ nữ mang thai" },
+  { id: "children", icon: "baby", label: "Trẻ em" },
+  { id: "weight-loss", icon: "scale", label: "Người cần giảm cân" },
+  { id: "vegan", icon: "leaf", label: "Ăn chay" },
+  { id: "caregiver", icon: "user", label: "Người chăm sóc" },
 ];
+
 const quickStarts = [
   { href: "/kien-thuc-dinh-duong#sec-noi-tiet", label: "Mới chẩn đoán đái tháo đường", note: "Ưu tiên nhóm chuyển hóa, carb, bữa ăn và hiểu lầm thường gặp." },
   { href: "/kien-thuc-dinh-duong#sec-tim-mach", label: "Muốn ăn nhạt mà vẫn ngon", note: "Đi vào nhóm tim mạch, huyết áp và các bài giảm natri thực tế." },
@@ -82,18 +113,25 @@ const quickStarts = [
 
 <BaseLayout title={title} description={desc} canonical="/kien-thuc-dinh-duong">
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">🏠 Trang chủ</a> <span class="breadcrumb-sep">/</span>
-    <span class="breadcrumb-current">📚 Kiến thức dinh dưỡng</span>
+    <a class="breadcrumb-link" href="/"><Icon name="home" size={15} /><span>Trang chủ</span></a>
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <span class="breadcrumb-current">Kiến thức dinh dưỡng</span>
   </nav>
   <div class="ki-page">
-
-    <!-- Hero -->
     <div class="ki-hero">
-      <h1>📚 Kiến thức dinh dưỡng</h1>
+      <p class="ki-eyebrow">THƯ VIỆN CHUYÊN KHOA</p>
+      <h1>Kiến thức dinh dưỡng</h1>
       <p class="ki-desc">Tra cứu bài viết theo chuyên khoa. Từ bệnh lý đến thực đơn mẫu — tất cả bằng ngôn ngữ đời thường cho người Việt.</p>
       <div class="ki-actions">
-        <a href="/tim-kiem" class="cta-btn">🔍 Tìm bài viết →</a>
-        <a href="/hoi-dap" class="cta-alt-btn">❓ Hỏi nhanh – đáp gọn</a>
+        <a href="/tim-kiem" class="cta-btn">
+          <Icon name="search" size={16} />
+          <span>Tìm bài viết</span>
+          <Icon name="arrow-right" size={15} />
+        </a>
+        <a href="/hoi-dap" class="cta-alt-btn">
+          <Icon name="info" size={16} />
+          <span>Hỏi nhanh – đáp gọn</span>
+        </a>
       </div>
     </div>
 
@@ -102,7 +140,7 @@ const quickStarts = [
         <a class="ki-start-card" href={item.href}>
           <strong>{item.label}</strong>
           <p>{item.note}</p>
-          <span>Đọc theo lối này →</span>
+          <span class="ki-start-cta"><span>Đọc theo lối này</span><Icon name="arrow-right" size={14} /></span>
         </a>
       ))}
     </section>
@@ -110,124 +148,177 @@ const quickStarts = [
     <div class="ki-search-panel" role="search" aria-label="Tìm bài viết dinh dưỡng">
       <label class="ki-search-label" for="ki-article-search">Tìm nhanh trong {articles.length.toLocaleString("vi-VN")} bài viết</label>
       <div class="ki-search-row">
-        <input id="ki-article-search" type="search" placeholder="Ví dụ: tiểu đường, gout, bữa sáng, thuốc…" autocomplete="off" aria-describedby="ki-search-summary" />
+        <div class="ki-search-input-wrap">
+          <span class="ki-search-icon" aria-hidden="true"><Icon name="search" size={18} /></span>
+          <input id="ki-article-search" type="search" placeholder="Ví dụ: tiểu đường, gout, bữa sáng, thuốc…" autocomplete="off" aria-describedby="ki-search-summary" />
+        </div>
         <button id="ki-search-clear" class="ki-search-clear" type="button" hidden>Xóa tìm kiếm</button>
       </div>
-      <p id="ki-search-summary" class="ki-search-summary" role="status" aria-live="polite">Đang hiển thị bài viết theo chuyên khoa.</p>
+      <p id="ki-search-summary" class="ki-search-summary tabular-nums" role="status" aria-live="polite">Đang hiển thị bài viết theo chuyên khoa.</p>
     </div>
 
-    <!-- Specialty Tabs (quick filters) -->
-    <div class="ki-tabs">
-      <button type="button" class="sp-tab sp-active" data-sp="all" aria-pressed="true">📋 Tất cả</button>
-      {grouped.map(g => (
+    <div class="ki-tabs" role="group" aria-label="Lọc theo chuyên khoa">
+      <button type="button" class="sp-tab sp-active" data-sp="all" aria-pressed="true">
+        <Icon name="layers" size={15} />
+        <span>Tất cả</span>
+      </button>
+      {grouped.map((g) => (
         <button type="button" class="sp-tab" data-sp={g.key} aria-pressed="false">
-          {g.meta.emoji} {g.meta.name} <span class="sp-count">{g.totalCount}</span>
+          <Icon name={g.icon} size={15} />
+          <span>{g.meta.name}</span>
+          <span class="sp-count tabular-nums">{g.totalCount}</span>
         </button>
       ))}
     </div>
 
-    <!-- Audience filter (secondary) -->
     <details class="ki-aud-filter">
-      <summary>🎯 Lọc theo đối tượng</summary>
+      <summary>
+        <span class="aud-summary-label">
+          <Icon name="filter" size={16} />
+          <span>Lọc theo đối tượng</span>
+        </span>
+        <span class="ki-toggle-arrow" aria-hidden="true"><Icon name="chevron-down" size={16} /></span>
+      </summary>
       <div class="aud-btns">
-        <button type="button" class="aud-btn aud-active" data-filter="all" aria-pressed="true">📋 Tất cả</button>
-        {audiences.map(a => (
-          <button type="button" class="aud-btn" data-filter={a.id} aria-pressed="false">{a.label}</button>
+        <button type="button" class="aud-btn aud-active" data-filter="all" aria-pressed="true">
+          <Icon name="layers" size={15} />
+          <span>Tất cả</span>
+        </button>
+        {audiences.map((a) => (
+          <button type="button" class="aud-btn" data-filter={a.id} aria-pressed="false">
+            <Icon name={a.icon} size={15} />
+            <span>{a.label}</span>
+          </button>
         ))}
       </div>
     </details>
     <p id="ki-search-empty" class="ki-search-empty" hidden role="status">Chưa tìm thấy bài viết phù hợp. Thử từ khóa khác hoặc mở lại bộ lọc đối tượng.</p>
 
     <section id="ki-live-search-section" class="ki-section" hidden>
-      <h2 class="ki-section-title">🔎 Kết quả tìm kiếm trong toàn bộ thư viện</h2>
+      <h2 class="ki-section-title">
+        <span class="spec-header">
+          <span class="spec-icon" aria-hidden="true"><Icon name="search" size={18} /></span>
+          <span class="spec-name">Kết quả tìm kiếm trong toàn bộ thư viện</span>
+        </span>
+      </h2>
       <div id="ki-live-search-results" class="ki-article-grid"></div>
     </section>
 
     <div id="ki-sections-wrap">
-    <!-- Featured (only in "All" mode) -->
-    <section id="sec-featured" class="ki-section" data-sp-section="featured">
-      <h2 class="ki-section-title">🌟 Bài viết nổi bật</h2>
-      <div class="ki-article-grid">
-        {featured.map(a => (
-          <div data-article-card data-audience={(a.audience||[]).join(',')} data-article-search={articleSearchText(a)}>
-            <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Specialty Sections (SSR at most 2 representative articles per specialty) -->
-    {grouped.map(g => (
-      <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
-        <div class="ki-spec-head">
-          <div>
-            <h2 class="ki-section-title">
-              <span class="spec-header">
-                <span class="spec-emoji">{g.meta.emoji}</span>
-                <span class="spec-name">{g.meta.name}</span>
-                <span class="spec-count">{g.totalCount} bài</span>
-              </span>
-            </h2>
-            <p class="spec-desc">{g.meta.desc}</p>
-          </div>
-          <a class="ki-view-all" href={`/kien-thuc-dinh-duong/chuyen-khoa/${g.key}`}>
-            Xem tất cả {g.totalCount} bài →
-          </a>
-        </div>
-
+      <section id="sec-featured" class="ki-section" data-sp-section="featured">
+        <h2 class="ki-section-title">
+          <span class="spec-header">
+            <span class="spec-icon" aria-hidden="true"><Icon name="sparkles" size={18} /></span>
+            <span class="spec-name">Bài viết nổi bật</span>
+          </span>
+        </h2>
         <div class="ki-article-grid">
-          {g.items.map((a: ArticleMeta) => (
-            <div data-article-card data-audience={(a.audience||[]).join(',')} data-article-search={articleSearchText(a)}>
+          {featured.map((a) => (
+            <div data-article-card data-audience={(a.audience || []).join(",")} data-article-search={articleSearchText(a)}>
               <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
             </div>
           ))}
         </div>
       </section>
-    ))}
 
-    {unknownItems.length > 0 && (
-      <section id="sec-unknown" class="ki-section" data-sp-section="unknown">
-        <h2 class="ki-section-title">📋 Bài viết khác</h2>
-        <div class="ki-article-grid">
-          {unknownItems.map(a => (
-            <div data-article-card data-audience={(a.audience||[]).join(',')} data-article-search={articleSearchText(a)}>
-              <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
+      {grouped.map((g) => (
+        <section id={`sec-${g.key}`} class="ki-section" data-sp-section={g.key}>
+          <div class="ki-spec-head">
+            <div class="ki-spec-copy">
+              <h2 class="ki-section-title">
+                <span class="spec-header">
+                  <span class="spec-icon" aria-hidden="true"><Icon name={g.icon} size={18} /></span>
+                  <span class="spec-name">{g.meta.name}</span>
+                  <span class="spec-count tabular-nums">{g.totalCount} bài</span>
+                </span>
+              </h2>
+              <p class="spec-desc">{g.meta.desc}</p>
             </div>
-          ))}
-        </div>
-      </section>
-    )}
+            <a class="ki-view-all" href={`/kien-thuc-dinh-duong/chuyen-khoa/${g.key}`}>
+              <span>Xem tất cả {g.totalCount} bài</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </div>
+
+          <div class="ki-article-grid">
+            {g.items.map((a: ArticleMeta) => (
+              <div data-article-card data-audience={(a.audience || []).join(",")} data-article-search={articleSearchText(a)}>
+                <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {unknownItems.length > 0 && (
+        <section id="sec-unknown" class="ki-section" data-sp-section="unknown">
+          <h2 class="ki-section-title">
+            <span class="spec-header">
+              <span class="spec-icon" aria-hidden="true"><Icon name="book" size={18} /></span>
+              <span class="spec-name">Bài viết khác</span>
+            </span>
+          </h2>
+          <div class="ki-article-grid">
+            {unknownItems.map((a) => (
+              <div data-article-card data-audience={(a.audience || []).join(",")} data-article-search={articleSearchText(a)}>
+                <ArticleCard title={a.title} slug={a.slug} emoji={a.emoji} description={a.description} readTime={a.readTime} date={a.date} audience={a.audience} tags={a.tags} series={a.series} specialty={a.specialty} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
 
     <div class="ki-footer-links">
       <p class="muted">Chưa tìm thấy bài viết phù hợp?</p>
       <div class="ki-actions">
-        <a href="/theo-benh" class="cta-alt-btn">🗂️ Theo bệnh</a>
-        <a href="/ban-do-benh" class="cta-alt-btn">🗺️ Bản đồ bệnh lý</a>
-        <a href="/tim-kiem" class="cta-alt-btn">🔍 Tìm kiếm toàn bộ</a>
+        <a href="/theo-benh" class="cta-alt-btn"><Icon name="stethoscope" size={16} /><span>Theo bệnh</span></a>
+        <a href="/ban-do-benh" class="cta-alt-btn"><Icon name="layers" size={16} /><span>Bản đồ bệnh lý</span></a>
+        <a href="/tim-kiem" class="cta-alt-btn"><Icon name="search" size={16} /><span>Tìm kiếm toàn bộ</span></a>
       </div>
     </div>
   </div>
 
   <style>
+    .breadcrumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
     .ki-page {
       max-width: 960px;
       margin: 0 auto;
-      padding: 2rem 1.5rem;
+      padding: 1.5rem 0 2rem;
+      box-sizing: border-box;
     }
+    .ki-eyebrow {
+      margin: 0 0 6px;
+      color: var(--brand-dark);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    :global([data-theme="dark"]) .ki-eyebrow { color: var(--brand); }
     .ki-hero {
       margin-bottom: 1.5rem;
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
     }
     .ki-hero h1 {
-      font-size: 1.8rem;
-      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      color: var(--ink);
     }
     .ki-desc {
       color: var(--ink-secondary);
-      max-width: 620px;
-      font-size: 0.95rem;
+      max-width: 640px;
+      font-size: calc(1rem * var(--font-scale, 1));
       line-height: 1.6;
-      margin: 0 0 14px;
+      margin: 0 0 16px;
     }
     .ki-actions {
       display: flex;
@@ -246,352 +337,427 @@ const quickStarts = [
       gap: 8px;
       padding: 16px;
       border: 1px solid var(--card-border);
-      border-radius: 14px;
-      background: var(--bg-soft);
-      color: inherit;
+      border-radius: var(--radius-md);
+      background: var(--card);
+      color: var(--ink);
       text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
     .ki-start-card:hover {
       transform: translateY(-2px);
       border-color: var(--brand-light2);
-      box-shadow: var(--shadow-sm);
+      background: var(--card-hover);
+      box-shadow: var(--shadow);
       text-decoration: none;
     }
-    .ki-start-card strong { font-size: 0.95rem; }
+    .ki-start-card strong {
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
     .ki-start-card p {
       margin: 0;
       color: var(--ink-secondary);
-      font-size: 0.86rem;
+      font-size: 0.9375rem;
       line-height: 1.55;
     }
-    .ki-start-card span {
+    .ki-start-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
       color: var(--brand-dark);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 700;
     }
+    :global([data-theme="dark"]) .ki-start-cta { color: var(--brand); }
+
     .ki-search-panel {
       margin: 0 0 18px;
-      padding: 14px;
+      padding: 16px;
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
     }
     .ki-search-label {
       display: block;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       color: var(--ink);
-      font-size: .82rem;
-      font-weight: 800;
+      font-size: 0.9375rem;
+      font-weight: 700;
     }
     .ki-search-row {
       display: flex;
       align-items: center;
       gap: 8px;
     }
+    .ki-search-input-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      background: var(--card);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .ki-search-input-wrap:focus-within {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .ki-search-icon {
+      display: inline-flex;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
     .ki-search-row input {
       flex: 1 1 auto;
       min-width: 0;
       min-height: 44px;
-      padding: 9px 12px;
-      border: 1px solid var(--card-border);
-      border-radius: 11px;
-      background: var(--card);
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
       color: var(--ink);
       font: inherit;
-    }
-    .ki-search-row input:focus {
-      border-color: var(--brand);
+      font-size: 1rem;
       outline: 0;
-      box-shadow: 0 0 0 3px rgba(5,150,105,.12);
     }
+    .ki-search-row input::placeholder { color: var(--ink-tertiary); }
     .ki-search-clear {
-      min-height: 36px;
-      padding: 5px 10px;
+      min-height: 44px;
+      padding: 8px 14px;
       border: 1px solid var(--card-border);
-      border-radius: 999px;
-      background: var(--card);
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
       color: var(--ink-secondary);
       cursor: pointer;
       font: inherit;
-      font-size: .76rem;
-      font-weight: 750;
+      font-size: 0.875rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
-    .ki-search-clear:hover { border-color: var(--brand-light2); color: var(--brand-dark); }
-    .ki-search-summary { margin: 7px 0 0; color: var(--ink-tertiary); font-size: .76rem; }
-    .ki-search-empty { margin: 0 0 16px; padding: 14px; border: 1px dashed var(--brand-light2); border-radius: 12px; background: var(--brand-subtle); color: var(--ink-secondary); font-size: .84rem; }
+    .ki-search-clear[hidden] { display: none; }
+    .ki-search-clear:hover { border-color: var(--brand); color: var(--brand-dark); }
+    :global([data-theme="dark"]) .ki-search-clear:hover { color: var(--brand); }
+    .ki-search-summary {
+      margin: 8px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+    }
+    .ki-search-empty {
+      margin: 0 0 16px;
+      padding: 16px;
+      border: 1px dashed var(--brand-light2);
+      border-radius: var(--radius);
+      background: var(--brand-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+    }
+
     .cta-btn {
-      display: inline-block;
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.9375rem;
       background: var(--brand);
-      color: white;
+      color: var(--on-brand);
       text-decoration: none;
-      transition: all 0.2s;
+      transition: background var(--transition), transform var(--transition);
     }
-    .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+    .cta-btn:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
     .cta-alt-btn {
-      display: inline-block;
-      padding: 8px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
       border: 1px solid var(--card-border);
-      border-radius: 999px;
-      font-size: 0.88rem;
+      border-radius: var(--radius-pill);
+      background: var(--card);
+      font-size: 0.9375rem;
       color: var(--ink);
       text-decoration: none;
-      transition: all 0.15s;
-      font-weight: 500;
+      transition: border-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+      font-weight: 600;
       box-shadow: var(--shadow-sm);
     }
-    .cta-alt-btn:hover { border-color: var(--brand); color: var(--brand); text-decoration: none; box-shadow: var(--shadow); transform: translateY(-1px); }
+    .cta-alt-btn :global(.ui-icon) { color: var(--brand); }
+    .cta-alt-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+      background: var(--brand-light);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    :global([data-theme="dark"]) .cta-alt-btn:hover { color: var(--brand); }
 
-    /* Specialty tabs */
     .ki-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 16px;
+      max-width: 100%;
     }
     .sp-tab {
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 14px;
       border: 1px solid var(--card-border);
-      border-radius: 20px;
+      border-radius: var(--radius-pill);
       background: var(--card);
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: border-color var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
       font-family: inherit;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: left;
       box-shadow: var(--shadow-sm);
     }
-    .sp-tab:hover { border-color: var(--brand); transform: translateY(-1px); box-shadow: var(--shadow); color: var(--brand); }
-    .sp-tab.sp-active { background: var(--brand-light); color: var(--brand-dark); border-color: var(--brand-light2); font-weight: 600; box-shadow: none; transform: none; }
-    :global([data-theme="dark"]) .sp-tab.sp-active { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
+    .sp-tab :global(.ui-icon) { color: var(--brand); }
+    .sp-tab:hover {
+      border-color: var(--brand);
+      background: var(--brand-light);
+      color: var(--brand-dark);
+    }
+    :global([data-theme="dark"]) .sp-tab:hover { color: var(--brand); }
+    .sp-tab.sp-active {
+      background: var(--brand);
+      color: var(--on-brand);
+      border-color: var(--brand);
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .sp-tab.sp-active :global(.ui-icon) { color: var(--on-brand); }
     .sp-count {
-      display: inline-block;
-      margin-left: 4px;
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      color: var(--ink-secondary);
       font-size: 0.8125rem;
-      opacity: 0.7;
+      font-weight: 700;
+    }
+    .sp-tab.sp-active .sp-count {
+      background: color-mix(in srgb, var(--on-brand) 20%, transparent);
+      color: var(--on-brand);
     }
 
-    /* Audience filter */
     .ki-aud-filter {
-      margin-bottom: 1.2rem;
-      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+      padding: 8px 14px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      background: var(--card);
     }
     .ki-aud-filter summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
       cursor: pointer;
-      color: var(--ink-secondary);
-      font-weight: 500;
-      padding: 4px 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+    .ki-aud-filter summary::-webkit-details-marker { display: none; }
+    .aud-summary-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .aud-summary-label :global(.ui-icon) { color: var(--brand); }
+    .ki-toggle-arrow {
+      display: inline-flex;
+      color: var(--ink-tertiary);
+      transition: transform var(--transition);
+    }
+    .ki-aud-filter[open] .ki-toggle-arrow {
+      transform: rotate(180deg);
+      color: var(--brand);
     }
     .aud-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
+      gap: 8px;
+      padding: 8px 0 6px;
+      border-top: 1px solid var(--line-light);
+      margin-top: 6px;
     }
     .aud-btn {
-      padding: 4px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 14px;
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      background: var(--card);
-      color: var(--ink-secondary);
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.15s;
-      font-family: inherit;
-      box-shadow: var(--shadow-sm);
-    }
-    .aud-btn:hover { border-color: var(--brand); color: var(--ink); box-shadow: var(--shadow); transform: translateY(-1px); }
-    .aud-btn.aud-active { background: var(--brand-light); color: var(--brand); border-color: var(--brand-light2); font-weight: 600; box-shadow: none; transform: none; }
-    :global([data-theme="dark"]) .aud-btn.aud-active { background: #064e3b; color: #6ee7b7; border-color: #34d399; }
-
-    /* Sections */
-    .ki-section {
-      margin-bottom: 12px;
-    }
-    .ki-section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      padding: 10px 14px;
+      border-radius: var(--radius-pill);
       background: var(--bg-soft);
-      border-radius: 10px;
-      transition: background 0.15s;
-      user-select: none;
-    }
-    .ki-section-title:hover {
-      background: var(--brand-light);
-    }
-    .spec-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .spec-emoji { font-size: 1.2rem; }
-    .spec-name { font-size: 0.95rem; }
-    .spec-count {
-      font-size: 0.8125rem;
-      color: var(--ink-tertiary);
-      font-weight: 400;
-    }
-    .ki-toggle-arrow {
-      font-size: 0.8rem;
-      color: var(--ink-tertiary);
-      transition: transform 0.2s;
-    }
-    details[open] .ki-toggle-arrow {
-      transform: rotate(180deg);
-    }
-    .spec-desc {
-      font-size: 0.85rem;
       color: var(--ink-secondary);
-      margin: -8px 0 14px 14px;
-    }
-
-    /* Sub-group */
-    .ki-subgroup {
-      margin: 0 0 18px 14px;
-    }
-    .ki-sub-title {
-      font-size: 0.92rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      margin: 0 0 10px;
-      color: var(--brand);
-      border-left: 3px solid var(--brand-light2);
-      padding-left: 10px;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
+      font-family: inherit;
+      white-space: normal;
+      text-align: left;
     }
-    .sub-count {
-      font-size: 0.8125rem;
-      color: var(--ink-tertiary);
-      font-weight: 400;
+    .aud-btn :global(.ui-icon) { color: var(--brand); }
+    .aud-btn:hover {
+      border-color: var(--brand);
+      background: var(--brand-light);
+      color: var(--brand-dark);
     }
+    :global([data-theme="dark"]) .aud-btn:hover { color: var(--brand); }
+    .aud-btn.aud-active {
+      background: var(--brand);
+      color: var(--on-brand);
+      border-color: var(--brand);
+      font-weight: 700;
+    }
+    .aud-btn.aud-active :global(.ui-icon) { color: var(--on-brand); }
 
-    /* Article grid */
-    .ki-article-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 10px;
-    }
-
-    /* Footer */
-    .ki-footer-links {
-      text-align: center;
-      margin-top: 36px;
-      padding-top: 24px;
-      border-top: 1px solid var(--card-border);
-    }
-    .ki-footer-links p { margin-bottom: 12px; }
-    .ki-footer-links .ki-actions { justify-content: center; }
-
-    @media (max-width: 768px) {
-      .sp-tab {
-        min-height: 44px;
-        padding: 8px 14px;
-        font-size: 0.8125rem;
-      }
-      .aud-btn {
-        min-height: 44px;
-        font-size: 0.8125rem;
-      }
-    }
-    @media (max-width: 640px) {
-      .ki-page { padding-inline: 1rem; }
-      .ki-hero h1 { font-size: 1.6rem; }
-      .ki-actions {
-        flex-direction: column;
-      }
-      .ki-actions a {
-        width: 100%;
-        text-align: center;
-      }
-      .ki-start-grid,
-      .ki-article-grid { grid-template-columns: 1fr; }
-      .ki-search-row { align-items: stretch; flex-direction: column; }
-      .ki-search-clear { width: 100%; }
-      .ki-start-card {
-        border-radius: 12px;
-      }
-      .ki-article-grid { grid-template-columns: 1fr; }
-      .ki-tabs {
-        gap: 6px;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-        scroll-snap-type: x proximity;
-      }
-      .ki-tabs::-webkit-scrollbar { display: none; }
-      .sp-tab {
-        font-size: 0.8125rem;
-        padding: 8px 12px;
-        min-height: 44px;
-        flex: 0 0 auto;
-        scroll-snap-align: start;
-      }
-      .aud-btn {
-        min-height: 44px;
-        text-align: left;
-      }
-      .ki-section-title {
-        padding: 12px;
-        align-items: flex-start;
-      }
-      .spec-header {
-        align-items: flex-start;
-      }
-      .spec-name {
-        line-height: 1.4;
-      }
-      .ki-subgroup { margin-left: 0; }
-      .spec-desc {
-        margin-left: 0;
-        margin-top: -4px;
-      }
-    }
-    @media (max-width: 600px) {
-      .article-item { padding: 12px; }
-      .article-item h3 { font-size: 0.9rem; }
-      .article-item p { font-size: 0.82rem; }
-      .ki-spec-head { flex-direction: column; align-items: flex-start; }
-    }
+    .ki-section { margin-bottom: 24px; }
     .ki-spec-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .ki-spec-copy { min-width: 0; flex: 1; }
+    .ki-section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      color: var(--ink);
+    }
+    .spec-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spec-icon {
+      display: inline-flex;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .spec-name {
+      font-size: 1.0625rem;
+      line-height: 1.35;
+    }
+    .spec-count {
+      font-size: 0.875rem;
+      color: var(--ink-tertiary);
+      font-weight: 600;
+    }
+    .spec-desc {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+      margin: 0 0 6px 4px;
     }
     .ki-view-all {
       display: inline-flex;
       align-items: center;
-      min-height: 36px;
-      padding: 5px 14px;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
       border: 1px solid var(--brand-light2);
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: var(--brand-subtle);
       color: var(--brand-dark);
-      font-size: 0.82rem;
+      font-size: 0.875rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
     }
+    :global([data-theme="dark"]) .ki-view-all { color: var(--brand); }
     .ki-view-all:hover {
       background: var(--brand);
-      color: #fff;
+      color: var(--on-brand);
       border-color: var(--brand);
       text-decoration: none;
     }
-</style>
+
+    .ki-article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .ki-footer-links {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--card-border);
+    }
+    .ki-footer-links p {
+      margin: 0 0 12px;
+      font-size: 0.9375rem;
+    }
+    .ki-footer-links .ki-actions { justify-content: center; }
+
+    .cta-btn:focus-visible,
+    .cta-alt-btn:focus-visible,
+    .sp-tab:focus-visible,
+    .aud-btn:focus-visible,
+    .ki-aud-filter summary:focus-visible,
+    .ki-view-all:focus-visible,
+    .ki-start-card:focus-visible,
+    .ki-search-clear:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .ki-page { padding: 1rem 0 1.5rem; }
+      .ki-hero { padding: 18px 14px; }
+      .ki-hero h1 { font-size: 1.65rem; }
+      .ki-actions { flex-direction: column; }
+      .ki-actions a { width: 100%; box-sizing: border-box; }
+      .ki-start-grid,
+      .ki-article-grid { grid-template-columns: 1fr; }
+      .ki-search-row { align-items: stretch; flex-direction: column; }
+      .ki-search-clear { width: 100%; }
+      .ki-spec-head { flex-direction: column; align-items: stretch; }
+      .ki-view-all { justify-content: center; white-space: normal; }
+      .spec-desc { margin-left: 0; }
+    }
+  </style>
 
   <script is:inline>
     var activeSpecialty = 'all';
@@ -643,15 +809,13 @@ const quickStarts = [
 
     function renderLiveArticleCard(item) {
       var href = item.url || ('/kien-thuc-dinh-duong/' + item.slug);
-      var badge = item.series === 'dung-tin-ngay' ? '🔍 Đừng Tin Ngay' : '📚 Kiến thức';
+      var badge = item.series === 'dung-tin-ngay' ? 'Đừng Tin Ngay' : 'Kiến thức';
       return '<a href="' + escapeHtml(href) + '" class="ac-card">'
-        + '<span class="ac-specialty">' + badge + '</span>'
-        + '<div class="ac-top">'
-        + '<span class="ac-emoji" aria-hidden="true">📄</span>'
-        + '<div class="ac-info">'
+        + '<div class="ac-head"><span class="ac-specialty">' + badge + '</span></div>'
+        + '<div class="ac-body">'
         + '<h3 class="ac-title">' + escapeHtml(item.name) + '</h3>'
         + '<p class="ac-desc">' + escapeHtml(item.description || '') + '</p>'
-        + '</div></div></a>';
+        + '</div></a>';
     }
 
     function articleMatchesLocal(card) {
