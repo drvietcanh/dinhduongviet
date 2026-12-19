@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/ui/PageHeader.astro";
+import Callout from "../../components/ui/Callout.astro";
 import Icon, { type IconName } from "../../components/ui/Icon.astro";
 import Badge from "../../components/ui/Badge.astro";
 import { getToolMethodology } from "../../data/tool-methodology";
@@ -23,8 +24,10 @@ type ToolItem = {
 };
 
 type ToolGroup = {
+  id: string;
   title: string;
   summary: string;
+  accent?: "warm";
   items: ToolItem[];
 };
 
@@ -36,6 +39,7 @@ function displayToolStatus(tool: ToolItem) {
 
 const toolGroups: ToolGroup[] = [
   {
+    id: "ho-so",
     title: "Hồ sơ & mục tiêu",
     summary: "Đặt mục tiêu năng lượng, BMR/TDEE, macro, BMI/vòng eo và tra cứu nhu cầu dinh dưỡng chuẩn.",
     items: [
@@ -46,6 +50,7 @@ const toolGroups: ToolGroup[] = [
     ],
   },
   {
+    id: "tra-cuu",
     title: "Tra cứu & so sánh",
     summary: "Tra thành phần dinh dưỡng 100g, lọc xếp hạng, so sánh thực phẩm hoặc món ăn cạnh nhau.",
     items: [
@@ -57,6 +62,7 @@ const toolGroups: ToolGroup[] = [
     ],
   },
   {
+    id: "bua-an",
     title: "Đánh giá bữa ăn",
     summary: "Ước tính năng lượng, tải đường huyết GL, carb, đường tự do, muối và chất xơ của bữa ăn.",
     items: [
@@ -69,6 +75,7 @@ const toolGroups: ToolGroup[] = [
     ],
   },
   {
+    id: "thuc-don",
     title: "Thực đơn & đi chợ",
     summary: "Sắp xếp khung thực đơn tuần hoặc 1 ngày, lên danh sách mua sắm và gợi ý món từ nguyên liệu sẵn có.",
     items: [
@@ -78,6 +85,7 @@ const toolGroups: ToolGroup[] = [
     ],
   },
   {
+    id: "theo-doi",
     title: "Theo dõi cá nhân",
     summary: "Ghi nhật ký ăn uống, xem biểu đồ thống kê 7 ngày, theo dõi chỉ số sức khỏe và lưu thực phẩm đóng gói.",
     items: [
@@ -88,8 +96,10 @@ const toolGroups: ToolGroup[] = [
     ],
   },
   {
+    id: "an-toan",
     title: "An toàn & sàng lọc",
     summary: "Sàng lọc nguy cơ, tra cứu theo giai đoạn sống và kiểm tra tương tác thuốc – thực phẩm.",
+    accent: "warm",
     items: [
       { icon: "droplet", name: "Nhu cầu nước mỗi ngày", href: "/cong-cu/nuoc-uong", desc: "Ước tính lượng nước tham khảo cho người khỏe, có cổng an toàn suy tim/bệnh thận.", status: "An toàn" },
       { icon: "stethoscope", name: "Sàng lọc nguy cơ suy dinh dưỡng", href: "/cong-cu/sang-loc-suy-dinh-duong", desc: "Sàng lọc giáo dục theo BMI, sụt cân, giảm ăn và tình trạng viêm.", status: "Sàng lọc" },
@@ -134,124 +144,205 @@ const quickStarts = [
 ---
 
 <BaseLayout title={siteTitle} description={siteDesc} canonical="/cong-cu" suppressBreadcrumbSchema={true}>
-  <PageHeader
-    variant="landing"
-    eyebrow={`${totalTools} công cụ chuẩn hóa`}
-    title="Công cụ dinh dưỡng"
-    description="Bộ công cụ tính toán, tra cứu và theo dõi dinh dưỡng dành cho người Việt — lưu cục bộ trên trình duyệt, không thu thập dữ liệu cá nhân."
-    breadcrumbs={breadcrumbs}
-    emitBreadcrumbSchema={true}
-  >
-    <a slot="actions" href="/du-lieu-cua-toi" class="cc-data-link">
-      <Icon name="shield" size={16} />
-      <span>Dữ liệu của tôi</span>
-    </a>
-  </PageHeader>
+  <div class="tools-index-page">
+    <PageHeader
+      variant="landing"
+      eyebrow={`${totalTools} công cụ chuẩn hóa`}
+      title="Công cụ dinh dưỡng"
+      description="Bộ công cụ tính toán, tra cứu và theo dõi dinh dưỡng dành cho người Việt — lưu cục bộ trên trình duyệt, không thu thập dữ liệu cá nhân."
+      breadcrumbs={breadcrumbs}
+      emitBreadcrumbSchema={true}
+    >
+      <a slot="actions" href="/du-lieu-cua-toi" class="cc-data-link">
+        <Icon name="shield" size={18} />
+        <span>Dữ liệu của tôi</span>
+      </a>
+    </PageHeader>
 
-  <div class="cctools">
-    <div class="cc-search-panel">
-      <label class="cc-search-label" for="cc-tool-search">Tìm nhanh trong {totalTools} công cụ</label>
-      <div class="cc-search-row">
-        <input id="cc-tool-search" type="search" placeholder="Ví dụ: BMI, GL, carb, đạm, thực đơn, tương tác thuốc..." autocomplete="off" />
-        <button id="cc-tool-clear" class="cc-search-clear" type="button" hidden>Xóa</button>
-      </div>
-      <p id="cc-search-summary" class="cc-search-summary" aria-live="polite">
-        Đang hiển thị toàn bộ {totalTools} công cụ trong {toolGroups.length} nhóm.
-      </p>
-    </div>
-
-    <div class="cc-quick-grid">
-      {quickStarts.map((qs) => (
-        <article class="cc-quick-card">
-          <h2>{qs.title}</h2>
-          <p>{qs.desc}</p>
-          <div class="cc-quick-links">
-            {qs.links.map((l) => (
-              <a href={l.href}>{l.label}</a>
-            ))}
+    <div class="cctools">
+      <div class="cc-search-panel">
+        <label class="cc-search-label" for="cc-tool-search">Tìm nhanh trong {totalTools} công cụ</label>
+        <div class="cc-search-row">
+          <div class="cc-search-wrap">
+            <Icon name="search" size={18} class="cc-search-icon" />
+            <input
+              id="cc-tool-search"
+              type="search"
+              placeholder="Ví dụ: BMI, GL, carb, đạm, thực đơn, tương tác thuốc..."
+              autocomplete="off"
+            />
           </div>
-        </article>
-      ))}
-    </div>
-
-    {toolGroups.map((group) => (
-      <section class="cc-group" data-tool-group>
-        <div class="cc-group-head">
-          <h2>{group.title}</h2>
-          <span class="cc-count">{group.items.length} công cụ</span>
+          <button id="cc-tool-clear" class="cc-search-clear" type="button" hidden>Xóa</button>
         </div>
-        <p class="cc-group-summary">{group.summary}</p>
-        <div class="cc-grid">
-          {group.items.map((tool) => (
-            <a
-              class="cc-card"
-              href={tool.href}
-              data-tool-search={`${tool.name} ${tool.desc} ${group.title} ${tool.status}`.toLowerCase()}
-            >
-              <div class="cc-top">
-                <span class="cc-icon-wrap" aria-hidden="true">
-                  <Icon name={tool.icon} size={20} />
-                </span>
-                <h3>{tool.name}</h3>
-                <Badge variant="brand" shape="pill">{displayToolStatus(tool)}</Badge>
-              </div>
-              <p>{tool.desc}</p>
-              <div class="cc-card-cta">
-                <span>Mở công cụ</span>
-                <Icon name="arrow-right" size={16} />
-              </div>
-            </a>
+
+        <div class="cc-group-tabs" role="group" aria-label="Lọc theo nhóm công cụ">
+          <button type="button" class="cc-group-pill is-active tabular-nums" data-tool-tab="all" aria-pressed="true">
+            Tất cả ({totalTools})
+          </button>
+          {toolGroups.map((group) => (
+            <button type="button" class="cc-group-pill tabular-nums" data-tool-tab={group.id} aria-pressed="false">
+              {group.title} ({group.items.length})
+            </button>
           ))}
         </div>
-      </section>
-    ))}
 
-    <section class="cc-note" aria-label="Quyền riêng tư và phạm vi">
-      <strong>Lưu ý dữ liệu &amp; phạm vi:</strong>
-      <p>
-        Toàn bộ hồ sơ, mục tiêu, nhật ký và thực đơn chỉ lưu cục bộ trên trình duyệt của bạn.
-        Bạn có thể xem, sao lưu JSON hoặc xóa bất cứ lúc nào tại <a href="/du-lieu-cua-toi">Dữ liệu của tôi</a>.
-        Các công cụ chỉ mang tính tham khảo giáo dục, không thay thế chẩn đoán hay chỉ định điều trị của bác sĩ.
-      </p>
-    </section>
+        <p id="cc-search-summary" class="cc-search-summary tabular-nums" aria-live="polite">
+          Đang hiển thị toàn bộ {totalTools} công cụ trong {toolGroups.length} nhóm.
+        </p>
+      </div>
+
+      <div class="cc-quick-grid">
+        {quickStarts.map((qs) => (
+          <article class="cc-quick-card">
+            <h2>{qs.title}</h2>
+            <p>{qs.desc}</p>
+            <div class="cc-quick-links">
+              {qs.links.map((l) => (
+                <a href={l.href}>{l.label}</a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {toolGroups.map((group) => (
+        <section
+          class:list={["cc-group", { "cc-group--warm": group.accent === "warm" }]}
+          data-tool-group={group.id}
+        >
+          <div class="cc-group-head">
+            <h2>{group.title}</h2>
+            <span class="cc-count tabular-nums">{group.items.length} công cụ</span>
+          </div>
+          <p class="cc-group-summary">{group.summary}</p>
+          <div class="cc-grid">
+            {group.items.map((tool) => (
+              <a
+                class="cc-card"
+                href={tool.href}
+                data-tool-search={`${tool.name} ${tool.desc} ${group.title} ${tool.status}`.toLowerCase()}
+              >
+                <div class="cc-top">
+                  <span
+                    class:list={["cc-icon-wrap", { "cc-icon-wrap--warm": group.accent === "warm" }]}
+                    aria-hidden="true"
+                  >
+                    <Icon name={tool.icon} size={20} />
+                  </span>
+                  <div class="cc-title-wrap">
+                    <h3>{tool.name}</h3>
+                    <Badge variant={group.accent === "warm" ? "warning" : "brand"} shape="pill">
+                      {displayToolStatus(tool)}
+                    </Badge>
+                  </div>
+                </div>
+                <p>{tool.desc}</p>
+                <div class="cc-card-cta">
+                  <span>Mở công cụ</span>
+                  <Icon name="arrow-right" size={16} />
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <div id="cc-empty-state" class="cc-empty-state" hidden>
+        <p>Không tìm thấy công cụ nào khớp với bộ lọc hiện tại.</p>
+        <button id="cc-empty-reset" type="button" class="cc-empty-reset">Hiển thị tất cả công cụ</button>
+      </div>
+
+      <div class="cc-note-wrap">
+        <Callout variant="info" title="Lưu ý dữ liệu & phạm vi" icon="shield">
+          <p>
+            Toàn bộ hồ sơ, mục tiêu, nhật ký và thực đơn chỉ lưu cục bộ trên trình duyệt của bạn.
+            Bạn có thể xem, sao lưu JSON hoặc xóa bất cứ lúc nào tại <a href="/du-lieu-cua-toi">Dữ liệu của tôi</a>.
+            Các công cụ chỉ mang tính tham khảo giáo dục, không thay thế chẩn đoán hay chỉ định điều trị của bác sĩ.
+          </p>
+        </Callout>
+      </div>
+    </div>
   </div>
 
   <script>
     const searchEl = document.getElementById("cc-tool-search") as HTMLInputElement | null;
     const clearEl = document.getElementById("cc-tool-clear") as HTMLButtonElement | null;
     const summaryEl = document.getElementById("cc-search-summary");
+    const emptyEl = document.getElementById("cc-empty-state");
+    const emptyResetEl = document.getElementById("cc-empty-reset") as HTMLButtonElement | null;
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tool-tab]"));
     const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-tool-group]"));
+
+    let activeGroup = "all";
 
     function normalize(v: string) {
       return v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
     }
 
     function filterTools() {
-      const q = normalize(searchEl?.value || "");
+      const rawQuery = searchEl?.value.trim() || "";
+      const q = normalize(rawQuery);
       if (clearEl) clearEl.hidden = !q;
       let visibleCount = 0;
+      let visibleGroups = 0;
 
       groups.forEach((group) => {
+        const groupId = group.dataset.toolGroup || "";
+        const matchGroup = activeGroup === "all" || groupId === activeGroup;
         const cards = Array.from(group.querySelectorAll<HTMLElement>(".cc-card"));
         let groupVisible = 0;
+
         cards.forEach((card) => {
           const hay = normalize(card.dataset.toolSearch || card.textContent || "");
-          const match = !q || hay.includes(q);
+          const match = matchGroup && (!q || hay.includes(q));
           card.hidden = !match;
           if (match) {
             groupVisible += 1;
             visibleCount += 1;
           }
         });
+
         group.hidden = groupVisible === 0;
+        if (groupVisible > 0) visibleGroups += 1;
       });
 
+      if (emptyEl) {
+        emptyEl.hidden = visibleCount > 0;
+      }
+
       if (summaryEl) {
-        summaryEl.textContent = q
-          ? `Tìm thấy ${visibleCount} công cụ phù hợp với "${searchEl?.value.trim()}".`
-          : `Đang hiển thị toàn bộ ${visibleCount} công cụ trong ${groups.length} nhóm.`;
+        if (q) {
+          summaryEl.textContent = `Tìm thấy ${visibleCount} công cụ phù hợp với "${rawQuery}".`;
+        } else if (activeGroup !== "all") {
+          summaryEl.textContent = `Đang hiển thị ${visibleCount} công cụ trong nhóm đã chọn.`;
+        } else {
+          summaryEl.textContent = `Đang hiển thị toàn bộ ${visibleCount} công cụ trong ${visibleGroups} nhóm.`;
+        }
       }
     }
+
+    function resetAll() {
+      if (searchEl) searchEl.value = "";
+      activeGroup = "all";
+      tabs.forEach((tab) => {
+        const isAll = tab.dataset.toolTab === "all";
+        tab.classList.toggle("is-active", isAll);
+        tab.setAttribute("aria-pressed", isAll ? "true" : "false");
+      });
+      filterTools();
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeGroup = tab.dataset.toolTab || "all";
+        tabs.forEach((t) => {
+          const isCurrent = t === tab;
+          t.classList.toggle("is-active", isCurrent);
+          t.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+        });
+        filterTools();
+      });
+    });
 
     searchEl?.addEventListener("input", filterTools);
     clearEl?.addEventListener("click", () => {
@@ -261,130 +352,396 @@ const quickStarts = [
       }
       filterTools();
     });
+    emptyResetEl?.addEventListener("click", resetAll);
   </script>
 </BaseLayout>
 
 <style>
+  .tools-index-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem 3.5rem;
+  }
+
   .cc-data-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
     background: var(--card);
     color: var(--ink);
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
   }
+
   .cc-data-link:hover {
     border-color: var(--brand);
+    background: var(--brand-subtle);
     color: var(--brand);
+    text-decoration: none;
   }
-  .cctools { max-width: 1040px; margin: 0 auto; padding: 8px 0 36px; }
+
+  .cc-data-link:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cctools {
+    padding: 4px 0 0;
+  }
+
   .cc-search-panel {
-    margin: 0 0 22px;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--bg-soft);
-  }
-  .cc-search-label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 0.9rem; font-weight: 700; }
-  .cc-search-row { display: flex; align-items: center; gap: 8px; }
-  .cc-search-row input {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 44px;
-    padding: 8px 14px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
     background: var(--card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cc-search-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--ink);
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    font-weight: 700;
+  }
+
+  .cc-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cc-search-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .cc-search-wrap :global(.cc-search-icon) {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-tertiary);
+    pointer-events: none;
+  }
+
+  .cc-search-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
     color: var(--ink);
     font: inherit;
-    font-size: 1rem;
+    font-size: calc(0.95rem * var(--font-scale, 1));
+    transition: border-color var(--transition), background-color var(--transition);
   }
-  .cc-search-row input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
-  .cc-search-clear {
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+
+  .cc-search-row input::placeholder {
+    color: var(--ink-tertiary);
+  }
+
+  .cc-search-row input:focus-visible {
     background: var(--card);
+    border-color: var(--brand);
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .cc-search-clear {
+    min-height: 48px;
+    padding: 8px 18px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
     color: var(--ink);
     cursor: pointer;
     font: inherit;
+    font-size: var(--text-sm);
     font-weight: 700;
+    transition: border-color var(--transition), background-color var(--transition);
   }
-  .cc-search-summary { margin: 8px 0 0; color: var(--ink-secondary); font-size: 0.84rem; }
+
+  .cc-search-clear:hover {
+    border-color: var(--brand);
+    background: var(--brand-subtle);
+  }
+
+  .cc-search-clear:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cc-group-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .cc-group-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+  }
+
+  .cc-group-pill:hover {
+    border-color: var(--brand);
+    background: var(--brand-subtle);
+    color: var(--ink);
+  }
+
+  .cc-group-pill:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cc-group-pill.is-active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--on-brand);
+  }
+
+  .cc-search-summary {
+    margin: 12px 0 0;
+    color: var(--ink-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
 
   .cc-quick-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
   }
+
   .cc-quick-card {
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
     background: var(--card);
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     gap: 8px;
+    overflow-wrap: break-word;
   }
-  .cc-quick-card h2 { margin: 0; font-size: 1.02rem; }
-  .cc-quick-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.5; flex: 1; }
-  .cc-quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+  .cc-quick-card h2 {
+    margin: 0;
+    font-size: calc(1.0625rem * var(--font-scale, 1));
+    color: var(--ink);
+  }
+
+  .cc-quick-card p {
+    margin: 0;
+    font-size: calc(0.9rem * var(--font-scale, 1));
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .cc-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
   .cc-quick-links a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
-    padding: 4px 10px;
-    border-radius: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
     background: var(--bg-soft);
-    border: 1px solid var(--line);
+    border: 1px solid var(--card-border);
     color: var(--brand);
-    font-size: 0.82rem;
+    font-size: var(--text-xs);
     font-weight: 700;
     text-decoration: none;
+    white-space: normal;
+    transition: border-color var(--transition), background-color var(--transition);
   }
-  .cc-quick-links a:hover { border-color: var(--brand); }
 
-  .cc-group { margin-top: 28px; }
-  .cc-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-  .cc-group-head h2 { margin: 0; font-size: 1.18rem; }
-  .cc-count { color: var(--ink-secondary); font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
-  .cc-group-summary { margin: 0 0 14px; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.5; }
+  .cc-quick-links a:hover {
+    border-color: var(--brand);
+    background: var(--brand-subtle);
+    text-decoration: none;
+  }
 
-  .cc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .cc-quick-links a:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cc-group {
+    margin-top: 32px;
+  }
+
+  .cc-group[hidden] {
+    display: none;
+  }
+
+  .cc-group--warm .cc-group-head {
+    border-bottom-color: var(--warm-border);
+  }
+
+  .cc-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cc-group-head h2 {
+    margin: 0;
+    font-size: clamp(1.18rem, 2vw, 1.35rem);
+    color: var(--ink);
+  }
+
+  .cc-count {
+    color: var(--ink-tertiary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .cc-group-summary {
+    margin: 0 0 16px;
+    max-width: 68ch;
+    color: var(--ink-secondary);
+    font-size: calc(0.9375rem * var(--font-scale, 1));
+    line-height: 1.55;
+  }
+
+  .cc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+    gap: 16px;
+  }
+
   .cc-card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    min-height: 44px;
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
     text-decoration: none;
     color: inherit;
+    box-shadow: var(--shadow-sm);
+    overflow-wrap: break-word;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
   }
-  .cc-card:hover { border-color: var(--brand); }
-  .cc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+  .cc-card[hidden] {
+    display: none;
+  }
+
+  .cc-card:hover {
+    border-color: var(--brand);
+    background: var(--card-hover);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+  }
+
+  .cc-card:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cc-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
   .cc-icon-wrap {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--brand-light);
+    border: 1px solid var(--brand-light2);
     color: var(--brand);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .cc-card h3 { margin: 0; font-size: 1rem; font-weight: 700; flex: 1; color: var(--ink); }
-  .cc-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.55; flex: 1; }
+
+  .cc-icon-wrap--warm {
+    background: var(--warm-bg);
+    border-color: var(--warm-border);
+    color: var(--warm-accent);
+  }
+
+  .cc-title-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .cc-title-wrap :global(.ui-badge) {
+    white-space: normal;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .cc-card h3 {
+    margin: 0;
+    font-size: calc(1.02rem * var(--font-scale, 1));
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .cc-card p {
+    margin: 0;
+    font-size: calc(0.9rem * var(--font-scale, 1));
+    color: var(--ink-secondary);
+    line-height: 1.58;
+    flex: 1;
+  }
+
   .cc-card-cta {
     display: flex;
     align-items: center;
@@ -392,23 +749,79 @@ const quickStarts = [
     gap: 6px;
     margin-top: 14px;
     padding-top: 10px;
-    border-top: 1px dashed var(--line);
+    border-top: 1px solid var(--line-light);
     color: var(--brand);
-    font-size: 0.84rem;
+    font-size: var(--text-sm);
     font-weight: 700;
   }
 
-  .cc-note {
-    margin-top: 32px;
-    padding: 18px;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-size: 0.88rem;
+  .cc-empty-state {
+    margin-top: 24px;
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
     color: var(--ink-secondary);
-    line-height: 1.6;
+    font-size: calc(0.95rem * var(--font-scale, 1));
   }
-  .cc-note strong { color: var(--ink); }
-  .cc-note p { margin: 6px 0 0; }
-  .cc-note a { color: var(--brand); font-weight: 700; }
+
+  .cc-empty-state p {
+    margin: 0 0 14px;
+  }
+
+  .cc-empty-reset {
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+  }
+
+  .cc-empty-reset:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+
+  .cc-empty-reset:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .cc-note-wrap {
+    margin-top: 36px;
+  }
+
+  @media (max-width: 640px) {
+    .tools-index-page {
+      padding-inline: 1rem;
+    }
+
+    .cc-search-panel {
+      padding: 14px;
+    }
+
+    .cc-quick-grid,
+    .cc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cc-data-link,
+    .cc-search-row input,
+    .cc-search-clear,
+    .cc-group-pill,
+    .cc-quick-links a,
+    .cc-card,
+    .cc-empty-reset {
+      transition: none;
+    }
+  }
 </style>
