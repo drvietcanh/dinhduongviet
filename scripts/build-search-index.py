@@ -101,6 +101,22 @@ def quoted_constant(source, names):
     return ''
 
 
+def strip_emojis(value):
+    value = re.sub(r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]', '', value)
+    return re.sub(r'\s+', ' ', value).strip()
+
+
+def component_prop(source, tag_name, prop_name):
+    match = re.search(
+        rf'<{tag_name}\b[^>]*?\b{prop_name}=(["\'])(.*?)\1',
+        source,
+        re.DOTALL,
+    )
+    if match:
+        return re.sub(r'\s+', ' ', match.group(2)).strip()
+    return ''
+
+
 tools = []
 for tool_path in sorted((ROOT / 'src/pages/cong-cu').glob('*.astro')):
     if tool_path.stem == 'index':
@@ -110,7 +126,11 @@ for tool_path in sorted((ROOT / 'src/pages/cong-cu').glob('*.astro')):
     name = clean_markup(h1_match.group(1)) if h1_match else ''
     if not name:
         name = quoted_constant(source, ['title', 'siteTitle', 'toolTitle'])
-    name = re.sub(r'\s*[-|]\s*Dinh dưỡng Việt\s*$', '', name).strip()
+    if not name:
+        name = component_prop(source, 'PageHeader', 'title')
+    if not name:
+        name = component_prop(source, 'BaseLayout', 'title')
+    name = strip_emojis(re.sub(r'\s*[-|]\s*Dinh dưỡng Việt\s*$', '', name))
 
     description = quoted_constant(source, ['desc', 'siteDesc', 'description', 'toolDesc'])
     if not description:
