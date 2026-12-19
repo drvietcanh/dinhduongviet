@@ -1,26 +1,85 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["viem-hong-amidan-tai-phat"];
-if (!art) throw new Error("Article not found: viem-hong-amidan-tai-phat");
+
+const article = articleBySlug["viem-hong-amidan-tai-phat"];
+if (!article) throw new Error("Article not found: viem-hong-amidan-tai-phat");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-  <p>Viêm họng, viêm amidan tái phát rất hay gặp ở trẻ đi học và người lớn làm việc phòng lạnh. Ăn uống không “diệt” được virus hay liên cầu khuẩn, nhưng có thể giúp người bệnh nuốt dễ hơn, đủ nước và tránh kích thích họng trong vài ngày cấp tính.</p>
-</section>
+<ArticleLayout article={article} lead="Viêm họng và viêm amidan tái phát thường gặp ở trẻ đi học và người lớn làm việc trong phòng máy lạnh. Chế độ ăn không thay thế điều trị nguyên nhân, nhưng chọn món mềm, ấm vừa, đủ nước và đủ đạm giúp giảm đau rát khi nuốt và rút ngắn thời gian mệt mỏi.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Đa số đợt viêm họng cấp do virus gây ra nên <strong>không tự mua kháng sinh</strong>. Trong những ngày đau họng, ưu tiên cháo, súp, trứng, đậu hũ, cá mềm để ấm vừa; uống đủ nước ấm; tránh đồ cay nóng, chua gắt, chiên giòn và rượu bia. Lưu ý: <strong>mật ong chỉ dùng cho trẻ từ 1 tuổi trở lên</strong>.
+  </div>
 
-<section class="section card">
-  <h2>Ăn uống khi đau họng</h2>
+  <h2>Vai trò thật sự của dinh dưỡng khi viêm họng, amidan</h2>
+  <p>Khi niêm mạc họng và amidan đang sưng viêm, cảm giác đau rát khi nuốt khiến nhiều người bệnh (nhất là trẻ nhỏ) sợ ăn, uống ít nước, dẫn đến khô họng nặng hơn, mất nước nhẹ và thiếu năng lượng phục hồi. Thực phẩm không tiêu diệt được virus hay liên cầu khuẩn nhóm A, nhưng bữa ăn kết cấu mềm mượt, đủ đạm, giàu vitamin và đủ dịch sẽ giữ ẩm niêm mạc họng, hỗ trợ miễn dịch và giúp cơ thể dễ chịu hơn trong 3–5 ngày cấp tính.</p>
+
+  <h2>Thực phẩm nên ưu tiên khi đang đau rát họng</h2>
   <ul>
-    <li>Chọn cháo, súp, mì mềm, trứng, đậu hũ, cá mềm; để ấm vừa, không quá nóng.</li>
-    <li>Uống nước ấm, súc miệng nước muối sinh lý; mật ong chỉ dùng cho trẻ trên 1 tuổi.</li>
-    <li>Tránh rượu bia, thuốc lá, món quá cay, quá chua hoặc chiên giòn làm rát họng hơn.</li>
+    <li><strong>Món nước mềm, trơn dễ nuốt (ấm vừa, không quá nóng):</strong> cháo thịt băm, cháo cá gỡ kỹ xương, súp gà nấm, mì/phở nấu mềm, canh rau củ ninh nhừ.</li>
+    <li><strong>Nguồn đạm mềm giàu dinh dưỡng:</strong> trứng hấp/trứng bác mềm, đậu hũ non hấp, cá hấp bỏ xương, thịt hầm mềm, sữa chua không đường hoặc ít đường để bớt lạnh giúp dễ nuốt và bổ sung năng lượng.</li>
+    <li><strong>Rau củ và trái cây mềm ít chua:</strong> bí đỏ, khoai tây nghiền, chuối chín, đu đủ, bơ, lê hấp.</li>
+    <li><strong>Đồ uống làm dịu họng:</strong> nước lọc ấm, nước canh nhạt, trà thảo mộc ấm không đường; nước ấm pha 1/2–1 muỗng cà phê mật ong có thể giúp dịu ho và rát họng ở người lớn và <strong>trẻ trên 1 tuổi</strong> (tuyệt đối không dùng mật ong cho trẻ dưới 12 tháng tuổi vì nguy cơ ngộ độc botulinum ở trẻ nhũ nhi).</li>
   </ul>
-</section>
 
-<section class="section card">
-  <h2>Đừng tự mua kháng sinh</h2>
-  <p>Nhiều trường hợp viêm họng là do virus. Nếu sốt cao, đau họng khởi phát nhanh, amidan có mủ, nổi hạch cổ, phát ban, khó thở, khó nuốt, chảy nước dãi ở trẻ nhỏ hoặc triệu chứng không cải thiện, nên khám để được test/điều trị phù hợp.</p>
-</section>
+  <h2>Thực phẩm và thói quen cần hạn chế để tránh kích thích họng</h2>
+  <ul>
+    <li><strong>Đồ ăn khô cứng, giòn sắc cạnh:</strong> bánh tráng nướng, snack, đồ chiên giòn, hạt cứng dễ cọ xát làm trầy xước niêm mạc họng đang sưng.</li>
+    <li><strong>Gia vị quá cay, quá chua hoặc đồ ăn quá nóng:</strong> ớt, tiêu nhiều, nước chanh/tắc quá đặc, dưa muối chua và canh sôi bỏng làm tăng cảm giác bỏng rát và có thể kích hoạt trào ngược họng–thanh quản.</li>
+    <li><strong>Rượu bia, thuốc lá và khói thuốc thụ động:</strong> làm khô niêm mạc, tăng viêm và là yếu tố thúc đẩy viêm họng tái phát nhiều lần.</li>
+    <li><strong>Nước ngọt có gas, đồ quá ngọt hoặc uống nước quá lạnh liên tục</strong> nếu bạn thấy lạnh làm tăng đau họng hoặc kích thích ho.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày khi đau họng cấp</h2>
+  <p>Khi nuốt đau, thay vì cố ép 3 bữa lớn, hãy chia thành <strong>5–6 bữa nhỏ mỗi ngày</strong>, duy trì tổng lượng nước khoảng <strong>1,5–2 lít/ngày</strong> ở người lớn (hoặc theo cân nặng ở trẻ nhỏ) và bổ sung ít nhất <strong>60–80 gram đạm/ngày</strong> ở người trưởng thành để tránh suy nhược.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý món kiểu Việt dịu họng, đủ chất</th>
+        <th>Mẹo chế biến</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Cháo gà xé mềm hoặc cháo trứng thịt băm, nêm nhạt</td>
+        <td>Để nguội xuống mức ấm (~40–45°C) mới ăn.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ sáng</td>
+        <td>1 ly nước ấm (có thể thêm chút mật ong nếu trên 1 tuổi) + 1/2 quả chuối chín</td>
+        <td>Uống từng ngụm nhỏ giữ ẩm cổ họng.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>Cơm mềm (hoặc nui mềm) + cá hấp gỡ sạch xương + đậu hũ non hấp + canh bí đỏ hầm mềm</td>
+        <td>Tránh ăn cá còn xương dăm dễ hóc vào amidan sưng.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua ít đường để hết lạnh sâu + đu đủ chín mềm</td>
+        <td>Cung cấp đạm và năng lượng dễ nuốt.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>Súp thịt nạc khoai tây cà rốt nghiền mềm hoặc phở gà nấu mềm không ớt tiêu</td>
+        <td>Súc họng nước muối sinh lý 0,9% trước khi ngủ; ăn trước nằm 2–3 giờ nếu hay trào ngược.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Không tự dùng kháng sinh và phòng tái phát</h2>
+  <p>Kháng sinh không có tác dụng với viêm họng do virus và việc tự mua uống ngắn ngày làm tăng kháng kháng sinh cũng như rối loạn tiêu hóa. Để giảm tái phát, cần vệ sinh răng miệng tốt, súc miệng nước muối sinh lý, giữ ẩm phòng máy lạnh, uống đủ nước, rửa tay thường xuyên và kiểm tra xem có yếu tố nền như viêm mũi dị ứng hoặc trào ngược dạ dày thực quản hay không.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay / cấp cứu?</strong> Đưa người bệnh đi khám sớm nếu sốt cao liên tục trên 38,5°C, đau họng khởi phát đột ngột kèm amidan có chấm mủ trắng, nổi hạch cổ đau, phát ban toàn thân (cần khám và làm test liên cầu khuẩn nếu bác sĩ chỉ định), triệu chứng kéo dài trên 5–7 ngày không giảm, hoặc tái phát nhiều đợt trong năm. <strong>Đi cấp cứu ngay</strong> nếu có khó thở, thở rít, khàn tiếng nặng kèm khó nuốt nước bọt, chảy nước dãi liên tục ở trẻ nhỏ, không mở được miệng hoặc sưng lệch một bên họng (nghi áp xe quanh amidan).
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/viem-hong-amidan-an-gi">Viêm họng, viêm amidan nên ăn gì để nhanh dễ chịu?</a></li>
+    <li><a href="/kien-thuc-dinh-duong/trao-nguoc-thanh-quan-an-uong-giam-kich-ung">Trào ngược thanh quản: ăn uống giảm kích ứng cổ họng</a></li>
+    <li>Ước lượng nhu cầu nước hằng ngày bằng <a href="/cong-cu/nuoc-uong">Tính nhu cầu nước uống</a>.</li>
+  </ul>
 </ArticleLayout>

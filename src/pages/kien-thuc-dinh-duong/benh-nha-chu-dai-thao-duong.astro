@@ -1,27 +1,80 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["benh-nha-chu-dai-thao-duong"];
-if (!art) throw new Error("Article not found: benh-nha-chu-dai-thao-duong");
+
+const article = articleBySlug["benh-nha-chu-dai-thao-duong"];
+if (!article) throw new Error("Article not found: benh-nha-chu-dai-thao-duong");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-  <p>Chảy máu chân răng, hôi miệng, răng lung lay không chỉ là chuyện “nóng trong”. Theo CDC, người đái tháo đường dễ bị bệnh nướu hơn khi đường huyết cao, và viêm nha chu kéo dài cũng làm việc kiểm soát đường huyết khó hơn. Dinh dưỡng chỉ hỗ trợ; vẫn cần phối hợp nha sĩ và bác sĩ điều trị đái tháo đường.</p>
-</section>
+<ArticleLayout article={article} lead="Chảy máu chân răng, tụt lợi, hôi miệng hay răng lung lay ở người đái tháo đường không đơn thuần là 'nóng trong'. Bệnh nha chu và đái tháo đường có mối liên hệ hai chiều chặt chẽ: kiểm soát đường huyết, điều trị nha khoa và điều chỉnh bữa ăn phải đi cùng nhau.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Đường huyết tăng cao làm giảm lưu lượng mạch máu nhỏ ở nướu và tăng đường trong nước bọt, thúc đẩy vi khuẩn gây viêm nha chu; ngược lại, viêm nha chu kéo dài làm tăng phản ứng viêm toàn thân và khiến HbA1c khó hạ. Dinh dưỡng hỗ trợ bảo vệ nướu nhưng <strong>không thay thế lấy cao răng, điều trị nha khoa và thuốc đái tháo đường</strong>.
+  </div>
 
-<section class="section card">
-  <h2>Dinh dưỡng giúp bảo vệ nướu</h2>
+  <h2>Mối liên hệ hai chiều giữa bệnh nha chu và đái tháo đường</h2>
+  <p>Theo Trung tâm Kiểm soát và Phòng ngừa Dịch bệnh Hoa Kỳ (CDC) và Hiệp hội Đái tháo đường Hoa Kỳ (ADA), người đái tháo đường — đặc biệt khi HbA1c chưa đạt mục tiêu — có nguy cơ mắc viêm nướu và viêm nha chu cao gấp nhiều lần người bình thường. Nước bọt nhiều glucose nuôi dưỡng mảng bám vi khuẩn, trong khi miễn dịch tại mô nướu suy giảm làm vết viêm lâu lành.</p>
+  <p>Ngược lại, ổ viêm mạn tính ở mô quanh răng giải phóng các chất trung gian gây viêm làm tăng đề kháng insulin. Ngoài ra, khi răng đau hoặc lung lay, nhiều người bệnh chuyển sang ăn toàn cháo trắng, bún mềm ít rau và ít đạm — làm đường huyết sau ăn tăng vọt và dễ suy dinh dưỡng.</p>
+
+  <h2>Thực phẩm nên ưu tiên để bảo vệ nướu và giữ ổn định đường huyết</h2>
   <ul>
-    <li>Giảm tần suất đồ ngọt dính răng: kẹo, bánh quy, nước ngọt, trà sữa.</li>
-    <li>Ăn đủ đạm, rau quả mềm, vitamin C từ ổi/cam/đu đủ nếu không chống chỉ định.</li>
-    <li>Ưu tiên nước lọc; hạn chế nhâm nhi nước ngọt/cà phê sữa nhiều lần trong ngày.</li>
-    <li>Nếu răng đau, chọn món mềm đủ chất thay vì chỉ húp cháo trắng nhiều ngày.</li>
+    <li><strong>Rau củ giàu chất xơ và vitamin C (chế biến mềm nếu răng yếu):</strong> bông cải hấp mềm, cải bó xôi, rau ngót, cà chua, ổi chín mềm, cam hoặc đu đủ (chọn khẩu phần trái cây phù hợp mục tiêu đường huyết và kali máu). Vitamin C thiết yếu cho tổng hợp collagen ở mô nướu.</li>
+    <li><strong>Đạm nạc kết cấu mềm, giàu kẽm và omega-3:</strong> cá hồi, cá thu, cá basa hấp gỡ xương, trứng hấp, đậu hũ non, ức gà hầm mềm, sữa chua không đường giúp hỗ trợ lành mô và ổn định đường huyết sau ăn.</li>
+    <li><strong>Thực phẩm giàu canxi và vitamin D:</strong> sữa tươi/sữa đậu nành không đường tăng cường canxi, phô mai ít muối, cá nhỏ kho nhừ hỗ trợ xương ổ răng.</li>
+    <li><strong>Nước lọc uống rải rác trong ngày:</strong> giúp chống khô miệng — một triệu chứng rất thường gặp ở người đái tháo đường làm tăng nguy cơ sâu chân răng và viêm lợi.</li>
   </ul>
-</section>
 
-<section class="section card">
-  <h2>Cần phối hợp nha khoa</h2>
-  <p>Đánh răng, dùng chỉ nha khoa/tăm nước đúng cách, kiểm tra nha khoa định kỳ và kiểm soát đường huyết là phần điều trị chính. Đi khám nếu nướu sưng đau, mủ, chảy máu kéo dài, răng lung lay hoặc hơi thở hôi không cải thiện.</p>
-</section>
+  <h2>Thực phẩm và thói quen cần hạn chế</h2>
+  <ul>
+    <li><strong>Đồ ngọt dính răng và đường lỏng:</strong> kẹo, bánh quy, mứt, trái cây sấy dẻo, nước ngọt, trà sữa và cà phê nhiều sữa đặc vừa đẩy đường huyết lên cao vừa tạo acid liên tục quanh cổ răng.</li>
+    <li><strong>Ăn vặt tinh bột nhiều lần trong ngày:</strong> nhâm nhi bánh mì trắng, bánh gạo, cháo loãng rải rác làm mảng bám răng tiếp xúc đường kéo dài.</li>
+    <li><strong>Đồ quá cứng, sắc cạnh hoặc quá nóng cay</strong> (xương sụn cứng, đồ chiên giòn, gia vị cay gắt) khi nướu đang sưng đau hoặc chảy máu.</li>
+    <li><strong>Thuốc lá và rượu bia:</strong> hút thuốc làm co mạch nuôi dưỡng nướu, là yếu tố nguy cơ hàng đầu khiến viêm nha chu tiến triển nhanh và gây mất răng sớm ở người đái tháo đường.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày mềm đủ chất, thân thiện đường huyết</h2>
+  <p>Ngay cả khi đang đau răng hoặc vừa điều trị nha chu, người đái tháo đường vẫn cần giữ nguyên tắc <strong>chia đều tinh bột (~30–45 gram carb/bữa chính tùy cá nhân), ăn đủ 15–25 gram đạm/bữa và rau mềm</strong> thay vì chỉ húp cháo trắng. Cắt nhỏ, hấp mềm hoặc băm nhuyễn thịt cá và rau giúp dễ nhai mà không làm tăng vọt chỉ số đường huyết (GI).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt mềm, ít dính răng, ổn định đường huyết</th>
+        <th>Lưu ý chăm sóc răng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Cháo yến mạch nấu cùng 2 quả trứng đánh tan và rau cải bó xôi băm nhỏ, hoặc bánh mì nguyên cám mềm + trứng hấp</td>
+        <td>Uống nước lọc súc miệng ngay sau ăn; chờ 30 phút rồi chải răng.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén nhỏ cơm mềm (~100–120 gram) + 100 gram cá hấp gừng gỡ xương + đậu hũ non hấp + canh rau ngót nấu mềm</td>
+        <td>Ăn rau và cá trước, cơm sau để giảm đỉnh đường huyết.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1/2 quả bơ hoặc vài miếng đu đủ chín (~100 gram)</td>
+        <td>Tránh nhâm nhi đồ ngọt rải rác buổi chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén nhỏ cơm mềm + thịt nạc băm hấp nấm hương + bông cải xanh hấp mềm + canh bầu</td>
+        <td>Chải răng lông mềm, dùng chỉ nha khoa/tăm nước trước khi ngủ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Phối hợp nha khoa và bác sĩ nội tiết</h2>
+  <p>Vệ sinh răng miệng hằng ngày (chải răng 2 lần/ngày bằng bàn chải lông mềm với kem chứa fluoride, làm sạch kẽ răng bằng chỉ nha khoa hoặc tăm nước) và khám nha khoa định kỳ mỗi <strong>6 tháng</strong> (hoặc 3–4 tháng nếu đang có viêm nha chu) là biện pháp điều trị cốt lõi. Luôn thông báo với nha sĩ về bệnh đái tháo đường, mức HbA1c gần nhất và danh sách thuốc đang dùng (nhất là thuốc chống đông hoặc thuốc chống loãng xương nếu có).</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám nha khoa / y tế ngay?</strong> Hãy đi khám sớm nếu nướu sưng đỏ kéo dài, chảy máu chân răng thường xuyên khi chải răng, tụt lợi lộ chân răng, răng lung lay, hơi thở hôi dai dẳng hoặc đường huyết tăng bất thường dù ăn uống không đổi. <strong>Cần khám cấp cứu</strong> nếu có sưng má/mặt lan nhanh, áp xe có mủ ở lợi kèm sốt cao, đau nhức dữ dội, khó há miệng hoặc khó nuốt.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Kiểm soát tải lượng đường huyết bữa ăn mềm bằng <a href="/cong-cu/tinh-gl-bua-an">Tính GL bữa ăn</a> và xem <a href="/theo-benh/tieu-duong">Lộ trình đái tháo đường</a>.</li>
+    <li>Đọc thêm <a href="/kien-thuc-dinh-duong/dai-thao-duong">Đái tháo đường — Chế độ ăn kiểm soát đường huyết</a> và <a href="/kien-thuc-dinh-duong/nguoi-gia-rang-yeu-nau-chao-gi">Răng yếu nên nấu cháo và món mềm gì để đủ chất?</a>.</li>
+  </ul>
 </ArticleLayout>

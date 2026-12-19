@@ -1,29 +1,86 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
 
-const article = articleBySlug['doi-song-bao-ve-xuong-khop-moi-ngay'];
+const article = articleBySlug["doi-song-bao-ve-xuong-khop-moi-ngay"];
+if (!article) throw new Error("Article not found: doi-song-bao-ve-xuong-khop-moi-ngay");
 ---
 
-<ArticleLayout article={article}>
-<p>Bảo vệ xương khớp là một thói quen hằng ngày, không chỉ là uống thêm một viên bổ sung. Checklist dưới đây phù hợp để trao đổi với gia đình, nhất là người lớn tuổi hoặc có nguy cơ loãng xương.</p>
+<ArticleLayout article={article} lead="Bảo vệ xương khớp không chỉ là uống thêm một viên canxi hay thực phẩm bổ khớp, mà là sự phối hợp hằng ngày giữa bữa ăn đủ đạm và canxi, vận động chịu trọng lượng, kiểm soát cân nặng, phòng ngừa té ngã và rà soát thuốc đang dùng.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Xương chắc khỏe cần <strong>đạm + canxi + vitamin D + lực cơ kéo vào xương từ vận động</strong>. Không tự bổ sung canxi hoặc vitamin D liều cao khi chưa đánh giá khẩu phần và bệnh nền (đặc biệt bệnh thận, sỏi thận), và luôn ưu tiên phòng ngã trong nhà cho người lớn tuổi.
+  </div>
 
-  <h2>Checklist mỗi ngày</h2>
+  <h2>Nguyên lý nền tảng để giữ xương chắc và khớp linh hoạt</h2>
+  <p>Xương là mô sống liên tục được tạo mới và hủy đi suốt đời; trong khi sụn khớp cần vận động đều đặn để lưu thông dịch khớp nuôi dưỡng và cần cơ đùi, cơ lưng vững để giảm tải lực nén. Từ sau tuổi 40–50 (đặc biệt ở phụ nữ sau mãn kinh và người cao tuổi), mất cơ đi kèm giảm mật độ xương làm tăng nguy cơ loãng xương, thoái hóa khớp và gãy xương do té ngã.</p>
+
+  <h2>Thực phẩm nên ưu tiên cho sức khỏe xương khớp</h2>
   <ul>
-    <li><strong>Bữa ăn:</strong> có nguồn đạm trong các bữa chính, thêm rau quả và thực phẩm giàu canxi phù hợp; vitamin D và thuốc bổ sung chỉ dùng theo nhu cầu đã được đánh giá.</li>
-    <li><strong>Vận động:</strong> duy trì đi bộ hoặc hoạt động chịu trọng lượng vừa sức, bài tăng cơ và thăng bằng; bắt đầu thấp rồi tăng từ từ.</li>
-    <li><strong>An toàn:</strong> giữ lối đi đủ sáng, bỏ thảm trơn, dùng tay vịn cầu thang và mang giày vừa chân. Kiểm tra thị lực và thính lực định kỳ.</li>
-    <li><strong>Thói quen:</strong> không hút thuốc, hạn chế rượu bia, ngủ đủ và tránh ngồi bất động quá lâu.</li>
+    <li><strong>Thực phẩm giàu canxi dễ hấp thu:</strong> sữa và sữa chua ít béo không đường, phô mai ít muối, sữa đậu nành tăng cường canxi, đậu hũ ép bằng muối canxi, cá nhỏ kho mềm ăn cả xương (cá cơm, cá trích nhỏ), tôm đồng nhỏ, rau lá xanh đậm ít oxalat (cải thìa, cải xanh, bông cải xanh).</li>
+    <li><strong>Nguồn đạm chất lượng ở cả 3 bữa chính:</strong> cá, trứng, thịt nạc, gia cầm, đậu đỗ giúp tạo khung collagen cho xương và duy trì sức mạnh cơ bảo vệ khớp.</li>
+    <li><strong>Cá béo giàu omega-3 và vitamin D tự nhiên:</strong> cá hồi, cá thu, cá mòi, lòng đỏ trứng góp phần giảm viêm nhẹ mạn tính ở khớp và hỗ trợ hấp thu canxi.</li>
+    <li><strong>Rau củ và trái cây đa dạng màu sắc:</strong> giàu vitamin C, vitamin K, kali và chất chống oxy hóa hỗ trợ mô liên kết và sụn khớp (lưu ý nếu đang dùng thuốc chống đông warfarin cần giữ lượng rau giàu vitamin K ổn định mỗi ngày theo hướng dẫn bác sĩ).</li>
   </ul>
 
-  <h2>Rà soát thuốc và nguy cơ loãng xương</h2>
-  <p>Một số thuốc dùng kéo dài, chẳng hạn corticosteroid, có thể ảnh hưởng đến xương. Không tự ngừng thuốc; hãy hỏi bác sĩ về nhu cầu đo mật độ xương, canxi–vitamin D, bài tập và biện pháp phòng ngã phù hợp.</p>
+  <h2>Thực phẩm và thói quen cần hạn chế vì gây hại cho xương khớp</h2>
+  <ul>
+    <li><strong>Ăn quá mặn (nhiều muối, nước chấm đậm, đồ hộp):</strong> lượng natri cao làm tăng thải canxi qua nước tiểu, góp phần làm mất xương theo thời gian.</li>
+    <li><strong>Thuốc lá và uống nhiều rượu bia:</strong> cả hai đều ức chế tế bào tạo xương, tăng nguy cơ loãng xương và té ngã.</li>
+    <li><strong>Nước ngọt có gas giàu đường và acid phosphoric, cùng caffeine quá mức:</strong> thường thay thế sữa/nước lọc trong khẩu phần và dễ gây thừa cân làm tăng áp lực lên khớp gối, khớp hông.</li>
+    <li><strong>Ngồi bất động nhiều giờ hoặc tự uống thuốc giảm đau/corticoid truyền miệng:</strong> lạm dụng corticoid không kiểm soát là nguyên nhân hàng đầu gây loãng xương thứ phát và hoại tử chỏm xương đùi.</li>
+  </ul>
 
-  <h2>Đừng tự bổ sung liều cao</h2>
-  <p>Canxi, vitamin D hoặc sản phẩm “bổ khớp” không phải đều an toàn cho mọi người. Người bệnh thận, sỏi thận, bệnh tim hoặc đang dùng nhiều thuốc cần được kiểm tra trước khi bổ sung; liều và mục tiêu phải dựa trên khẩu phần, xét nghiệm và nguy cơ gãy xương.</p>
+  <h2>Định lượng hằng ngày và gợi ý thực đơn 1 ngày bảo vệ xương khớp</h2>
+  <p>Người trưởng thành khỏe mạnh thường cần khoảng <strong>1.000 mg canxi/ngày</strong> (tăng lên <strong>1.200 mg/ngày</strong> ở phụ nữ trên 50 tuổi và nam giới trên 70 tuổi), vitamin D khoảng <strong>600–800 IU/ngày</strong> tùy tuổi và tiếp xúc nắng, cùng lượng muối dưới <strong>5 gram/ngày</strong> và đạm khoảng <strong>1,0–1,2 g/kg/ngày</strong> ở người lớn tuổi không bệnh thận. Ưu tiên nhận phần lớn canxi từ thực phẩm trước khi cân nhắc viên uống bổ sung.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý thực đơn kiểu Việt giàu canxi &amp; đạm</th>
+        <th>Ước lượng canxi tự nhiên</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>1 ly sữa tươi hoặc sữa đậu nành tăng cường canxi (240 ml) + bánh mì kẹp 2 trứng và rau</td>
+        <td>~300–350 mg</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm + 100 gram cá cơm/cá nhỏ kho nhạt (hoặc cá hồi áp chảo) + cải thìa luộc + canh đậu hũ</td>
+        <td>~300–400 mg</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1 quả cam hoặc ổi</td>
+        <td>~150–180 mg</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + tôm nhỏ rim nhạt hoặc ức gà xào bông cải xanh + canh rau ngót</td>
+        <td>~200–250 mg</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <h2>Khi có đau hoặc ngã</h2>
-  <p>Đau mới xuất hiện, biến dạng, bầm tím lớn, đau hông/lưng sau ngã hoặc không thể đứng lên cần được đánh giá sớm. Không cố xoa bóp mạnh hay tự nắn chỉnh vùng nghi gãy.</p>
+  <h2>Checklist vận động, phòng ngã và rà soát thuốc</h2>
+  <ul>
+    <li><strong>Vận động vừa sức:</strong> đi bộ nhanh, leo cầu thang nhẹ, thái cực quyền, bài tập tăng cơ đùi–lưng và tập thăng bằng; bắt đầu từ mức nhẹ rồi tăng dần, tránh động tác vặn xoắn đột ngột cột sống nếu đã loãng xương.</li>
+    <li><strong>Phòng té ngã tại nhà:</strong> đảm bảo lối đi và nhà vệ sinh đủ sáng, lắp thanh vịn nhà tắm và cầu thang, bỏ thảm dễ trượt, mang dép/giày ôm chân có đế chống trượt, kiểm tra thị lực và thính lực định kỳ.</li>
+    <li><strong>Rà soát thuốc cùng bác sĩ:</strong> nếu đang dùng corticoid kéo dài, thuốc chống động kinh, thuốc giảm acid dạ dày dài ngày hoặc thuốc dễ gây chóng mặt/hạ huyết áp tư thế, <strong>không tự ngưng thuốc</strong> — hãy hỏi bác sĩ về kế hoạch đo mật độ xương (DEXA) và phòng ngừa loãng xương.</li>
+    <li><strong>Thận trọng khi tự bổ sung liều cao:</strong> người bệnh thận mạn, có tiền sử sỏi thận canxi, bệnh tim mạch hoặc đang dùng nhiều thuốc cần kiểm tra xét nghiệm trước khi uống viên canxi, vitamin D hay glucosamine/sản phẩm "bổ khớp".</li>
+  </ul>
 
-  <p class="mt-6 text-sm text-slate-600">Mỗi người có mức vận động và nhu cầu vi chất khác nhau. Hãy đưa danh sách thuốc, bệnh nền và khẩu phần thực tế khi đi khám hoặc gặp chuyên gia dinh dưỡng.</p>
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay / cấp cứu?</strong> Đưa người bệnh đi khám ngay nếu sau một cú trượt ngã (dù nhẹ) xuất hiện <strong>đau hông, đau lưng dữ dội, không thể đứng dậy hoặc đi lại, sưng bầm lớn hay biến dạng chi</strong> — tuyệt đối không tự nắn chỉnh hay xoa bóp mạnh vùng nghi gãy. Ngoài ra, nên đi khám sớm nếu khớp sưng nóng đỏ kèm sốt, cứng khớp buổi sáng kéo dài trên 30–60 phút, đau xương kéo dài về đêm hoặc giảm chiều cao rõ rệt theo tuổi.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/canxi-xuong-chac-khoe">Canxi và xương chắc khỏe: ăn thế nào cho đủ?</a></li>
+    <li><a href="/kien-thuc-dinh-duong/thoai-hoa-khop-an-gi-van-dong-the-nao">Thoái hóa khớp: ăn gì và vận động thế nào?</a></li>
+    <li><a href="/kien-thuc-dinh-duong/nuoc-ham-xuong-canxi">Nước hầm xương có thật sự nhiều canxi?</a></li>
+    <li>Kiểm tra cân nặng giảm tải khớp tại <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a> và tính nhu cầu đạm tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+  </ul>
 </ArticleLayout>

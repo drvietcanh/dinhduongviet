@@ -1,20 +1,79 @@
 ---
-import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { articleBySlug } from '../../data/articles';
-const article = articleBySlug['lam-viec-tai-nha-an-uong-khoa-hoc'];
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const article = articleBySlug["lam-viec-tai-nha-an-uong-khoa-hoc"];
+if (!article) throw new Error("Article not found: lam-viec-tai-nha-an-uong-khoa-hoc");
 ---
 
-<ArticleLayout article={article}>
-<p>Làm việc tại nhà dễ khiến giờ ăn trôi theo cuộc họp, bữa trưa ăn trước màn hình và đồ ăn vặt luôn ở trong tầm tay. Một lịch đơn giản giúp giảm việc ăn theo cảm xúc mà không cần chế độ quá nghiêm ngặt.</p>
-  <h2>Chuẩn bị trước giờ làm</h2>
+<ArticleLayout article={article} lead="Làm việc tại nhà (work from home) giúp tiết kiệm thời gian di chuyển nhưng lại dễ xóa nhòa ranh giới giữa giờ làm và giờ ăn: tủ lạnh ở ngay kế bên, ăn trưa ngay trước màn hình và ngồi liên tục hàng giờ khiến nhiều người tăng cân hoặc đau dạ dày chỉ sau vài tháng.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Đặt lịch bữa ăn cố định như một cuộc họp không dời, tách khu vực ăn khỏi bàn máy tính, chuẩn bị sẵn bữa trưa đủ rau–đạm từ trước và đứng dậy vận động 3–5 phút sau mỗi giờ ngồi là 4 thói quen dễ áp dụng nhất khi làm việc tại nhà.
+  </div>
+
+  <h2>Vì sao làm việc tại nhà dễ rối loạn giờ ăn và tăng cân?</h2>
+  <p>Khi không phải đi lại đến công ty, mức tiêu hao năng lượng vận động nhẹ hằng ngày (NEAT — đi bộ gửi xe, leo cầu thang, di chuyển giữa phòng họp) có thể giảm 200–400 kcal/ngày. Trong khi đó, việc tiếp cận bếp và đồ ăn vặt quá dễ dàng kết hợp với căng thẳng cuộc họp trực tuyến làm tăng xu hướng ăn theo cảm xúc hoặc ăn vô thức ngay trước màn hình, khiến não bộ bỏ lỡ tín hiệu no.</p>
+
+  <h2>Thực phẩm nên ưu tiên tích trữ trong bếp khi làm việc tại nhà</h2>
   <ul>
-    <li>Để sẵn nước lọc, một phần trái cây và bữa trưa có rau, nguồn đạm, món tinh bột vừa khẩu phần.</li>
-    <li>Đặt giờ nghỉ ăn như một cuộc hẹn; rời màn hình để nhận biết no và thưởng thức món ăn.</li>
-    <li>Nếu cần ăn phụ, chia sẵn phần nhỏ như sữa chua không đường, trứng luộc hoặc hạt không tẩm muối.</li>
+    <li><strong>Đạm chế biến nhanh trong 10–15 phút:</strong> trứng, ức gà sơ chế sẵn, phi-lê cá đông lạnh, đậu hũ, tôm bóc vỏ, sữa chua không đường giúp bạn tự nấu bữa trưa gọn nhẹ thay vì đặt đồ ăn nhanh.</li>
+    <li><strong>Rau củ tươi và rau củ đông lạnh tiện lợi:</strong> rau cải, bông cải, cà chua bi, dưa leo, bí đỏ, đậu que — dễ luộc/hấp hoặc làm canh nhanh trong 5–10 phút.</li>
+    <li><strong>Tinh bột ổn định năng lượng:</strong> gạo lứt trộn gạo trắng nấu sẵn chia hộp, khoai lang hấp sẵn, yến mạch, bánh mì nguyên cám.</li>
+    <li><strong>Bữa phụ lành mạnh chia sẵn khẩu phần:</strong> trái cây ít ngọt (ổi, táo, cam), hạt không tẩm muối, sữa tươi/sữa đậu nành không đường.</li>
   </ul>
-  <h2>Giảm thời gian ngồi liên tục</h2>
-  <p>Mỗi giờ hãy đứng dậy đi lại, duỗi người hoặc làm một việc nhà ngắn. Có thể dùng cầu thang, đi bộ quanh nhà hoặc bài tập nhẹ; người có bệnh tim phổi, đau khớp hay bệnh mạn tính nên tăng dần theo khả năng.</p>
-  <h2>Giữ nhịp ngủ</h2>
-  <p>Kết thúc công việc vào một mốc tương đối cố định, giảm caffeine từ chiều muộn và tránh bữa rất lớn hoặc rượu bia sát giờ ngủ. Nếu ngáy to, ngưng thở khi ngủ, buồn ngủ ban ngày hoặc mất ngủ kéo dài, nên đi khám.</p>
-  <p class="mt-6 text-sm text-slate-600">Đây là gợi ý sinh hoạt chung; bệnh đái tháo đường, thận, tim hoặc đang dùng thuốc có thể cần lịch ăn riêng.</p>
+
+  <h2>Thực phẩm và thói quen cần hạn chế khi WFH</h2>
+  <ul>
+    <li><strong>Để sẵn bánh quy, snack, kẹo hoặc trà sữa ngay trên bàn làm việc:</strong> khoảng cách tầm tay khiến bạn ăn lai rai cả buổi mà không biết đã nạp bao nhiêu năng lượng.</li>
+    <li><strong>Ăn trưa vừa nhai vừa gõ máy tính hoặc họp trực tuyến:</strong> ăn nhanh, nhai kém dễ gây đầy bụng, trào ngược và ăn nhiều hơn vào bữa kế tiếp.</li>
+    <li><strong>Bỏ bữa sáng rồi uống cà phê sữa đậm bụng đói:</strong> dễ gây cồn cào dạ dày, hồi hộp và bùng cơn đói quá mức lúc 11–12 giờ.</li>
+    <li><strong>Uống caffeine sau 14–15 giờ hoặc làm việc khuya sát giờ ngủ:</strong> phá vỡ nhịp ngủ và tăng cảm giác thèm đồ ngọt hôm sau.</li>
+  </ul>
+
+  <h2>Định lượng bữa ăn và gợi ý thực đơn 1 ngày gọn nhẹ tại nhà</h2>
+  <p>Khi vận động ít hơn lúc đi làm trực tiếp, hãy chú ý giữ khẩu phần tinh bột ở mức vừa phải (khoảng <strong>1 chén cơm vừa ~130 gram/bữa chính</strong> tùy thể trạng), giữ đạm tối thiểu <strong>15–25 gram/bữa</strong>, rau củ <strong>150–200 gram/bữa</strong> và đặt sẵn 1 bình nước lọc 500 ml trên bàn để uống đủ 1,5–2 lít/ngày.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ</th>
+        <th>Gợi ý thực đơn kiểu Việt nấu nhanh &lt;15 phút</th>
+        <th>Thói quen đi kèm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng (7:30)</td>
+        <td>2 quả trứng ốp la ít dầu + 1 lát bánh mì nguyên cám + dưa leo + cà phê đen/ít sữa không đường</td>
+        <td>Ăn tại bàn ăn, không mở email trong 15 phút ăn sáng.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa (12:00)</td>
+        <td>1 chén cơm + 100–120 gram cá áp chảo hoặc ức gà luộc/xé + rau cải luộc + canh cà chua trứng</td>
+        <td>Rời màn hình 20–30 phút; đi bộ quanh nhà 5–10 phút sau ăn.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều (15:30)</td>
+        <td>1 hộp sữa chua không đường + 1 quả ổi hoặc 15 gram hạt không muối</td>
+        <td>Chia sẵn ra chén nhỏ, không mang cả túi lớn lên bàn làm việc.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối (18:30–19:30)</td>
+        <td>1 chén cơm nhỏ + đậu hũ sốt cà nhẹ hoặc thịt nạc xào bông cải + canh bầu</td>
+        <td>Đóng máy tính đúng giờ, tránh ăn khuya và rượu bia sát giờ ngủ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Giảm thời gian ngồi liên tục và bảo vệ giấc ngủ</h2>
+  <p>Đặt đồng hồ nhắc đứng dậy 3–5 phút sau mỗi 45–60 phút làm việc để vươn vai, đi lấy nước hoặc làm một việc nhà ngắn; tận dụng giờ nghỉ cuối ngày để đi bộ nhanh hoặc tập thể dục 30 phút. Người có bệnh tim mạch, đau khớp hay bệnh mạn tính nên tăng cường độ vận động từ từ theo khả năng.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám?</strong> Đây là gợi ý sinh hoạt chung; người mắc đái tháo đường, bệnh thận, tim mạch hoặc đang dùng thuốc kê đơn cần lịch ăn riêng theo tư vấn bác sĩ. Hãy đi khám nếu bạn xuất hiện đau cổ–lưng dai dẳng kèm tê lan xuống tay/chân, ợ nóng đau thượng vị kéo dài, mất ngủ mạn tính, ngáy to buồn ngủ ban ngày hoặc tăng cân nhanh kèm rối loạn đường huyết, huyết áp hay mỡ máu.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Kiểm tra cân đối bữa ăn tự nấu tại <a href="/cong-cu/danh-gia-bua-an">Đánh giá bữa ăn</a> và xây dựng lịch nấu gọn tại <a href="/cong-cu/lap-thuc-don-tuan">Lập thực đơn tuần</a>.</li>
+    <li>Xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-dan-van-phong">Dinh dưỡng cho dân văn phòng</a> và <a href="/kien-thuc-dinh-duong/cdc-giam-ngoi-lau-tang-van-dong">Giảm ngồi lâu, tăng vận động theo khuyến nghị CDC</a>.</li>
+  </ul>
 </ArticleLayout>

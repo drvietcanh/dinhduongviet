@@ -1,20 +1,119 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["canh-bao-hieu-lam-sua-hat-dam"];
+if (!article) throw new Error("Article not found: canh-bao-hieu-lam-sua-hat-dam");
 ---
 
-<ArticleLayout article={article as any}>
-<h2>Hiểu lầm phổ biến</h2>
-<p>Sữa hạt thường có ít đạm và canxi nếu không được bổ sung.</p>
-<h2>Sự thật</h2>
-<p>Sữa hạt thường có ít đạm và canxi nếu không được bổ sung. Sữa bò và sữa đậu nành tăng cường thường là lựa chọn giàu đạm hơn nhiều loại sữa hạt như hạnh nhân, óc chó hoặc yến mạch.</p>
-<h2>Áp dụng thực tế</h2>
-<p>Đồ uống thực vật khác nhau đáng kể về đạm, canxi, vitamin D và đường bổ sung. Đậu nành tăng cường vi chất có thành phần gần sữa bò hơn nhiều loại đồ uống hạnh nhân, yến mạch hoặc gạo; hãy so sánh nhãn theo khẩu phần thay vì dựa vào tên “sữa hạt”. Đồ uống thực vật thông thường không thay thế sữa mẹ hoặc sữa công thức cho trẻ nhỏ.</p>
-<h2>Đọc tiếp</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/sua-ai-nen-uong">Sữa — ai nên uống, ai cần cẩn thận?</a></li>
-<li><a href="/kien-thuc-dinh-duong/doc-nhan-thuc-pham">Cách đọc nhãn dinh dưỡng thực phẩm</a></li>
-</ul>
-<p>Nguồn: <a href="https://www.myplate.gov/web/eat-healthy/dairy">USDA MyPlate — Dairy and fortified soy alternatives</a>.</p>
+<ArticleLayout article={article} lead="Gọi chung là 'sữa hạt' khiến nhiều gia đình nghĩ sữa hạnh nhân, sữa yến mạch hay sữa óc chó có lượng đạm và canxi tương đương sữa bò. Trên thực tế, phần lớn đồ uống từ hạt chứa rất ít đạm nếu không phải đậu nành hoặc không được tăng cường vi chất.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Đồ uống từ hạnh nhân, yến mạch, gạo hay óc chó tự nấu thường chỉ cung cấp 1–3 gram đạm mỗi ly 240 ml, thấp hơn nhiều so với sữa bò hoặc sữa đậu nành (~7–8 gram đạm). Hãy đọc bảng dinh dưỡng theo khẩu phần và tuyệt đối không dùng sữa hạt thay sữa mẹ hoặc sữa công thức cho trẻ dưới 1 tuổi.
+  </div>
+
+  <h2>Hiểu lầm phổ biến: "Sữa hạt bổ dưỡng hơn và thay thế hoàn toàn sữa bò"</h2>
+  <p>Nhiều người lớn tuổi, người ăn chay hoặc phụ huynh có con nhỏ chuyển sang uống sữa hạt nấu tại nhà (hạnh nhân, hạt điều, óc chó, gạo lứt, yến mạch) mỗi ngày với niềm tin rằng sản phẩm thực vật vừa "mát", vừa đủ đạm và canxi cho xương. Tuy nhiên, khi xay hạt với lượng nước lớn rồi lọc bỏ bã, hàm lượng đạm và khoáng chất thực tế trong mỗi ly giảm đi đáng kể.</p>
+
+  <h2>So sánh dinh dưỡng theo khẩu phần 240 ml (1 ly tiêu chuẩn)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Loại đồ uống (240 ml, không đường)</th>
+        <th>Đạm (gram)</th>
+        <th>Canxi (mg)</th>
+        <th>Đặc điểm cần chú ý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sữa bò ít béo</td>
+        <td>~8 gram</td>
+        <td>~290–300 mg</td>
+        <td>Đạm chất lượng cao, có sẵn canxi và vitamin B12</td>
+      </tr>
+      <tr>
+        <td>Sữa đậu nành đóng hộp có bổ sung canxi</td>
+        <td>~7–8 gram</td>
+        <td>~250–300 mg</td>
+        <td>Gần sữa bò nhất theo khuyến nghị USDA MyPlate</td>
+      </tr>
+      <tr>
+        <td>Sữa hạnh nhân thương mại không đường</td>
+        <td>~1–2 gram</td>
+        <td>0–300 mg (tùy bổ sung)</td>
+        <td>Ít calo nhưng rất ít đạm</td>
+      </tr>
+      <tr>
+        <td>Sữa yến mạch không đường</td>
+        <td>~2–3 gram</td>
+        <td>0–300 mg (tùy bổ sung)</td>
+        <td>Nhiều tinh bột hơn sữa hạnh nhân, ít đạm</td>
+      </tr>
+      <tr>
+        <td>Sữa hạt tự nấu tại nhà (lọc bã)</td>
+        <td>~1–3 gram (trừ đậu nành)</td>
+        <td>Thường thấp (&lt;50 mg)</td>
+        <td>Không được tăng cường canxi, vitamin D, B12</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Lựa chọn nên ưu tiên và cần hạn chế</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> nếu cần thay thế sữa bò (do bất dung nạp lactose, dị ứng đạm sữa bò hoặc ăn chay), hãy chọn <strong>sữa đậu nành không đường có tăng cường canxi và vitamin D</strong> (đọc rõ trên nhãn dinh dưỡng). Khi tự nấu sữa hạt tại nhà, phối hợp đậu nành hoặc đậu gà và kết hợp bữa ăn giàu đạm khác (trứng, cá, thịt, đậu hũ).</li>
+    <li><strong>Cần hạn chế:</strong> các loại sữa hạt đóng hộp chứa 10–20 gram đường thêm mỗi hộp nhỏ; lạm dụng sữa gạo cho trẻ nhỏ (nguy cơ thiếu đạm và phơi nhiễm asen vô cơ nếu dùng thay nguồn sữa chính); dùng sữa hạt thay sữa mẹ hoặc sữa công thức cho trẻ nhũ nhi.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày kết hợp sữa hạt không bị thiếu đạm</h2>
+  <p>Người trưởng thành khỏe mạnh có thể dùng <strong>1–2 khẩu phần sữa hoặc sữa đậu nành tăng cường (200–240 ml/lần)</strong> mỗi ngày tùy nhu cầu canxi và tổng khẩu phần đạm (thường khoảng 0,8–1,0 g/kg cân nặng/ngày ở người lớn khỏe mạnh, cao hơn ở người cao tuổi).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt cân đối đạm &amp; canxi</th>
+        <th>Vai trò dinh dưỡng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>1 ly sữa đậu nành không đường tăng cường canxi (240 ml) + bánh mì kẹp 2 trứng và dưa leo</td>
+        <td>Đủ đạm sáng (~20 gram), không thiếu năng lượng.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm + cá kho nhạt (hoặc đậu hũ sốt cà) + rau cải thìa luộc + canh rau</td>
+        <td>Bổ sung đạm, canxi thực vật và chất xơ.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 ly sữa hạnh nhân không đường (200 ml) + 1 hộp sữa chua không đường hoặc 1 quả ổi</td>
+        <td>Uống sữa hạt vì hương vị nhưng vẫn có thêm đạm.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + thịt nạc/cá nhỏ kho mềm ăn cả xương (hoặc tôm nhỏ) + rau xanh</td>
+        <td>Hỗ trợ mật độ xương và duy trì khối cơ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Sai lầm thường gặp khi dùng sữa hạt</h2>
+  <ul>
+    <li><strong>Cho trẻ dưới 1 tuổi uống sữa hạt thay sữa công thức:</strong> có thể gây chậm tăng cân, suy dinh dưỡng thể phù và rối loạn điện giải nghiêm trọng.</li>
+    <li><strong>Không lắc hộp trước khi rót:</strong> canxi bổ sung trong sữa thực vật đóng hộp thường lắng xuống đáy; không lắc đều sẽ bỏ lại phần lớn canxi trong hộp.</li>
+    <li><strong>Nghĩ sữa hạt không làm tăng đường huyết:</strong> sữa yến mạch, sữa gạo hoặc sữa hạt có đường vẫn chứa lượng carbohydrate đáng kể, người đái tháo đường cần kiểm tra nhãn dinh dưỡng.</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám hoặc tư vấn dinh dưỡng?</strong> Nếu trẻ nhỏ tăng cân chậm, biếng ăn, có dị ứng đạm sữa bò; hoặc người cao tuổi, phụ nữ sau mãn kinh bị loãng xương, sụt cân, yếu cơ hay bệnh thận mạn (cần kiểm soát phốt pho và kali trong hạt/đậu), hãy trao đổi với bác sĩ hoặc chuyên gia dinh dưỡng trước khi chọn loại sữa thay thế.
+  </div>
+
+  <h2>Đọc tiếp và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/sua-ai-nen-uong">Sữa — ai nên uống, ai cần cẩn thận?</a></li>
+    <li><a href="/kien-thuc-dinh-duong/doc-nhan-thuc-pham">Cách đọc nhãn dinh dưỡng thực phẩm</a></li>
+    <li>So sánh nhanh đạm và đường bằng <a href="/cong-cu/so-sanh-thuc-pham">So sánh thực phẩm</a> hoặc tính nhu cầu tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://www.myplate.gov/web/eat-healthy/dairy" target="_blank" rel="noopener">USDA MyPlate — Dairy and fortified soy alternatives</a>.</p>
 </ArticleLayout>

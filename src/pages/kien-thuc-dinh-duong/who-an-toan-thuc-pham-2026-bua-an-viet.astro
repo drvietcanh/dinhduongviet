@@ -1,23 +1,78 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["who-an-toan-thuc-pham-2026-bua-an-viet"];
 if (!article) throw new Error("Article not found: who-an-toan-thuc-pham-2026-bua-an-viet");
 ---
 
-<ArticleLayout article={article}>
-<section class="section card">
-    <h2>Vì sao chủ đề này đang được nhắc lại?</h2>
-    <p>Cập nhật của WHO năm 2026 nhấn mạnh thực phẩm không an toàn liên quan đến vi khuẩn, virus, ký sinh trùng và hóa chất. Trẻ nhỏ, người cao tuổi, phụ nữ mang thai và người bệnh mạn tính hoặc suy giảm miễn dịch có thể dễ bị biến chứng hơn.</p>
-  </section>
+<ArticleLayout article={article} lead="Tổ chức Y tế Thế giới (WHO) nhấn mạnh thực phẩm không an toàn chứa vi khuẩn, virus, ký sinh trùng hoặc hóa chất độc hại là gánh nặng lớn cho sức khỏe cộng đồng. Áp dụng 5 chìa khóa an toàn thực phẩm vào chính căn bếp và thói quen đi chợ Việt Nam giúp phòng ngừa phần lớn ca ngộ độc gia đình.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> 6 việc thực tế nhất cho bữa ăn Việt gồm: <strong>rửa tay sạch bằng xà phòng</strong>, <strong>tách riêng sống–chín</strong>, <strong>nấu chín kỹ đạt nhiệt độ an toàn</strong>, <strong>giữ lạnh đúng nhiệt độ</strong>, <strong>dùng nước và nguyên liệu sạch rõ nguồn gốc</strong>, và <strong>kiên quyết bỏ thực phẩm có dấu hiệu ôi thiu</strong>.
+  </div>
 
-  <section class="section card" style="background:var(--brand-light);border:1px solid var(--brand-light2);"><p style="margin:0;font-size:1.04rem;"><strong>6 việc thực tế trong bữa ăn Việt:</strong> rửa tay, tách sống–chín, nấu chín kỹ, giữ lạnh đúng, dùng nước an toàn và bỏ thực phẩm có dấu hiệu hỏng.</p></section>
+  <h2>Vì sao an toàn thực phẩm luôn là ưu tiên hàng đầu theo WHO?</h2>
+  <p>Theo thông điệp cập nhật của WHO, bệnh truyền qua thực phẩm có thể ảnh hưởng đến mọi lứa tuổi nhưng đặc biệt nguy hiểm với <strong>trẻ dưới 5 tuổi, người cao tuổi, phụ nữ mang thai và người bệnh mạn tính hoặc suy giảm miễn dịch</strong> (ung thư đang hóa trị, ghép tạng, xơ gan, đái tháo đường kém kiểm soát). Trong khí hậu nóng ẩm của Việt Nam, vi khuẩn nhân đôi rất nhanh ở nhiệt độ phòng (25–37°C) chỉ sau 1–2 giờ.</p>
 
-  <section class="section grid two">
-    <div class="card"><h2>Từ chợ về bếp</h2><ul><li>Chọn thực phẩm còn tươi, bao bì nguyên vẹn, hạn dùng rõ; tránh đồ phồng, rò rỉ hoặc không rõ nguồn.</li><li>Tách thịt/cá/trứng sống khỏi rau ăn ngay và thực phẩm đã nấu.</li><li>Rửa tay trước khi nấu, sau khi xử lý thực phẩm sống và sau khi đi vệ sinh.</li></ul></div>
-    <div class="card"><h2>Từ bếp đến bàn ăn</h2><ul><li>Nấu chín kỹ thịt, trứng, hải sản; không dùng tiết canh, thịt tái hay sữa chưa tiệt trùng cho nhóm nguy cơ.</li><li>Không để món chín ở nhiệt độ phòng quá lâu; làm nguội nhanh và bảo quản lạnh khi cần.</li><li>Không dùng chung dao/thớt cho đồ sống và đồ ăn ngay nếu chưa rửa sạch.</li></ul></div>
-  </section>
+  <h2>Lựa chọn và thực hành nên ưu tiên từ chợ về bếp</h2>
+  <ul>
+    <li><strong>Đi chợ và chọn nguyên liệu an toàn:</strong> ưu tiên thịt, cá, hải sản tươi sống có nguồn gốc rõ ràng, bảo quản lạnh tốt; trứng vỏ nguyên vẹn; rau quả tươi không dập nát; thực phẩm đóng gói còn hạn sử dụng, bao bì không phồng rộp hay rò rỉ; dùng sữa và chế phẩm sữa đã tiệt trùng.</li>
+    <li><strong>Giữ sạch tay và dụng cụ:</strong> rửa tay bằng xà phòng và nước sạch ít nhất <strong>20 giây</strong> trước khi chế biến, sau khi chạm vào thịt cá trứng sống, sau khi đi vệ sinh và trước khi ăn. Rửa sạch và phơi khô thớt, dao, khăn lau bếp định kỳ.</li>
+    <li><strong>Tách riêng thực phẩm sống và chín:</strong> dùng túi/hộp kín riêng khi đi chợ và khi xếp trong tủ lạnh (để thịt cá sống ở ngăn dưới cùng để nước rỉ không nhỏ xuống rau quả ăn ngay); sử dụng <strong>hai bộ dao–thớt riêng biệt</strong> cho đồ sống và đồ chín.</li>
+    <li><strong>Nấu chín kỹ và dùng nước sạch:</strong> nấu chín kỹ thịt, gia cầm, trứng và hải sản (nhiệt độ tâm thực phẩm đạt tối thiểu <strong>70°C</strong>, nước thịt trong không còn màu hồng đỏ; canh, súp đun sôi kỹ). Rửa rau củ dưới vòi nước sạch chảy.</li>
+  </ul>
 
-  <section class="section card"><h2>Khi nào cần đi khám?</h2><p>Tiêu chảy hoặc nôn nhiều, sốt cao, đau bụng dữ dội, phân máu, khát nhiều/tiểu ít, lơ mơ hoặc không uống được nước cần được đánh giá. Trẻ nhỏ, người già, phụ nữ mang thai và người suy giảm miễn dịch nên đi khám sớm hơn.</p></section>
-  <section class="section card"><h2>Không hoảng sợ, cũng không chủ quan</h2><p>An toàn thực phẩm không có nghĩa là phải bỏ mọi món ăn đường phố hay chỉ ăn đồ đóng gói. Hãy giảm nguy cơ bằng vệ sinh tay, tách sống–chín, nấu chín và bảo quản hợp lý; khi có thông báo thu hồi chính thức, làm theo cơ quan y tế địa phương.</p></section>
+  <h2>Thực phẩm và thói quen rủi ro cao cần hạn chế hoặc tránh</h2>
+  <ul>
+    <li><strong>Món ăn sống/tái nguy cơ cao:</strong> tiết canh, gỏi cá sống, thịt nem chua lên men không rõ kiểm soát, hàu sống, trứng lòng đào và sữa chưa tiệt trùng — đặc biệt <strong>cần tránh hoàn toàn</strong> ở phụ nữ mang thai, trẻ nhỏ, người cao tuổi và người suy giảm miễn dịch.</li>
+    <li><strong>Rã đông thịt cá ở nhiệt độ phòng nhiều giờ:</strong> lớp bề mặt ngoài ấm lên nhanh tạo điều kiện cho vi khuẩn sinh độc tố trong khi lõi vẫn còn đông đá; hãy rã đông trong ngăn mát tủ lạnh hoặc bằng chế độ rã đông của lò vi sóng rồi nấu ngay.</li>
+    <li><strong>Để thức ăn chín ngoài mâm cả buổi hoặc hâm đi hâm lại nhiều lần:</strong> không thể tiêu diệt hoàn toàn một số độc tố bền nhiệt (như độc tố tụ cầu vàng) ngay cả khi đun sôi lại.</li>
+    <li><strong>Cố ăn thực phẩm có mùi lạ, nhớt, mốc nhẹ</strong> (cắt bỏ phần mốc ở bánh mì, đậu phộng, hạt ngũ cốc vẫn còn nguy cơ chứa độc tố nấm mốc aflatoxin thấm sâu bên trong).</li>
+  </ul>
+
+  <h2>Định lượng nhiệt độ, thời gian bảo quản và lịch trình bữa ăn 1 ngày an toàn</h2>
+  <p>Ghi nhớ "vùng nhiệt độ nguy hiểm" của vi khuẩn là từ <strong>5°C đến 60°C</strong>: giữ lạnh thức ăn dễ hỏng ở mức <strong>dưới 5°C</strong>, giữ nóng trên <strong>60°C</strong>, không để thức ăn chín ở nhiệt độ phòng quá <strong>2 giờ</strong> (rút xuống tối đa <strong>1 giờ</strong> khi trời nóng trên 32°C), và dùng hết thức ăn thừa bảo quản lạnh trong vòng <strong>24–48 giờ</strong> (hâm sôi kỹ chỉ một lần).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ / Bữa ăn</th>
+        <th>Gợi ý bữa ăn gia đình Việt an toàn</th>
+        <th>Thao tác kiểm soát an toàn thực phẩm</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Đi chợ sáng &amp; Bữa sáng</td>
+        <td>Phở/bún nấu sôi kỹ tại quán sạch hoặc bánh mì trứng chín kỹ tự nấu</td>
+        <td>Mua thịt cá cuối cùng khi đi chợ để rút ngắn thời gian ở ngoài trời nóng; xếp ngay vào tủ lạnh khi về nhà.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>Cơm nóng + cá hấp chín kỹ + rau cải luộc chín + canh rau</td>
+        <td>Dùng thớt chín riêng khi cắt thịt/cá đã nấu; nếu mang cơm đi làm, giữ mát hộp cơm và hâm nóng kỹ trước ăn.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>Sữa chua tiệt trùng bảo quản lạnh + trái cây tươi rửa sạch gọt vỏ</td>
+        <td>Rửa sạch vỏ trái cây (ổi, táo, cam) dưới vòi nước trước khi gọt để tránh dao kéo bẩn từ vỏ vào thịt quả.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>Cơm + thịt nạc kho chín kỹ + đậu hũ + canh bầu nóng</td>
+        <td>Nếu còn thức ăn thừa, để nguội nhanh trong hộp nông đậy kín và cho vào ngăn mát trong vòng 2 giờ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay / cấp cứu?</strong> Nếu sau bữa ăn xuất hiện nôn ói liên tục không uống được nước, tiêu chảy nhiều lần hoặc đi ngoài phân có máu, sốt cao trên 38,5°C, đau bụng dữ dội, dấu hiệu mất nước (khô miệng, tiểu ít, chóng mặt khi đứng, lơ mơ), hoặc nhìn mờ/khó nuốt/yếu cơ, cần đến cơ sở y tế ngay. Trẻ nhỏ, phụ nữ mang thai, người cao tuổi và người suy giảm miễn dịch nên đi khám sớm ngay từ những dấu hiệu đầu tiên.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/ngo-doc-thuc-pham-gia-dinh">Xử trí ngộ độc thực phẩm trong gia đình</a></li>
+    <li><a href="/kien-thuc-dinh-duong/bao-quan-thuc-an-thua-dung-cach">Bảo quản thức ăn thừa đúng cách trong tủ lạnh</a></li>
+    <li><a href="/kien-thuc-dinh-duong/an-toan-thuc-pham-khi-suy-giam-mien-dich">An toàn thực phẩm khi suy giảm miễn dịch</a></li>
+    <li>Lên kế hoạch đi chợ gọn, tránh tồn trữ quá lâu với <a href="/cong-cu/danh-sach-di-cho">Danh sách đi chợ</a>.</li>
+  </ul>
 </ArticleLayout>

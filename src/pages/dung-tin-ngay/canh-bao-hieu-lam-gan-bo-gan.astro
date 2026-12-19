@@ -1,20 +1,79 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["canh-bao-hieu-lam-gan-bo-gan"];
+if (!article) throw new Error("Article not found: canh-bao-hieu-lam-gan-bo-gan");
 ---
 
-<ArticleLayout article={article as any}>
-<h2>Hiểu lầm phổ biến</h2>
-<p>Thuốc bổ gan không thay đổi được ăn uống, tập luyện.</p>
-<h2>Sự thật</h2>
-<p>Không có một “thuốc bổ gan” phù hợp cho mọi nguyên nhân bệnh gan. Một số thảo dược và thực phẩm bổ sung có thể gây tổn thương gan hoặc tương tác thuốc; gan nhiễm mỡ cần được đánh giá nguy cơ chuyển hóa và quản lý theo từng người.</p>
-<h2>Áp dụng thực tế</h2>
-<p>Không có một “thuốc bổ gan” phù hợp cho mọi nguyên nhân bệnh gan. Một số thảo dược và thực phẩm bổ sung có thể gây tổn thương gan hoặc tương tác thuốc. Hãy ghi lại tên, thành phần và liều sản phẩm đang dùng để trao đổi với bác sĩ/dược sĩ; không tự ý ngưng thuốc kê đơn hay áp dụng chế độ loại bỏ toàn bộ tinh bột. Với gan nhiễm mỡ, cần đánh giá nguy cơ chuyển hóa và kế hoạch điều trị phù hợp từng người.</p>
-<h2>Đọc tiếp</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/gan-nhiem-mo">Gan nhiễm mỡ: ăn uống và quản lý nguy cơ</a></li>
-<li><a href="/kien-thuc-dinh-duong/masld-mash-gan-nhiem-mo-chuyen-hoa">MASLD/MASH — bệnh gan nhiễm mỡ liên quan chuyển hóa</a></li>
-</ul>
-<p>Nguồn: <a href="https://www.aasld.org/practice-guidelines/drug-herbal-and-dietary-supplement-induced-liver-injury">AASLD — Drug, herbal, and dietary supplement-induced liver injury</a>; <a href="https://www.aasld.org/practice-guidelines/clinical-assessment-and-management-metabolic-dysfunction-associated-steatotic">AASLD — MASLD clinical assessment and management</a>.</p>
+<ArticleLayout article={article} lead="Nhiều người thấy men gan tăng, gan nhiễm mỡ hoặc hay uống rượu bia liền mua viên uống giải độc, mát gan, thảo dược bổ gan dùng kéo dài. Trên thực tế, không có viên bổ gan vạn năng nào thay thế được kiểm soát nguyên nhân gốc, thậm chí một số chế phẩm có thể gây tổn thương gan do thuốc và thảo dược.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Gan có cơ chế chuyển hóa và thải độc tự nhiên. Thay vì tự mua thảo dược hay thực phẩm chức năng "bổ gan", điều quan trọng là xác định đúng nguyên nhân (rượu bia, gan nhiễm mỡ chuyển hóa, viêm gan virus, thuốc đang dùng), ngưng rượu bia và điều chỉnh chế độ ăn cùng cân nặng.
+  </div>
+
+  <h2>Hiểu lầm phổ biến: "Uống thuốc bổ gan hoặc nước mát là giải độc được gan"</h2>
+  <p>Quảng cáo thường gộp chung các tình trạng như nổi mụn, mệt mỏi, uống bia rượu, gan nhiễm mỡ hay men gan cao vào khái niệm "nóng gan, gan yếu" rồi gợi ý dùng thực phẩm chức năng thải độc. Nhiều người uống cùng lúc 2–3 loại viên bổ gan, nước lá sắc không rõ thành phần nhưng vẫn giữ nguyên thói quen uống bia, ăn ngọt và không tái khám theo dõi men gan hay viêm gan B, C.</p>
+
+  <h2>Sự thật y khoa về thuốc bổ gan và tổn thương gan do thảo dược</h2>
+  <p>Theo hướng dẫn của Hiệp hội Nghiên cứu Bệnh Gan Hoa Kỳ (AASLD), thực phẩm bổ sung và thảo dược (HDS) là một trong những nguyên nhân ngày càng phổ biến gây <strong>tổn thương gan do thuốc và thảo dược (DILI)</strong>. Một sản phẩm gắn nhãn "tự nhiên" không đồng nghĩa với an toàn, vì có thể chứa chiết xuất cô đặc gây độc tế bào gan, tạp chất, hoặc tương tác với thuốc huyết áp, mỡ máu, đái tháo đường đang kê đơn.</p>
+  <p>Với bệnh gan nhiễm mỡ liên quan chuyển hóa (MASLD), theo hướng dẫn AASLD, nền tảng được khuyến nghị là kiểm soát cân nặng bền vững (giảm khoảng <strong>5–10% cân nặng</strong> ở người thừa cân có thể giúp cải thiện mỡ gan và tình trạng viêm theo đánh giá y khoa), giảm đường tự do, kiêng rượu bia và kiểm soát tốt đường huyết, mỡ máu.</p>
+
+  <h2>Thực phẩm nên ưu tiên và cần hạn chế để bảo vệ gan</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> rau xanh đậm và rau củ đa dạng (300–400 gram/ngày), cá béo giàu omega-3 (cá hồi, cá thu, cá trích, cá basa lượng vừa 2–3 bữa/tuần), đạm nạc (ức gà, đậu hũ, trứng, các loại đậu), ngũ cốc nguyên hạt, dầu thực vật không bão hòa (dầu olive, dầu đậu nành lượng vừa), và cà phê đen không đường (nếu dung nạp tốt và không có chống chỉ định dạ dày/tim mạch).</li>
+    <li><strong>Cần hạn chế:</strong> rượu bia (nên kiêng hoàn toàn nếu đã có men gan cao, viêm gan hoặc xơ gan), nước ngọt có gas, trà sữa, nước trái cây đóng hộp giàu fructose, bánh kẹo ngọt, đồ chiên ngập dầu, nội tạng động vật, và tuyệt đối không tự ý uống thảo dược hay thuốc nam không rõ nguồn gốc.</li>
+  </ul>
+
+  <h2>Khẩu phần và gợi ý thực đơn 1 ngày hỗ trợ người gan nhiễm mỡ</h2>
+  <p>Không cần cắt bỏ hoàn toàn tinh bột hay nhịn ăn cực đoan. Hãy giữ khẩu phần tinh bột khoảng <strong>1/4 đĩa ăn</strong> (1 chén cơm vừa mỗi bữa), đạm nạc <strong>1/4 đĩa</strong> (80–100 gram cá/thịt nạc hoặc đậu hũ), và rau củ <strong>1/2 đĩa</strong>, dùng dưới 20–25 ml dầu ăn mỗi ngày.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý bữa ăn kiểu Việt nhẹ gan</th>
+        <th>Lưu ý thực hành</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Yến mạch nấu sữa không đường + vài lát táo, hoặc bún mọc thịt nạc nhiều rau</td>
+        <td>Không uống trà đường hay cà phê nhiều sữa đặc.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm trộn gạo lứt + cá hấp gừng hành + bông cải luộc + canh cải xanh</td>
+        <td>Giảm dầu chiên và nước sốt ngọt.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường hoặc 1 quả ổi</td>
+        <td>Tránh bánh ngọt và trà sữa chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + đậu hũ áp chảo ít dầu + ức gà xào nấm + rau luộc</td>
+        <td>Ăn tối sớm, vận động đi bộ nhẹ 20–30 phút sau bữa 1 giờ.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Cách áp dụng an toàn nếu đang dùng sản phẩm bổ sung</h2>
+  <ul>
+    <li>Chụp lại toàn bộ nhãn sản phẩm, bảng thành phần và liều dùng đang uống để bác sĩ hoặc dược sĩ rà soát tương tác thuốc.</li>
+    <li>Không tự ý ngưng thuốc điều trị viêm gan B, C, thuốc mỡ máu (statin) hay thuốc đái tháo đường để chuyển sang viên uống thảo dược.</li>
+    <li>Tầm soát nguyên nhân gốc khi men gan tăng: siêu âm gan, xét nghiệm HBsAg, anti-HCV, đường huyết lúc đói, HbA1c và bộ mỡ máu.</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay?</strong> Đến cơ sở y tế sớm nếu xuất hiện vàng da, vàng mắt, nước tiểu sậm màu như nước trà đặc, phân bạc màu, đau tức hạ sườn phải tăng dần, buồn nôn nôn kéo dài, mệt lả bất thường, bụng to nhanh, phù chân hoặc dễ bầm tím chảy máu — đặc biệt nếu các triệu chứng xuất hiện sau khi dùng một loại thuốc hay thực phẩm chức năng mới.
+  </div>
+
+  <h2>Đọc tiếp và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/gan-nhiem-mo">Gan nhiễm mỡ: ăn uống và quản lý nguy cơ</a></li>
+    <li><a href="/kien-thuc-dinh-duong/masld-mash-gan-nhiem-mo-chuyen-hoa">MASLD/MASH — bệnh gan nhiễm mỡ liên quan chuyển hóa</a></li>
+    <li>Kiểm tra <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a> và xem <a href="/theo-benh/gan-nhiem-mo">Lộ trình gan nhiễm mỡ</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://www.aasld.org/practice-guidelines/drug-herbal-and-dietary-supplement-induced-liver-injury" target="_blank" rel="noopener">AASLD — Drug, herbal, and dietary supplement-induced liver injury</a>; <a href="https://www.aasld.org/practice-guidelines/clinical-assessment-and-management-metabolic-dysfunction-associated-steatotic" target="_blank" rel="noopener">AASLD — MASLD clinical assessment and management</a>.</p>
 </ArticleLayout>

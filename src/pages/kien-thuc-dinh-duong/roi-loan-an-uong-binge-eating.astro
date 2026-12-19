@@ -3,36 +3,79 @@ import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
 
 const article = articleBySlug["roi-loan-an-uong-binge-eating"];
+if (!article) throw new Error("Article not found: roi-loan-an-uong-binge-eating");
 ---
 
-<ArticleLayout article={article as any}>
-<section class="article-section" data-section="summary">
-    <h2>Tóm tắt</h2>
-    <p>Rối loạn ăn uống, bao gồm binge eating, không phải là “thiếu ý chí”. Đây là vấn đề sức khỏe tâm thần và dinh dưỡng, thường đi kèm xấu hổ, ăn quá nhiều trong thời gian ngắn, cảm giác mất kiểm soát và vòng lặp nhịn rồi ăn bù.</p>
-    <p>Bài này không dùng để tự chẩn đoán. Nếu ăn uống gây khổ sở, nôn ói cưỡng bức, dùng thuốc xổ, sụt cân nhanh hoặc có ý nghĩ tự hại, cần gặp bác sĩ/tâm lý lâm sàng càng sớm càng tốt.</p>
-  </section>
+<ArticleLayout article={article} lead="Ăn uống vô độ (binge eating) không phải là 'thiếu kỷ luật' hay 'ham ăn'. Đây là rối loạn sức khỏe tâm thần và hành vi ăn uống cần được hiểu đúng, giảm phán xét và can thiệp phối hợp giữa tâm lý, y khoa và dinh dưỡng an toàn.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Vòng xoắn "kiêng khem cực đoan → đói và căng thẳng → ăn bù mất kiểm soát → tội lỗi → lại siết ăn" là cốt lõi khiến binge eating kéo dài. Bước dinh dưỡng nền tảng là <strong>ăn đều đặn 3 bữa chính + 1–2 bữa phụ</strong>, không cấm đoán cực đoan và tìm hỗ trợ chuyên môn sớm.
+  </div>
 
-  <section class="article-section" data-section="safe-nutrition">
-    <h2>Dinh dưỡng an toàn hơn</h2>
-    <ul>
-      <li><strong>Ăn đều:</strong> 3 bữa chính và 1-2 bữa phụ nếu cần giúp giảm đói cực độ.</li>
-      <li><strong>Không cấm tuyệt đối:</strong> Càng cấm nhiều nhóm, nguy cơ ăn bù càng cao ở một số người.</li>
-      <li><strong>Đủ đạm và xơ:</strong> Mỗi bữa có đạm, rau/trái cây và tinh bột vừa lượng giúp no ổn định hơn.</li>
-      <li><strong>Ghi nhận thay vì phán xét:</strong> Theo dõi giờ ăn, cảm xúc, giấc ngủ, stress và bối cảnh ăn quá mức.</li>
-    </ul>
-  </section>
+  <h2>Hiểu đúng về rối loạn ăn uống vô độ (Binge Eating)</h2>
+  <p>Người gặp rối loạn ăn uống vô độ thường có những cơn ăn một lượng thực phẩm lớn trong thời gian ngắn kèm cảm giác <strong>mất kiểm soát</strong> (không thể dừng lại dù đã no khó chịu), ăn nhanh, thường ăn một mình vì xấu hổ, rồi rơi vào cảm giác tự trách nặng nề sau đó. Khác với ăn ngon miệng dịp lễ Tết, các cơn này lặp đi lặp lại và gây khổ sở đáng kể về tâm lý lẫn sức khỏe chuyển hóa.</p>
+  <p>Bài viết mang tính giáo dục cộng đồng, không dùng để tự chẩn đoán. Việc đánh giá chính xác cần được thực hiện bởi bác sĩ tâm thần hoặc nhà tâm lý lâm sàng.</p>
 
-  <section class="article-section" data-section="avoid">
-    <h2>Nên tránh</h2>
-    <ul>
-      <li>Thử detox, nhịn ăn kéo dài hoặc chế độ giảm cân cực thấp năng lượng khi chưa được theo dõi.</li>
-      <li>Tự dùng thuốc giảm cân, thuốc xổ, lợi tiểu hoặc gây nôn.</li>
-      <li>Cân đo quá dày nếu điều đó làm ám ảnh ăn uống nặng hơn.</li>
-    </ul>
-  </section>
+  <h2>Nguyên tắc dinh dưỡng và thực phẩm nên ưu tiên</h2>
+  <ul>
+    <li><strong>Ưu tiên nhịp bữa đều đặn:</strong> ăn cách nhau mỗi 3–4 giờ (3 bữa chính và 1–2 bữa phụ nhỏ) để tránh rơi vào trạng thái đói lả sinh học — yếu tố kích hoạt cơn ăn bù phổ biến nhất.</li>
+    <li><strong>Đủ đạm, chất xơ và tinh bột ổn định ở mỗi bữa:</strong> cơm, khoai, bánh mì nguyên cám kết hợp cá, trứng, thịt nạc, đậu hũ, sữa chua không đường và rau củ giúp đường huyết và tín hiệu no ổn định hơn.</li>
+    <li><strong>Bữa ăn đủ thỏa mãn về vị giác:</strong> thêm lượng vừa phải chất béo lành mạnh (dầu thực vật, hạt, quả bơ) và món yêu thích ở khẩu phần hợp lý giúp giảm cảm giác bị tước đoạt.</li>
+    <li><strong>Ghi nhật ký không phán xét:</strong> thay vì đếm từng calo gây ám ảnh, hãy ghi lại giờ ăn, mức đói trước ăn, cảm xúc (căng thẳng, cô đơn, kiệt sức) và chất lượng giấc ngủ để nhận diện yếu tố kích hoạt.</li>
+  </ul>
 
-  <section class="article-section" data-section="care">
-    <h2>Điều trị cần phối hợp</h2>
-    <p>Can thiệp hiệu quả thường gồm trị liệu tâm lý tập trung vào rối loạn ăn uống, đánh giá dinh dưỡng, xử lý trầm cảm/lo âu nếu có và theo dõi biến chứng chuyển hóa. Gia đình nên giảm phán xét ngoại hình và hỗ trợ bữa ăn đều đặn.</p>
-  </section>
+  <h2>Những hành vi và thực phẩm/chế độ cần hạn chế</h2>
+  <ul>
+    <li><strong>Tránh các chế độ ăn kiêng cực đoan, detox hoặc nhịn ăn kéo dài:</strong> tự cắt bỏ hoàn toàn tinh bột hoặc ép năng lượng quá thấp (dưới 1.000–1.200 kcal/ngày) làm tăng mạnh phản xạ ăn bù.</li>
+    <li><strong>Không tự dùng thuốc giảm cân, trà xổ, thuốc lợi tiểu hoặc hành vi gây nôn bù trừ:</strong> những cách này không giải quyết gốc rễ rối loạn và gây nguy cơ rối loạn điện giải, loạn nhịp tim, tổn thương thực quản và thận.</li>
+    <li><strong>Hạn chế tích trữ sẵn lượng lớn đồ ăn siêu chế biến dễ kích hoạt ăn vô thức</strong> (snack, bánh ngọt công nghiệp, trà sữa) ngay cạnh bàn làm việc hoặc giường ngủ; nếu muốn ăn, hãy lấy ra một phần nhỏ ra đĩa và ngồi ăn có ý thức thay vì ăn trực tiếp từ gói lớn.</li>
+    <li><strong>Hạn chế cân đo quá nhiều lần mỗi ngày</strong> nếu con số trên cân dễ kích hoạt tâm lý chán nản và vòng lặp ăn bù.</li>
+  </ul>
+
+  <h2>Định lượng bữa đều và gợi ý thực đơn 1 ngày ổn định cảm giác no</h2>
+  <p>Thay vì áp đặt một con số calo nghiêm ngặt dễ gây lo âu, hãy dùng cấu trúc đĩa cân đối: mỗi bữa chính có <strong>1 phần tinh bột (~1 chén cơm/bánh mì), 1 phần đạm (~80–120 gram cá/thịt/đậu hũ hoặc 2 trứng), 1 phần rau xanh lớn (~150 gram)</strong>, kèm 1–2 bữa phụ nhỏ khoảng 150–200 kcal nếu khoảng cách giữa các bữa dài hơn 4–5 giờ.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung giờ</th>
+        <th>Gợi ý bữa ăn kiểu Việt dễ duy trì</th>
+        <th>Mục đích hỗ trợ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng (7:30)</td>
+        <td>1 tô phở/bún thịt nạc nhiều rau hoặc bánh mì kẹp 2 trứng + dưa leo</td>
+        <td>Ngăn cơn đói dồn từ sáng đến trưa.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa (12:00)</td>
+        <td>1 chén cơm + cá kho nhạt hoặc gà áp chảo + rau luộc + canh rau</td>
+        <td>Đủ đạm và tinh bột để ổn định năng lượng chiều.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều (15:30)</td>
+        <td>1 hộp sữa chua không đường + 1 quả chuối nhỏ hoặc 1 nắm nhỏ hạt (~20 gram)</td>
+        <td>Cắt đứt cơn đói cồn cào lúc tan làm — thời điểm dễ binge nhất.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối (18:30–19:30)</td>
+        <td>1 chén cơm + đậu hũ sốt cà + thịt nạc xào bông cải + canh bầu</td>
+        <td>Ăn ngồi bàn, không vừa ăn vừa lướt màn hình.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Điều trị cần phối hợp đa chuyên khoa và vai trò của gia đình</h2>
+  <p>Theo hướng dẫn của Viện Quốc gia về Sức khỏe và Chăm sóc Anh (NICE) và Hiệp hội Tâm thần Hoa Kỳ (APA), điều trị hiệu quả cho binge eating thường kết hợp <strong>trị liệu tâm lý chuyên biệt</strong> (như CBT-E — liệu pháp nhận thức hành vi cho rối loạn ăn uống), tư vấn dinh dưỡng phục hồi nhịp ăn đều, đánh giá điều trị lo âu/trầm cảm đi kèm và theo dõi các chỉ số chuyển hóa (đường huyết, mỡ máu, huyết áp). Gia đình nên tránh bình phẩm cân nặng hay ngoại hình, thay vào đó đồng hành cùng bữa cơm đều đặn và lắng nghe không phán xét.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám ngay / tìm hỗ trợ khẩn cấp?</strong> Hãy gặp bác sĩ tâm thần, bác sĩ nội khoa hoặc chuyên gia tâm lý lâm sàng càng sớm càng tốt nếu các cơn ăn mất kiểm soát diễn ra hằng tuần gây đau khổ, nếu bạn có hành vi <strong>gây nôn, lạm dụng thuốc xổ/lợi tiểu</strong>, sụt cân nhanh hoặc ngất xỉu, đau ngực/đánh trống ngực, nôn ra máu, trầm cảm nặng hoặc có <strong>ý nghĩ tự làm hại bản thân</strong> (cần liên hệ cấp cứu hoặc người thân đi cùng đến cơ sở y tế ngay lập tức).
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/an-vi-cang-thang-khong-tu-trach">Ăn vì căng thẳng: cách nhận diện và xử lý không tự trách</a></li>
+    <li><a href="/kien-thuc-dinh-duong/nhat-ky-an-uong-khong-ap-luc">Viết nhật ký ăn uống không áp lực</a></li>
+    <li>Tham khảo <a href="/cong-cu/dia-an-lanh-manh">Đĩa ăn lành mạnh</a> để hình dung cấu trúc bữa đều không cần đếm calo căng thẳng.</li>
+  </ul>
 </ArticleLayout>

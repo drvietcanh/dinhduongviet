@@ -1,27 +1,79 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
-const art = articleBySlug["tien-man-kinh-tang-can"];
-if (!art) throw new Error("Article not found: tien-man-kinh-tang-can");
+
+const article = articleBySlug["tien-man-kinh-tang-can"];
+if (!article) throw new Error("Article not found: tien-man-kinh-tang-can");
 ---
 
-<ArticleLayout article={art}>
-<section class="section card">
-  <p>Giai đoạn tiền mãn kinh/mãn kinh, nhiều phụ nữ thấy vòng eo tăng dù ăn không khác nhiều. Theo các khuyến nghị sức khỏe mãn kinh, nguyên nhân thường là phối hợp tuổi tác, giảm khối cơ, ngủ kém, stress, ít vận động và thay đổi phân bố mỡ — không phải do “nội tiết hỏng” nên phải nhịn ăn cực đoan. Nếu có bệnh tuyến giáp, đái tháo đường, tăng huyết áp hoặc đang dùng nội tiết, nên cá nhân hóa với bác sĩ.</p>
-</section>
+<ArticleLayout article={article} lead="Ở giai đoạn tiền mãn kinh và mãn kinh (thường từ tuổi 45–55), nhiều phụ nữ nhận thấy vòng eo tăng nhanh dù khẩu phần không đổi nhiều. Nguyên nhân là sự kết hợp của tuổi tác, mất dần khối cơ, thay đổi phân bố mỡ do giảm estrogen, ngủ kém và stress — đòi hỏi chiến lược ăn đủ đạm, giàu xơ và tập sức mạnh thay vì nhịn ăn cực đoan.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Nhịn ăn hoặc cắt sạch tinh bột trong giai đoạn tiền mãn kinh dễ làm mất cơ, mệt mỏi và tăng nguy cơ loãng xương. Chiến lược bền vững gồm: <strong>ăn đủ đạm đều 3 bữa</strong>, tăng rau đậu và ngũ cốc nguyên hạt, đảm bảo canxi–vitamin D, cắt đồ uống ngọt và tập kháng lực tối thiểu 2 buổi/tuần.
+  </div>
 
-<section class="section card">
-  <h2>Chiến lược ăn uống dễ bền hơn</h2>
+  <h2>Vì sao tiền mãn kinh dễ tích mỡ bụng dù ăn không nhiều hơn?</h2>
+  <p>Sự dao động và suy giảm dần nồng độ estrogen làm cơ thể có xu hướng phân bố lại mỡ từ vùng hông–đùi sang vùng <strong>mỡ nội tạng quanh bụng</strong>, đồng thời làm tăng nhẹ nguy cơ đề kháng insulin và rối loạn mỡ máu. Song song đó, khối cơ xương giảm tự nhiên theo tuổi làm giảm tiêu hao năng lượng khi nghỉ (BMR). Bốc hỏa, đổ mồ hôi đêm và mất ngủ càng làm tăng cortisol và cảm giác thèm tinh bột, đồ ngọt vào hôm sau.</p>
+
+  <h2>Thực phẩm nên ưu tiên trong giai đoạn tiền mãn kinh</h2>
   <ul>
-    <li><strong>Đạm mỗi bữa:</strong> cá, trứng, thịt nạc, đậu, sữa chua không đường để giữ cơ.</li>
-    <li><strong>Rau và đậu:</strong> tăng chất xơ, no lâu, tốt cho mỡ máu và đường huyết.</li>
-    <li><strong>Tinh bột thông minh:</strong> cơm vừa đủ, ưu tiên ngũ cốc ít tinh chế, tránh bánh ngọt/nước ngọt lặp lại hằng ngày.</li>
-    <li><strong>Canxi, vitamin D:</strong> sữa/chế phẩm sữa, cá nhỏ ăn cả xương, đậu hũ; xét nghiệm/bổ sung theo tư vấn nếu nguy cơ loãng xương.</li>
+    <li><strong>Đạm chất lượng cao ở mỗi bữa chính:</strong> cá béo (cá hồi, cá thu, cá trích), trứng, ức gà, thịt nạc, đậu hũ, đậu nành nguyên hạt và sữa chua không đường giúp bảo tồn khối cơ và giữ cảm giác no bền.</li>
+    <li><strong>Rau xanh, các loại đậu và ngũ cốc nguyên hạt:</strong> rau cải, bông cải, đậu lăng, đậu đen, yến mạch, gạo lứt trộn gạo trắng giúp bổ sung chất xơ hòa tan (tốt cho cholesterol máu và đường huyết) cùng phytoestrogen tự nhiên từ thực phẩm đậu nành nguyên chất.</li>
+    <li><strong>Thực phẩm giàu canxi và vitamin D cho xương:</strong> sữa tươi/sữa chua ít béo không đường, sữa đậu nành tăng cường canxi, đậu hũ ép bằng muối canxi, cá nhỏ ăn cả xương, rau lá xanh đậm (cải thìa, cải xoăn).</li>
+    <li><strong>Chất béo không bão hòa lượng vừa:</strong> dầu olive, dầu đậu nành, quả bơ, hạt óc chó/hạnh nhân không muối giúp bảo vệ tim mạch.</li>
   </ul>
-</section>
 
-<section class="section card">
-  <h2>Khi nào nên khám?</h2>
-  <p>Nên khám nếu rong kinh, bốc hỏa mất ngủ nặng, tăng cân nhanh bất thường, phù, mệt lả, trầm buồn kéo dài hoặc có bệnh tuyến giáp, đái tháo đường, tăng huyết áp. Thuốc nội tiết hoặc thực phẩm chức năng cần dùng theo tư vấn, không tự phối nhiều loại.</p>
-</section>
+  <h2>Thực phẩm và thói quen cần hạn chế</h2>
+  <ul>
+    <li><strong>Đường tự do và tinh bột tinh chế:</strong> trà sữa, nước ngọt, bánh ngọt, cà phê nhiều sữa đặc, chè nhiều đường dễ thúc đẩy tích mỡ bụng và làm nặng cơn bốc hỏa ở một số phụ nữ.</li>
+    <li><strong>Rượu bia và caffeine muộn:</strong> rượu bia cung cấp nhiều năng lượng rỗng, dễ kích hoạt cơn bốc hỏa đêm và làm gián đoạn giấc ngủ sâu; caffeine sau 14 giờ dễ gây khó ngủ.</li>
+    <li><strong>Thức ăn siêu chế biến nhiều muối và chất béo bão hòa:</strong> thịt nguội, xúc xích, đồ chiên ngập dầu làm tăng nguy cơ tăng huyết áp và tim mạch sau mãn kinh.</li>
+    <li><strong>Tự mua nhiều loại thực phẩm chức năng "cân bằng nội tiết" không rõ nguồn gốc:</strong> có thể gây tương tác thuốc hoặc không phù hợp với người có tiền sử bệnh lý tuyến vú, tử cung hoặc huyết khối.</li>
+  </ul>
+
+  <h2>Định lượng đạm, canxi và gợi ý thực đơn 1 ngày kiểu Việt</h2>
+  <p>Phụ nữ tuổi tiền mãn kinh–mãn kinh khỏe mạnh (không có bệnh thận hạn chế đạm) thường hưởng lợi khi duy trì lượng đạm khoảng <strong>1,0–1,2 g/kg cân nặng lý tưởng/ngày</strong> (tương đương ~20–25 gram đạm/bữa chính), chất xơ <strong>25–30 gram/ngày</strong>, và tổng canxi từ thực phẩm (cộng bổ sung nếu thiếu theo tư vấn bác sĩ) đạt khoảng <strong>1.000–1.200 mg/ngày</strong> (phụ nữ trên 50 tuổi theo khuyến nghị sức khỏe xương).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý thực đơn kiểu Việt giữ cơ, gọn vòng eo</th>
+        <th>Điểm dinh dưỡng nổi bật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>2 quả trứng luộc/ốp la ít dầu + 1 lát bánh mì nguyên cám + dưa leo + 1 ly sữa đậu nành không đường tăng cường canxi</td>
+        <td>~22 gram đạm, ~300 mg canxi, ít đường.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm gạo lứt pha gạo trắng + 100–120 gram cá thu/cá hồi áp chảo + 1 đĩa cải thìa luộc + canh đậu hũ rong biển</td>
+        <td>Giàu omega-3, canxi, chất xơ, no lâu.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1 quả ổi hoặc 15 gram hạt hạnh nhân không muối</td>
+        <td>Hỗ trợ canxi và hạn chế thèm ngọt cuối ngày.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>2/3–1 chén cơm + 100 gram ức gà hoặc thịt nạc xào bông cải xanh + canh bí đao</td>
+        <td>Ăn sớm trước ngủ 2–3 giờ để ngủ sâu hơn.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Kết hợp vận động và chăm sóc y tế cá nhân hóa</h2>
+  <p>Song hành với bữa ăn, WHO khuyến nghị duy trì <strong>150 phút vận động nhịp điệu/tuần</strong> (đi bộ nhanh, bơi, đạp xe) cộng với <strong>tối thiểu 2 buổi tập sức mạnh kháng lực/tuần</strong> (tạ nhẹ, dây kháng lực, squat, plank phù hợp khớp) — đây là yếu tố quyết định để giữ khối cơ, tăng mật độ xương và giảm mỡ nội tạng.</p>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám bác sĩ?</strong> Hãy đi khám phụ khoa/nội tiết nếu bạn bị rong kinh hoặc ra máu âm đạo bất thường (đặc biệt sau khi đã mãn kinh 12 tháng), bốc hỏa mất ngủ nặng ảnh hưởng chất lượng sống, tăng cân rất nhanh kèm phù chân/mệt lả (cần loại trừ suy giáp hoặc bệnh tim–thận), đau xương khớp nhiều, trầm buồn kéo dài, hoặc đang có bệnh tuyến giáp, đái tháo đường, tăng huyết áp, tiền sử ung thư vú trước khi cân nhắc liệu pháp nội tiết hay bất kỳ thực phẩm bổ sung nào.
+  </div>
+
+  <h2>Đọc thêm và công cụ hỗ trợ</h2>
+  <ul>
+    <li>Tính nhu cầu đạm giữ cơ tại <a href="/cong-cu/tinh-nhu-cau-dam">Tính nhu cầu đạm</a> và theo dõi vòng eo bằng <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a>.</li>
+    <li>Xem thêm <a href="/kien-thuc-dinh-duong/dinh-duong-ma-kinh">Dinh dưỡng cho phụ nữ mãn kinh</a> và <a href="/kien-thuc-dinh-duong/doi-song-bao-ve-xuong-khop-moi-ngay">Đời sống bảo vệ xương khớp mỗi ngày</a>.</li>
+  </ul>
 </ArticleLayout>

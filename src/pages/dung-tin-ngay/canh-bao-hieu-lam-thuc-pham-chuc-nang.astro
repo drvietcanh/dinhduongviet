@@ -1,20 +1,83 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["canh-bao-hieu-lam-thuc-pham-chuc-nang"];
+if (!article) throw new Error("Article not found: canh-bao-hieu-lam-thuc-pham-chuc-nang");
 ---
 
-<ArticleLayout article={article as any}>
-<h2>Hiểu lầm phổ biến</h2>
-<p>Thuốc và bữa ăn chủ đạo vẫn cần thiết.</p>
-<h2>Sự thật</h2>
-<p>Thuốc và bữa ăn chủ đạo vẫn cần thiết. TPCN chỉ là bổ sung, không thay thế.</p>
-<h2>Áp dụng thực tế</h2>
-<p>Thực phẩm bổ sung có thể có vai trò trong một số chỉ định, nhưng không nên dùng để thay thuốc điều trị hoặc thay bữa ăn cân bằng. “Tự nhiên” không bảo đảm an toàn: sản phẩm có thể tương tác thuốc, chứa thành phần không rõ hoặc gây tổn thương gan. Hãy mang bao bì/danh sách thành phần cho bác sĩ hoặc dược sĩ rà soát, nhất là khi có bệnh gan-thận, ghép tạng, ung thư hoặc đang dùng thuốc chống đông.</p>
-<h2>Đọc tiếp</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">Tương tác thuốc và thực phẩm thường gặp</a></li>
-<li><a href="/kien-thuc-dinh-duong/thuoc-chi-dinh-vitamin-k">Dinh dưỡng và thuốc kê đơn vitamin K</a></li>
-</ul>
-<p>Nguồn: <a href="https://www.aasld.org/practice-guidelines/drug-herbal-and-dietary-supplement-induced-liver-injury">AASLD — Drug, herbal, and dietary supplement-induced liver injury</a>.</p>
+<ArticleLayout article={article} lead="Thực phẩm chức năng (thực phẩm bảo vệ sức khỏe) được bày bán rất phổ biến và thường được truyền miệng là 'lành tính, bổ thì cứ uống'. Trên thực tế, chúng không thay thế được thuốc điều trị hay bữa ăn hằng ngày, và có thể gây tương tác thuốc hoặc tổn thương gan thận nếu dùng tùy tiện.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Thuốc điều trị theo đơn và chế độ ăn cân bằng luôn là nền tảng. Thực phẩm chức năng chỉ có vai trò bổ sung khi có thiếu hụt hoặc chỉ định rõ ràng; "chiết xuất tự nhiên" không đồng nghĩa với vô hại.
+  </div>
+
+  <h2>Hiểu lầm phổ biến: "Thực phẩm chức năng không bổ ngang cũng bổ dọc, có thể thay thuốc"</h2>
+  <p>Một sai lầm nguy hiểm là nhiều người bệnh mạn tính (tăng huyết áp, đái tháo đường, mỡ máu, đau khớp) nghe lời truyền miệng mà tự giảm liều hoặc bỏ phác đồ điều trị kê đơn để chuyển sang viên uống thảo dược, thực phẩm chức năng xách tay vì lo ngại "tác dụng phụ của thuốc tây" — điều tuyệt đối không nên làm. Một số người khỏe mạnh lại uống cùng lúc 4–6 loại vitamin, collagen, viên bổ gan, hoạt huyết mỗi ngày mà không biết tổng liều hoạt chất đang bị cộng dồn.</p>
+
+  <h2>Sự thật y khoa: Bổ sung đúng khác với lạm dụng</h2>
+  <ul>
+    <li><strong>Không thay thế thuốc điều trị:</strong> Thực phẩm chức năng không trải qua quy trình thử nghiệm hiệu quả điều trị bệnh giống như thuốc. Tự ngưng thuốc huyết áp, đường huyết hay tim mạch để uống thực phẩm bảo vệ sức khỏe có thể dẫn tới biến chứng cấp tính (đột quỵ, tăng đường huyết nặng, suy thận).</li>
+    <li><strong>Nguy cơ tương tác thuốc và độc tính gan thận:</strong> Hướng dẫn của Hiệp hội Nghiên cứu Bệnh Gan Hoa Kỳ (AASLD) ghi nhận các chế phẩm thảo dược và thực phẩm bổ sung là nguyên nhân đáng kể gây tổn thương gan do thuốc (DILI). Một số thảo dược (bạch quả, tỏi cô đặc, sâm, trà xanh chiết xuất liều cao, nghệ liều cao) có thể làm thay đổi hiệu lực thuốc chống đông máu, thuốc huyết áp, thuốc ghép tạng hoặc hóa trị.</li>
+    <li><strong>Rủi ro trộn chất cấm trong hàng trôi nổi:</strong> Một số sản phẩm "giảm cân nhanh", "giảm đau khớp thần tốc", "hạ đường huyết cấp tốc" không rõ nguồn gốc từng bị cơ quan quản lý cảnh báo trộn chất cấm như sibutramine, corticoid hoặc thuốc hạ đường huyết ẩn.</li>
+  </ul>
+
+  <h2>Nên ưu tiên gì và cần hạn chế gì trước khi mua?</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> xây dựng nền tảng từ thực phẩm tự nhiên đa dạng (rau xanh, trái cây, cá, trứng, đậu, sữa); chỉ bổ sung vi chất (như vitamin D, B12, sắt, acid folic, canxi) khi có đánh giá khẩu phần, xét nghiệm hoặc khuyến nghị cụ thể từ bác sĩ/dược sĩ.</li>
+    <li><strong>Cần hạn chế và tránh:</strong> uống chồng nhiều sản phẩm đa vitamin có trùng thành phần (dễ vượt ngưỡng an toàn vitamin A, D, sắt, kẽm); tin vào sản phẩm quảng cáo "chữa dứt điểm", "thay thế thuốc"; mua hàng xách tay không có nhãn phụ rõ hàm lượng từng hoạt chất tính theo miligam hoặc microgam.</li>
+  </ul>
+
+  <h2>Nguyên tắc định lượng và cách dùng thực phẩm bổ sung an toàn</h2>
+  <p>Trước khi bắt đầu bất kỳ viên uống bổ sung nào, hãy kiểm tra 4 tiêu chí sau:</p>
+  <ol>
+    <li><strong>Hàm lượng theo khẩu phần:</strong> so sánh hàm lượng mỗi viên với nhu cầu khuyến nghị hằng ngày (RDA/AI) và giới hạn trên an toàn (UL), không vượt quá khuyến cáo nếu không có chỉ định điều trị thiếu hụt.</li>
+    <li><strong>Tổng liều cộng dồn:</strong> cộng gộp mọi sản phẩm đang uống (kể cả sữa công thức người lớn, bột ngũ cốc tăng cường vi chất).</li>
+    <li><strong>Thời điểm uống so với thuốc kê đơn:</strong> một số khoáng chất như canxi, sắt, magiê có thể làm giảm hấp thu thuốc tuyến giáp (levothyroxine) hoặc một số kháng sinh nếu uống sát giờ — thường cần cách nhau 2–4 giờ theo hướng dẫn dược sĩ.</li>
+    <li><strong>Thời hạn đánh giá lại:</strong> ghi rõ ngày bắt đầu và lý do dùng; trao đổi lại với bác sĩ sau 1–3 tháng thay vì uống kéo dài nhiều năm không kiểm tra.</li>
+  </ol>
+
+  <h2>Gợi ý thực đơn 1 ngày ưu tiên thực phẩm thật thay vì phụ thuộc viên uống</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Thực đơn kiểu Việt giàu vi chất tự nhiên</th>
+        <th>Vi chất tự nhiên nhận được</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>Cháo yến mạch hoặc bánh mì nguyên cám + 1–2 trứng + 1 ly sữa tươi hoặc sữa đậu nành tăng cường</td>
+        <td>Đạm, vitamin B12, canxi, vitamin nhóm B</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm + 100 gram cá thu/cá hồi áp chảo + rau cải bó xôi/cải thìa luộc + canh cà chua đậu hũ</td>
+        <td>Omega-3, folate, kali, chất xơ</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 quả ổi hoặc cam tươi + 1 nắm nhỏ hạt điều/hạnh nhân không muối (~15–20 gram)</td>
+        <td>Vitamin C, vitamin E, magiê</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>1 chén cơm vừa + thịt bò nạc hoặc thịt heo nạc xào bông cải xanh + canh bí đỏ</td>
+        <td>Sắt, kẽm, beta-carotene</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần ngừng dùng và đi khám ngay?</strong> Nếu đang sử dụng thực phẩm chức năng hoặc thảo dược mà xuất hiện vàng da, vàng mắt, nước tiểu sậm màu, ngứa toàn thân, đau bụng, buồn nôn kéo dài, nổi mề đay, hồi hộp tim đập nhanh, chảy máu bất thường (bầm tím, chảy máu chân răng) hoặc đường huyết/huyết áp tăng vọt, hãy ngưng sản phẩm bổ sung, giữ lại vỏ hộp và đi khám bác sĩ ngay. Người bệnh gan, thận, ghép tạng, ung thư, phụ nữ mang thai hoặc đang dùng thuốc chống đông tuyệt đối cần hỏi bác sĩ trước khi dùng.
+  </div>
+
+  <h2>Đọc tiếp và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/tuong-tac-thuoc-thuc-pham-thuong-gap">Tương tác thuốc và thực phẩm thường gặp</a></li>
+    <li><a href="/kien-thuc-dinh-duong/thuoc-chi-dinh-vitamin-k">Dinh dưỡng và thuốc kê đơn liên quan vitamin K</a></li>
+    <li>Rà soát nhanh trước khi dùng bằng công cụ <a href="/cong-cu/tuong-tac-thuoc-thuc-pham">Tương tác thuốc &amp; thực phẩm</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://www.aasld.org/practice-guidelines/drug-herbal-and-dietary-supplement-induced-liver-injury" target="_blank" rel="noopener">AASLD — Drug, herbal, and dietary supplement-induced liver injury</a>.</p>
 </ArticleLayout>

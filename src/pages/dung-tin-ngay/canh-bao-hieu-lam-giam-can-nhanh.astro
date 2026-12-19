@@ -1,20 +1,75 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
 import { articleBySlug } from "../../data/articles";
+
 const article = articleBySlug["canh-bao-hieu-lam-giam-can-nhanh"];
+if (!article) throw new Error("Article not found: canh-bao-hieu-lam-giam-can-nhanh");
 ---
 
-<ArticleLayout article={article as any}>
-<h2>Hiểu lầm phổ biến</h2>
-<p>Mức cân giảm nhanh không nhất thiết phản ánh lượng mỡ giảm; thay đổi nước và khối nạc cũng có thể góp phần.</p>
-<h2>Sự thật</h2>
-<p>Cách giảm cân phù hợp cần tính đến sức khỏe và khả năng duy trì; đi khám nếu cân giảm không chủ ý, đặc biệt khi đang mắc bệnh.</p>
-<h2>Áp dụng thực tế</h2>
-<p>Cân nặng giảm nhanh không đồng nghĩa toàn bộ là mỡ; thay đổi nước và khối nạc cũng có thể góp phần. Ưu tiên thói quen ăn uống, vận động và giấc ngủ có thể duy trì; một số người cần điều trị giảm cân có giám sát y tế. Nếu cân tự giảm khi không chủ ý, đặc biệt khi đang mắc bệnh, hãy đi khám thay vì tự siết khẩu phần.</p>
-<h2>Đọc tiếp</h2>
-<ul>
-<li><a href="/kien-thuc-dinh-duong/giam-can-khoa-hoc">Giảm cân khoa học — hướng dẫn và các lựa chọn</a></li>
-<li><a href="/kien-thuc-dinh-duong/sai-lam-giam-can">Những sai lầm thường gặp khi giảm cân</a></li>
-</ul>
-<p>Nguồn: <a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC — Steps for Losing Weight</a>.</p>
+<ArticleLayout article={article} lead="Không nên tin vào các thử thách giảm 5–7 kg trong 2 tuần bằng nước ép detox, cắt sạch tinh bột hay trà giảm cân: kim cân hạ rất nhanh lúc đầu phần lớn là mất nước và khối cơ, kéo theo mệt mỏi và tăng cân dội ngược.">
+  <div class="highlight-box">
+    <strong>Tóm tắt nhanh:</strong> Tốc độ giảm cân bền vững thường khoảng <strong>0,5–1 kg/tuần</strong> (tùy cân nặng ban đầu và tình trạng sức khỏe). Giảm cân cấp tốc không giúp đốt mỡ bền vững, dễ làm mất cơ, rối loạn điện giải, sỏi mật và khó duy trì lâu dài.
+  </div>
+
+  <h2>Hiểu lầm phổ biến: "Cân xuống càng nhanh thì cách giảm cân càng hiệu quả"</h2>
+  <p>Khi thấy số cân nặng giảm 2–3 kg chỉ sau vài ngày nhịn ăn, uống trà lợi tiểu hoặc cắt toàn bộ cơm và muối, nhiều người tin rằng mỡ thừa đang tan nhanh. Thực chất, cân nặng trên chiếc cân phản ánh tổng của nước, glycogen dự trữ, thức ăn trong đường tiêu hóa, khối cơ và mỡ — chứ không chỉ riêng mỡ thừa.</p>
+
+  <h2>Sự thật khoa học: Điều gì xảy ra khi ép cân quá nhanh?</h2>
+  <ul>
+    <li><strong>Mất nước và glycogen trước tiên:</strong> Mỗi 1 gram glycogen dự trữ trong gan và cơ giữ khoảng 3–4 gram nước. Khi nhịn ăn hoặc cắt sạch tinh bột, cơ thể dùng cạn glycogen nên sụt 1–2 kg nước rất nhanh; chỉ cần ăn bình thường trở lại, cân sẽ bật lên ngay.</li>
+    <li><strong>Mất khối cơ và giảm chuyển hóa nền:</strong> Thâm hụt năng lượng quá sâu (ví dụ dưới 800–1.000 kcal/ngày không có giám sát y tế) và thiếu đạm khiến cơ thể phân giải cả khối cơ. Mất cơ làm giảm tốc độ tiêu hao năng lượng khi nghỉ, khiến bạn dễ tăng cân trở lại hơn trước (hiệu ứng yo-yo).</li>
+    <li><strong>Nguy cơ sức khỏe tiềm ẩn:</strong> Giảm cân cấp tốc kéo dài có thể gây mệt mỏi, chóng mặt, rụng tóc, rối loạn kinh nguyệt, táo bón, tăng nguy cơ sỏi mật, và đặc biệt nguy hiểm nếu dùng trà/viên giảm cân không rõ nguồn gốc (có thể chứa thuốc lợi tiểu, thuốc xổ hoặc chất ức chế thần kinh bị cấm).</li>
+  </ul>
+
+  <h2>Thực phẩm nên ưu tiên và cần hạn chế để giảm mỡ bền vững</h2>
+  <ul>
+    <li><strong>Nên ưu tiên:</strong> đạm nạc phân bổ đều các bữa (cá, ức gà, trứng, đậu hũ, thịt nạc, sữa chua không đường) để bảo tồn khối cơ; rau xanh và rau củ giàu chất xơ giúp no lâu với mật độ năng lượng thấp; tinh bột hấp thu chậm với khẩu phần vừa phải (cơm trộn gạo lứt, khoai lang, yến mạch); chất béo lành mạnh lượng nhỏ (dầu thực vật, hạt không muối, cá béo).</li>
+    <li><strong>Cần hạn chế:</strong> đồ uống chứa đường lỏng (trà sữa, nước ngọt, cà phê nhiều sữa đặc), đồ chiên ngập dầu, bánh kẹo ngọt, rượu bia, các chế độ nhịn ăn khắc nghiệt và mọi loại "trà thải độc", "kẹo giảm cân" không rõ thành phần.</li>
+  </ul>
+
+  <h2>Định lượng giảm cân an toàn và gợi ý thực đơn 1 ngày kiểu Việt</h2>
+  <p>Theo hướng dẫn của CDC Hoa Kỳ, người thừa cân thường đạt hiệu quả duy trì tốt nhất khi giảm dần khoảng <strong>0,5–1 kg mỗi tuần</strong>, tương ứng thâm hụt vừa phải khoảng <strong>300–500 kcal/ngày</strong> kết hợp đủ đạm (thường <strong>1,0–1,2 g/kg cân nặng lý tưởng/ngày</strong> ở người lớn khỏe mạnh không bệnh thận) và vận động đều đặn 150 phút/tuần kèm bài tập tăng sức mạnh cơ.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Bữa ăn</th>
+        <th>Gợi ý thực đơn kiểu Việt no lâu (~1.400–1.600 kcal, điều chỉnh theo cá nhân)</th>
+        <th>Điểm cốt lõi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bữa sáng</td>
+        <td>2 quả trứng luộc/ốp la ít dầu + 1 lát bánh mì nguyên cám hoặc 1 củ khoai lang nhỏ + dưa leo</td>
+        <td>Giàu đạm sáng giúp giảm thèm ngọt trưa.</td>
+      </tr>
+      <tr>
+        <td>Bữa trưa</td>
+        <td>1 chén cơm vừa + 120 gram ức gà áp chảo hoặc cá hấp + 1 đĩa rau cải luộc + canh bầu</td>
+        <td>Ăn rau và đạm trước, cơm sau.</td>
+      </tr>
+      <tr>
+        <td>Bữa phụ chiều</td>
+        <td>1 hộp sữa chua không đường + 1 quả ổi hoặc táo nhỏ</td>
+        <td>Ngăn cơn đói quá mức trước bữa tối.</td>
+      </tr>
+      <tr>
+        <td>Bữa tối</td>
+        <td>2/3–1 chén cơm + 120 gram đậu hũ sốt cà nhạt hoặc tôm/thịt nạc xào bông cải + canh rau ngót</td>
+        <td>Gọn nhẹ, ít dầu mỡ, không bỏ bữa tối.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box">
+    <strong>Khi nào cần đi khám bác sĩ?</strong> Hãy đi khám ngay nếu bạn bị <strong>sụt cân không chủ ý</strong> (giảm trên 5% trọng lượng cơ thể trong 6 tháng dù không ăn kiêng), hoặc khi đang cố giảm cân mà xuất hiện chóng mặt ngất xỉu, tim đập nhanh, đau bụng vùng hạ sườn phải (nghi sỏi mật), mất kinh, yếu cơ hoặc có bệnh nền (đái tháo đường, tim mạch, bệnh thận, béo phì mức độ cao cần cân nhắc điều trị y khoa bài bản).
+  </div>
+
+  <h2>Đọc tiếp và công cụ hỗ trợ</h2>
+  <ul>
+    <li><a href="/kien-thuc-dinh-duong/giam-can-khoa-hoc">Giảm cân khoa học — hướng dẫn và các lựa chọn bền vững</a></li>
+    <li><a href="/kien-thuc-dinh-duong/sai-lam-giam-can">Những sai lầm thường gặp khi giảm cân</a></li>
+    <li>Ước tính nhu cầu năng lượng bằng <a href="/cong-cu/muc-tieu-dinh-duong">Mục tiêu dinh dưỡng</a> và theo dõi tại <a href="/cong-cu/bmi">BMI &amp; Vòng eo</a>.</li>
+  </ul>
+  <p>Nguồn tham khảo chính: <a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html" target="_blank" rel="noopener">CDC — Steps for Losing Weight</a>.</p>
 </ArticleLayout>
