@@ -308,8 +308,11 @@ const rawRenderedContent = marked.parse(normalized, { async: false, gfm: true, b
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   // Fix remaining *italic*
   .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>')
-  // Wrap tables in a scroll container so wide tables scroll cleanly on mobile
-  .replace(/<table\b[\s\S]*?<\/table>/g, (tbl) => `<div class="table-scroll">${tbl}</div>`);
+  // Wrap unwrapped tables in a scroll container so wide tables scroll cleanly on mobile (Markdown & HTML articles)
+  .replace(
+    /(<div\b[^>]*class=["'][^"']*\btable-scroll\b[^"']*["'][^>]*>\s*)?(<table\b[\s\S]*?<\/table>)/gi,
+    (match, existingWrap, tbl) => (existingWrap ? match : `<div class="table-scroll">${tbl}</div>`)
+  );
 
 const articleToc: { id: string; text: string }[] = [];
 const leadingEmojiRe = /^(?:[\p{Extended_Pictographic}\uFE0F\u200D]+\s*)+/u;
@@ -762,7 +765,7 @@ const articleUrl = "https://dinh-duong-viet.pages.dev" + getArticlePath(article)
                 aria-pressed="true"
                 aria-label="Cỡ chữ mặc định (100%)"
                 title="Cỡ chữ mặc định"
-              >A-</button>
+              >A</button>
               <button
                 type="button"
                 class="article-font-scale-btn"
@@ -770,7 +773,7 @@ const articleUrl = "https://dinh-duong-viet.pages.dev" + getArticlePath(article)
                 aria-pressed="false"
                 aria-label="Cỡ chữ lớn (115%)"
                 title="Cỡ chữ lớn"
-              >A</button>
+              >A+</button>
               <button
                 type="button"
                 class="article-font-scale-btn"
@@ -778,7 +781,7 @@ const articleUrl = "https://dinh-duong-viet.pages.dev" + getArticlePath(article)
                 aria-pressed="false"
                 aria-label="Cỡ chữ rất lớn (130%)"
                 title="Cỡ chữ rất lớn"
-              >A+</button>
+              >A++</button>
             </div>
           </div>
 
@@ -838,6 +841,44 @@ const articleUrl = "https://dinh-duong-viet.pages.dev" + getArticlePath(article)
   .article-main {
     min-width: 0;
     width: 100%;
+  }
+
+  /* Prevent badges, cards, grids, and tables from causing horizontal overflow on 360px/390px at xl (130%) */
+  .article-shell .article-main .ui-badge,
+  .article-shell .ui-badge {
+    white-space: normal;
+    max-width: 100%;
+    height: auto;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .article-shell .portion-guide-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  }
+
+  .article-shell .article-body .grid.two {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  }
+
+  .article-shell .portion-guide-card,
+  .article-shell .article-portion-guide,
+  .article-shell .article-menu-section,
+  .article-shell .article-body .section,
+  .article-shell .article-body .card,
+  .article-shell .article-body .grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .article-shell .table-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .article-breadcrumb {
