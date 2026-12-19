@@ -3,7 +3,7 @@ Build foods-full.json with all data needed for client-side filtering/rendering.
 
 Source of truth: dist/api-foods.json generated from src/data/nutrition.ts.
 Compact format:
-[[slug, name, category, kcal, protein, carb, fat, fiber, sodium, potassium, tags_str, gi, aliases_str, state, confidence, data_quality, review_status, source_id, source_confidence]]
+[[slug, name, category, kcal, protein, carb, fat, fiber, sodium, potassium, tags_str, gi, aliases_str, state, confidence, data_quality, review_status, source_id, source_confidence, phosphorus, purine_tier, purine_mg, serving_weight_g, serving_label]]
 """
 
 import json
@@ -52,6 +52,11 @@ for food in foods:
         food.get("sourceReviewStatus", ""),
         food.get("source", ""),
         food.get("sourceConfidence", ""),
+        num(nutrients.get("phosphorusMg")),
+        food.get("purineTier") or "",
+        num(nutrients.get("purineMg")),
+        num(food.get("servingWeightG")),
+        food.get("servingLabel") or "",
     ])
 
 with OUTPUT.open("w", encoding="utf-8") as f:

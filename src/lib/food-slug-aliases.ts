@@ -5,5 +5,7 @@ export const foodSlugAliases: Record<string, string> = {
   "ca-pha-sua-da": "ca-phe-sua-da-100ml",
   "tom-sudo": "tom-su",
   "sua-ong-tho": "sua-dac-ong-tho",
-  "gao-nep": "com-nep"
+  "gao-nep": "com-nep",
+  "long-den-trung-ga": "long-do-trung-ga",
+  "pathe-son": "pate-dong-hop"
 };

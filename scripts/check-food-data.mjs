@@ -507,8 +507,8 @@ const unsupportedNutrientTagErrors = sourceFoods.flatMap((food) => {
   if (nutrients.fatG == null && tags.has("low-fat")) {
     issues.push(issue("error", { type: "nutrient-nullability", slug: food.slug, name: food.name, nutrient: "fatG", unsafeTag: "low-fat", suggestion: "do_not_treat_missing_fat_as_zero" }));
   }
-  const purineTags = ["low-purine", "moderate-purine", "high-purine"].filter((tag) => tags.has(tag));
-  if (purineTags.length) {
+  const purineTags = ["low-purine", "moderate-purine", "high-purine", "very-high-purine"].filter((tag) => tags.has(tag));
+  if (purineTags.length && nutrients.purineMg == null && !food.purineTier) {
     issues.push(issue("error", { type: "nutrient-nullability", slug: food.slug, name: food.name, nutrient: "purineMg", unsupportedPurineTags: purineTags, suggestion: "do_not_use_protein_as_a_purine_measurement" }));
   }
   return issues;
