@@ -1,3 +1,44 @@
+export type FontScale = "md" | "lg" | "xl";
+
+interface FontScaleMeta {
+  readonly label: string;
+  readonly pct: string;
+  readonly short: string;
+}
+
+const THEME_KEY = "ddv-theme";
+const FONT_SCALE_KEY = "ddv-font-scale";
+const THEME_COLOR_LIGHT = "#0f766e";
+const THEME_COLOR_DARK = "#0e1614";
+const FONT_SCALE_ORDER: readonly FontScale[] = ["md", "lg", "xl"];
+
+const FONT_SCALE_META: Readonly<Record<FontScale, FontScaleMeta>> = {
+  md: { label: "Vừa", pct: "100%", short: "Aa" },
+  lg: { label: "Lớn", pct: "115%", short: "A+" },
+  xl: { label: "Rất lớn", pct: "130%", short: "A++" },
+};
+
+function normalizeFontScale(value: string | null | undefined): FontScale {
+  if (value === "lg" || value === "xl") return value;
+  return "md";
+}
+
+function readStorage(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // ignore storage quota / privacy mode errors
+  }
+}
+
 let initialized = false;
 
 export function initBaseLayout(): void {
@@ -120,14 +161,6 @@ export function initBaseLayout(): void {
   });
 
   // Theme Toggle (head inline script already set initial data-theme to prevent FOUC)
-  const themeKey = "ddv-theme";
-  let storedTheme: string | null = null;
-  try {
-    storedTheme = localStorage.getItem(themeKey);
-  } catch {
-    storedTheme = null;
-  }
-
   function applyTheme(theme: "dark" | "light"): void {
     document.documentElement.setAttribute("data-theme", theme);
     const toggle = document.getElementById("theme-toggle");
@@ -136,19 +169,127 @@ export function initBaseLayout(): void {
     toggle?.setAttribute("aria-label", isDark ? "Bật giao diện sáng" : "Bật giao diện tối");
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", isDark ? "#0f172a" : "#047857");
+      ?.setAttribute("content", isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
   }
 
-  applyTheme(storedTheme === "dark" ? "dark" : "light");
+  applyTheme(readStorage(THEME_KEY) === "dark" ? "dark" : "light");
 
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme");
     const next: "dark" | "light" = current === "dark" ? "light" : "dark";
     applyTheme(next);
-    try {
-      localStorage.setItem(themeKey, next);
-    } catch {
-      // ignore storage quota / privacy mode errors
+    writeStorage(THEME_KEY, next);
+  });
+
+  // Elderly Font-Scale Control (head inline script already set initial data-font-scale)
+  function applyFontScale(scale: FontScale, persist: boolean): void {
+    const meta = FONT_SCALE_META[scale];
+    const currentIndex = FONT_SCALE_ORDER.indexOf(scale);
+    const nextScale = FONT_SCALE_ORDER[(currentIndex + 1) % FONT_SCALE_ORDER.length];
+    const nextMeta = FONT_SCALE_META[nextScale];
+
+    document.documentElement.setAttribute("data-font-scale", scale);
+    if (persist) {
+      writeStorage(FONT_SCALE_KEY, scale);
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-font-scale-group]").forEach((group) => {
+      group.setAttribute("data-current-scale", scale);
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-font-scale-set]").forEach((btn) => {
+      const targetScale = normalizeFontScale(btn.getAttribute("data-font-scale-set"));
+      const isActive = targetScale === scale;
+      btn.setAttribute("aria-pressed", String(isActive));
+      btn.classList.toggle("is-active", isActive);
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-font-scale-action="reset"]').forEach((btn) => {
+      const isDefault = scale === "md";
+      btn.setAttribute("aria-pressed", String(isDefault));
+      btn.classList.toggle("is-active", isDefault);
+      btn.setAttribute("aria-label", `Cỡ chữ hiện tại: ${meta.label} (${meta.pct}). Nhấn để đặt lại mặc định`);
+      btn.setAttribute("title", `Cỡ chữ: ${meta.label} (${meta.pct})`);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-font-scale-action="dec"]').forEach((btn) => {
+      const atMin = scale === "md";
+      btn.disabled = atMin;
+      btn.setAttribute("aria-disabled", String(atMin));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-font-scale-action="inc"]').forEach((btn) => {
+      const atMax = scale === "xl";
+      btn.disabled = atMax;
+      btn.setAttribute("aria-disabled", String(atMax));
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-font-scale-action="cycle"]').forEach((btn) => {
+      const isEnlarged = scale !== "md";
+      btn.setAttribute("aria-pressed", String(isEnlarged));
+      btn.classList.toggle("is-active", isEnlarged);
+      btn.setAttribute(
+        "aria-label",
+        `Cỡ chữ: ${meta.label} (${meta.pct}). Nhấn để chuyển sang ${nextMeta.label} (${nextMeta.pct})`
+      );
+      btn.setAttribute("title", `Cỡ chữ: ${meta.label} (${meta.pct})`);
+      const labelEl = btn.querySelector<HTMLElement>(".font-scale-cycle-label");
+      if (labelEl) {
+        labelEl.textContent = meta.short;
+      }
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-font-scale-status]").forEach((el) => {
+      el.textContent = `${meta.label} (${meta.pct})`;
+    });
+
+    window.dispatchEvent(
+      new CustomEvent("ddv:font-scale-change", {
+        detail: { scale, label: meta.label, pct: meta.pct },
+      })
+    );
+  }
+
+  const initialFontScale = normalizeFontScale(
+    readStorage(FONT_SCALE_KEY) ?? document.documentElement.getAttribute("data-font-scale")
+  );
+  applyFontScale(initialFontScale, false);
+
+  document.addEventListener("click", (e: MouseEvent) => {
+    const target = e.target as Element | null;
+    if (!target) return;
+
+    const setBtn = target.closest<HTMLElement>("[data-font-scale-set]");
+    if (setBtn) {
+      const next = normalizeFontScale(setBtn.getAttribute("data-font-scale-set"));
+      applyFontScale(next, true);
+      return;
+    }
+
+    const actionBtn = target.closest<HTMLElement>("[data-font-scale-action]");
+    if (!actionBtn) return;
+    if (actionBtn instanceof HTMLButtonElement && actionBtn.disabled) return;
+
+    const action = actionBtn.getAttribute("data-font-scale-action");
+    const current = normalizeFontScale(document.documentElement.getAttribute("data-font-scale"));
+    const idx = FONT_SCALE_ORDER.indexOf(current);
+
+    if (action === "dec") {
+      applyFontScale(FONT_SCALE_ORDER[Math.max(0, idx - 1)], true);
+    } else if (action === "inc") {
+      applyFontScale(FONT_SCALE_ORDER[Math.min(FONT_SCALE_ORDER.length - 1, idx + 1)], true);
+    } else if (action === "reset") {
+      applyFontScale("md", true);
+    } else if (action === "cycle") {
+      applyFontScale(FONT_SCALE_ORDER[(idx + 1) % FONT_SCALE_ORDER.length], true);
+    }
+  });
+
+  window.addEventListener("storage", (e: StorageEvent) => {
+    if (e.key === THEME_KEY) {
+      applyTheme(e.newValue === "dark" ? "dark" : "light");
+    } else if (e.key === FONT_SCALE_KEY) {
+      applyFontScale(normalizeFontScale(e.newValue), false);
     }
   });
 

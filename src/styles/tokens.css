@@ -1,0 +1,253 @@
+/* ============================================================================
+ * Dinh dưỡng Việt — "Giấy ấm y khoa" Design Tokens
+ * Clinical warm-paper design system (Light default + Dark "Rừng đêm dịu mắt")
+ * WCAG AAA primary ink, WCAG AA+ interactive brand, elderly font-scale ready.
+ * ============================================================================ */
+
+:root {
+  /* ---- Canvas & Surfaces (Light: Giấy ấm y khoa) ---- */
+  --bg: #f6f8f5;
+  --bg-soft: #eef2ec;
+  --bg-elevated: #e6ece4;
+  --card: #ffffff;
+  --card-hover: #fbfcfa;
+  --card-border: #dde4db;
+  --line: #dde4db;
+  --line-light: #edf1eb;
+
+  /* ---- Ink (WCAG AAA on #f6f8f5 and #ffffff) ---- */
+  --ink: #14221c;
+  --ink-secondary: #41544b;
+  --ink-tertiary: #5a6d64;
+
+  /* ---- Clinical Brand (Green-Teal) ---- */
+  --brand: #0f766e;
+  --brand-dark: #0b5c56;
+  --brand-strong: #047857;
+  --brand-hover: #0b5c56;
+  --brand-light: #e6f4f1;
+  --brand-light2: #c5e5de;
+  --brand-subtle: #f1f8f6;
+  --on-brand: #ffffff;
+  --on-primary: #ffffff;
+  --brand-gradient: linear-gradient(135deg, #0f766e 0%, #047857 100%);
+
+  /* ---- Warm Clinical Caution Accent ---- */
+  --warm-accent: #b45309;
+  --warm-bg: #fef7ec;
+  --warm-border: #f0cc96;
+  --warm-text: #7c3807;
+
+  /* ---- Clinical Semantic Surfaces (Info / Success & Emergency Danger) ---- */
+  --surface-info: #ebf7f2;
+  --surface-info-strong: #d4efe4;
+  --border-info: #86c7b0;
+  --text-info: #114232;
+
+  --surface-danger: #fdf2f2;
+  --surface-danger-strong: #fae2e2;
+  --border-danger: #e49b95;
+  --text-danger: #7f1d1d;
+
+  /* ---- Soft Grounded Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(20, 34, 28, 0.04);
+  --shadow: 0 6px 16px -4px rgba(20, 34, 28, 0.06), 0 2px 6px -2px rgba(20, 34, 28, 0.03);
+  --shadow-md: 0 12px 24px -8px rgba(20, 34, 28, 0.10), 0 4px 10px -4px rgba(20, 34, 28, 0.05);
+  --shadow-lg: 0 18px 30px -10px rgba(20, 34, 28, 0.12), 0 6px 12px -6px rgba(20, 34, 28, 0.06);
+
+  /* ---- Layout, Radius, Typography & Motion ---- */
+  --container-max: 1200px;
+  --reading-max: 720px;
+  --radius: 12px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-article: 1.0625rem;
+  --font-scale: 1;
+  --focus-ring: color-mix(in srgb, var(--brand) 38%, transparent);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Legacy & Feature Aliases (preserved for 100% page compatibility) ---- */
+  --accent: #0284c7;
+  --accent-light: #e0f2fe;
+  --bg-success: #ebf7f2;
+  --bg-info: #e0f2fe;
+  --bg-warning: #fdf2f2;
+  --bg-highlight: #ebf7f2;
+  --primary: var(--brand);
+  --primary-bg: var(--brand-light);
+  --text-color: var(--ink);
+  --border: var(--line);
+  --border-color: var(--line);
+  --bg-card: var(--card);
+  --bg-card-alt: var(--bg-soft);
+  --fg: var(--ink);
+  --ink-primary: var(--ink);
+
+  /* ---- "Đừng tin ngay" Series & Myth/Truth Tokens ---- */
+  --dtn-badge-bg: rgba(180, 83, 9, 0.12);
+  --dtn-badge-fg: #b45309;
+  --dtn-badge-bg2: linear-gradient(135deg, #fef7ec, #fde7c5);
+  --dtn-badge-fg2: #9a3412;
+  --dtn-hero-bg1: #14221c;
+  --dtn-hero-bg2: #193028;
+  --dtn-hero-bg3: #0f3d36;
+  --dtn-hero-glow: rgba(245, 158, 11, 0.10);
+  --dtn-hero-text: #ffffff;
+  --dtn-hero-desc: rgba(238, 244, 241, 0.84);
+  --dtn-stats: rgba(238, 244, 241, 0.70);
+  --dtn-stat-em: #fbbf24;
+  --myth-border: #f3c4c4;
+  --myth-text: #991b1b;
+  --truth-border: #b6e3cd;
+  --truth-text: #114232;
+}
+
+/* ============================================================================
+ * Dark Mode ("Rừng đêm dịu mắt")
+ * ============================================================================ */
+[data-theme="dark"] {
+  --bg: #0e1614;
+  --bg-soft: #14201d;
+  --bg-elevated: #1b2a26;
+  --card: #16221f;
+  --card-hover: #1e2e2a;
+  --card-border: #263833;
+  --line: #263833;
+  --line-light: #1a2824;
+
+  --ink: #eef4f1;
+  --ink-secondary: #b4c4bc;
+  --ink-tertiary: #8ea399;
+
+  --brand: #34d399;
+  --brand-dark: #10b981;
+  --brand-strong: #10b981;
+  --brand-hover: #10b981;
+  --brand-light: #10322b;
+  --brand-light2: #17463c;
+  --brand-subtle: #0b241f;
+  --on-brand: #05251b;
+  --on-primary: #05251b;
+  --brand-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+
+  --warm-accent: #f59e0b;
+  --warm-bg: #2a2113;
+  --warm-border: #6b4e1e;
+  --warm-text: #fde68a;
+
+  --surface-info: #12362b;
+  --surface-info-strong: #0e2b22;
+  --border-info: #2d755c;
+  --text-info: #dcfce7;
+
+  --surface-danger: #351818;
+  --surface-danger-strong: #291212;
+  --border-danger: #8b3c3c;
+  --text-danger: #fee2e2;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.34), 0 3px 8px -2px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 14px 24px -8px rgba(0, 0, 0, 0.45), 0 4px 10px -4px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 20px 30px -8px rgba(0, 0, 0, 0.50), 0 8px 14px -6px rgba(0, 0, 0, 0.32);
+
+  --accent: #38bdf8;
+  --accent-light: #0c4a6e;
+  --bg-success: #0b241f;
+  --bg-info: #0c4a6e;
+  --bg-warning: #351818;
+  --bg-highlight: #0b241f;
+  --primary: var(--brand);
+  --primary-bg: var(--brand-light);
+  --text-color: var(--ink);
+  --border: var(--line);
+  --border-color: var(--line);
+  --bg-card: var(--card);
+  --bg-card-alt: var(--bg-elevated);
+  --fg: var(--ink);
+  --ink-primary: var(--ink);
+
+  --dtn-badge-bg: rgba(245, 158, 11, 0.16);
+  --dtn-badge-fg: #fbbf24;
+  --dtn-badge-bg2: linear-gradient(135deg, #332510, #42290a);
+  --dtn-badge-fg2: #fbbf24;
+  --dtn-hero-bg1: #101d19;
+  --dtn-hero-bg2: #142721;
+  --dtn-hero-bg3: #0d322c;
+  --dtn-hero-glow: rgba(245, 158, 11, 0.08);
+  --dtn-hero-text: #eef4f1;
+  --dtn-hero-desc: rgba(238, 244, 241, 0.80);
+  --dtn-stats: rgba(238, 244, 241, 0.62);
+  --dtn-stat-em: #fcd34d;
+  --myth-border: #6e2d2d;
+  --myth-text: #fca5a5;
+  --truth-border: #255c47;
+  --truth-text: #86efac;
+}
+
+/* ============================================================================
+ * Elderly Font-Scale System (100% / 115% / 130%)
+ * ============================================================================ */
+html {
+  --font-scale: 1;
+}
+
+html[data-font-scale="md"] {
+  --font-scale: 1;
+}
+
+html[data-font-scale="lg"] {
+  --font-scale: 1.15;
+}
+
+html[data-font-scale="xl"] {
+  --font-scale: 1.3;
+}
+
+/* Scale reading prose & main content while keeping global chrome rock-solid */
+main {
+  font-size: calc(1rem * var(--font-scale));
+  overflow-wrap: break-word;
+}
+
+.top-bar,
+.mobile-bottom-bar {
+  font-size: 1rem;
+}
+
+/* ============================================================================
+ * Clinical Typography Precision
+ * ============================================================================ */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.tabular-nums,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Reduced Motion Accessibility Gate
+ * ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
