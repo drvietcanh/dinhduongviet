@@ -45,6 +45,27 @@ const tagLabelMap: Record<string, string> = {};
 allRecipeTags.forEach((t) => {
   tagLabelMap[t] = tagLabel(t);
 });
+
+const regionFilters = [
+  { id: "all", label: "Tất cả" },
+  { id: "bac", label: "Miền Bắc" },
+  { id: "trung", label: "Miền Trung" },
+  { id: "nam", label: "Miền Nam" },
+  { id: "pho-bien", label: "Phổ biến" },
+] as const;
+
+const categoryFilters = [
+  { id: "all", label: "Tất cả món" },
+  { id: "Món nước", label: "Món nước" },
+  { id: "Cơm & Món mặn", label: "Cơm & Món mặn" },
+  { id: "Canh & Súp", label: "Canh & Súp" },
+  { id: "Rau xào & Gỏi", label: "Rau xào & Gỏi" },
+  { id: "Bánh & Ăn sáng", label: "Bánh & Ăn sáng" },
+  { id: "Cháo", label: "Cháo" },
+  { id: "Ăn vặt & Chè", label: "Ăn vặt & Chè" },
+  { id: "Đồ uống", label: "Đồ uống" },
+  { id: "Món chay", label: "Món chay" },
+] as const;
 ---
 
 <BaseLayout
@@ -73,6 +94,43 @@ allRecipeTags.forEach((t) => {
       <span>Tìm nhanh theo tên món</span>
       <input id="recipe-query" type="search" placeholder="Ví dụ: phở, bún, canh chua…" autocomplete="off" />
     </label>
+    <div class="vn-taxonomy-filters" aria-label="Lọc món ăn theo vùng miền và nhóm món">
+      <div class="taxonomy-group" role="group" aria-labelledby="recipe-region-label">
+        <div class="taxonomy-group-head">
+          <span id="recipe-region-label" class="taxonomy-label">Ẩm thực theo vùng miền</span>
+          <button id="recipe-taxonomy-clear" class="taxonomy-clear-btn" type="button" hidden>Bỏ lọc vùng & nhóm</button>
+        </div>
+        <div class="pill-bar" id="recipe-region-bar">
+          {regionFilters.map((region) => (
+            <button
+              type="button"
+              class:list={["filter-pill", region.id === "all" && "is-active"]}
+              data-region-filter={region.id}
+              aria-pressed={region.id === "all" ? "true" : "false"}
+            >
+              <span>{region.label}</span>
+              <span class="pill-count" data-region-count={region.id} hidden></span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="taxonomy-group" role="group" aria-labelledby="recipe-category-label">
+        <span id="recipe-category-label" class="taxonomy-label">Nhóm món ăn Việt</span>
+        <div class="pill-bar" id="recipe-category-bar">
+          {categoryFilters.map((cat) => (
+            <button
+              type="button"
+              class:list={["filter-pill", "category-pill", cat.id === "all" && "is-active"]}
+              data-category-filter={cat.id}
+              aria-pressed={cat.id === "all" ? "true" : "false"}
+            >
+              <span>{cat.label}</span>
+              <span class="pill-count" data-category-count={cat.id} hidden></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
     <details class="filter-panel" aria-label="Bộ lọc món ăn nâng cao" open>
       <summary class="filter-panel-summary">
         <div class="panel-head">
@@ -223,13 +281,18 @@ allRecipeTags.forEach((t) => {
   var recipeLoadMoreWrap = document.getElementById('recipe-load-more-wrap');
   var recipeLoadMoreBtn = document.getElementById('recipe-load-more');
   var recipeFilterPanel = document.querySelector('.filter-panel');
+  var recipeTaxonomyClear = document.getElementById('recipe-taxonomy-clear');
   var params = new URLSearchParams(window.location.search);
 
   var allRecipes = null;
   var recipesPromise = null;
   var visibleLimit = PAGE_SIZE;
+  var activeRegion = 'all';
+  var activeCategory = 'all';
+  var validRegions = { all: true, bac: true, trung: true, nam: true, 'pho-bien': true };
+  var regionFallbackLabels = { bac: 'Miền Bắc', trung: 'Miền Trung', nam: 'Miền Nam', 'pho-bien': 'Phổ biến' };
 
-  var hasInitialRecipeFilters = ['q', 'profile', 'tag', 'sort', 'maxKcal', 'minProtein', 'maxSodium']
+  var hasInitialRecipeFilters = ['q', 'profile', 'tag', 'sort', 'maxKcal', 'minProtein', 'maxSodium', 'region', 'category']
     .some(function(key) { return params.has(key); });
 
   if (recipeFilterPanel && window.innerWidth <= 760 && !hasInitialRecipeFilters) {
@@ -260,6 +323,89 @@ allRecipeTags.forEach((t) => {
     return 'ước tính tham khảo';
   }
 
+  function sodiumOfRecipe(item) {
+    if (typeof item.sodium === 'number' && Number.isFinite(item.sodium)) return item.sodium;
+    if (typeof item.sodiumMg === 'number' && Number.isFinite(item.sodiumMg)) return item.sodiumMg;
+    return null;
+  }
+
+  function syncTaxonomyButtons() {
+    document.querySelectorAll('[data-region-filter]').forEach(function(btn) {
+      var selected = btn.getAttribute('data-region-filter') === activeRegion;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    document.querySelectorAll('[data-category-filter]').forEach(function(btn) {
+      var selected = btn.getAttribute('data-category-filter') === activeCategory;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+    if (recipeTaxonomyClear) {
+      recipeTaxonomyClear.hidden = activeRegion === 'all' && activeCategory === 'all';
+    }
+  }
+
+  function updateTaxonomyCounts(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var regionCounts = {};
+    var categoryCounts = {};
+    var hasRegionMeta = false;
+    var hasCategoryMeta = false;
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (item.region) {
+        hasRegionMeta = true;
+        regionCounts[item.region] = (regionCounts[item.region] || 0) + 1;
+      }
+      if (item.category) {
+        hasCategoryMeta = true;
+        categoryCounts[item.category] = (categoryCounts[item.category] || 0) + 1;
+      }
+    }
+
+    document.querySelectorAll('[data-region-count]').forEach(function(el) {
+      var key = el.getAttribute('data-region-count');
+      if (!hasRegionMeta || !key) { el.hidden = true; el.textContent = ''; return; }
+      var count = key === 'all' ? list.length : (regionCounts[key] || 0);
+      if (count > 0) {
+        el.textContent = String(count);
+        el.hidden = false;
+      } else {
+        el.textContent = '';
+        el.hidden = true;
+      }
+    });
+
+    document.querySelectorAll('[data-category-count]').forEach(function(el) {
+      var key = el.getAttribute('data-category-count');
+      if (!hasCategoryMeta || !key) { el.hidden = true; el.textContent = ''; return; }
+      var count = key === 'all' ? list.length : (categoryCounts[key] || 0);
+      if (count > 0) {
+        el.textContent = String(count);
+        el.hidden = false;
+      } else {
+        el.textContent = '';
+        el.hidden = true;
+      }
+    });
+  }
+
+  function updateRecipeUrl() {
+    var next = new URLSearchParams();
+    var q = recipeQuery && recipeQuery.value ? recipeQuery.value.trim() : '';
+    if (q) next.set('q', q);
+    if (activeRegion !== 'all') next.set('region', activeRegion);
+    if (activeCategory !== 'all') next.set('category', activeCategory);
+    if (recipeProfile && recipeProfile.value !== 'all') next.set('profile', recipeProfile.value);
+    if (recipeTag && recipeTag.value !== 'all') next.set('tag', recipeTag.value);
+    if (recipeSort && recipeSort.value !== 'name-asc') next.set('sort', recipeSort.value);
+    if (recipeMaxKcal && recipeMaxKcal.value) next.set('maxKcal', recipeMaxKcal.value);
+    if (recipeMinProtein && recipeMinProtein.value) next.set('minProtein', recipeMinProtein.value);
+    if (recipeMaxSodium && recipeMaxSodium.value) next.set('maxSodium', recipeMaxSodium.value);
+    var nextUrl = window.location.pathname + (next.toString() ? '?' + next.toString() : '');
+    window.history.replaceState({}, '', nextUrl);
+  }
+
   function loadAllRecipes() {
     if (allRecipes) return Promise.resolve(allRecipes);
     if (!recipesPromise) {
@@ -270,6 +416,7 @@ allRecipeTags.forEach((t) => {
         })
         .then(function(data) {
           allRecipes = Array.isArray(data) ? data : [];
+          updateTaxonomyCounts(allRecipes);
           return allRecipes;
         })
         .catch(function(err) {
@@ -288,8 +435,9 @@ allRecipeTags.forEach((t) => {
     }
     var clinicallyReviewed = Boolean(item.clinicallyReviewed);
     var tags = item.tags || [];
+    var sodium = sodiumOfRecipe(item);
     if (profile === 'diabetes') return clinicallyReviewed && (tags.indexOf('glycemic-load-low') >= 0 || tags.indexOf('glycemic-index-low') >= 0);
-    if (profile === 'hypertension') return clinicallyReviewed && item.sodium !== null && Number.isFinite(item.sodium) && item.sodium <= 600;
+    if (profile === 'hypertension') return clinicallyReviewed && sodium !== null && sodium <= 600;
     if (profile === 'weight') return item.kcal <= 500;
     return true;
   }
@@ -301,6 +449,10 @@ allRecipeTags.forEach((t) => {
     if (item.clinicallyReviewed && tags.indexOf('glycemic-index-low') >= 0) quickFits.push({ label: 'ĐTĐ', tone: 'blue' });
     if (item.kcal <= 300) quickFits.push({ label: 'Giảm cân', tone: 'amber' });
 
+    var regionText = item.regionLabel || (item.region ? (regionFallbackLabels[item.region] || '') : '');
+    var categoryText = item.category || '';
+    var taxonomyPills = (regionText ? '<span class="mini-tag taxonomy-tag taxonomy-region">' + escapeHtml(regionText) + '</span>' : '')
+      + (categoryText ? '<span class="mini-tag taxonomy-tag taxonomy-category">' + escapeHtml(categoryText) + '</span>' : '');
     var tagPills = tags.slice(0, 2).map(function(t) {
       return '<span class="mini-tag">' + escapeHtml(tagLabelMap[t] || t) + '</span>';
     }).join('');
@@ -313,19 +465,20 @@ allRecipeTags.forEach((t) => {
     var noteHtml = item.portionNote
       ? '<p class="muted recipe-note">' + escapeHtml(item.portionNote) + '</p>'
       : '';
-    var sodiumText = item.sodium == null ? 'Chưa có dữ liệu natri' : (Math.round(item.sodium) + 'mg natri');
+    var sodium = sodiumOfRecipe(item);
+    var sodiumText = sodium == null ? 'Chưa có dữ liệu natri' : (Math.round(sodium) + 'mg natri');
     var proteinText = Number(item.protein || 0).toFixed(1) + 'g đạm';
 
     return '<a class="card result-link recipe-card" href="/mon-an/' + escapeHtml(item.slug) + '"'
       + ' data-tags="' + escapeHtml(tags.join(' ')) + '"'
       + ' data-kcal="' + Math.round(item.kcal || 0) + '"'
       + ' data-protein="' + Number(item.protein || 0).toFixed(1) + '"'
-      + ' data-sodium="' + (item.sodium == null ? '' : Math.round(item.sodium)) + '"'
+      + ' data-sodium="' + (sodium == null ? '' : Math.round(sodium)) + '"'
       + ' data-clinically-reviewed="' + (item.clinicallyReviewed ? 'true' : 'false') + '">'
       + '<div class="recipe-topline"><span class="badge">' + escapeHtml(item.servingName) + '</span>' + confHtml + '</div>'
       + '<h2 class="recipe-title">' + escapeHtml(item.name) + '</h2>'
       + '<div class="recipe-metrics"><span>' + Math.round(item.kcal || 0) + ' kcal</span><span>' + proteinText + '</span><span>' + sodiumText + '</span></div>'
-      + '<div class="recipe-tag-row">' + tagPills + fitPills + '</div>'
+      + '<div class="recipe-tag-row">' + taxonomyPills + tagPills + fitPills + '</div>'
       + noteHtml
       + '<div class="recipe-card-footer"><span>Xem chi tiết</span></div>'
       + '</a>';
@@ -341,6 +494,8 @@ allRecipeTags.forEach((t) => {
     var sortVal = recipeSort?.value || 'name-asc';
 
     var filtered = list.filter(function(item) {
+      if (activeRegion !== 'all' && item.region !== activeRegion) return false;
+      if (activeCategory !== 'all' && item.category !== activeCategory) return false;
       if (query) {
         var nameNorm = normalizeRecipeQuery(item.name);
         var aliasMatch = Array.isArray(item.aliases) && item.aliases.some(function(a) {
@@ -351,7 +506,8 @@ allRecipeTags.forEach((t) => {
       if (tag !== 'all' && (!item.tags || item.tags.indexOf(tag) === -1)) return false;
       if (maxKcal !== null && item.kcal > maxKcal) return false;
       if (minProtein !== null && item.protein < minProtein) return false;
-      if (maxSodium !== null && (item.sodium === null || !Number.isFinite(item.sodium) || item.sodium > maxSodium)) return false;
+      var sodium = sodiumOfRecipe(item);
+      if (maxSodium !== null && (sodium === null || sodium > maxSodium)) return false;
       if (!matchesProfileItem(item, profile)) return false;
       return true;
     });
@@ -363,9 +519,10 @@ allRecipeTags.forEach((t) => {
       if (sortVal === 'calo-desc') return (b.kcal || 0) - (a.kcal || 0);
       if (sortVal === 'protein-desc') return (b.protein || 0) - (a.protein || 0);
       if (sortVal === 'sodium-asc') {
-        if (a.sodium == null) return b.sodium == null ? 0 : 1;
-        if (b.sodium == null) return -1;
-        return a.sodium - b.sodium;
+        var sodA = sodiumOfRecipe(a), sodB = sodiumOfRecipe(b);
+        if (sodA == null) return sodB == null ? 0 : 1;
+        if (sodB == null) return -1;
+        return sodA - sodB;
       }
       return 0;
     });
@@ -392,8 +549,10 @@ allRecipeTags.forEach((t) => {
     }
   }
 
-  function applyRecipeFilters(resetLimit) {
+  function applyRecipeFilters(resetLimit, syncUrl) {
     if (resetLimit) visibleLimit = PAGE_SIZE;
+    syncTaxonomyButtons();
+    if (syncUrl) updateRecipeUrl();
     if (allRecipes) {
       renderFromList(allRecipes);
       return;
@@ -409,25 +568,56 @@ allRecipeTags.forEach((t) => {
 
   recipeLoadMoreBtn?.addEventListener('click', function() {
     visibleLimit += PAGE_SIZE;
-    applyRecipeFilters(false);
+    applyRecipeFilters(false, false);
   });
 
   [recipeSort, recipeProfile, recipeTag, recipeMaxKcal, recipeMinProtein, recipeMaxSodium].forEach(function(el) {
-    el?.addEventListener('change', function() { applyRecipeFilters(true); });
-    el?.addEventListener('input', function() { applyRecipeFilters(true); });
+    el?.addEventListener('change', function() { applyRecipeFilters(true, true); });
+    el?.addEventListener('input', function() { applyRecipeFilters(true, true); });
   });
-  recipeQuery?.addEventListener('input', function() { applyRecipeFilters(true); });
+  recipeQuery?.addEventListener('input', function() { applyRecipeFilters(true, true); });
+
+  document.getElementById('recipe-region-bar')?.addEventListener('click', function(event) {
+    var btn = event.target && event.target.closest ? event.target.closest('[data-region-filter]') : null;
+    if (!btn) return;
+    var val = btn.getAttribute('data-region-filter') || 'all';
+    activeRegion = activeRegion === val && val !== 'all' ? 'all' : val;
+    applyRecipeFilters(true, true);
+  });
+
+  document.getElementById('recipe-category-bar')?.addEventListener('click', function(event) {
+    var btn = event.target && event.target.closest ? event.target.closest('[data-category-filter]') : null;
+    if (!btn) return;
+    var val = btn.getAttribute('data-category-filter') || 'all';
+    activeCategory = activeCategory === val && val !== 'all' ? 'all' : val;
+    applyRecipeFilters(true, true);
+  });
+
+  recipeTaxonomyClear?.addEventListener('click', function() {
+    activeRegion = 'all';
+    activeCategory = 'all';
+    applyRecipeFilters(true, true);
+  });
+
   document.getElementById('recipe-reset')?.addEventListener('click', function() {
     if (recipeQuery) recipeQuery.value = '';
     if (recipeProfile) recipeProfile.value = 'all';
     if (recipeTag) recipeTag.value = 'all';
     if (recipeSort) recipeSort.value = 'name-asc';
+    activeRegion = 'all';
+    activeCategory = 'all';
     [recipeMaxKcal, recipeMinProtein, recipeMaxSodium].forEach(function(el) { if (el) el.value = ''; });
-    applyRecipeFilters(true);
+    applyRecipeFilters(true, true);
   });
 
   function applyUrlPresets() {
     if (params.get('q') && recipeQuery) recipeQuery.value = params.get('q');
+    var regionParam = params.get('region');
+    if (regionParam && validRegions[regionParam]) activeRegion = regionParam;
+    var categoryParam = params.get('category');
+    if (categoryParam && document.querySelector('[data-category-filter="' + CSS.escape(categoryParam) + '"]')) {
+      activeCategory = categoryParam;
+    }
     var profile = params.get('profile');
     var tag = params.get('tag');
     var sort = params.get('sort');
@@ -440,8 +630,9 @@ allRecipeTags.forEach((t) => {
   }
 
   applyUrlPresets();
+  syncTaxonomyButtons();
   if (hasInitialRecipeFilters) {
-    applyRecipeFilters(true);
+    applyRecipeFilters(true, false);
   } else {
     var initialCount = recipeGrid ? recipeGrid.querySelectorAll('.recipe-card').length : 0;
     if (recipeSummary) recipeSummary.textContent = 'Đang hiển thị ' + initialCount + ' / ' + totalRecipesCount + ' món ăn.';
@@ -451,6 +642,14 @@ allRecipeTags.forEach((t) => {
       if (initialRemaining > 0) {
         recipeLoadMoreBtn.textContent = 'Xem thêm ' + Math.min(PAGE_SIZE, initialRemaining) + ' món';
       }
+    }
+    var prefetchCounts = function() {
+      loadAllRecipes().catch(function() {});
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(prefetchCounts, { timeout: 1500 });
+    } else {
+      window.setTimeout(prefetchCounts, 300);
     }
   }
 </script>
@@ -511,8 +710,157 @@ allRecipeTags.forEach((t) => {
   .filter-panel-body { margin-top: 12px; }
   .recipe-name-filter { display: grid; gap: 5px; margin-bottom: 12px; }
   .recipe-name-filter span { color: var(--ink-secondary); font-size: .74rem; font-weight: 750; }
-  .recipe-name-filter input { width: 100%; min-height: 42px; padding: 0 10px; border: 1px solid var(--card-border); border-radius: 11px; background: var(--card); color: var(--ink); font: inherit; font-size: .84rem; }
+  .recipe-name-filter input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--card-border); border-radius: 11px; background: var(--card); color: var(--ink); font: inherit; font-size: .88rem; }
   .recipe-name-filter input:focus { border-color: var(--brand); outline: 0; box-shadow: 0 0 0 3px rgba(5,150,105,.12); }
+  .vn-taxonomy-filters {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background: var(--bg-soft);
+    max-width: 100%;
+    min-width: 0;
+  }
+  .taxonomy-group {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .taxonomy-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .taxonomy-label {
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .taxonomy-clear-btn {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  }
+  .taxonomy-clear-btn:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.25;
+    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  .filter-pill:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  .filter-pill:active {
+    transform: scale(0.98);
+  }
+  .filter-pill.is-active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand, #ffffff);
+  }
+  .pill-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink-secondary);
+    font-size: 0.74rem;
+    font-weight: 750;
+  }
+  .pill-count[hidden],
+  .taxonomy-clear-btn[hidden] {
+    display: none;
+  }
+  .filter-pill.is-active .pill-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: inherit;
+  }
+  :global([data-theme="dark"]) .filter-pill {
+    background: var(--card);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+  :global([data-theme="dark"]) .filter-pill:hover {
+    border-color: var(--brand);
+    background: var(--brand-light);
+    color: #a7f3d0;
+  }
+  :global([data-theme="dark"]) .filter-pill.is-active {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand, #052e1f);
+  }
+  :global([data-theme="dark"]) .filter-pill.is-active .pill-count {
+    background: rgba(5, 46, 31, 0.2);
+    color: #052e1f;
+  }
+  :global(.taxonomy-tag) {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    line-height: 1.25;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  :global(.taxonomy-tag.taxonomy-region) {
+    background: var(--bg-soft);
+    border: 1px solid var(--card-border);
+    color: var(--ink);
+  }
+  :global(.taxonomy-tag.taxonomy-category) {
+    background: var(--brand-light);
+    color: var(--brand-dark);
+  }
+  :global([data-theme="dark"]) :global(.taxonomy-tag.taxonomy-region) {
+    background: var(--bg-soft);
+    border-color: var(--card-border);
+    color: var(--ink);
+  }
+  :global([data-theme="dark"]) :global(.taxonomy-tag.taxonomy-category) {
+    background: #064e3b;
+    color: #6ee7b7;
+  }
   .panel-head {
     display: flex;
     align-items: flex-start;
@@ -632,6 +980,8 @@ allRecipeTags.forEach((t) => {
     box-shadow: var(--shadow);
   }
   .recipe-card:focus-visible,
+  .filter-pill:focus-visible,
+  .taxonomy-clear-btn:focus-visible,
   .quick-start-links a:focus-visible,
   .cross-cta-strip a:focus-visible,
   .filter-panel-summary:focus-visible {
@@ -768,9 +1118,12 @@ allRecipeTags.forEach((t) => {
 
   @media (prefers-reduced-motion: reduce) {
     .recipe-card,
+    .filter-pill,
+    .taxonomy-clear-btn,
     .quick-start-links a,
     .cross-cta-strip a { transition: none; }
     .recipe-card:hover,
+    .filter-pill:active,
     .quick-start-links a:hover,
     .cross-cta-strip a:hover { transform: none; }
   }
@@ -870,7 +1223,18 @@ allRecipeTags.forEach((t) => {
   }
   @media (max-width: 480px) {
     .list-hero {
-      padding-inline: 8px;
+      padding-inline: 12px;
+    }
+    .vn-taxonomy-filters {
+      padding: 11px;
+      gap: 10px;
+    }
+    .pill-bar {
+      gap: 6px;
+    }
+    .filter-pill {
+      padding: 8px 11px;
+      font-size: 0.8rem;
     }
     .list-hero h1 {
       font-size: 1.68rem;
