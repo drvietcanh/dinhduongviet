@@ -105,8 +105,13 @@ const slim = recipes.map((r) => {
   const protein = Number.isFinite(n.proteinG) ? Number(n.proteinG.toFixed(1)) : 0;
   const carb = Number.isFinite(n.carbG) ? Number(n.carbG.toFixed(1)) : 0;
   const fat = Number.isFinite(n.fatG) ? Number(n.fatG.toFixed(1)) : 0;
-  const fiber = Number.isFinite(n.fiberG) ? Number(n.fiberG.toFixed(1)) : 0;
+  const fiberG = Number.isFinite(n.fiberG) ? Number(n.fiberG.toFixed(1)) : null;
+  const fiber = fiberG ?? 0;
   const sodium = Number.isFinite(n.sodiumMg) ? Math.round(n.sodiumMg) : null;
+  const sodiumMg = sodium;
+  const potassiumMg = Number.isFinite(n.potassiumMg) ? Math.round(n.potassiumMg) : null;
+  const phosphorusMg = Number.isFinite(n.phosphorusMg) ? Math.round(n.phosphorusMg) : null;
+  const glycemicIndex = Number.isFinite(n.glycemicIndex) ? Number(n.glycemicIndex.toFixed(1)) : null;
   const sugar = Number.isFinite(n.sugarG) ? Number(n.sugarG.toFixed(1)) : null;
   const satFat = Number.isFinite(n.saturatedFatG) ? Number(n.saturatedFatG.toFixed(1)) : null;
   const cholesterol = Number.isFinite(n.cholesterolMg) ? Math.round(n.cholesterolMg) : null;
@@ -133,6 +138,9 @@ const slim = recipes.map((r) => {
     slug: r.slug,
     name: r.name,
     aliases: aliasesOf(r),
+    category: r.category || "",
+    region: r.region || "pho-bien",
+    regionLabel: r.regionLabel || "",
     servingName: r.servingName || "",
     servingWeightG: Number.isFinite(r.servingWeightG) ? Math.round(r.servingWeightG) : null,
     kcal,
@@ -140,7 +148,12 @@ const slim = recipes.map((r) => {
     carb,
     fat,
     fiber,
+    fiberG,
     sodium,
+    sodiumMg,
+    potassiumMg,
+    phosphorusMg,
+    glycemicIndex,
     sugar,
     satFat,
     cholesterol,
