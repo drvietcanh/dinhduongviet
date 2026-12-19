@@ -1,0 +1,187 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["tra-da-ca-phe-sua-da-nuoc-mia-tra-sua-benh-nen"] ?? {
+  slug: "tra-da-ca-phe-sua-da-nuoc-mia-tra-sua-benh-nen",
+  title: "Trà đá, cà phê sữa đá, nước mía, trà sữa ở người có bệnh nền: Lượng đường và caffeine thực tế",
+  description: "Định lượng đường tự do, sữa đặc và caffeine trong 4 thức uống quen thuộc của người Việt và tác động thực tế lên đường huyết, mỡ máu, tăng huyết áp, gout và giấc ngủ.",
+  emoji: "🧋",
+  category: "special",
+  categoryName: "Dinh dưỡng tổng quát",
+  displayCategory: "bai-viet",
+  specialty: "dinh-duong-tong-quat",
+  audience: ["diabetes", "hypertension", "cardio", "gout"],
+  tags: ["before-shopping", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "World Health Organization (WHO)", title: "Guideline: Sugars intake for adults and children", url: "https://www.who.int/publications/i/item/9789241549028" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Khuyến nghị giảm tiêu thụ đường tự do và đồ uống có đường ở người Việt Nam", url: "https://viendinhduong.vn" },
+    { name: "American Heart Association (AHA)", title: "Added Sugars & Sugar-Sweetened Beverages", url: "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sugar/added-sugars" },
+    { name: "U.S. FDA", title: "Spilling the Beans: How Much Caffeine is Too Much?", url: "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" }
+  ],
+  keywords: ["trà đá", "cà phê sữa đá", "nước mía", "trà sữa", "đường tự do", "sữa đặc", "caffeine", "bệnh nền"],
+  tldr: [
+    "Chỉ 1 ly nước mía (350–500 ml) hoặc 1 ly trà sữa full đường đã chứa 35–70 g đường tự do, vượt xa ngưỡng khuyến nghị dưới 25–50 g/ngày của WHO.",
+    "Cà phê sữa đá phin Việt Nam vừa chứa 20–30 g đường từ sữa đặc, vừa mang 100–180 mg caffeine (hạt Robusta) — dễ tăng đường huyết, tăng huyết áp thoáng qua và gây mất ngủ nếu uống sau 14 giờ.",
+    "Trà đá không đường gần như 0 kcal nhưng cần chú ý vệ sinh đá viên và tránh uống trà đặc sát bữa ăn ở người thiếu máu; nên chuyển dần sang nước lọc, trà nhạt hoặc cà phê đen pha loãng không đường."
+  ],
+  relatedFoods: ["tra-da", "ca-phe-sua-da-100ml", "ca-phe-den", "sua-dac", "nuoc-mia", "tra-sua", "nuoc-suoi"],
+  relatedTools: ["duong-do-uong", "nuoc-uong", "tinh-gl-bua-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Chú Hùng (54 tuổi) mắc đái tháo đường type 2 kèm tăng huyết áp và mỡ máu cao. Dù mỗi bữa chỉ ăn hơn nửa bát cơm, sáng nào chú cũng uống một ly cà phê sữa đá phin đậm, trưa nắng làm thêm ly nước mía "cho mát", chiều ngồi trà đá. Tái khám thấy HbA1c và triglyceride vẫn tăng cao, chú ngạc nhiên vì gần như không ăn bánh kẹo. Thủ phạm nằm ngay trong những ly đồ uống tưởng chừng quen thuộc đó.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Đồ uống ngọt lỏng là nguồn nạp đường tự do nhanh và khó kiểm soát bậc nhất ở người có bệnh nền. Một ly trà sữa hoặc nước mía lớn có thể chứa 9–14 thìa cà phê đường; một ly cà phê sữa đá chứa cả 20–30 g đường từ sữa đặc lẫn liều caffeine cao từ hạt Robusta. Đổi sang nước lọc, trà nhạt không đường hoặc cà phê đen không đường pha loãng giúp ổn định đường huyết, mỡ máu, acid uric, huyết áp và giấc ngủ.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Đường tự do, sữa đặc và caffeine tác động lên 5 vấn đề sức khỏe ra sao?</h2>
+    <p>Theo WHO và Viện Dinh dưỡng Quốc gia, lượng <strong>đường tự do</strong> (đường thêm, sữa đặc, siro, nước mía/nước ép) nên dưới 10% tổng năng lượng ngày (&lt;50 g với chế độ 2.000 kcal), và để bảo vệ chuyển hóa tốt hơn nên dưới <strong>5% — tức dưới 25 g/ngày</strong> (~5 thìa cà phê). Vì không có chất xơ đi kèm, đường lỏng hấp thu ồ ạt vào máu:</p>
+    <ul>
+      <li><strong>Đường huyết:</strong> Làm đường máu tăng vọt trong 30–60 phút, kéo HbA1c đi lên ở người <a href="/kien-thuc-dinh-duong/dai-thao-duong">đái tháo đường</a>.</li>
+      <li><strong>Mỡ máu và gan nhiễm mỡ:</strong> Đường dư — đặc biệt fructose trong đường mía và siro trà sữa — chuyển hóa tại gan thành <strong>triglyceride</strong> và tích mỡ gan dù không ăn nhiều thịt mỡ.</li>
+      <li><strong>Gout và acid uric:</strong> Chuyển hóa fructose làm tăng tổng hợp acid uric nội sinh, dễ kích hoạt cơn đau ở người <a href="/kien-thuc-dinh-duong/gout">bệnh gout</a>.</li>
+      <li><strong>Huyết áp và nhịp tim:</strong> Cà phê phin Việt Nam thường dùng hạt Robusta giàu caffeine gần gấp đôi Arabica. FDA khuyến nghị người trưởng thành khỏe mạnh không vượt quá <strong>400 mg caffeine/ngày</strong> (thai phụ dưới 200 mg); ở người tăng huyết áp chưa ổn định, cà phê đậm dễ gây tăng huyết áp thoáng qua và hồi hộp.</li>
+      <li><strong>Giấc ngủ:</strong> Thời gian bán thải của caffeine khoảng 5–6 giờ, nên uống cà phê hay trà đặc sau 14–15 giờ dễ gây khó ngủ và ngủ nông.</li>
+    </ul>
+  </section>
+
+  <!-- 4 & 5. Nên chọn / Cần hạn chế -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thức uống nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong><a href="/thuc-pham/nuoc-suoi">Nước lọc</a> / nước đun sôi để nguội:</strong> Lựa chọn nền tảng cho hầu hết bệnh nền (trừ suy thận, suy tim có giới hạn dịch theo chỉ định bác sĩ).</li>
+        <li><strong><a href="/thuc-pham/tra-da">Trà đá</a> không đường hoặc <a href="/thuc-pham/tra-xanh">trà xanh</a> loãng:</strong> Gần như 0 kcal, 0 g đường; nên tự pha bằng đá sạch và uống trước 14 giờ nếu nhạy cảm caffeine.</li>
+        <li><strong><a href="/thuc-pham/ca-phe-den">Cà phê đen</a> không đường hoặc thêm ít sữa tươi không đường:</strong> Cắt bỏ 100–130 kcal đường từ sữa đặc; ưu tiên pha loãng, 1 ly/ngày sau bữa sáng.</li>
+        <li><strong>Nước vối, nước gạo lứt rang nhạt, nước chanh loãng không đường:</strong> Giải khát dễ uống mà không đẩy đường huyết hay triglyceride tăng cao.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4 thức uống quen thuộc cần kiểm soát chặt</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong><a href="/thuc-pham/tra-sua">Trà sữa trân châu</a> full đường:</strong> Chứa cùng lúc siro đường, bột kem béo (nhiều chất béo bão hòa) và tinh bột nhanh; xem thêm <a href="/kien-thuc-dinh-duong/do-uong-ngot-tra-sua-suc-khoe">Đồ uống ngọt &amp; trà sữa</a>.</li>
+        <li><strong><a href="/thuc-pham/nuoc-mia">Nước mía</a> ép ly lớn:</strong> Tuy là "đường tự nhiên" từ cây mía nhưng đã tách hết chất xơ, lượng sucrose rất đậm đặc.</li>
+        <li><strong><a href="/thuc-pham/ca-phe-sua-da-100ml">Cà phê sữa đá</a> / bạc xỉu nhiều <a href="/thuc-pham/sua-dac">sữa đặc</a>:</strong> Sữa đặc chứa trên 50% trọng lượng là đường; một ly bạc xỉu dễ chứa 25–35 g đường.</li>
+        <li><strong>Trà đá vỉa hè kém vệ sinh &amp; trà đặc sát bữa:</strong> Nguy cơ nhiễm khuẩn từ đá viên không rõ nguồn; trà đặc uống ngay trong bữa còn làm giảm hấp thu sắt ở người thiếu máu thiếu sắt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng định lượng 4 loại đồ uống -->
+  <section class="section card">
+    <h2>Bảng định lượng ước tính đường, calo và caffeine trong 4 thức uống Việt</h2>
+    <p>Bạn có thể quy đổi nhanh khẩu phần thực tế bằng <a href="/cong-cu/duong-do-uong">công cụ tính đường đồ uống</a> và kiểm tra tải đường cả bữa tại <a href="/cong-cu/tinh-gl-bua-an">công cụ tính GL bữa ăn</a>:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Thức uống (1 ly phổ biến)</th>
+          <th>Năng lượng</th>
+          <th>Đường tự do ước tính</th>
+          <th>Caffeine</th>
+          <th>Lưu ý với bệnh nền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Trà đá không đường (300 ml)</td>
+          <td>0–5 kcal</td>
+          <td>0 g</td>
+          <td>15–40 mg</td>
+          <td>Thân thiện đường huyết; chú ý đá sạch, tránh uống trà đặc sát giờ ngủ</td>
+        </tr>
+        <tr>
+          <td>Cà phê sữa đá phin (180–220 ml)</td>
+          <td>110–160 kcal</td>
+          <td>20–30 g (~4–6 thìa cà phê)</td>
+          <td>100–180 mg</td>
+          <td>Chạm ngưỡng 25 g đường/ngày của WHO; dễ tăng huyết áp thoáng qua</td>
+        </tr>
+        <tr>
+          <td>Nước mía có đá (350–500 ml)</td>
+          <td>150–240 kcal</td>
+          <td>35–55 g (~7–11 thìa cà phê)</td>
+          <td>0 mg</td>
+          <td>Tăng vọt đường huyết, triglyceride và acid uric; người tiểu đường, gout nên tránh</td>
+        </tr>
+        <tr>
+          <td>Trà sữa trân châu (500 ml, 100% đường)</td>
+          <td>350–550 kcal</td>
+          <td>45–70 g (~9–14 thìa cà phê)</td>
+          <td>50–120 mg</td>
+          <td>Tương đương 2–3 bát cơm năng lượng rỗng kèm chất béo bão hòa</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Theo dõi lượng dịch hằng ngày tại <a href="/cong-cu/nuoc-uong">công cụ nhu cầu nước</a>.</p>
+  </section>
+
+  <!-- 7. Gợi ý lịch đồ uống thay thế 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý phân bổ đồ uống 1 ngày cho người có bệnh nền</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Khung giờ</th>
+          <th>Thói quen cũ nhiều rủi ro</th>
+          <th>Lựa chọn thay thế an toàn hơn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7:00–9:00)</td>
+          <td>Cà phê sữa đá phin đậm / bạc xỉu lúc đói</td>
+          <td>Sau ăn sáng: 1 ly cà phê đen pha loãng không đường hoặc thêm 30–50 ml sữa tươi không đường</td>
+        </tr>
+        <tr>
+          <td>Trưa (11:30–13:30)</td>
+          <td>1 ly nước mía lớn hoặc trà tắc ngọt</td>
+          <td>Nước lọc mát hoặc trà đá pha loãng không đường (uống cách bữa 30–60 phút nếu thiếu máu)</td>
+        </tr>
+        <tr>
+          <td>Chiều (15:00–16:00)</td>
+          <td>Trà sữa trân châu 100% đường</td>
+          <td>Nước lọc + vài múi bưởi hoặc nửa quả ổi, hoặc 1 hộp sữa chua không đường</td>
+        </tr>
+        <tr>
+          <td>Tối (sau 18:00)</td>
+          <td>Trà đặc hay cà phê làm việc khuya</td>
+          <td>Nước ấm hoặc trà hoa cúc không caffeine bảo vệ giấc ngủ sâu</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo giảm ngọt bền vững và khi nào cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Giảm ngọt theo nấc 2–3 tuần:</strong> Hạ dần từ 100% → 50% → 30% → 0% đường, bỏ trân châu và kem béo trước để vị giác kịp thích nghi.</li>
+      <li><strong>Chú ý tương tác thuốc và giới hạn dịch:</strong> Cà phê/trà đặc có thể ảnh hưởng hấp thu thuốc tuyến giáp, sắt hoặc tương tác thuốc tim mạch; người suy thận, suy tim cần tuân thủ lượng dịch bác sĩ chỉ định.</li>
+      <li><strong>Lưu ý y khoa:</strong> Bài viết chỉ mang tính tham khảo, không thay thế tư vấn điều trị cá nhân hóa; không tự ý ngừng thuốc đái tháo đường, tăng huyết áp hay mỡ máu khi vừa điều chỉnh đồ uống.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đi khám ngay hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Đánh trống ngực dữ dội, nhịp tim rất nhanh hoặc loạn nhịp, đau tức ngực, khó thở, run tay nặng hoặc choáng váng sau khi dùng đồ uống giàu caffeine; huyết áp tăng vọt từ 180/120 mmHg trở lên; hoặc đường huyết trên 13,9 mmol/L (250 mg/dL) kèm khát dữ dội, buồn nôn, thở nhanh, lơ mơ.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

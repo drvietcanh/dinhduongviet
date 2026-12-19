@@ -1,0 +1,155 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["an-toan-thuc-pham-do-an-duong-pho-co-tiec-mua-nong"] ?? {
+  slug: "an-toan-thuc-pham-do-an-duong-pho-co-tiec-mua-nong",
+  title: "An toàn thực phẩm đồ ăn đường phố, cỗ tiệc & mùa nóng ở Việt Nam",
+  description: "Nhận diện nguy cơ ngộ độc Salmonella, tụ cầu vàng, liên cầu lợn trong đồ ăn đường phố và cỗ tiệc mùa nóng; quy tắc chọn quán an toàn và xử trí đúng khi đau bụng, tiêu chảy.",
+  emoji: "🍲",
+  category: "special",
+  categoryName: "Tiêu hóa, gan mật",
+  displayCategory: "bai-viet",
+  specialty: "tieu-hoa",
+  audience: ["stomach", "caregiver"],
+  tags: ["before-shopping", "caregiver"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Cục An toàn thực phẩm — Bộ Y tế Việt Nam", title: "Khuyến cáo bảo đảm an toàn thực phẩm, phòng chống ngộ độc thực phẩm mùa hè", url: "https://vfa.gov.vn" },
+    { name: "World Health Organization (WHO)", title: "Five keys to safer food manual", url: "https://www.who.int/publications/i/item/9789241594639" },
+    { name: "CDC", title: "Food Safety — Preventing Food Poisoning", url: "https://www.cdc.gov/food-safety/prevention/index.html" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Hướng dẫn thực hành vệ sinh an toàn thực phẩm trong bữa ăn gia đình", url: "https://viendinhduong.vn" }
+  ],
+  keywords: ["an toàn thực phẩm", "đồ ăn đường phố", "ngộ độc thực phẩm mùa nóng", "Salmonella", "tụ cầu vàng", "cỗ tiệc", "bánh mì pate", "tiết canh"],
+  tldr: [
+    "Trong thời tiết nóng ẩm 32–40°C ở Việt Nam, thức ăn chín để ở nhiệt độ phòng quá 2 giờ rơi vào vùng nhiệt độ nguy hiểm (5–60°C), khiến Salmonella và tụ cầu vàng sinh độc tố rất nhanh.",
+    "Nhóm món nguy cơ cao ở quán vỉa hè và cỗ tiệc gồm bánh mì kẹp pate/thịt nguội/sốt trứng tươi, tiết canh, nem chua, gỏi tái sống và mâm cỗ dọn sẵn bày lâu không đậy kín.",
+    "Khi ngộ độc nhẹ, ưu tiên bù dịch bằng Oresol pha đúng tỷ lệ và ăn mềm dễ tiêu; không tự uống thuốc cầm tiêu chảy khi đang sốt cao hoặc phân máu, đi khám ngay khi có dấu hiệu cảnh báo."
+  ],
+  relatedFoods: ["thit-nguoi-kho", "pate-gan", "nem-chua", "banh-mi-pate", "nuoc-suoi", "chuoi"],
+  relatedRecipes: ["goi-cuon-tom-thit", "chao-dau-xanh-thit-bam"],
+  relatedTools: ["nuoc-uong", "danh-gia-bua-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Trưa tháng 5 nắng 38°C ở Hà Nội, anh Minh (33 tuổi) mua ổ bánh mì pate thịt nguội bày sẵn ngoài tủ kính vỉa hè, tối lại ăn thêm mâm cỗ cưới có nộm tai heo dọn từ chiều. Nửa đêm, anh đau quặn bụng, nôn liên tục, sốt 38,6°C và tiêu chảy 7–8 lần. Ngộ độc thực phẩm đường phố và cỗ tiệc như vậy xảy ra rất thường xuyên mỗi mùa nóng tại Việt Nam.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Phòng ngộ độc đồ ăn đường phố và cỗ tiệc mùa nóng gồm 3 nguyên tắc: tránh món tái sống hoặc nhân thịt nguội – sốt trứng để ngoài nóng quá 1–2 giờ; chọn quán nấu nóng sôi tại chỗ, tách riêng đồ sống – chín và dùng nước đá sạch; khi đau bụng tiêu chảy cần bù Oresol đúng tỷ lệ và đi khám ngay nếu sốt cao, nôn nhiều hay phân có máu.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao mùa nóng, quán vỉa hè và cỗ tiệc dễ bùng phát ngộ độc?</h2>
+    <p>Theo hướng dẫn <em>Năm chìa khóa để thực phẩm an toàn hơn</em> của WHO và khuyến cáo của Cục An toàn thực phẩm (Bộ Y tế Việt Nam), khoảng <strong>5°C đến 60°C</strong> là "vùng nhiệt độ nguy hiểm". Ở nền nhiệt mùa hè Việt Nam 32–40°C kèm độ ẩm cao, nhiều vi khuẩn gây bệnh nhân đôi chỉ sau 20 phút nếu thức ăn chín không được giữ nóng trên 60°C hoặc làm lạnh dưới 5°C.</p>
+    <ul>
+      <li><strong>Salmonella:</strong> Thường có trong trứng sống, sốt bơ trứng tự đánh (bánh mì), thịt gia cầm nấu chưa chín kỹ hoặc lây chéo từ dao thớt sống sang đồ chín; gây sốt, đau quặn bụng và tiêu chảy sau 6–72 giờ.</li>
+      <li><strong>Tụ cầu vàng (<em>Staphylococcus aureus</em>):</strong> Lây từ tay, mũi họng người bán vào <a href="/thuc-pham/thit-nguoi-kho">thịt nguội</a>, <a href="/thuc-pham/pate-gan">pate gan</a>, cơm hộp để ấm lâu. Vi khuẩn này tiết <strong>độc tố bền nhiệt</strong> — hâm nóng lại vẫn không phá hủy hết độc tố và gây nôn dữ dội chỉ sau 1–6 giờ.</li>
+      <li><strong>Liên cầu lợn (<em>Streptococcus suis</em>):</strong> Nguy cơ cao từ tiết canh, lòng tái, <a href="/thuc-pham/nem-chua">nem chua</a> hay thịt lợn chưa chín kỹ, có thể diễn tiến nhanh thành viêm màng não mủ hoặc sốc nhiễm khuẩn.</li>
+      <li><strong><em>Bacillus cereus</em> và <em>Clostridium perfringens</em>:</strong> Sinh sôi mạnh trong cơm nguội, bún tươi, nồi nước dùng hay món kho nấu số lượng lớn cho cỗ tiệc rồi để nguội chậm nhiều giờ.</li>
+    </ul>
+    <div class="highlight-box">
+      <strong>Lưu ý quan trọng:</strong> Thức ăn nhiễm độc tố tụ cầu hoặc <em>Salmonella</em> thường <strong>chưa có mùi thiu rõ rệt</strong>. Không nên chỉ ngửi hoặc nếm thử để đoán đồ ăn để qua buổi còn an toàn hay không.
+    </div>
+  </section>
+
+  <!-- 4 & 5. Nên chọn / Cần tránh -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nên ưu tiên khi ăn ngoài và đi cỗ mùa nóng</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Món nấu nóng sôi tại chỗ:</strong> Phở, bún nước dùng sôi già, cơm niêu, <a href="/mon-an/chao-dau-xanh-thit-bam">cháo đậu xanh thịt bằm</a> hoặc món xào luộc vừa bắc bếp.</li>
+        <li><strong>Quán có thao tác vệ sinh rõ ràng:</strong> Tủ kính kín chắn bụi ruồi, dùng kẹp hoặc găng tay riêng gắp thức ăn chín, không dùng tay đó thu tiền.</li>
+        <li><strong>Rau chín và trái cây nguyên vỏ:</strong> Chọn rau trụng nóng khi ăn quán; trái cây tự bóc vỏ như <a href="/thuc-pham/chuoi">chuối</a>, cam thay cho đĩa hoa quả gọt sẵn phơi nắng.</li>
+        <li><strong>Nước uống tin cậy:</strong> <a href="/thuc-pham/nuoc-suoi">Nước suối</a> đóng chai nguyên nắp hoặc nước đun sôi để nguội; hạn chế đá viên không rõ nguồn.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Nhóm món nguy cơ cao cần hạn chế hoặc tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Tiết canh, gỏi cá sống, hàu sống, thịt tái:</strong> Không qua gia nhiệt; trẻ nhỏ, người cao tuổi, phụ nữ mang thai và người bệnh gan mạn nên tránh hoàn toàn.</li>
+        <li><strong>Nhân nguội để lâu ngoài nắng:</strong> <a href="/thuc-pham/banh-mi-pate">Bánh mì pate</a>, thịt nguội, giò chả, sốt trứng sống bày quá 2 giờ không có tủ mát.</li>
+        <li><strong>Món trộn tay không qua nhiệt:</strong> Nem chua, nộm tai heo, <a href="/mon-an/goi-cuon-tom-thit">gỏi cuốn tôm thịt</a> làm sẵn để lâu ngoài nhiệt độ nóng.</li>
+        <li><strong>Mâm cỗ bày sẵn kéo dài:</strong> Đồ luộc, thịt gà chặt, xôi chè đặt bàn 3–4 giờ giữa trời oi bức hoặc phần cỗ thừa mang về không cất lạnh ngay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Quy tắc thời gian, nhiệt độ & bù dịch -->
+  <section class="section card">
+    <h2>Định lượng thời gian, nhiệt độ và cách bù dịch khi ngộ độc nhẹ</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Giới hạn để ở nhiệt độ phòng (CDC &amp; Bộ Y tế):</strong> Tối đa <strong>2 giờ</strong> ở nhiệt độ thường và rút ngắn còn <strong>1 giờ</strong> khi trời trên 32°C.</li>
+      <li><strong>Nấu chín và bảo quản:</strong> Nấu chín kỹ đạt nhiệt độ tâm thực phẩm từ 70–75°C; giữ nóng trên 60°C hoặc cất ngăn mát dưới 5°C sớm; chỉ hâm lại 1 lần thật sôi.</li>
+      <li><strong>Bù nước điện giải đúng cách:</strong> Khi tiêu chảy nhẹ tại nhà, pha gói <strong>Oresol đúng lượng nước</strong> ghi trên bao bì (200 ml hoặc 1 lít nước đun sôi để nguội), uống từng ngụm nhỏ rải rác sau mỗi lần đi ngoài. Ước lượng nhu cầu nước cơ bản tại <a href="/cong-cu/nuoc-uong">công cụ tính nhu cầu nước</a> và tăng bù dịch theo hướng dẫn bác sĩ.</li>
+      <li><strong>Ăn mềm 24–48 giờ đầu:</strong> Chuyển tạm sang <a href="/thuc-pham/com-trang">cơm trắng</a> mềm, cháo thịt nạc băm, chuối chín; tránh sữa béo, đồ chiên, cà phê, rượu bia và gia vị cay.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng đối chiếu & thực đơn hồi phục 1 ngày -->
+  <section class="section card">
+    <h2>Bảng chọn món an toàn và thực đơn hồi phục 1 ngày sau rối loạn tiêu hóa nhẹ</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bối cảnh / Bữa</th>
+          <th>Lựa chọn an toàn hơn</th>
+          <th>Điểm cần tránh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ăn sáng ngoài quán</td>
+          <td>Phở hoặc bún nước dùng sôi già, thịt chín kỹ, rau giá trụng nóng</td>
+          <td>Bánh mì pate, sốt trứng tươi, thịt nguội bày ngoài không làm lạnh</td>
+        </tr>
+        <tr>
+          <td>Đi cỗ tiệc mùa nóng</td>
+          <td>Món hấp, hầm, canh nóng vừa dọn; trái cây tự gọt vỏ</td>
+          <td>Tiết canh, gỏi tái, nộm bày lâu và mang đồ thừa phơi nắng nhiều giờ</td>
+        </tr>
+        <tr>
+          <td>Trưa hồi phục nhẹ</td>
+          <td>1 bát cháo trắng nấu thịt heo nạc băm nhuyễn + cà rốt ninh mềm</td>
+          <td>Nhịn ăn kéo dài hoặc ăn ngay đồ chiên rán, lẩu cay</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều &amp; tối hồi phục</td>
+          <td>Nửa quả chuối chín, cơm mềm cá hấp gừng + uống từng ngụm Oresol/nước ấm</td>
+          <td>Nước ngọt có gas, trà sữa nhiều đường làm nặng tiêu chảy thẩm thấu</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Rà nhanh cân bằng bữa ăn tại <a href="/cong-cu/danh-gia-bua-an">công cụ đánh giá bữa ăn</a> và xem thêm <a href="/kien-thuc-dinh-duong/an-toan-thuc-pham">An toàn thực phẩm — 10 nguyên tắc cần nhớ</a>.</p>
+  </section>
+
+  <!-- 8. Mẹo xử trí & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo xử trí an toàn và khi nào cần đi khám ngay hoặc gọi cấp cứu 115</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Không tự uống thuốc cầm tiêu chảy (loperamide) hay kháng sinh</strong> khi chưa hỏi bác sĩ, nhất là khi có sốt hoặc phân nhầy máu vì làm chậm đào thải mầm bệnh.</li>
+      <li><strong>Không móc họng gây nôn</strong> ở người lơ mơ hoặc trẻ nhỏ do nguy cơ hít sặc vào phổi.</li>
+      <li><strong>Giữ lại mẫu thức ăn hoặc hóa đơn quán</strong> nếu nhiều người cùng bị triệu chứng để hỗ trợ chẩn đoán.</li>
+      <li><strong>Lưu ý y khoa:</strong> Thông tin chỉ mang tính tham khảo, không thay thế khám bệnh. Trẻ dưới 5 tuổi, phụ nữ mang thai, người cao tuổi, người xơ gan, đái tháo đường hoặc suy giảm miễn dịch nên đi khám sớm khi nghi ngộ độc.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đi khám ngay hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Nôn ói liên tục không uống được nước; mất nước nặng (khát dữ dội, môi khô, mắt trũng, tiểu rất ít hoặc không tiểu trên 6–8 giờ, choáng váng); sốt trên 38,5°C kéo dài; phân có máu hoặc phân đen; đau bụng dữ dội liên tục; hoặc nhìn mờ, sụp mí, nói khó, yếu liệt cơ, khó thở (nghi ngộ độc botulinum hoặc nhiễm khuẩn nặng).</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>
