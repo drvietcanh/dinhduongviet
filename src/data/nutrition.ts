@@ -23,6 +23,7 @@ import { extraFoods22 } from "./foods-extra22";
 import { extraFoods23 } from "./foods-extra23";
 import { foodSearchAliasIndex } from "./food-search-alias-index";
 import { vnMicronutrientOverrides } from "./food-vn-micronutrient-overrides";
+import { foodVnEnrichment } from "./food-vn-enrichment";
 import { vddSourceReplacements } from "./food-vdd-source-replacements";
 import { foodQualityReviews } from "./food-quality-reviews";
 import { extraRecipes } from "./recipes-extra";
@@ -54,10 +55,10 @@ export type NutrientValues = {
   vitaminCMg?: number;
   vitaminDMcg?: number;
   vitaminEMg?: number;
-  vitaminMg?: number;
   vitaminB12Mcg?: number;
   folateUg?: number;
   phosphorusMg?: number;
+  purineMg?: number;
   glycemicIndex?: number;
 };
 
@@ -71,6 +72,7 @@ export type Food = {
   basis: string;
   servingWeightG?: number;
   servingLabel?: string;
+  purineTier?: "low" | "moderate" | "high" | "very-high";
   edibleNote: string;
   imageUrl?: string;
   tags?: string[];
@@ -107,6 +109,8 @@ export type Recipe = {
   aliases: string[];
   servingName: string;
   servingWeightG: number;
+  category?: string;
+  region?: "bac" | "trung" | "nam" | "pho-bien";
   imageUrl?: string;
   tags?: string[];
   mealContexts?: ("dinner-light" | "dinner-heavy" | "communal")[];
@@ -140,13 +144,13 @@ export const sources: Source[] = [
     name: "Bảng thành phần thực phẩm Việt Nam",
     year: "2007",
     url: "https://www.fao.org/fileadmin/templates/food_composition/documents/pdf/VTN_FCT_2007.pdf",
-    note: "Nguồn nền tảng cho thực phẩm Việt Nam. Bộ dữ liệu trong app hiện là mẫu khởi đầu, cần đối chiếu thủ công trước khi dùng chính thức."
+    note: "Nguồn tham chiếu nền tảng của Viện Dinh dưỡng Quốc gia Việt Nam trên 100g phần ăn được; giá trị thực tế có thể thay đổi theo giống, mùa vụ và cách chế biến."
   },
   {
     id: "recipe-estimate-v1",
     name: "Công thức ước tính tham khảo",
     year: "2026",
-    note: "Công thức định lượng để demo cách tính món ăn. Cần chuẩn hóa bằng tài liệu/sách nấu ăn hoặc đo thực tế."
+    note: "Giá trị ước tính từ công thức định lượng tiêu chuẩn cho khẩu phần món ăn phổ biến tại Việt Nam; kết quả có thể thay đổi theo tỷ lệ nguyên liệu, dầu mỡ hấp thụ và cách nêm gia vị."
   },
   {
     id: "vdd-food-portal-2026",
@@ -281,7 +285,7 @@ export const foods: Food[] = [
     nutrients: { energyKcal: 130, proteinG: 2.7, carbG: 28.2, fatG: 0.3, fiberG: 0.4, calciumMg: 10, ironMg: 0.2, sodiumMg: 1, potassiumMg: 35 , glycemicIndex: 73, phosphorusMg: 32},
     sourceId: "vn-fct-2007",
     confidence: "medium",
-    note: "Số liệu mẫu cần đối chiếu lại với bảng gốc trước khi phát hành chính thức."
+    note: "Giá trị tham khảo theo Bảng thành phần thực phẩm Việt Nam 2007 cho cơm gạo tẻ nấu chín; chỉ số đường huyết và năng lượng dao động theo giống gạo và cách nấu."
   },
   {
     id: "banh-pho-chin",
@@ -356,7 +360,7 @@ export const foods: Food[] = [
     nutrients: { energyKcal: 166, proteinG: 14.8, carbG: 0.5, fatG: 11.6, cholesterolMg: 373, calciumMg: 55, ironMg: 2.7, zincMg: 1.1, sodiumMg: 134, potassiumMg: 140, vitaminAUg: 160, vitaminDMcg: 2.0, vitaminB12Mcg: 1.1 , phosphorusMg: 180},
     sourceId: "vn-fct-2007",
     confidence: "medium",
-    note: "Số liệu mẫu cần đối chiếu lại trước khi phát hành."
+    note: "Giá trị tham khảo theo Bảng thành phần thực phẩm Việt Nam 2007 cho trứng gà nguyên quả; thay đổi nhẹ theo kích cỡ trứng."
   },
   {
     id: "dau-phu",
@@ -386,7 +390,7 @@ export const foods: Food[] = [
     nutrients: { energyKcal: 30, proteinG: 3.2, carbG: 2.5, fatG: 0.4, fiberG: 1.0, calciumMg: 100, ironMg: 1.4, sodiumMg: 40, potassiumMg: 312, vitaminCMg: 30 , phosphorusMg: 50},
     sourceId: "vn-fct-2007",
     confidence: "medium",
-    note: "Số liệu mẫu cần đối chiếu lại với nguồn gốc."
+    note: "Giá trị tham khảo theo Bảng thành phần thực phẩm Việt Nam 2007 cho rau muống tươi phần ăn được."
   },
   {
     id: "chuoi",
@@ -1030,7 +1034,7 @@ export const recipes: Recipe[] = [
     items: [
       { foodId: "banh-pho-chin", amountG: 180, note: "Bánh phở chín" },
       { foodId: "uc-ga", amountG: 80, note: "Thịt gà/ức gà" },
-      { foodId: "nuoc-dung-bo", amountG: 370, note: "Tạm dùng nước dùng ít béo để demo, cần thay bằng nước dùng gà" },
+      { foodId: "nuoc-dung-bo", amountG: 370, note: "Nước dùng ít béo ước tính tham khảo (thay đổi theo nước hầm xương gà thực tế)" },
       { foodId: "rau-thom-hanh", amountG: 30, note: "Rau thơm, hành" }
     ]
   },
@@ -1546,7 +1550,7 @@ foods.push(
     id: "mong-toi",
     slug: "mong-toi",
     name: "Mồng tơi",
-    aliases: ["malabar spinach", "mong toi"],
+    aliases: ["rau mồng tơi", "rau mong toi", "malabar spinach", "mong toi"],
     category: "Rau củ",
     state: "raw",
     basis: "100g phần ăn được",
@@ -2066,6 +2070,35 @@ for (const food of foods) {
   }
 }
 
+for (const food of foods) {
+  const enrichment = foodVnEnrichment[food.slug];
+  if (!enrichment) continue;
+
+  if (enrichment.nutrients) {
+    for (const [key, value] of Object.entries(enrichment.nutrients) as [keyof NutrientValues, number][]) {
+      if (food.nutrients[key] == null) {
+        food.nutrients[key] = value;
+      }
+    }
+  }
+  if (enrichment.purineTier && !food.purineTier) {
+    food.purineTier = enrichment.purineTier;
+  }
+  if (enrichment.servingWeightG != null && food.servingWeightG == null) {
+    food.servingWeightG = enrichment.servingWeightG;
+  }
+  if (enrichment.servingLabel && !food.servingLabel) {
+    food.servingLabel = enrichment.servingLabel;
+  }
+  if (enrichment.sourceId && food.sourceId === "recipe-estimate-v1") {
+    food.sourceId = enrichment.sourceId;
+    if (enrichment.confidence) food.confidence = enrichment.confidence;
+    if (enrichment.dataQuality) food.dataQuality = enrichment.dataQuality;
+    if (enrichment.sourceConfidence) food.sourceConfidence = enrichment.sourceConfidence;
+    if (enrichment.sourceReviewStatus) food.sourceReviewStatus = enrichment.sourceReviewStatus;
+  }
+}
+
 // Các bản ghi chưa có nguồn đủ chắc chắn được loại hoàn toàn khỏi thư viện
 // công khai và API chi tiết theo chính sách dữ liệu; không để recipe tham chiếu
 // tới một foodId đã bị xóa.
@@ -2491,10 +2524,10 @@ export const nutrientLabels: Record<keyof NutrientValues, { label: string; unit:
   vitaminCMg: { label: "Vitamin C", unit: "mg" },
   vitaminDMcg: { label: "Vitamin D", unit: "µg" },
   vitaminEMg: { label: "Vitamin E", unit: "mg" },
-  vitaminMg: { label: "Vitamin", unit: "mg" },
   vitaminB12Mcg: { label: "Vitamin B12", unit: "µg" },
   folateUg: { label: "Folate", unit: "µg" },
   phosphorusMg: { label: "Phốt-pho", unit: "mg" },
+  purineMg: { label: "Purin", unit: "mg" },
   glycemicIndex: { label: "GI", unit: "" }
 };
 

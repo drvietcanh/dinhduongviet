@@ -24,6 +24,7 @@ export const detailNutrients: (keyof NutrientValues)[] = [
   "vitaminB12Mcg",
   "folateUg",
   "phosphorusMg",
+  "purineMg",
   "glycemicIndex"
 ];
 
@@ -62,8 +63,8 @@ export function calculateRecipe(recipe: Recipe): NutrientValues {
   const optionalNutrients: (keyof NutrientValues)[] = [
     "fiberG", "sugarG", "cholesterolMg", "saturatedFatG", "calciumMg", "ironMg",
     "zincMg", "sodiumMg", "potassiumMg", "magnesiumMg", "seleniumMcg", "iodineMcg",
-    "vitaminAUg", "vitaminCMg", "vitaminDMcg", "vitaminEMg", "vitaminMg",
-    "vitaminB12Mcg", "folateUg", "phosphorusMg",
+    "vitaminAUg", "vitaminCMg", "vitaminDMcg", "vitaminEMg",
+    "vitaminB12Mcg", "folateUg", "phosphorusMg", "purineMg",
   ];
   optionalNutrients.forEach((key) => {
     if (ingredientFoods.some((food) => food.nutrients[key] == null)) delete sum[key];
@@ -223,13 +224,17 @@ const tagLabels: Record<string, string> = {
   "high-potassium": "Nhiều kali",
   "low-fat": "Ít béo",
   "high-fat": "Nhiều béo",
+  "low-purine": "Ít purin",
+  "moderate-purine": "Purin vừa",
+  "high-purine": "Nhiều purin",
+  "very-high-purine": "Rất nhiều purin",
 };
 
 export function tagLabel(tag: string): string {
   return tagLabels[tag] ?? tag;
 }
 
-export function computeNutrientTags(n: NutrientValues): string[] {
+export function computeNutrientTags(n: NutrientValues, purineTier?: Food["purineTier"]): string[] {
   const tags: string[] = [];
   
   // ── Glycemic Index (GI) & Glycemic Load (GL) ──
@@ -248,8 +253,16 @@ export function computeNutrientTags(n: NutrientValues): string[] {
     }
   }
 
-  // Protein is not a reliable substitute for measured purine content. Do not
-  // generate low/moderate/high-purine tags without a purine value.
+  // Purine (Gout): ONLY emit purine tags from measured purineMg or curated
+  // purineTier (Kaneko 2014 / ACR / VN FCT 2007). NEVER infer from protein.
+  if (purineTier) {
+    tags.push(`${purineTier}-purine`);
+  } else if (n.purineMg != null) {
+    if (n.purineMg < 50) tags.push("low-purine");
+    else if (n.purineMg <= 150) tags.push("moderate-purine");
+    else if (n.purineMg <= 300) tags.push("high-purine");
+    else tags.push("very-high-purine");
+  }
 
   // Sodium
   if (n.sodiumMg != null) {
@@ -274,10 +287,10 @@ export function computeNutrientTags(n: NutrientValues): string[] {
   return tags;
 }
 
-export function allTags(item: { nutrients?: NutrientValues; tags?: string[] }): string[] {
+export function allTags(item: { nutrients?: NutrientValues; tags?: string[]; purineTier?: Food["purineTier"] }): string[] {
   const tags = [...(item.tags ?? [])];
   if (item.nutrients) {
-    tags.push(...computeNutrientTags(item.nutrients));
+    tags.push(...computeNutrientTags(item.nutrients, item.purineTier));
   }
   return tags;
 }

@@ -99,10 +99,22 @@ export const extraFoods2: Food[] = [
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; rất giàu vitamin C."
   },
   {
-    id: "dua-gang", slug: "dua-gang", name: "Đu đủ xanh", aliases: ["green papaya"],
-    category: "Rau củ", state: "raw", basis: "100g phần ăn được", edibleNote: "Đu đủ xanh dùng làm gỏi/nộm.",
-    nutrients: { energyKcal: 26, proteinG: 0.6, carbG: 6.1, fatG: 0.1, fiberG: 1.7, calciumMg: 24, ironMg: 0.3, sodiumMg: 4, potassiumMg: 210, vitaminCMg: 33 },
-    sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
+    id: "du-du-xanh", slug: "du-du-xanh", name: "Đu đủ xanh", aliases: ["du du xanh", "green papaya", "đu đủ xanh gỏi"],
+    category: "Củ quả", state: "raw", basis: "100g phần ăn được", servingWeightG: 100, servingLabel: "1 chén nhỏ bào sợi (~100g)",
+    edibleNote: "Đu đủ xanh tươi, phần thịt quả bỏ vỏ và hạt, dùng làm gỏi/nộm hoặc hầm canh.",
+    nutrients: { energyKcal: 22, proteinG: 0.8, carbG: 4.6, fatG: 0, fiberG: 2.0, cholesterolMg: 0, calciumMg: 63, ironMg: 0.9, sodiumMg: 7, potassiumMg: 215, phosphorusMg: 50, vitaminCMg: 40 },
+    sourceId: "vn-fct-2007", confidence: "high", dataQuality: "source_backed", sourceConfidence: "high", sourceReviewStatus: "source_verified",
+    candidateSource: "VDD 2007 mã 4033: Đu đủ xanh.",
+    note: "Bảng thành phần thực phẩm Việt Nam 2007, mã 4033 (Đu đủ xanh) trên 100g phần ăn được; giá trị thực tế thay đổi theo giống và độ non của quả."
+  },
+  {
+    id: "dua-gang", slug: "dua-gang", name: "Dưa gang", aliases: ["dua gang", "dưa gang tươi"],
+    category: "Củ quả", state: "raw", basis: "100g phần ăn được", servingWeightG: 150, servingLabel: "1 miếng vừa (~150g)",
+    edibleNote: "Quả dưa gang tươi, phần ăn được đã bỏ vỏ và hạt.",
+    nutrients: { energyKcal: 11, proteinG: 0.8, carbG: 2.0, fatG: 0, fiberG: 0.7, cholesterolMg: 0, calciumMg: 25, ironMg: 0.4, phosphorusMg: 37, vitaminCMg: 4 },
+    sourceId: "vn-fct-2007", confidence: "high", dataQuality: "source_backed", sourceConfidence: "high", sourceReviewStatus: "source_verified",
+    candidateSource: "VDD 2007 mã 4028: Dưa gang.",
+    note: "Bảng thành phần thực phẩm Việt Nam 2007, mã 4028 (Dưa gang) trên 100g phần ăn được; giá trị thực tế thay đổi theo độ chín và giống dưa."
   },
   {
     id: "khom", slug: "khom", name: "Khóm", aliases: ["dứa", "thơm", "pineapple"],

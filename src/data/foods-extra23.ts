@@ -16,4 +16,37 @@ export const extraFoods23: Food[] = [
   { id: "ca-trach-vdd", slug: "ca-trach-vdd", name: "Cá trạch", aliases: ["ca trach", "lươn trạch"], category: "Cá", state: "raw", basis: "100g phần ăn được", edibleNote: "Cá trạch tươi, phần ăn được, chưa nấu.", nutrients: { energyKcal: 110, proteinG: 20.4, carbG: 0, fatG: 3.2, fiberG: 0 }, sourceId: "vn-fct-2007", confidence: "medium", dataQuality: "source_backed", sourceConfidence: "medium", sourceReviewStatus: "source_verified", note: vdd("8028", "Cá trạch"), candidateSource: "VDD 2007 mã 8028: Cá trạch." },
   { id: "ca-troi-vdd", slug: "ca-troi-vdd", name: "Cá trôi", aliases: ["ca troi"], category: "Cá", state: "raw", basis: "100g phần ăn được", edibleNote: "Cá trôi tươi, phần ăn được, chưa nấu.", nutrients: { energyKcal: 127, proteinG: 18.8, carbG: 0, fatG: 5.7, fiberG: 0 }, sourceId: "vn-fct-2007", confidence: "medium", dataQuality: "source_backed", sourceConfidence: "medium", sourceReviewStatus: "source_verified", note: vdd("8032", "Cá trôi"), candidateSource: "VDD 2007 mã 8032: Cá trôi." },
   { id: "ram-tuoi-vdd", slug: "ram-tuoi-vdd", name: "Rạm tươi", aliases: ["ram tuoi", "cua rạm tươi"], category: "Hải sản", state: "raw", basis: "100g phần ăn được", edibleNote: "Rạm tươi, phần ăn được, chưa nấu.", nutrients: { energyKcal: 77, proteinG: 12.9, carbG: 0, fatG: 2.8, fiberG: 0 }, sourceId: "vn-fct-2007", confidence: "medium", dataQuality: "source_backed", sourceConfidence: "medium", sourceReviewStatus: "source_verified", note: vdd("8046", "Rạm tươi"), candidateSource: "VDD 2007 mã 8046: Rạm tươi." },
+  {
+    id: "tuong-ban", slug: "tuong-ban", name: "Tương bần",
+    aliases: ["tuong ban", "tương Bần Hưng Yên", "tương chấm"],
+    category: "Gia vị", state: "processed", basis: "100g phần ăn được",
+    servingWeightG: 15, servingLabel: "1 muỗng canh (~15g)",
+    edibleNote: "Tương nếp đậu tương lên men truyền thống, dùng chấm rau luộc, thịt luộc hoặc kho cá.",
+    nutrients: { energyKcal: 86, proteinG: 4.3, carbG: 15.7, fatG: 0.7, fiberG: 0.8, sugarG: 6.5, cholesterolMg: 0, saturatedFatG: 0.1, sodiumMg: 2450, potassiumMg: 210, calciumMg: 48, ironMg: 1.8, phosphorusMg: 92 },
+    sourceId: "vn-fct-2007", confidence: "medium", dataQuality: "source_backed", sourceConfidence: "medium", sourceReviewStatus: "reviewed_keep_current",
+    candidateSource: "VDD 2007 mã 13020: Tương nếp (tham chiếu nền tương đậu tương lên men).",
+    note: "Giá trị tham khảo theo nhóm tương nếp trong Bảng thành phần thực phẩm Việt Nam 2007; hàm lượng natri/muối cao, người tăng huyết áp hoặc bệnh thận nên dùng lượng nhỏ và pha loãng khi chấm."
+  },
+  {
+    id: "xoi-gac", slug: "xoi-gac", name: "Xôi gấc",
+    aliases: ["xoi gac", "xôi gấc đậu xanh", "xôi đỏ"],
+    category: "Tinh bột", state: "cooked", basis: "100g phần ăn được",
+    servingWeightG: 150, servingLabel: "1 đĩa nhỏ (~150g)",
+    edibleNote: "Xôi nếp đồ cùng thịt quả gấc, chút dầu/mỡ và đường.",
+    nutrients: { energyKcal: 215, proteinG: 4.2, carbG: 40.5, fatG: 3.8, fiberG: 1.4, sugarG: 6.2, cholesterolMg: 0, saturatedFatG: 0.9, sodiumMg: 110, potassiumMg: 95, calciumMg: 18, ironMg: 0.7, phosphorusMg: 45, vitaminAUg: 280, glycemicIndex: 78 },
+    sourceId: "recipe-estimate-v1", confidence: "low", dataQuality: "recipe_estimate", sourceConfidence: "low", sourceReviewStatus: "reviewed_keep_current",
+    reviewNote: "Ước tính từ gạo nếp đồ chín (khoảng 75%) phối trộn thịt gấc, một ít dầu ăn và đường; thay đổi tùy công thức gia đình.",
+    note: "Giá trị ước tính theo công thức phổ biến; năng lượng, đường và chất béo thay đổi tùy lượng đường, dầu hoặc dừa nạo thêm vào."
+  },
+  {
+    id: "che-dau-xanh-ngot", slug: "che-dau-xanh-ngot", name: "Chè đậu xanh nấu đường",
+    aliases: ["che dau xanh nau duong", "chè đậu xanh đánh", "chè đậu xanh đường"],
+    category: "Bánh kẹo", state: "cooked", basis: "100g phần ăn được",
+    servingWeightG: 200, servingLabel: "1 chén vừa (~200g)",
+    edibleNote: "Chè đậu xanh nấu chín với đường (chưa tính thêm nước cốt dừa béo).",
+    nutrients: { energyKcal: 118, proteinG: 3.8, carbG: 24.6, fatG: 0.4, fiberG: 1.6, sugarG: 13.5, cholesterolMg: 0, saturatedFatG: 0.1, sodiumMg: 18, potassiumMg: 165, calciumMg: 16, ironMg: 1.0, phosphorusMg: 62, glycemicIndex: 58 },
+    sourceId: "recipe-estimate-v1", confidence: "low", dataQuality: "recipe_estimate", sourceConfidence: "low", sourceReviewStatus: "reviewed_keep_current",
+    reviewNote: "Ước tính từ đậu xanh nấu mềm với đường; lượng đường và nước cốt dừa quyết định năng lượng thực tế.",
+    note: "Giá trị ước tính tham khảo cho 100g chè đậu xanh nấu đường không nước cốt dừa; năng lượng và đường dao động mạnh theo độ ngọt và topping."
+  },
 ];

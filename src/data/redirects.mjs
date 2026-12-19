@@ -170,6 +170,10 @@ const RAW_REDIRECT_RULES = [
   // Existing recipe alias (1)
   { from: "/mon-an/khoai-lang-luoc-mon-an", to: "/mon-an/khoai-lang-luoc", status: 301, group: "recipe" },
 
+  // Renamed food slugs (2)
+  { from: "/thuc-pham/long-den-trung-ga", to: "/thuc-pham/long-do-trung-ga", status: 301, group: "food" },
+  { from: "/thuc-pham/pathe-son", to: "/thuc-pham/pate-dong-hop", status: 301, group: "food" },
+
   // Merged articles (92)
   ...ARTICLE_MERGES.map((rule) => ({
     ...rule,
@@ -251,6 +255,8 @@ const FOOD_SLUG_ALIASES = [
   "/thuc-pham/gao-nep",
   "/thuc-pham/gao-lut-do",
   "/thuc-pham/gao-lut-den",
+  "/thuc-pham/long-den-trung-ga",
+  "/thuc-pham/pathe-son",
 ];
 
 function addWithAndWithoutSlash(set, path) {

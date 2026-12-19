@@ -348,7 +348,7 @@ export const extraFoods7 = [
     aliases: ["sua bo nguyen chat", "whole milk"],
     category: "Trứng sữa", state: "processed", basis: "100ml",
     edibleNote: "Sữa tươi nguyên kem, tiệt trùng.",
-    nutrients: { energyKcal: 61, proteinG: 3.2, carbG: 4.8, fatG: 3.3, saturatedFatG: 1.9, sugarG: 4.8, calciumMg: 120, phosphorusMg: 95, potassiumMg: 150, sodiumMg: 45, vitaminAUg: 50, vitaminDUg: 1.2 },
+    nutrients: { energyKcal: 61, proteinG: 3.2, carbG: 4.8, fatG: 3.3, saturatedFatG: 1.9, sugarG: 4.8, calciumMg: 120, phosphorusMg: 95, potassiumMg: 150, sodiumMg: 45, vitaminAUg: 50, vitaminDMcg: 1.2 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -372,7 +372,7 @@ export const extraFoods7 = [
     aliases: ["sua bo len men", "kefir"],
     category: "Trứng sữa", state: "processed", basis: "100ml",
     edibleNote: "Sữa lên men kefir, giàu men vi sinh.",
-    nutrients: { energyKcal: 50, proteinG: 3, carbG: 4, fatG: 2.5, saturatedFatG: 1.5, sugarG: 3.5, calciumMg: 110, sodiumMg: 40, potassiumMg: 150, vitaminAUg: 20, vitaminDUg: 0.5 },
+    nutrients: { energyKcal: 50, proteinG: 3, carbG: 4, fatG: 2.5, saturatedFatG: 1.5, sugarG: 3.5, calciumMg: 110, sodiumMg: 40, potassiumMg: 150, vitaminAUg: 20, vitaminDMcg: 0.5 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -396,7 +396,7 @@ export const extraFoods7 = [
     aliases: ["trung ga luoc", "boiled egg"],
     category: "Trứng sữa", state: "cooked", basis: "100g", servingWeightG: 50, servingLabel: "1 quả 50g",
     edibleNote: "Trứng gà luộc chín, cả lòng đỏ và trắng.",
-    nutrients: { energyKcal: 156, proteinG: 12.6, carbG: 1.2, fatG: 10.6, saturatedFatG: 3.2, cholesterolMg: 374, sodiumMg: 124, potassiumMg: 126, calciumMg: 50, ironMg: 1.2, vitaminAUg: 540, vitaminDUg: 2.2, cholineMg: 294 },
+    nutrients: { energyKcal: 156, proteinG: 12.6, carbG: 1.2, fatG: 10.6, saturatedFatG: 3.2, cholesterolMg: 374, sodiumMg: 124, potassiumMg: 126, calciumMg: 50, ironMg: 1.2, vitaminAUg: 540, vitaminDMcg: 2.2, cholineMg: 294 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -404,15 +404,15 @@ export const extraFoods7 = [
     aliases: ["trung ga chien", "fried egg"],
     category: "Trứng sữa", state: "cooked", basis: "100g", servingWeightG: 45, servingLabel: "1 quả 45g",
     edibleNote: "Trứng gà chiên dầu mỡ, lòng đào hoặc chín.",
-    nutrients: { energyKcal: 244, proteinG: 14.4, carbG: 1.3, fatG: 20, saturatedFatG: 5.6, cholesterolMg: 422, sodiumMg: 222, potassiumMg: 144, calciumMg: 56, vitaminAUg: 600, vitaminDUg: 2.4 },
+    nutrients: { energyKcal: 244, proteinG: 14.4, carbG: 1.3, fatG: 20, saturatedFatG: 5.6, cholesterolMg: 422, sodiumMg: 222, potassiumMg: 144, calciumMg: 56, vitaminAUg: 600, vitaminDMcg: 2.4 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
-    id: "long-den-trung-ga", slug: "long-den-trung-ga", name: "Lòng đỏ trứng gà",
+    id: "long-do-trung-ga", slug: "long-do-trung-ga", name: "Lòng đỏ trứng gà",
     aliases: ["long do trung ga", "egg yolk"],
-    category: "Trứng sữa", state: "raw", basis: "100g",
+    category: "Trứng sữa", state: "raw", basis: "100g", servingWeightG: 17, servingLabel: "1 lòng đỏ (~17g)",
     edibleNote: "Lòng đỏ trứng gà tách riêng, giàu chất béo và vitamin.",
-    nutrients: { energyKcal: 322, proteinG: 16, carbG: 3.6, fatG: 27, saturatedFatG: 9, cholesterolMg: 1085, sodiumMg: 50, potassiumMg: 110, calciumMg: 130, ironMg: 2.7, vitaminAUg: 1400, vitaminDUg: 5.5, cholineMg: 820, folateUg: 150 },
+    nutrients: { energyKcal: 322, proteinG: 16, carbG: 3.6, fatG: 27, saturatedFatG: 9, cholesterolMg: 1085, sodiumMg: 50, potassiumMg: 110, calciumMg: 130, ironMg: 2.7, vitaminAUg: 1400, vitaminDMcg: 5.5, cholineMg: 820, folateUg: 150 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -428,7 +428,7 @@ export const extraFoods7 = [
     aliases: ["nam dong co kho", "dried shiitake mushroom"],
     category: "Nấm", state: "dried", basis: "100g",
     edibleNote: "Nấm đông cô phơi khô, ngâm nở trước khi nấu.",
-    nutrients: { energyKcal: 296, proteinG: 9.6, carbG: 64, fatG: 1, fiberG: 11, sodiumMg: 13, potassiumMg: 1530, calciumMg: 12, ironMg: 2.5, vitaminDUg: 3.3 },
+    nutrients: { energyKcal: 296, proteinG: 9.6, carbG: 64, fatG: 1, fiberG: 11, sodiumMg: 13, potassiumMg: 1530, calciumMg: 12, ironMg: 2.5, vitaminDMcg: 3.3 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Giá trị tham khảo theo công thức; thay đổi theo khẩu phần và cách chế biến."
   },
   {
@@ -436,7 +436,7 @@ export const extraFoods7 = [
     aliases: ["nam meo", "moc nho", "wood ear mushroom"],
     category: "Nấm", state: "dried", basis: "100g",
     edibleNote: "Mộc nhĩ khô, ngâm nở dùng xào, nấu canh, làm chả.",
-    nutrients: { energyKcal: 285, proteinG: 9.2, carbG: 68, fatG: 0.7, fiberG: 25, calciumMg: 160, ironMg: 5.5, potassiumMg: 755, sodiumMg: 15, phosphorusMg: 100, vitaminMg: 80 },
+    nutrients: { energyKcal: 285, proteinG: 9.2, carbG: 68, fatG: 0.7, fiberG: 25, calciumMg: 160, ironMg: 5.5, potassiumMg: 755, sodiumMg: 15, phosphorusMg: 100 },
     sourceId: "recipe-estimate-v1", confidence: "low", note: "Dữ liệu tham khảo Bảng VDD Việt Nam."
   },
   {

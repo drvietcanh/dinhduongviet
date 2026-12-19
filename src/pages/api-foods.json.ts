@@ -5,9 +5,12 @@ export async function GET() {
   const items = foods.map(f => ({
     id: f.id, slug: f.slug, name: f.name, aliases: f.aliases,
     category: f.category, state: f.state, basis: f.basis,
+    servingWeightG: f.servingWeightG,
+    servingLabel: f.servingLabel,
+    purineTier: f.purineTier,
     edibleNote: f.edibleNote,
     nutrients: Object.fromEntries(Object.entries(f.nutrients).filter(([_, v]) => v !== undefined)),
-    tags: computeNutrientTags(f.nutrients),
+    tags: computeNutrientTags(f.nutrients, f.purineTier),
     source: f.sourceId, confidence: f.confidence, note: foodPublicNote(f),
     dataQuality: f.dataQuality,
     sourceConfidence: f.sourceConfidence,

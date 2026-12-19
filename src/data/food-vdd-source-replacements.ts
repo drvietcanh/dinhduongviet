@@ -77,7 +77,7 @@ export const vddSourceReplacements: Record<string, VddSourceReplacement> = {
       calciumMg: 134, ironMg: 7, sodiumMg: 108, potassiumMg: 169, phosphorusMg: 532, zincMg: 3.7, vitaminAUg: 970.29
     }
   },
-  "long-den-trung-ga": {
+  "long-do-trung-ga": {
     sourceName: "Lòng đỏ trứng gà",
     sourceCode: "9002",
     sourceNote: "Nguồn Viện Dinh dưỡng khớp trực tiếp lòng đỏ trứng gà; không áp dụng cho lòng đỏ chiên với dầu hoặc sốt mayonnaise.",
