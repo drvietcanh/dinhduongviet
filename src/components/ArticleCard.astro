@@ -1,10 +1,11 @@
 ---
 import { canonicalAudienceList } from "../utils/audience";
+import Icon from "./ui/Icon.astro";
 
 export interface Props {
   title: string;
   slug: string;
-  emoji: string;
+  emoji?: string;
   description: string;
   readTime: number;
   date: string;
@@ -15,82 +16,96 @@ export interface Props {
   prefix?: string; // URL prefix, default "/kien-thuc-dinh-duong"
 }
 
-const { title, slug, emoji, description, readTime, date, audience, tags, series, specialty, prefix } = Astro.props;
+const { title, slug, description, readTime, date, audience, tags, series, specialty, prefix } = Astro.props;
 const articlePrefix = prefix ?? (series === "dung-tin-ngay"
   ? "/dung-tin-ngay"
   : "/kien-thuc-dinh-duong");
 const href = `${articlePrefix}/${slug}`;
 const normalizedAudience = canonicalAudienceList(audience);
 
-const audLabels: Record<string, { emoji: string; label: string }> = {
-  diabetes: { emoji: "🩸", label: "Đái tháo đường" },
-  hypertension: { emoji: "🫗", label: "Tăng huyết áp" },
-  gout: { emoji: "🦶", label: "Gout" },
-  kidney: { emoji: "🫘", label: "Thận" },
-  "fatty-liver": { emoji: "🫁", label: "Gan nhiễm mỡ" },
-  stomach: { emoji: "😣", label: "Dạ dày, tá tràng" },
-  cardio: { emoji: "❤️", label: "Tim mạch" },
-  respiratory: { emoji: "🫁", label: "Hô hấp" },
-  elderly: { emoji: "👴", label: "Người cao tuổi" },
-  pregnancy: { emoji: "🤰", label: "Thai kỳ" },
-  children: { emoji: "🧒", label: "Trẻ em" },
-  "weight-loss": { emoji: "⚖️", label: "Giảm cân" },
-  vegan: { emoji: "🥬", label: "Ăn chay" },
-  caregiver: { emoji: "👨‍👩‍👧‍👦", label: "Chăm sóc" },
+const audLabels: Record<string, string> = {
+  diabetes: "Đái tháo đường",
+  hypertension: "Tăng huyết áp",
+  gout: "Gout",
+  kidney: "Thận",
+  "fatty-liver": "Gan nhiễm mỡ",
+  stomach: "Dạ dày, tá tràng",
+  cardio: "Tim mạch",
+  respiratory: "Hô hấp",
+  elderly: "Người cao tuổi",
+  pregnancy: "Thai kỳ",
+  children: "Trẻ em",
+  "weight-loss": "Giảm cân",
+  vegan: "Ăn chay",
+  caregiver: "Chăm sóc",
 };
 
-const tagLabels: Record<string, { emoji: string; label: string }> = {
-  "new-diagnosis": { emoji: "🆕", label: "Mới chẩn đoán" },
-  "before-shopping": { emoji: "🛒", label: "Đi chợ" },
-  "before-supplement": { emoji: "🏷️", label: "Mua sắm" },
-  caregiver: { emoji: "👨‍👩‍👧‍👦", label: "Người chăm" },
-  "ask-doctor": { emoji: "⚕️", label: "Hỏi bác sĩ" },
+const tagLabels: Record<string, string> = {
+  "new-diagnosis": "Mới chẩn đoán",
+  "before-shopping": "Đi chợ",
+  "before-supplement": "Mua sắm",
+  caregiver: "Người chăm",
+  "ask-doctor": "Hỏi bác sĩ",
 };
-const specialtyLabels: Record<string, { emoji: string; label: string }> = {
-  "ung-thu": { emoji: "🎗️", label: "Ung thư" },
-  "tim-mach": { emoji: "❤️", label: "Tim mạch" },
-  "noi-tiet": { emoji: "🩸", label: "Nội tiết" },
-  "than-tiet-nieu": { emoji: "🫘", label: "Thận" },
-  "tieu-hoa": { emoji: "🫃", label: "Tiêu hóa" },
-  "ho-hap": { emoji: "🫁", label: "Hô hấp" },
-  "nhi-khoa": { emoji: "🧒", label: "Nhi khoa" },
-  "phu-nu-nhi": { emoji: "🤰", label: "Phụ nữ - trẻ em" },
-  "lao-khoa": { emoji: "👵", label: "Lão khoa" },
-  "than-kinh": { emoji: "🧠", label: "Thần kinh" },
-  "co-xuong-khop": { emoji: "🦴", label: "Cơ xương khớp" },
-  "huyet-hoc": { emoji: "🩸", label: "Huyết học" },
-  "truyen-nhiem": { emoji: "🛡️", label: "Truyền nhiễm" },
-  "dinh-duong-tong-quat": { emoji: "🥗", label: "Dinh dưỡng" },
+
+const specialtyLabels: Record<string, string> = {
+  "ung-thu": "Ung thư",
+  "tim-mach": "Tim mạch",
+  "noi-tiet": "Nội tiết",
+  "than-tiet-nieu": "Thận",
+  "tieu-hoa": "Tiêu hóa",
+  "ho-hap": "Hô hấp",
+  "nhi-khoa": "Nhi khoa",
+  "phu-nu-nhi": "Phụ nữ - trẻ em",
+  "lao-khoa": "Lão khoa",
+  "than-kinh": "Thần kinh",
+  "co-xuong-khop": "Cơ xương khớp",
+  "huyet-hoc": "Huyết học",
+  "truyen-nhiem": "Truyền nhiễm",
+  "dinh-duong-tong-quat": "Dinh dưỡng",
 };
+
 const primaryTag = tags?.map((t) => tagLabels[t]).find(Boolean) ?? null;
 const primaryAudience = normalizedAudience.map((a) => audLabels[a]).find(Boolean) ?? null;
-const specialtyBadge = specialty ? specialtyLabels[specialty] : null;
+const specialtyBadge = specialty ? specialtyLabels[specialty] ?? null : null;
+const formattedDate = new Date(date).toLocaleDateString("vi-VN", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 ---
 
 <a href={href} class="ac-card" data-specialty={specialty || "general"}>
-  {specialtyBadge && <span class="ac-specialty">{specialtyBadge.label}</span>}
-  <div class="ac-top">
-    <span class="ac-emoji" aria-hidden="true">{emoji}</span>
-    <div class="ac-info">
-      <h3 class="ac-title">{title}</h3>
-      <p class="ac-desc">{description}</p>
-    </div>
+  <div class="ac-head">
+    {specialtyBadge ? (
+      <span class="ac-specialty">{specialtyBadge}</span>
+    ) : (
+      <span class="ac-specialty">Kiến thức</span>
+    )}
+    <span class="ac-read">
+      <Icon name="clock" size={13} />
+      <span>{readTime} phút</span>
+    </span>
   </div>
+
+  <div class="ac-body">
+    <h3 class="ac-title">{title}</h3>
+    <p class="ac-desc">{description}</p>
+  </div>
+
   <div class="ac-bottom">
     {(primaryTag || primaryAudience) && (
       <div class="ac-tags">
-        {primaryTag && <span class="ac-prio-tag">{primaryTag.label}</span>}
-        {primaryAudience && <span class="ac-aud-tag" title={primaryAudience.label}>{primaryAudience.label}</span>}
+        {primaryTag && <span class="ac-prio-tag">{primaryTag}</span>}
+        {primaryAudience && <span class="ac-aud-tag" title={primaryAudience}>{primaryAudience}</span>}
       </div>
     )}
-    <div class="ac-meta">
-      <span>{readTime} phút</span>
-      <span class="ac-dot">·</span>
-      <span>{new Date(date).toLocaleDateString("vi-VN", { year: "numeric", month: "2-digit", day: "2-digit" })}</span>
-    </div>
-    <div class="ac-cta">
-      <span>Đọc bài</span>
-      <span aria-hidden="true">→</span>
+    <div class="ac-footer">
+      <time class="ac-date" datetime={date}>{formattedDate}</time>
+      <span class="ac-cta">
+        <span>Đọc bài</span>
+        <Icon name="arrow-right" size={15} />
+      </span>
     </div>
   </div>
 </a>
@@ -98,189 +113,220 @@ const specialtyBadge = specialty ? specialtyLabels[specialty] : null;
 <style>
   .ac-card {
     --ac-accent: var(--brand);
-    --ac-border: color-mix(in srgb, var(--ac-accent) 24%, var(--card-border));
     display: flex;
     flex-direction: column;
+    gap: 10px;
     background: var(--card);
-    border: 1px solid var(--ac-border);
-    border-radius: 18px;
-    padding: 16px;
+    border: 1px solid var(--card-border, var(--line));
+    border-top: 3px solid color-mix(in srgb, var(--ac-accent) 75%, var(--card-border, var(--line)));
+    border-radius: 16px;
+    padding: 16px 18px;
     text-decoration: none;
     color: inherit;
-    transition: box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     box-shadow: var(--shadow-sm);
     min-height: 100%;
-    position: relative;
-    overflow: hidden;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
   }
-  .ac-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 4px;
-    background: var(--ac-accent);
-    opacity: 0.9;
-    transition: opacity 0.2s ease;
-  }
+
   .ac-card:hover {
-    border-color: color-mix(in srgb, var(--ac-accent) 52%, var(--brand-light2));
+    background: var(--card-hover, var(--card));
+    border-color: color-mix(in srgb, var(--ac-accent) 40%, var(--card-border, var(--line)));
+    border-top-color: var(--ac-accent);
     box-shadow: var(--shadow);
     text-decoration: none;
   }
-  .ac-card:hover::before {
-    opacity: 1;
+
+  .ac-card:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+    outline-offset: 2px;
   }
-  .ac-top {
+
+  .ac-head {
     display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-    padding-top: 2px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
+
   .ac-specialty {
-    align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
     max-width: 100%;
-    margin: 2px 0 10px;
-    padding: 4px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--ac-accent) 12%, var(--card));
+    background: color-mix(in srgb, var(--ac-accent) 11%, var(--card));
     border: 1px solid color-mix(in srgb, var(--ac-accent) 22%, transparent);
-    color: color-mix(in srgb, var(--ac-accent) 72%, var(--ink));
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.01em;
+    color: color-mix(in srgb, var(--ac-accent) 78%, var(--ink));
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.3;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .ac-emoji {
-    display: inline-grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 15px;
-    background: color-mix(in srgb, var(--ac-accent) 12%, var(--card));
-    border: 1px solid color-mix(in srgb, var(--ac-accent) 20%, transparent);
-    font-size: 1.35rem;
+
+  .ac-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
     flex-shrink: 0;
-    margin-top: 0;
   }
-  .ac-info {
-    flex: 1;
+
+  .ac-body {
+    flex: 1 1 auto;
     min-width: 0;
   }
+
   .ac-title {
     margin: 0;
-    font-size: 0.94rem;
-    line-height: 1.4;
-    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.42;
+    font-weight: 700;
     letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
   .ac-desc {
-    margin: 4px 0 0;
-    font-size: 0.8rem;
+    margin: 6px 0 0;
+    font-size: 0.875rem;
     color: var(--ink-secondary);
-    line-height: 1.5;
+    line-height: 1.55;
+    text-wrap: pretty;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
   .ac-bottom {
     margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
+
   .ac-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 7px;
+    gap: 6px;
   }
+
   .ac-prio-tag {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--ac-accent) 13%, var(--card));
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: color-mix(in srgb, var(--ac-accent) 74%, var(--ink));
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--brand-light);
+    color: var(--brand-dark, var(--brand));
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
     white-space: nowrap;
   }
+
   .ac-aud-tag {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--bg-elevated);
-    font-size: 0.7rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line-light, var(--line));
+    font-size: 0.78rem;
+    font-weight: 500;
     color: var(--ink-secondary);
+    line-height: 1.35;
     white-space: nowrap;
   }
-  .ac-meta {
-    font-size: 0.72rem;
-    color: var(--ink-tertiary);
+
+  .ac-footer {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-light, var(--line));
   }
-  .ac-meta span:last-child {
+
+  .ac-date {
+    font-size: 0.8rem;
+    color: var(--ink-tertiary);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
+
   .ac-cta {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed color-mix(in srgb, var(--line) 80%, transparent);
+    display: inline-flex;
     align-items: center;
     gap: 5px;
+    color: var(--brand-dark, var(--brand));
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
   }
-  .ac-cta span {
-    color: color-mix(in srgb, var(--ac-accent) 82%, var(--ink));
-    font-size: 0.78rem;
-    font-weight: 800;
+
+  .ac-card:hover .ac-cta {
+    color: var(--brand);
   }
-  .ac-card[data-specialty="ung-thu"] { --ac-accent: #8b5cf6; }
-  .ac-card[data-specialty="tim-mach"] { --ac-accent: #ef4444; }
-  .ac-card[data-specialty="noi-tiet"] { --ac-accent: #2563eb; }
+
+  :global([data-theme="dark"]) .ac-prio-tag,
+  :global([data-theme="dark"]) .ac-cta {
+    color: var(--brand);
+  }
+
+  :global([data-theme="dark"]) .ac-specialty {
+    background: color-mix(in srgb, var(--ac-accent) 18%, var(--card));
+    border-color: color-mix(in srgb, var(--ac-accent) 34%, transparent);
+    color: var(--ink);
+  }
+
+  /* Restrained clinical specialty accents */
+  .ac-card[data-specialty="ung-thu"] { --ac-accent: #7c3aed; }
+  .ac-card[data-specialty="tim-mach"] { --ac-accent: #dc2626; }
+  .ac-card[data-specialty="noi-tiet"] { --ac-accent: #0f766e; }
   .ac-card[data-specialty="than-tiet-nieu"] { --ac-accent: #0f766e; }
-  .ac-card[data-specialty="tieu-hoa"] { --ac-accent: #d97706; }
+  .ac-card[data-specialty="tieu-hoa"] { --ac-accent: #b45309; }
   .ac-card[data-specialty="ho-hap"] { --ac-accent: #0284c7; }
   .ac-card[data-specialty="nhi-khoa"],
-  .ac-card[data-specialty="phu-nu-nhi"] { --ac-accent: #f59e0b; }
-  .ac-card[data-specialty="lao-khoa"] { --ac-accent: #7c3aed; }
-  .ac-card[data-specialty="than-kinh"] { --ac-accent: #4f46e5; }
-  .ac-card[data-specialty="co-xuong-khop"] { --ac-accent: #16a34a; }
-  .ac-card[data-specialty="huyet-hoc"] { --ac-accent: #dc2626; }
-  .ac-card[data-specialty="truyen-nhiem"] { --ac-accent: #0891b2; }
-  .ac-card[data-specialty="dinh-duong-tong-quat"] { --ac-accent: #059669; }
-  .ac-dot { opacity: 0.4; }
+  .ac-card[data-specialty="phu-nu-nhi"] { --ac-accent: #d97706; }
+  .ac-card[data-specialty="lao-khoa"] { --ac-accent: #6d28d9; }
+  .ac-card[data-specialty="than-kinh"] { --ac-accent: #4338ca; }
+  .ac-card[data-specialty="co-xuong-khop"] { --ac-accent: #15803d; }
+  .ac-card[data-specialty="huyet-hoc"] { --ac-accent: #b91c1c; }
+  .ac-card[data-specialty="truyen-nhiem"] { --ac-accent: #0e7490; }
+  .ac-card[data-specialty="dinh-duong-tong-quat"] { --ac-accent: #047857; }
+
   @media (max-width: 640px) {
     .ac-card {
-      padding: 12px 13px;
+      padding: 14px 15px;
     }
+
     .ac-title {
-      font-size: 0.88rem;
+      font-size: 0.96rem;
     }
+
     .ac-desc {
-      font-size: 0.77rem;
-      -webkit-line-clamp: 2;
+      font-size: 0.84rem;
     }
-    .ac-tags {
-      margin-bottom: 7px;
-    }
+
     .ac-prio-tag,
     .ac-aud-tag {
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ac-card {
+      transition: none;
     }
   }
 </style>
