@@ -1,0 +1,164 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["doc-nhan-thuc-pham-dong-goi-viet-nam-thong-tu-29-2023"] ?? {
+  slug: "doc-nhan-thuc-pham-dong-goi-viet-nam-thong-tu-29-2023",
+  title: "Hướng dẫn đọc nhãn thực phẩm đóng gói tại Việt Nam theo Thông tư 29/2023/TT-BYT",
+  description: "Cách đọc 5 nhóm chỉ tiêu dinh dưỡng quy định theo Thông tư 29/2023/TT-BYT (năng lượng, đạm, carb, đường tổng số, chất béo, natri), quy đổi khẩu phần thực tế và tránh bẫy marketing.",
+  emoji: "🏷️",
+  category: "guidelines",
+  categoryName: "Dinh dưỡng tổng quát",
+  displayCategory: "bai-viet",
+  specialty: "dinh-duong-tong-quat",
+  audience: ["diabetes", "hypertension", "cardio", "weight-loss"],
+  tags: ["before-shopping"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Thông tư số 29/2023/TT-BYT hướng dẫn nội dung, cách ghi thành phần dinh dưỡng, giá trị dinh dưỡng trên nhãn thực phẩm", url: "https://moh.gov.vn" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Hướng dẫn đọc nhãn dinh dưỡng giúp lựa chọn thực phẩm lành mạnh", url: "https://viendinhduong.vn" },
+    { name: "World Health Organization (WHO)", title: "Nutrition labelling — Policy brief & Salt/Sugar reduction guidance", url: "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+    { name: "U.S. FDA", title: "How to Understand and Use the Nutrition Facts Label", url: "https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label" }
+  ],
+  keywords: ["đọc nhãn thực phẩm", "Thông tư 29/2023/TT-BYT", "nhãn dinh dưỡng Việt Nam", "natri", "đường tổng số", "khẩu phần", "bẫy marketing thực phẩm"],
+  tldr: [
+    "Thông tư 29/2023/TT-BYT của Bộ Y tế quy định ghi các chỉ tiêu dinh dưỡng cốt lõi trên thực phẩm bao gói sẵn tại Việt Nam gồm: năng lượng, chất đạm, carbohydrate, chất béo tổng số, natri — cùng đường tổng số và chất béo bão hòa với các nhóm sản phẩm tương ứng.",
+    "Lỗi hay gặp khi mua sắm là xem số liệu trên 100 g hoặc 1 khẩu phần nhỏ mà quên nhân lên theo toàn bộ gói/hộp thực ăn; riêng natri cần quy đổi gần đúng sang muối ăn: muối (g) ≈ natri (mg) × 2,5 / 1000.",
+    "Đừng chỉ tin mặt trước bao bì với chữ 'ít đường', 'không cholesterol' hay 'mì không chiên' — hãy lật ra bảng giá trị dinh dưỡng và 3 thành phần đầu tiên ở mặt sau để kiểm chứng."
+  ],
+  relatedFoods: ["mi-goi", "xuc-xich", "sua-tuoi-khong-duong", "sua-dac", "nuoc-ngot-coca", "nuoc-mam"],
+  relatedTools: ["them-thuc-pham-dong-goi", "so-sanh-thuc-pham", "nuoc-muoi-mon-an", "duong-do-uong"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Đi siêu thị cuối tuần, chị Thảo (42 tuổi, đang theo dõi tiền đái tháo đường và huyết áp cao nhẹ) chọn lốc sữa chua uống ghi "Ít đường", bánh quy "Nguyên cám ăn kiêng" và mì "Không chiên". Về nhà xem kỹ mặt sau, chị giật mình: mỗi chai sữa chua uống nhỏ vẫn chứa gần 14 g đường, còn gói mì "không chiên" chứa tới 1.450 mg natri — tương đương hơn 3,6 g muối ăn chỉ trong một bữa sáng.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Theo Thông tư 29/2023/TT-BYT của Bộ Y tế Việt Nam, bảng giá trị dinh dưỡng ở mặt sau bao bì là căn cứ minh bạch để kiểm soát năng lượng, đạm, carbohydrate, đường tổng số, chất béo và natri. Chỉ cần 30 giây kiểm tra đơn vị quy đổi (100 g/100 ml hay cả gói), đổi natri sang muối ăn và đọc 3 nguyên liệu đầu tiên là bạn tránh được phần lớn bẫy marketing trên kệ siêu thị.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Thông tư 29/2023/TT-BYT quy định công bố những chỉ tiêu dinh dưỡng nào?</h2>
+    <p>Ngày 30/12/2023, Bộ Y tế ban hành <strong>Thông tư 29/2023/TT-BYT</strong> (hiệu lực từ 15/02/2024, áp dụng đầy đủ đối với thực phẩm bao gói sẵn từ 01/01/2026) nhằm chuẩn hóa bảng giá trị dinh dưỡng trên nhãn thực phẩm tại Việt Nam. Bảng thường trình bày trên <strong>100 g hoặc 100 ml</strong> (hoặc theo một khẩu phần xác định) với các nhóm chỉ tiêu chính:</p>
+    <ol style="line-height:1.8;padding-left:20px;">
+      <li><strong>Năng lượng (kcal/kJ):</strong> Tổng calo giúp kiểm soát cân nặng.</li>
+      <li><strong>Chất đạm (Protein – g):</strong> Phân biệt sản phẩm giàu đạm thật (sữa, đậu, cá hộp) với đồ ăn chủ yếu là bột và đường.</li>
+      <li><strong>Carbohydrate (g) &amp; Đường tổng số (g):</strong> Carbohydrate là tổng bột đường; riêng <strong>đường tổng số</strong> được quy định công bố trên nước giải khát, sữa chế biến thêm đường và thực phẩm có bổ sung đường.</li>
+      <li><strong>Chất béo tổng số (g) &amp; Chất béo bão hòa (g):</strong> Chất béo bão hòa được quy định ghi rõ trên sản phẩm chiên rán (snack, mì ăn liền...) — yếu tố liên quan trực tiếp đến LDL-cholesterol.</li>
+      <li><strong>Natri (Sodium – mg):</strong> Chỉ tiêu sống còn với người tăng huyết áp, suy tim, bệnh thận mạn. Cần nhớ <strong>1 g muối ăn ≈ 400 mg natri</strong> (ngưỡng dưới 5 g muối/ngày theo WHO tương đương tối đa khoảng <strong>2.000 mg natri/ngày</strong>).</li>
+    </ol>
+    <p>Xem thêm kiến thức nền tại <a href="/kien-thuc-dinh-duong/doc-nhan-thuc-pham">Đọc nhãn thực phẩm</a> và <a href="/kien-thuc-dinh-duong/thuc-pham-sieu-che-bien">Thực phẩm siêu chế biến</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên chọn / Bẫy marketing -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Dấu hiệu của sản phẩm thân thiện hơn trên nhãn</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Natri thấp:</strong> Dưới 120 mg natri/100 g (hoặc dưới 300–400 mg cho cả khẩu phần ăn phụ); ưu tiên thực phẩm ít chế biến như <a href="/thuc-pham/sua-tuoi-khong-duong">sữa tươi không đường</a>.</li>
+        <li><strong>Đường tổng số thấp:</strong> Dưới 5 g/100 g thực phẩm rắn hoặc dưới 2,5 g/100 ml đồ uống (trừ lactose tự nhiên ~4–5 g/100 ml trong sữa không đường).</li>
+        <li><strong>Thành phần ngắn gọn:</strong> Nguyên liệu tự nhiên đứng đầu bảng, không mở đầu bằng đường, siro ngô hay dầu cọ tinh luyện.</li>
+        <li><strong>Chất béo bão hòa thấp:</strong> Nên chọn mức dưới 1,5 g/100 g hoặc thấp hơn khi đối chiếu qua <a href="/cong-cu/so-sanh-thuc-pham">công cụ so sánh thực phẩm</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>5 bẫy marketing quen thuộc trên kệ siêu thị Việt Nam</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>"Ít đường" nhưng vẫn ngọt:</strong> Chỉ là ít hơn bản gốc của chính hãng đó; một chai nước/sữa "ít đường" vẫn dễ chứa 12–18 g đường.</li>
+        <li><strong>"Không đường mía" nhưng nhiều đường ẩn:</strong> Dùng siro fructose, glucose, maltodextrin hay nước trái cây cô đặc có tác động đường huyết tương tự.</li>
+        <li><strong>"Không cholesterol" trên dầu thực vật, bánh chay:</strong> Dầu thực vật tự nhiên không có cholesterol nhưng dầu cọ/dừa và bánh quy vẫn dễ chứa nhiều chất béo bão hòa.</li>
+        <li><strong>Mì "không chiên" hoặc "vị rau củ":</strong> Bớt dầu hơn <a href="/thuc-pham/mi-goi">mì gói</a> chiên nhưng gói muối vẫn chứa 1.200–1.800 mg natri (~60–90% giới hạn cả ngày).</li>
+        <li><strong>Bẫy khẩu phần nhỏ bất hợp lý:</strong> Nhãn ghi 140 kcal "mỗi khẩu phần 30 g", nhưng cả gói 90 g thực chất cung cấp 420 kcal.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Quy tắc 3 bước 30 giây -->
+  <section class="section card">
+    <h2>Quy tắc quy đổi 3 bước trong 30 giây theo bệnh nền</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Bước 1 — Nhân lên theo lượng thực ăn:</strong> Ví dụ lon <a href="/thuc-pham/nuoc-ngot-coca">nước ngọt có gas</a> 330 ml ghi 10,6 g đường/100 ml → cả lon chứa <code>10,6 × 3,3 ≈ 35 g đường</code> (~7 thìa cà phê). Quy đổi nhanh tại <a href="/cong-cu/duong-do-uong">công cụ tính đường đồ uống</a>.</li>
+      <li><strong>Bước 2 — Đổi Natri sang Muối ăn:</strong> <code>Natri (mg) × 2,5 / 1000 = muối (g)</code>. Ví dụ 1 cây <a href="/thuc-pham/xuc-xich">xúc xích</a> 70 g chứa 600 mg natri ≈ 1,5 g muối (30% ngưỡng 5 g/ngày của WHO). Đối chiếu thêm muối trong gia vị như <a href="/thuc-pham/nuoc-mam">nước mắm</a> tại <a href="/cong-cu/nuoc-muoi-mon-an">công cụ muối trong món ăn</a>.</li>
+      <li><strong>Bước 3 — Soi dòng ưu tiên theo sức khỏe cá nhân:</strong>
+        <ul>
+          <li><em>Tăng huyết áp, suy tim:</em> Soi <strong>Natri</strong> (tránh sản phẩm trên 600 mg natri/100 g).</li>
+          <li><em>Đái tháo đường:</em> Soi cả <strong>Carbohydrate tổng số</strong> lẫn <strong>Đường tổng số</strong>.</li>
+          <li><em>Mỡ máu cao:</em> Soi <strong>Chất béo bão hòa</strong> và <strong>Đường tổng số</strong>.</li>
+          <li><em>Bệnh thận mạn:</em> Soi <strong>Natri</strong>, <strong>Chất đạm</strong> và tìm phụ gia gốc <code>phos-</code> (phốt pho vô cơ) hoặc <code>kali clorua</code> trong danh sách thành phần.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng thực hành đọc nhãn 4 sản phẩm -->
+  <section class="section card">
+    <h2>Bảng thực hành đọc nhãn 4 sản phẩm đóng gói phổ biến tại Việt Nam</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Sản phẩm phổ biến</th>
+          <th>Chỉ tiêu hay bị bỏ sót</th>
+          <th>Mức ước tính trên 1 đơn vị ăn</th>
+          <th>Cách chọn thông minh hơn</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mì ăn liền (1 gói 75–85 g)</td>
+          <td>Natri và chất béo bão hòa</td>
+          <td>1.200–1.900 mg natri (~3–4,8 g muối); 350–400 kcal</td>
+          <td>Chỉ dùng nửa gói gia vị, thêm rau và trứng; không ăn thường xuyên</td>
+        </tr>
+        <tr>
+          <td>Sữa chua uống có đường (1 chai 180 ml)</td>
+          <td>Đường tổng số nhân cả chai</td>
+          <td>18–24 g đường (~4–5 thìa cà phê)</td>
+          <td>Chọn sữa chua không/ít đường (~4–8 g/hộp) ăn kèm trái cây tươi</td>
+        </tr>
+        <tr>
+          <td><a href="/thuc-pham/sua-dac">Sữa đặc</a> có đường (2 thìa canh ~38 g)</td>
+          <td>Đường chiếm trên 50% khối lượng</td>
+          <td>~20–21 g đường; ~125 kcal; chỉ ~3 g đạm</td>
+          <td>Không coi sữa đặc là sữa bổ sung đạm/canxi; thay bằng sữa tươi không đường</td>
+        </tr>
+        <tr>
+          <td>Xúc xích / thịt nguội (100 g)</td>
+          <td>Natri, mỡ bão hòa, phụ gia phốt phát</td>
+          <td>750–1.100 mg natri (~2–2,8 g muối); 240–300 kcal</td>
+          <td>Ưu tiên thịt/cá tươi tự luộc hấp hoặc trứng luộc</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Lưu và tính khẩu phần trực tiếp từ bao bì tại <a href="/cong-cu/them-thuc-pham-dong-goi">công cụ nhập thực phẩm đóng gói</a> và đọc thêm <a href="/kien-thuc-dinh-duong/muoi-duong-trong-thuc-pham">Muối và đường trong thực phẩm</a>.</p>
+  </section>
+
+  <!-- 8. Mẹo mua sắm & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo mua sắm thông minh và lưu ý cho người có bệnh nền</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Ưu tiên thực phẩm tươi sống:</strong> Rau củ, trái cây, cá thịt tươi, trứng và đậu phụ vốn rất ít natri và đường ẩn so với đồ đóng hộp hay snack.</li>
+      <li><strong>Đọc cảnh báo dị ứng và hạn dùng:</strong> Kiểm tra danh sách thành phần để phát hiện sớm sữa, đậu phộng, đậu nành, gluten, hải sản hay chất bảo quản sulfite.</li>
+      <li><strong>Lưu ý cá nhân hóa:</strong> Hướng dẫn này mang tính tham khảo cộng đồng, không thay thế tư vấn bác sĩ hay chuyên gia dinh dưỡng. Người bệnh thận mạn, suy tim, đái tháo đường dùng insulin hoặc dị ứng thực phẩm nặng nên mang nhãn sản phẩm hay ăn tới buổi khám để bác sĩ cá nhân hóa ngưỡng natri, carb, kali và phốt pho.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đi khám ngay hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Dấu hiệu phản vệ sau ăn thực phẩm đóng gói (nổi mề đay lan nhanh, sưng môi/mí mắt/lưỡi, khàn tiếng, khó thở, thở rít, đau quặn bụng, choáng váng tụt huyết áp); ngộ độc thực phẩm nặng (nôn liên tục, sốt cao, nhìn mờ, sụp mí, yếu cơ sau ăn đồ hộp phồng nắp); hoặc huyết áp/đường huyết tăng vọt kèm triệu chứng nguy hiểm.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

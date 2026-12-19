@@ -1,0 +1,149 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["thalassemia-tan-mau-bam-sinh-va-kiem-soat-sat"] ?? {
+  slug: "thalassemia-tan-mau-bam-sinh-va-kiem-soat-sat",
+  title: "Thalassemia (tan máu bẩm sinh) và dinh dưỡng kiểm soát sắt tại Việt Nam",
+  description: "Phân biệt Thalassemia với thiếu máu thiếu sắt, vì sao không tự uống viên sắt, cách quản lý sắt heme, vitamin C, trà xanh, canxi và folate theo hướng dẫn Huyết học.",
+  emoji: "🩸",
+  category: "disease",
+  categoryName: "Miễn dịch & Huyết học",
+  displayCategory: "bai-viet",
+  specialty: "huyet-hoc",
+  audience: ["caregiver"],
+  tags: ["new-diagnosis", "ask-doctor", "before-supplement"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chẩn đoán và điều trị bệnh Thalassemia (Tan máu bẩm sinh)", url: "https://moh.gov.vn" },
+    { name: "Thalassemia International Federation (TIF)", title: "Guidelines for the Management of Transfusion Dependent Thalassaemia (TDT)", url: "https://thalassaemia.org.cy" },
+    { name: "World Health Organization (WHO)", title: "Haemoglobinopathies & Anaemia — Public Health Guidance", url: "https://www.who.int" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Nhu cầu dinh dưỡng và vi chất cho người Việt Nam", url: "https://viendinhduong.vn" }
+  ],
+  keywords: ["thalassemia", "tan máu bẩm sinh", "quá tải sắt", "ferritin", "không uống viên sắt", "trà xanh", "canxi", "acid folic"],
+  tldr: [
+    "Thalassemia (tan máu bẩm sinh) hoàn toàn khác thiếu máu thiếu sắt dù công thức máu đều có hồng cầu nhỏ nhược sắc; tự uống viên sắt dễ đẩy nhanh quá tải sắt gây hại gan, tim và tuyến nội tiết.",
+    "Người bệnh Thalassemia thể trung bình–nặng hoặc ferritin cao cần hạn chế sắt heme (tiết, gan, thịt đỏ nhiều), tránh vitamin C liều cao khi chưa hỏi bác sĩ, đồng thời tận dụng trà loãng và thực phẩm giàu canxi trong bữa ăn.",
+    "Dinh dưỡng chỉ mang tính hỗ trợ, không thay thế truyền máu, thuốc thải sắt hay bổ sung acid folic, canxi, vitamin D theo chỉ định cá nhân hóa của bác sĩ Huyết học."
+  ],
+  relatedFoods: ["tra-xanh", "sua-tuoi-khong-duong", "dau-phu", "gan-heo", "thit-bo-nac", "tiet-lon-tuoi-vdd"],
+  relatedTools: ["tinh-nhu-cau-dam", "danh-gia-bua-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Chị Hạnh (29 tuổi) đi khám sức khỏe thấy huyết sắc tố giảm nhẹ và hồng cầu nhỏ (MCV thấp). Tưởng bị thiếu máu thiếu sắt, chị tự mua viên sắt kèm vitamin C uống suốt 3 tháng và ăn thêm gan heo, tiết luộc mỗi tuần. Khi làm điện di hemoglobin tại chuyên khoa Huyết học, bác sĩ xác định chị mang gen Thalassemia và ferritin đang tăng cao, yêu cầu dừng ngay viên sắt.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Thalassemia không phải thiếu máu thiếu sắt. Người mắc hoặc mang gen Thalassemia không nên tự mua viên sắt, siro bổ máu hay đa vi chất có sắt khi chưa kiểm tra ferritin và hỏi bác sĩ Huyết học. Chế độ ăn tập trung giảm sắt heme, thận trọng vitamin C liều cao, tận dụng trà loãng và nguồn canxi trong bữa ăn, đồng thời bảo đảm đủ đạm, acid folic và vitamin D.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Phân biệt Thalassemia với thiếu máu thiếu sắt và cơ chế ứ sắt</h2>
+    <p>Tại Việt Nam, tỷ lệ người mang gen Thalassemia phân bố rộng khắp các vùng miền. Đây là bệnh di truyền làm giảm tổng hợp chuỗi globin khiến hồng cầu dễ vỡ sớm (tan máu). Trên công thức máu cơ bản, cả Thalassemia lẫn thiếu máu thiếu sắt đều có hồng cầu nhỏ nhược sắc nên rất dễ bị nhầm. Bạn cần xét nghiệm <strong>ferritin huyết thanh</strong> và <strong>điện di hemoglobin</strong> để phân biệt rạch ròi (xem thêm bài <a href="/kien-thuc-dinh-duong/thieu-mau">Thiếu máu</a>).</p>
+    <p>Theo Hướng dẫn của Bộ Y tế Việt Nam và Liên đoàn Thalassemia Quốc tế (TIF), người bệnh Thalassemia thể trung bình–nặng dễ bị <strong>quá tải sắt</strong> do hai cơ chế:</p>
+    <ul>
+      <li><strong>Truyền máu định kỳ:</strong> Mỗi đơn vị khối hồng cầu đưa thêm lượng sắt đáng kể mà cơ thể không có đường tự thải hiệu quả.</li>
+      <li><strong>Tăng hấp thu sắt tại ruột:</strong> Tình trạng tạo hồng cầu không hiệu quả làm giảm hormone hepcidin, khiến ruột tăng hút sắt từ thức ăn ngay cả ở thể không phụ thuộc truyền máu.</li>
+    </ul>
+    <p>Sắt dư lắng đọng tại <strong>gan</strong> (xơ gan), <strong>tim</strong> (suy tim, loạn nhịp) và <strong>nội tiết</strong> (đái tháo đường, chậm lớn, loãng xương). Vì vậy, điều trị thải sắt theo phác đồ bác sĩ Huyết học là trụ cột, còn ăn uống là lớp hỗ trợ giảm sắt nạp thêm và giữ khối cơ, mật độ xương.</p>
+  </section>
+
+  <!-- 4 & 5. Nên ăn / Cần hạn chế -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Thực phẩm nên ưu tiên</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đạm ít sắt heme:</strong> <a href="/thuc-pham/dau-phu">Đậu phụ</a>, <a href="/thuc-pham/ca-loc">cá lóc</a>, cá biển trắng, <a href="/thuc-pham/uc-ga">ức gà</a> bỏ da, <a href="/thuc-pham/trung-ga">trứng gà</a> — cung cấp đủ đạm mà nạp ít sắt dễ hấp thu hơn thịt đỏ và nội tạng.</li>
+        <li><strong>Thực phẩm giàu canxi:</strong> <a href="/thuc-pham/sua-tuoi-khong-duong">Sữa tươi không đường</a>, sữa chua, phô mai ít béo, đậu phụ — vừa hỗ trợ giảm hấp thu sắt trong cùng bữa, vừa phòng loãng xương.</li>
+        <li><strong>Trà loãng trong bữa ăn:</strong> Polyphenol và tanin trong <a href="/thuc-pham/tra-xanh">trà xanh</a> hoặc trà đen pha loãng không đường gắn với sắt không heme giúp giảm hấp thu sắt tại ruột (tránh uống muộn buổi tối).</li>
+        <li><strong>Rau xanh giàu folate và đậu đỗ:</strong> <a href="/thuc-pham/rau-muong">Rau muống</a>, bông cải xanh, đậu đỗ, gạo lứt — bổ sung acid folic tạo máu và phytate làm chậm hấp thu sắt không heme.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Thực phẩm và thói quen cần hạn chế mạnh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Viên sắt và thuốc bổ chứa sắt:</strong> Không tự dùng viên sắt, siro bổ máu hay đa vitamin có sắt nếu bác sĩ Huyết học không kê đơn theo xét nghiệm ferritin.</li>
+        <li><strong>Nguồn giàu sắt heme:</strong> <a href="/thuc-pham/tiet-lon-tuoi-vdd">Tiết lợn</a>, tiết bò, <a href="/thuc-pham/gan-heo">gan heo</a>, nội tạng, sò huyết, hàu và lượng lớn <a href="/thuc-pham/thit-bo-nac">thịt bò nạc</a>.</li>
+        <li><strong>Vitamin C liều cao:</strong> Viên sủi vitamin C hay nước ép cam chanh đậm đặc uống ngay trong bữa làm tăng mạnh hấp thu sắt; ở người ứ sắt nặng, liều cao vitamin C còn có thể tăng độc tính sắt lên tim nếu không theo chỉ định cùng thuốc thải sắt.</li>
+        <li><strong>Rượu bia và hải sản tái sống:</strong> Rượu làm nặng tổn thương gan ứ sắt; hải sản sống dễ nhiễm <em>Vibrio vulnificus</em> phát triển mạnh trong máu nhiều sắt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Định lượng theo thể bệnh -->
+  <section class="section card">
+    <h2>Điều chỉnh khẩu phần theo từng thể bệnh và chỉ số ferritin</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Người mang gen thể ẩn không ứ sắt:</strong> Kiểm tra <strong>ferritin</strong> trước khi dùng bất kỳ viên bổ máu nào; nếu đồng thời thiếu sắt thật sự (hay gặp ở phụ nữ mang thai/kinh nguyệt nhiều), bác sĩ sẽ cân nhắc liều ngắn hạn và theo dõi sát.</li>
+      <li><strong>Thể trung bình–nặng hoặc ferritin tăng:</strong> Đảm bảo đủ đạm nền từ cá, gia cầm, trứng, đậu (ước tính tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a>); giới hạn thịt đỏ tối đa 1–2 bữa nhỏ/tuần (50–70 g/bữa), tránh nội tạng và tiết.</li>
+      <li><strong>Trái cây giàu vitamin C (cam, ổi, bưởi):</strong> Vẫn có thể ăn lượng vừa phải để lấy chất xơ, nhưng nên ăn <strong>cách bữa chính ít nhất 1–2 giờ</strong>.</li>
+      <li><strong>Vi chất theo dõi định kỳ:</strong> Acid folic, canxi, vitamin D và kẽm cần bổ sung đúng liều theo chỉ định bác sĩ Huyết học; tránh nấu món chua bằng nồi chảo gang không tráng men vì dễ thôi sắt.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Thực đơn mẫu 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày hỗ trợ kiểm soát sắt</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Ghi chú kiểm soát sắt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Bánh mì ốp la 1 quả trứng gà + 1 ly sữa tươi không đường (200 ml)</td>
+          <td>Canxi trong sữa hỗ trợ giảm hấp thu sắt và bảo vệ xương</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>1 bát cơm + cá lóc kho nhạt (80 g) + đậu phụ sốt cà chua + rau muống luộc + 1 chén trà xanh loãng</td>
+          <td>Đạm cá và đậu ít sắt heme; trà loãng trong bữa giảm hấp thu sắt không heme</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>1 hũ sữa chua ít đường + 1 quả chuối (hoặc nửa quả ổi cách bữa chính 2 giờ)</td>
+          <td>Tách trái cây giàu vitamin C khỏi bữa chính</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>1 bát cơm + ức gà áp chảo (80 g) + canh bí xanh nấu tôm + cải xanh luộc</td>
+          <td>Hạn chế nội tạng, rượu bia; rà thêm tại <a href="/cong-cu/danh-gia-bua-an">đánh giá bữa ăn</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Mẹo thực tế & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Mẹo theo dõi lâu dài và dấu hiệu cần đi khám ngay</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Ghi sổ theo dõi huyết học:</strong> Lưu lại hemoglobin, ferritin, men gan và liều thuốc thải sắt mỗi lần khám để bác sĩ và chuyên gia dinh dưỡng cá nhân hóa thực đơn.</li>
+      <li><strong>Tuân thủ phác đồ điều trị:</strong> Không tự ý ngừng thuốc thải sắt hoặc bỏ lịch truyền máu khi thấy khỏe hơn; ăn uống chỉ hỗ trợ và không thay thế điều trị y khoa.</li>
+      <li><strong>Tư vấn tiền hôn nhân:</strong> Vợ chồng mang gen Thalassemia cần khám tư vấn di truyền trước khi có thai.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đi khám ngay hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Khó thở tăng dần, hồi hộp đánh trống ngực, đau ngực hoặc phù chân (nguy cơ biến chứng tim do thiếu máu nặng hoặc ứ sắt cơ tim); sốt cao đột ngột, rét run (đặc biệt ở người đã cắt lách hoặc đang dùng thuốc thải sắt); vàng da vàng mắt tăng nhanh, nước tiểu sẫm màu như trà đặc, đau bụng hạ sườn phải hoặc ngất xỉu.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

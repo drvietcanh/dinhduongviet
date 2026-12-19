@@ -1,0 +1,183 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["men-tieu-hoa-men-vi-sinh-sua-non-tpcn-cho-tre-em-viet-nam"] ?? {
+  slug: "men-tieu-hoa-men-vi-sinh-sua-non-tpcn-cho-tre-em-viet-nam",
+  title: "Men tiêu hóa, men vi sinh, sữa non & thực phẩm chức năng cho trẻ em Việt Nam: Khi nào không cần mua?",
+  description: "Phân biệt rạch ròi men tiêu hóa và men vi sinh, hiểu đúng về sữa non và thực phẩm chức năng cho trẻ em Việt Nam để tránh tốn kém, lạm dụng và rủi ro sản phẩm trôi nổi.",
+  emoji: "👶",
+  category: "special",
+  categoryName: "Nhi khoa",
+  displayCategory: "bai-viet",
+  specialty: "nhi-khoa",
+  audience: ["children", "caregiver"],
+  tags: ["before-supplement", "caregiver", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn chăm sóc dinh dưỡng và sử dụng vi chất hợp lý ở trẻ em", url: "https://moh.gov.vn" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Phòng chống thiếu vi chất dinh dưỡng và chăm sóc trẻ biếng ăn", url: "https://viendinhduong.vn" },
+    { name: "ESPGHAN / World Gastroenterology Organisation (WGO)", title: "Probiotics and Prebiotics in Pediatric Practice — Clinical Guidelines", url: "https://www.worldgastroenterology.org/guidelines/probiotics-and-prebiotics" },
+    { name: "American Academy of Pediatrics (AAP)", title: "HealthyChildren.org — Vitamins and Dietary Supplements for Children", url: "https://www.healthychildren.org" }
+  ],
+  keywords: ["men tiêu hóa", "men vi sinh", "sữa non", "thực phẩm chức năng trẻ em", "siro ăn ngon", "trẻ biếng ăn", "tăng đề kháng"],
+  tldr: [
+    "Men tiêu hóa (enzyme cắt thức ăn) và men vi sinh (lợi khuẩn đường ruột) hoàn toàn khác nhau; tự cho trẻ uống men tiêu hóa kéo dài dễ làm tuyến tiêu hóa giảm tiết enzyme tự nhiên.",
+    "Trẻ khỏe mạnh, ăn đa dạng và tăng trưởng đúng chuẩn WHO thường không cần mua men vi sinh quanh năm, sữa non bò thương mại hay siro ăn ngon đắt tiền.",
+    "Cảnh giác với siro tăng cân nhanh hoặc thực phẩm chức năng trôi nổi có nguy cơ pha trộn corticoid/cyproheptadine gây tích nước giả, suy thượng thận và chậm tăng chiều cao."
+  ],
+  relatedFoods: ["sua-chua", "sua-tuoi-khong-duong", "trung-ga", "thit-heo-nac", "ca-hoi", "dau-phu", "chuoi", "rau-ngot"],
+  relatedTools: ["nhu-cau-dinh-duong-tre-em", "danh-gia-bua-an"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Bé Bo (2,5 tuổi, nặng 12,8 kg — đạt chuẩn tăng trưởng WHO) dạo gần đây kén ăn rau và hay sổ mũi khi mới đi nhà trẻ. Nghe hội nhóm quảng cáo, mẹ bé chi hơn 3 triệu đồng mỗi tháng mua sữa non nhập khẩu "tăng đề kháng", hai loại men tiêu hóa uống hằng ngày và siro ăn ngon. Thế nhưng bé vẫn ăn chậm, lại đi phân sống và hay đau bụng vặt.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Phần lớn trẻ khỏe mạnh, ăn đa dạng và tăng trưởng đều theo biểu đồ WHO không cần uống men tiêu hóa, men vi sinh định kỳ, sữa non bò thương mại hay siro ăn ngon. Men tiêu hóa chỉ dùng ngắn ngày theo chỉ định bác sĩ; men vi sinh có bằng chứng chọn lọc theo từng chủng (như tiêu chảy do kháng sinh); còn đề kháng thật sự đến từ sữa mẹ (trẻ nhỏ), bữa ăn đủ chất, tiêm chủng đầy đủ và giấc ngủ.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Phân biệt rạch ròi 4 nhóm sản phẩm cha mẹ Việt hay mua nhầm</h2>
+    <p>Xem thêm bảng cơ bản tại <a href="/kien-thuc-dinh-duong/men-vi-sinh-vs-men-tieu-hoa">Men vi sinh và men tiêu hóa</a> và đối chiếu 4 nhóm thường bị quảng cáo gộp chung:</p>
+    <ul>
+      <li><strong>Men tiêu hóa (Enzyme — amylase, protease, lipase, pepsin):</strong> Cắt tinh bột, đạm, chất béo để hấp thu. Trẻ khỏe mạnh tự tiết đủ men; <strong>chỉ dùng ngắn ngày (7–10 ngày) khi có chỉ định bác sĩ</strong>. Tự cho uống kéo dài có thể ức chế tuyến tiêu hóa tự tiết men.</li>
+      <li><strong>Men vi sinh (Probiotics):</strong> Lợi khuẩn sống trong ruột. Theo ESPGHAN và WGO, hiệu quả phụ thuộc <strong>đúng chủng và đúng liều</strong> — ví dụ <em>Lactobacillus rhamnosus GG</em> hay <em>Saccharomyces boulardii</em> hỗ trợ tiêu chảy cấp hoặc tiêu chảy do kháng sinh, nhưng không có khuyến nghị uống quanh năm ở trẻ khỏe mạnh.</li>
+      <li><strong>Sữa non thương mại (từ sữa non bò):</strong> Khác hoàn toàn với <strong>sữa non của mẹ 72 giờ đầu sau sinh</strong>. Kháng thể bò khác loài với người và phần lớn bị phân giải qua đường tiêu hóa; bằng chứng giảm ốm vặt ở trẻ khỏe mạnh vượt trội hơn bữa ăn chuẩn còn rất hạn chế so với chi phí cao.</li>
+      <li><strong>Thực phẩm chức năng (siro ăn ngon, kẽm, canxi, đa vitamin):</strong> Theo AAP và Viện Dinh dưỡng Quốc gia, trẻ khỏe mạnh ăn đa dạng chủ yếu cần chú ý dự phòng <strong>vitamin D</strong> theo tuổi; tự dùng chồng chéo nhiều lọ dễ gây thừa vitamin A, D, táo bón, sỏi thận hoặc cản trở hấp thu lẫn nhau giữa sắt và kẽm.</li>
+    </ul>
+    <div class="warn-box">
+      <strong>Cảnh giác sản phẩm trôi nổi:</strong> Nhiều loại "siro tăng cân siêu tốc" hoặc "thuốc cam" không rõ nguồn gốc từng bị phát hiện trộn lén <strong>cyproheptadine</strong> (kích ăn giả, gây ngủ gà) hoặc <strong>corticoid</strong> (giữ nước làm mặt tròn giả béo nhưng gây suy thượng thận và chậm tăng chiều cao nghiêm trọng).
+    </div>
+  </section>
+
+  <!-- 4 & 5. Nên ưu tiên / 4 tình huống không cần mua -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nên ưu tiên gì thay vì mua nhiều TPCN?</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Lợi khuẩn và prebiotic tự nhiên:</strong> <a href="/thuc-pham/sua-chua">Sữa chua</a> không/ít đường (trẻ từ 6–7 tháng trở lên), <a href="/thuc-pham/chuoi">chuối</a> chín, yến mạch, rau củ tươi giúp nuôi hệ vi sinh ruột an toàn.</li>
+        <li><strong>Vi chất tự nhiên từ thực phẩm thật:</strong> <a href="/thuc-pham/thit-heo-nac">Thịt heo nạc</a>, <a href="/thuc-pham/ca-hoi">cá hồi</a>, <a href="/thuc-pham/trung-ga">trứng gà</a>, <a href="/thuc-pham/dau-phu">đậu phụ</a>, <a href="/thuc-pham/sua-tuoi-khong-duong">sữa tươi không đường</a> (trẻ &gt;1 tuổi) và <a href="/thuc-pham/rau-ngot">rau ngót</a>.</li>
+        <li><strong>Kỷ luật bữa ăn khoa học:</strong> Ăn đúng giờ, tắt màn hình, không ép ăn, cắt đồ ngọt/sữa sát bữa — xem thêm <a href="/kien-thuc-dinh-duong/tre-bieng-an-me-can-lam-gi">Trẻ biếng ăn mẹ cần làm gì</a>.</li>
+        <li><strong>Tiêm chủng đủ lịch, rửa tay xà phòng và ngủ đủ giấc:</strong> Nền tảng giảm ốm vặt có bằng chứng y khoa vững chắc.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4 tình huống hoàn toàn không cần mua TPCN</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Cân nặng, chiều cao tăng đúng kênh chuẩn WHO:</strong> Dù thấy bé ăn ít hơn bạn cùng tuổi, bé vẫn đang nhận đủ năng lượng.</li>
+        <li><strong>Cảm lạnh nhẹ 6–8 đợt/năm khi mới đi nhà trẻ:</strong> Phản ứng tập luyện miễn dịch bình thường, không cần mua sữa non đắt tiền.</li>
+        <li><strong>Trẻ đã ổn định tiêu hóa:</strong> Không cần mua men tiêu hóa hay men vi sinh uống "dự phòng" dài ngày.</li>
+        <li><strong>Đang uống nhiều nguồn trùng vi chất:</strong> Tránh chồng lấn vitamin D, kẽm, canxi từ sữa công thức cùng nhiều lọ siro.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Bảng đối chiếu 4 nhóm sản phẩm -->
+  <section class="section card">
+    <h2>Bảng đối chiếu nhanh: Khi nào hỏi bác sĩ và rủi ro khi lạm dụng</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nhóm sản phẩm</th>
+          <th>Khi nào bác sĩ có thể cân nhắc</th>
+          <th>Rủi ro nếu tự mua lạm dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Men tiêu hóa</td>
+          <td>Kém hấp thu, suy tụy hoặc giảm tiết men có chẩn đoán (dùng ngắn ngày)</td>
+          <td>Ức chế tuyến tiêu hóa tự tiết men, đau bụng, phân lỏng</td>
+        </tr>
+        <tr>
+          <td>Men vi sinh</td>
+          <td>Tiêu chảy cấp hoặc phòng tiêu chảy do kháng sinh (đúng chủng)</td>
+          <td>Tốn kém không cần thiết; nguy cơ nhiễm khuẩn hiếm ở trẻ sinh non/suy giảm miễn dịch</td>
+        </tr>
+        <tr>
+          <td>Sữa non bò thương mại</td>
+          <td>Không có chỉ định thường quy thay bữa ăn hay sữa mẹ</td>
+          <td>Chi phí cao, nguy cơ dị ứng đạm sữa bò</td>
+        </tr>
+        <tr>
+          <td>Siro ăn ngon / Đa vi chất</td>
+          <td>Suy dinh dưỡng, sinh non hoặc xét nghiệm thiếu sắt, kẽm, vitamin D</td>
+          <td>Quá liều vitamin A/D, cạnh tranh hấp thu; nguy cơ trộn thuốc cấm ở hàng trôi nổi</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Tra nhu cầu chuẩn theo tuổi tại <a href="/cong-cu/nhu-cau-dinh-duong-tre-em">công cụ nhu cầu trẻ em</a>, kiểm tra thực đơn qua <a href="/cong-cu/danh-gia-bua-an">đánh giá bữa ăn</a> và đọc thêm <a href="/kien-thuc-dinh-duong/dinh-duong-tre-em">Dinh dưỡng cho trẻ em &amp; thanh thiếu niên</a>.</p>
+  </section>
+
+  <!-- 7. Gợi ý thực đơn tự nhiên 1 ngày giàu vi chất cho trẻ 2–5 tuổi -->
+  <section class="section card">
+    <h2>Gợi ý thực đơn 1 ngày tự nhiên giàu vi chất và lợi khuẩn cho trẻ 2–5 tuổi</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý</th>
+          <th>Vi chất tự nhiên nổi bật</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng</td>
+          <td>Cháo hoặc cơm nát thịt heo nạc băm + bí đỏ + 1 thìa cà phê dầu ăn trẻ em</td>
+          <td>Giàu kẽm, vitamin B1 và beta-carotene</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng</td>
+          <td>1/2–1 hũ sữa chua ít đường + 1/2 quả chuối chín</td>
+          <td>Lợi khuẩn tự nhiên và prebiotic cho đường ruột</td>
+        </tr>
+        <tr>
+          <td>Trưa</td>
+          <td>Cơm mềm + cá hồi hấp sạch xương (40–50 g) + canh rau ngót thịt băm</td>
+          <td>Omega-3, vitamin D tự nhiên và chất xơ</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều</td>
+          <td>150–180 ml sữa tươi không đường + khoai lang hấp mềm</td>
+          <td>Canxi tự nhiên, cách bữa tối ít nhất 2 giờ</td>
+        </tr>
+        <tr>
+          <td>Tối</td>
+          <td>Cơm mềm + trứng gà đúc đậu phụ non + canh cải xanh</td>
+          <td>Sắt, choline, canxi, nhẹ bụng dễ ngủ sâu</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Nguyên tắc an toàn & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Nguyên tắc an toàn trước khi dùng thực phẩm bổ sung cho trẻ</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Kiểm tra 3 điểm trước khi mua:</strong> Số công bố sản phẩm hợp pháp tại Việt Nam, tổng hàm lượng vi chất (cộng cả từ sữa và thuốc khác) và tư vấn bác sĩ Nhi khoa — tránh hàng xách tay không rõ nhãn phụ.</li>
+      <li><strong>Cách uống đúng nếu được bác sĩ kê men vi sinh:</strong> Không pha với nước/sữa nóng trên 40°C làm chết lợi khuẩn; nếu đang dùng kháng sinh, uống cách nhau khoảng 2 giờ.</li>
+      <li><strong>Lưu ý y khoa:</strong> Nội dung mang tính tham khảo giáo dục sức khỏe, không thay thế khám bác sĩ Nhi khoa. Trẻ sinh non, dưới 6 tháng tuổi, suy dinh dưỡng nặng hoặc có bệnh nền cần hỏi bác sĩ trước khi dùng bất kỳ loại men hay thực phẩm bổ sung nào.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Đưa trẻ đi khám ngay hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Tiêu chảy hoặc nôn liên tục không uống được nước, dấu hiệu mất nước (khóc không nước mắt, môi khô, mắt trũng, tiểu rất ít, li bì khó đánh thức); phân có máu hoặc sốt cao trên 38,5°C kéo dài; nổi mề đay, sưng môi mắt hoặc khó thở sau dùng sản phẩm mới; hoặc tăng cân đột ngột kèm phù mặt, mọc lông bất thường, chậm cao (nghi ngộ độc corticoid).</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>

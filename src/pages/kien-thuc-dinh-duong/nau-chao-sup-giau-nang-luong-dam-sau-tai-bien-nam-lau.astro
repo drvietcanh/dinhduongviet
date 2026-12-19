@@ -1,0 +1,156 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { articleBySlug } from "../../data/articles";
+
+const art = articleBySlug["nau-chao-sup-giau-nang-luong-dam-sau-tai-bien-nam-lau"] ?? {
+  slug: "nau-chao-sup-giau-nang-luong-dam-sau-tai-bien-nam-lau",
+  title: "Nấu cháo – súp giàu năng lượng & đạm cho người bệnh sau tai biến, nằm lâu",
+  description: "Phá bỏ lầm tưởng nước hầm xương đủ chất; hướng dẫn tăng mật độ năng lượng – đạm trong từng bát cháo nhỏ và làm đặc đồng nhất tránh hít sặc sau đột quỵ.",
+  emoji: "🥣",
+  category: "disease",
+  categoryName: "Lão khoa",
+  displayCategory: "bai-viet",
+  specialty: "lao-khoa",
+  audience: ["elderly", "caregiver"],
+  tags: ["caregiver", "ask-doctor"],
+  date: "2026-12-19",
+  readTime: 5,
+  featured: false,
+  reviewStatus: "pending-review",
+  evidenceLevel: "guideline",
+  medicalReviewer: "BSCKII Đỗ Việt Cảnh",
+  sources: [
+    { name: "ESPEN", title: "ESPEN Guideline on Clinical Nutrition in Neurology & Geriatrics", url: "https://www.espen.org/guidelines-home/espen-guidelines" },
+    { name: "IDDSI", title: "International Dysphagia Diet Standardisation Initiative Framework", url: "https://iddsi.org/Framework" },
+    { name: "Bộ Y tế Việt Nam", title: "Hướng dẫn dinh dưỡng lâm sàng và chăm sóc người bệnh đột quỵ", url: "https://moh.gov.vn" },
+    { name: "Viện Dinh dưỡng Quốc gia", title: "Dinh dưỡng cho người cao tuổi và người bệnh phục hồi chức năng", url: "https://viendinhduong.vn" }
+  ],
+  keywords: ["cháo cho người tai biến", "sau đột quỵ ăn gì", "nước hầm xương", "cháo giàu đạm năng lượng", "rối loạn nuốt", "chống hít sặc", "nằm lâu"],
+  tldr: [
+    "Nước hầm xương ống chỉ chứa rất ít đạm và canxi, chủ yếu là nước và mỡ; cho người sau tai biến ăn cháo nước hầm xương bỏ xác dễ gây teo cơ nhanh, suy dinh dưỡng và loét tỳ đè lâu lành.",
+    "Để tăng mật độ năng lượng – đạm ngay trong 1 bát cháo nhỏ, hãy xay nhuyễn toàn bộ phần xác thịt/cá, trứng, đậu phụ non, thêm 1–2 thìa cà phê dầu thực vật tốt hoặc sữa dinh dưỡng y học theo tư vấn bác sĩ.",
+    "Người sau đột quỵ có nguy cơ rối loạn nuốt cao: tránh cháo loãng hai pha tách nước – cái vì dễ hít sặc vào phổi; ngồi thẳng 60–90 độ khi ăn và cần bác sĩ đánh giá nuốt trước khi tự cho ăn đường miệng."
+  ],
+  relatedFoods: ["nuoc-ham-xuong-heo", "ca-loc", "thit-heo-nac", "trung-ga", "dau-phu", "dau-o-liu", "bi-do", "sua-ensure"],
+  relatedRecipes: ["chao-ca-loc", "chao-dau-xanh-thit-bam"],
+  relatedTools: ["sang-loc-suy-dinh-duong", "tinh-nhu-cau-dam"]
+};
+---
+
+<ArticleLayout article={art}>
+<div class="article-content">
+  <!-- 1. Tình huống / Vấn đề -->
+  <section class="section card">
+    <p>Ông Toàn (72 tuổi) xuất viện sau đợt tai biến mạch máu não (đột quỵ), yếu nửa người và ăn chậm. Sợ bố khó tiêu, gia đình ngày nào cũng hầm xương ống lọc lấy nước trong nấu cháo trắng loãng cho ông húp 3 bát/ngày, bỏ hết xác thịt vì sợ nghẹn. Chỉ sau một tháng, ông sụt 4 kg, teo cơ nhanh, vùng xương cùng tấy đỏ loét và rất hay ho sặc mỗi lần ăn cháo.</p>
+  </section>
+
+  <!-- 2. Câu trả lời ngắn (TL;DR) -->
+  <section class="section card" style="background:var(--bg-info);border:1px solid var(--accent-light);">
+    <p style="font-size:1.05rem;margin:0;color:var(--ink);">
+      <strong>Nước hầm xương không đủ đạm để nuôi cơ và liền vết loét sau tai biến. Người bệnh sau đột quỵ hoặc nằm lâu cần các bát cháo – súp nhỏ nhưng "đậm chất": xay mịn toàn bộ xác thịt/cá/trứng/đậu phụ, thêm dầu thực vật tốt và giữ độ sệt đồng nhất (không tách nước) để vừa đủ năng lượng – đạm, vừa giảm nguy cơ hít sặc gây viêm phổi.</strong>
+    </p>
+  </section>
+
+  <!-- 3. Vì sao lại thế? -->
+  <section class="section card">
+    <h2>Vì sao nước hầm xương gây suy dinh dưỡng và cháo loãng dễ hít sặc?</h2>
+    <p>Theo dữ liệu thành phần thực phẩm của Viện Dinh dưỡng Quốc gia, <a href="/thuc-pham/nuoc-ham-xuong-heo">nước hầm xương heo</a> chứa trên 95% là nước, lượng đạm hòa tan rất thấp (chỉ khoảng 0,5–1 g đạm/100 ml) và canxi không đáng kể vì phần lớn đạm vẫn nằm trong bã thịt. Một bát cháo trắng nấu nước xương chỉ đạt khoảng 100–130 kcal và 2–3 g đạm — khiến người nằm lâu rơi nhanh vào <a href="/kien-thuc-dinh-duong/sarcopenia-mat-co-nguoi-gia">suy mòn cơ (sarcopenia)</a>, yếu sức tập phục hồi và loét tỳ đè chậm lành.</p>
+    <p>Đồng thời, theo hướng dẫn của ESPEN và khung chuẩn hóa độ đặc <strong>IDDSI</strong>, tỷ lệ <strong>rối loạn nuốt (dysphagia)</strong> sau đột quỵ rất cao:</p>
+    <ul>
+      <li><strong>Nguy cơ món "hai pha" (nước loãng tách xác rời):</strong> Cháo loãng có nước trong nổi trên và hạt gạo/thịt chìm dưới cực dễ gây sặc — phần nước chảy xuống họng trước khi nắp thanh quản kịp đóng, tràn vào phổi gây <strong>viêm phổi hít</strong>.</li>
+      <li><strong>Mệt nhanh khi ăn:</strong> Người bệnh thường đuối sức sau 15–20 phút ăn; nếu cháo loãng thể tích lớn, họ không thể ăn đủ nhu cầu năng lượng trong ngày.</li>
+    </ul>
+    <p>Xem thêm chi tiết tại <a href="/kien-thuc-dinh-duong/roi-loan-nuot-dysphagia">Rối loạn nuốt (Dysphagia)</a> và <a href="/kien-thuc-dinh-duong/nguoi-gia-rang-yeu-nau-chao-gi">Người già răng yếu nấu cháo gì</a>.</p>
+  </section>
+
+  <!-- 4 & 5. Nên dùng / Cần tránh -->
+  <section class="section grid two">
+    <div class="card">
+      <h2>Nguyên liệu làm giàu năng lượng &amp; đạm cho cháo súp</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Đạm mềm ăn cả xác:</strong> <a href="/thuc-pham/ca-loc">Cá lóc</a> lọc sạch xương, <a href="/thuc-pham/thit-heo-nac">thịt heo nạc</a>, ức gà, tôm bóc vỏ, <a href="/thuc-pham/trung-ga">trứng gà</a> và <a href="/thuc-pham/dau-phu">đậu phụ</a> non xay nhuyễn.</li>
+        <li><strong>Chất béo thực vật gọn thể tích:</strong> 1,5–2 thìa cà phê <a href="/thuc-pham/dau-o-liu">dầu ô liu</a>, dầu đậu nành hoặc dầu mè khuấy sau khi tắt bếp giúp tăng ngay 65–90 kcal.</li>
+        <li><strong>Rau củ nghiền tạo sánh:</strong> <a href="/thuc-pham/bi-do">Bí đỏ</a>, khoai lang, cà rốt, đậu xanh cà vỏ ninh nhừ xay mịn giúp cháo sệt đồng nhất và tăng xơ chống táo bón.</li>
+        <li><strong>Sữa dinh dưỡng y học (ONS):</strong> Như <a href="/thuc-pham/sua-ensure">sữa dinh dưỡng</a> hoặc công thức chuyên biệt cho bệnh nền (đái tháo đường, thận) dùng theo tư vấn bác sĩ.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Sai lầm và kết cấu thức ăn cần tránh</h2>
+      <ul style="line-height:1.8;padding-left:18px;">
+        <li><strong>Chỉ lấy nước hầm xương bỏ xác:</strong> Thiếu đạm trầm trọng, thừa mỡ bão hòa, dễ gây teo cơ và loét tỳ đè.</li>
+        <li><strong>Cháo/canh loãng tách nước – cái:</strong> Hạt gạo rời, rau cọng dai hay thịt miếng chưa xay kỹ rất dễ gây nghẹn hoặc hít sặc thầm lặng.</li>
+        <li><strong>Đồ khô vụn hoặc quá dính dẻo:</strong> Bánh quy khô, ruốc khô dễ rơi vào đường thở; xôi nếp, bánh giầy dễ bám dính hầu họng.</li>
+        <li><strong>Nêm mặn hoặc cho ăn khi nằm ngửa:</strong> Muối dư đẩy huyết áp lên cao; nằm đầu thấp làm tăng mạnh trào ngược và hít sặc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Công thức định lượng 1 bát cháo đậm chất -->
+  <section class="section card">
+    <h2>Công thức định lượng 1 bát cháo giàu năng lượng – đạm (~320–380 kcal, 16–20 g đạm)</h2>
+    <p>Theo ESPEN và Bộ Y tế, nhu cầu đạm của người cao tuổi bệnh lý/hồi phục sau đột quỵ thường khoảng <strong>1,2–1,5 g/kg cân nặng/ngày</strong> (trừ người bệnh thận mạn chưa lọc máu cần bác sĩ điều chỉnh giảm). Ước tính nhanh tại <a href="/cong-cu/tinh-nhu-cau-dam">công cụ tính nhu cầu đạm</a> và rà nguy cơ thiếu dinh dưỡng tại <a href="/cong-cu/sang-loc-suy-dinh-duong">sàng lọc suy dinh dưỡng</a>:</p>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Nền tinh bột tạo độ sệt:</strong> 40–50 g gạo tẻ (trộn thêm 1 thìa canh đậu xanh cà vỏ hoặc khoai nghiền) nấu nhừ đặc.</li>
+      <li><strong>Đạm xay cả xác:</strong> 50–60 g thịt nạc/cá phi lê sạch xương xay mịn + thêm 1/2–1 quả trứng gà hoặc 50 g đậu phụ non nghiền.</li>
+      <li><strong>Rau củ nghiền:</strong> 40–50 g bí đỏ, cà rốt hoặc rau ngót non nấu chín mềm xay đều vào nồi cháo.</li>
+      <li><strong>Chất béo tốt:</strong> 1,5–2 thìa cà phê (7–10 ml) dầu ô liu/dầu đậu nành khuấy lúc cháo còn ấm.</li>
+      <li><strong>Độ đặc an toàn chống sặc:</strong> Xay sệt đồng nhất (kiểu IDDSI cấp độ 4–5 theo đánh giá phục hồi chức năng), không rỉ nước khi nghiêng thìa; nước lọc/sữa lỏng có thể cần dùng <strong>bột làm đặc y tế</strong> theo hướng dẫn bác sĩ/âm ngữ trị liệu thay vì bột năng dễ bị nước bọt làm loãng lại.</li>
+    </ul>
+  </section>
+
+  <!-- 7. Bảng lịch 5 bữa 1 ngày -->
+  <section class="section card">
+    <h2>Gợi ý lịch 5 bữa mềm giàu đạm – năng lượng 1 ngày sau tai biến</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bữa</th>
+          <th>Món ăn gợi ý (250–300 ml/bữa chính)</th>
+          <th>Kỹ thuật tăng đạm &amp; an toàn nuốt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sáng (7:00)</td>
+          <td><a href="/mon-an/chao-ca-loc">Cháo cá lóc</a> xay mịn + bí đỏ nghiền + 1,5 thìa cà phê dầu ô liu</td>
+          <td>Kiểm tra 2 lần sạch hoàn toàn xương cá trước khi xay</td>
+        </tr>
+        <tr>
+          <td>Phụ sáng (9:30)</td>
+          <td>1 ly sữa dinh dưỡng giàu đạm (150–200 ml) hoặc đậu phụ non hấp ít đường</td>
+          <td>Làm đặc nhẹ nếu người bệnh dễ ho khi uống chất lỏng</td>
+        </tr>
+        <tr>
+          <td>Trưa (12:00)</td>
+          <td><a href="/mon-an/chao-dau-xanh-thit-bam">Cháo đậu xanh thịt bằm</a> xay nhuyễn + 1 trứng gà đánh tan + cải bó xôi xay</td>
+          <td>Nêm nhạt dưới 1,5 g muối/bữa bảo vệ huyết áp; thêm dầu thực vật</td>
+        </tr>
+        <tr>
+          <td>Phụ chiều (15:30)</td>
+          <td>1 hũ sữa chua mịn không/ít đường trộn nửa quả bơ chín nghiền</td>
+          <td>Bơ chín giàu chất béo tốt cho tim mạch và mịn dễ nuốt</td>
+        </tr>
+        <tr>
+          <td>Tối (18:00)</td>
+          <td>Súp ức gà khoai tây cà rốt xay sánh + 50 g đậu phụ non + 1,5 thìa cà phê dầu mè</td>
+          <td>Ăn xong trước giờ ngủ tối thiểu 2 giờ giảm trào ngược</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Tư thế an toàn & Cảnh báo đỏ -->
+  <section class="section card">
+    <h2>Nguyên tắc tư thế cho ăn và khi nào cần đi khám ngay hoặc gọi cấp cứu 115</h2>
+    <ul style="line-height:1.8;padding-left:18px;">
+      <li><strong>Tư thế an toàn:</strong> Ngồi thẳng <strong>60–90 độ</strong> khi ăn, đút từng thìa nhỏ (nửa thìa cà phê), chờ nuốt sạch miệng mới đút tiếp và giữ thẳng lưng ít nhất <strong>30 phút sau ăn</strong>; vệ sinh răng miệng sạch sau mỗi bữa để phòng viêm phổi hít.</li>
+      <li><strong>Cá nhân hóa theo bệnh nền và ống thông:</strong> Người kèm tăng huyết áp, đái tháo đường, bệnh thận mạn hoặc đang nuôi ăn qua <strong>ống thông mũi – dạ dày (sonde)</strong> cần tuân thủ công thức và tốc độ bơm theo chỉ định bác sĩ/chuyên gia dinh dưỡng, không tự ý rút sonde hay ép ăn miệng. Bài viết mang tính tham khảo, không thay thế đánh giá nuốt trực tiếp của bác sĩ.</li>
+    </ul>
+    <div class="disclaimer" style="background:var(--bg-warning);border:1px solid var(--card-border);padding:16px;border-radius:var(--radius);margin-top:16px;">
+      <strong>Cảnh báo khẩn cấp — Ngừng cho ăn ngay và đi khám hoặc gọi cấp cứu 115 nếu có:</strong>
+      <p style="margin-top:8px;margin-bottom:0;">Ho sặc sụa liên tục, tím tái môi, thở rít hoặc khó thở khi ăn; giọng khàn ướt ("giọng ọc nước") sau nuốt, sốt kèm ho đờm tăng (nghi viêm phổi hít); dấu hiệu đột quỵ tái phát như méo miệng, yếu liệt tay chân tăng, nói khó đột ngột hoặc lơ mơ; nôn liên tục hoặc sụt cân nhanh kéo dài.</p>
+    </div>
+  </section>
+</div>
+</ArticleLayout>
